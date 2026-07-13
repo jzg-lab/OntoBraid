@@ -1,14 +1,59 @@
 # Graph Wiki Brain
 
+> **Less is more：Agent 记忆的目标不是堆更多组件，而是让最少的组件各守边界，只保存真正值得长期记住的知识。**
+
 ```mermaid
-flowchart LR
-    W["工作记忆<br/>当前思考"] <--> G["Graph Wiki<br/>长期语义记忆"]
-    H["海马体<br/>候选与巩固"] --> G
-    P["程序性记忆<br/>Harness / Skills"] -. "约束" .-> W
-    P -. "约束写入" .-> H
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 30, "rankSpacing": 38}}}%%
+flowchart TB
+    X["🌍 外界<br/>用户 · 任务 · 资料"] --> WM
+    HUMAN["👤 知识管理者<br/>浏览 · 纠错 · 审核"] --> API
+
+    subgraph WORKING["⚡ 工作记忆"]
+        WM["当前任务<br/>有界上下文 · 推理"]
+    end
+
+    API["🔌 最小 Agent 接口<br/>查询与候选严格分路"]
+
+    subgraph HIPPO["🌱 海马体"]
+        direction TB
+        HC["原子化候选"] --> HR["重放 · 去重 · 核验"]
+    end
+
+    subgraph GRAPH["🕸️ Graph Wiki · 长期语义记忆"]
+        direction TB
+        RULE{{"① 核心不变量"}}
+        LOW["② 下层知识 Wiki"]
+        LINK["③ 链接与反向链接"]
+        UP["④ 上层索引 Wiki"]
+        READ["⑤ 读取与检索"]
+        MAINT["⑥ 自组织与维护"]
+        MVP["⑦ MVP 与验收"]
+
+        RULE -. "守护" .-> LOW
+        RULE -. "守护" .-> UP
+        LOW -->|"正文链接"| LINK
+        LINK -->|"稳定结构"| UP
+        LOW --> READ
+        UP --> READ
+        MAINT -. "修复 / 重组" .-> LINK
+        MAINT -. "修复 / 重组" .-> UP
+        MVP -. "验收" .-> RULE
+        MVP -. "验收" .-> READ
+    end
+
+    subgraph PROCEDURE["🛠️ 程序性记忆"]
+        HARNESS["Harness · Skills · Code<br/>权限 · 预算 · 审批"]
+    end
+
+    WM -->|"问题 / 知识缺口"| API
+    API -->|"候选"| HC
+    HR -->|"核验后的最小补丁"| LOW
+    API -->|"只读查询"| READ
+    HARNESS -. "约束" .-> API
+    READ --> OUT["💬 回答 / 行动"]
 ```
 
-这是一个面向任意 Agent 的通用记忆架构。**Graph Wiki 是知识中心，也是当前唯一重点建设的脑区。** 其他脑区先固定职责和接口，不抢先实现复杂系统。
+实线表示知识和任务的实际流动，虚线表示约束、维护与验收。**Graph Wiki 是知识中心，也是当前唯一展开内部结构的脑区；其他脑区只固定职责和接口，不抢先制造复杂度。**
 
 ## 从这里开始
 
