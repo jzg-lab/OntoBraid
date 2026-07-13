@@ -1,4 +1,4 @@
-# Graph Wiki Brain
+# Oh My Brain
 
 > **Less is more：Agent 记忆的目标不是堆更多组件，而是让最少的组件各守边界，只保存真正值得长期记住的知识。**
 
@@ -61,6 +61,18 @@ flowchart TB
 
 Agent Loop 正在趋于统一，但记忆系统仍然经常按任务重复定制。本项目希望所有 Agent 出厂时拥有同一套空白记忆架构，在不同工作环境中通过实践形成不同的专家 Graph Wiki；这份专业记忆不依赖某个模型或 Agent 外壳，可以迁移、移植、沉淀和复用。完整定义见[项目初衷](00-整体架构/00-项目初衷.md)。
 
+## 项目家族
+
+| 项目 | 唯一职责 | 当前状态 |
+|---|---|---|
+| [oh-my-brain](https://github.com/jzg-lab/oh-my-brain) | 总体愿景、全脑区地图、跨区边界与协议 | 总项目 |
+| [oh-my-brain-wiki](https://github.com/jzg-lab/oh-my-brain-wiki) | Graph Wiki 长期语义记忆 | 已创建，下一阶段迁入详细设计 |
+| [oh-my-brain-hippo](https://github.com/jzg-lab/oh-my-brain-hippo) | 候选、重放、核验与巩固 | 已创建，暂保留最小边界 |
+| [oh-my-brain-work](https://github.com/jzg-lab/oh-my-brain-work) | 有界工作记忆与当前任务状态 | 已创建，暂保留最小边界 |
+| [oh-my-brain-skills](https://github.com/jzg-lab/oh-my-brain-skills) | Harness、Skills、权限与程序性记忆 | 已创建，暂保留最小边界 |
+
+总项目只定义各脑区共同遵守的架构和接口；每个脑区的详细设计与实现最终只属于自己的仓库，避免产生多份事实源。
+
 ## 从这里开始
 
 按顺序阅读即可：
@@ -75,7 +87,7 @@ Agent Loop 正在趋于统一，但记忆系统仍然经常按任务重复定制
 ## 目录
 
 ```text
-graph-wiki/
+oh-my-brain/
 ├─ README.md
 ├─ 00-整体架构/
 │  ├─ 00-项目初衷.md
