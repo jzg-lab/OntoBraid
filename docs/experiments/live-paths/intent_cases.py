@@ -65,7 +65,7 @@ def cases(seed):
     for name, question, target in normal:
         yield Case(name, question, a, edges, target)
     yield Case("ambiguous", f"Who is {a}'s child?", a, edges + [(a, "child", g)], None)
-    yield Case("same-prefix", f"Who is the founder of {alt}?", h, edges, None)
+    yield Case("same-prefix", f"Who is the founder of {h}land?", h, edges, None)
     yield Case("nested-prefix", f"Who is the founder of New {h}?", h, edges, None)
     yield Case(
         "polysemy",
