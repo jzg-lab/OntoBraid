@@ -27,8 +27,12 @@ def query(raw, roots):
             for f in raw
         ],
     )
-    exe = Path(os.environ.get("LIVE_BIN", HERE.parents[2] / "target/release/live-paths"))
-    result = subprocess.run([exe], input=json.dumps(payload).encode(), stdout=subprocess.PIPE, check=True)
+    exe = Path(
+        os.environ.get("LIVE_BIN", HERE.parents[2] / "target/release/live-paths")
+    )
+    result = subprocess.run(
+        [exe], input=json.dumps(payload).encode(), stdout=subprocess.PIPE, check=True
+    )
     return json.loads(result.stdout)
 
 
@@ -57,26 +61,37 @@ def prepare():
         roots = [lookup.find(q) for q in row["questions"]]
         outcomes = query(raw, roots)
         print(i, len(raw), len(active), len(outcomes), flush=True)
-        for j, (q, root, results) in enumerate(zip(row["questions"], roots, outcomes, strict=True)):
+        for j, (q, root, results) in enumerate(
+            zip(row["questions"], roots, outcomes, strict=True)
+        ):
             k = f"{i}.{j}"
             paths = {a: r.pop("paths") for a, r in results.items()}
             assert paths["step"] == paths["checked"] == paths["strict"]
             live = paths["strict"]
-            assert all(e in lexical.by_id for _,e in live)
-            after = [(d,e) for d,e in paths["registered"] if e in lexical.by_id]
+            assert all(e in lexical.by_id for _, e in live)
+            after = [(d, e) for d, e in paths["registered"] if e in lexical.by_id]
             ranking = lexical.rank(q)
-            for a, path in [("live",live), ("after",after)]:
-                selection = choose(path,ranking)
-                arms[a].append(job(k,q,a,selection,by_id))
+            for a, path in [("live", live), ("after", after)]:
+                selection = choose(path, ranking)
+                arms[a].append(job(k, q, a, selection, by_id))
             logs.append(dict(key=k, root=root, paths=live, after=after, order=ranking))
-            measures.append(dict(key=k, edges=len(raw), actual=len(active),
-                live=digest(live), after=digest(after), paths=len(live),
-                late_paths=len(after), modes=results))
+            measures.append(
+                dict(
+                    key=k,
+                    edges=len(raw),
+                    actual=len(active),
+                    live=digest(live),
+                    after=digest(after),
+                    paths=len(live),
+                    late_paths=len(after),
+                    modes=results,
+                )
+            )
     for arm, data in arms.items():
         assert len(data) == 800
-        write(W/(arm+".jobs"),data)
-    write(W/"paths-local.jsonl",logs)
-    write(W/"walks-measured.jsonl",measures)
+        write(W / (arm + ".jobs"), data)
+    write(W / "paths-local.jsonl", logs)
+    write(W / "walks-measured.jsonl", measures)
 
 
 if __name__ == "__main__":
