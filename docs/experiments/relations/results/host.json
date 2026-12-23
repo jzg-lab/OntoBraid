@@ -1,0 +1,208 @@
+{
+  "graphbaseline": {
+    "binary": {
+      "design": "767bacd2f71af09cfd009e8428c84dfbc058d78a44767fa0f27923e4047c1c8a",
+      "kernel": "08943beaf7e46c4a7b81254e6de4fe6071acdb6730a3980d059e0268f850f430",
+      "pilot": "3c8ec425f517acbe1e4d2f746770f3d8a0d2c272cba028dde0aa985e15a7ab85"
+    },
+    "environment": {
+      "arch": "arm64",
+      "git": "git version 2.54.0 (Apple Git-157)",
+      "node": "v26.10.0",
+      "os": "27.2.0",
+      "platform": "Darwin",
+      "python": "3.9.6"
+    },
+    "finish": {
+      "attempts": 408,
+      "ended": "2026-12-23T10:53:42+00:00",
+      "source_unchanged": true
+    },
+    "head": "314c49648334b24bbf0da8e8444c761fe8e99122",
+    "model": {
+      "frontend_max_tokens": 160,
+      "options": [
+        "-c",
+        "16384",
+        "-np",
+        "1",
+        "--offline",
+        "--host",
+        "127.0.0.1",
+        "--no-webui",
+        "-a",
+        "qwen2.5-1.5b-local"
+      ],
+      "runtime": "b98ac18a32c1f421253cdf26b304884469a9f40f585d1bab8579544ca3a3108f",
+      "temperature": 0,
+      "version": [
+        "version: 1.2.0-dev (build 13526, commit d2413cefa)",
+        "built with AppleClang 21.0.0.21000101 for Darwin arm64"
+      ],
+      "weights": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+    },
+    "order": "f61f39d7135601c1f5950282598eaf4c91c510e04a4e08db70ddc90bece570ea",
+    "questions": "fb594350ee715be975f1b2f67b9c4a37d59d296137b975c499fe386ac7269527",
+    "repeat": 1,
+    "source": {
+      "driver": "8f48c7137e7822b7e8b11eb82a475f75f51ee6207507fc570d558d6cbbd5ebc3",
+      "judge": "425fd1073e98b380139f5803a340f71f0fa0567d8d4d673bc971fcd862ccbfd1",
+      "product": "79eb7b07a219b0846b666d098f9d9889bf2c87fc5ca2d0635f9db057525b1863",
+      "runner": "7c0acfe1f6a10d9482283c6fafd8176e9b39c5b48a65871e659b3db6d6054c61"
+    },
+    "variant": "standard"
+  },
+  "validity1": {
+    "binary": {
+      "pilot": "3c8ec425f517acbe1e4d2f746770f3d8a0d2c272cba028dde0aa985e15a7ab85"
+    },
+    "environment": {
+      "arch": "arm64",
+      "git": "git version 2.54.0 (Apple Git-157)",
+      "node": "v26.10.0",
+      "os": "27.2.0",
+      "platform": "Darwin",
+      "python": "3.9.6"
+    },
+    "finish": {
+      "attempts": 48,
+      "ended": "2026-12-23T10:55:05+00:00",
+      "source_unchanged": true
+    },
+    "head": "314c49648334b24bbf0da8e8444c761fe8e99122",
+    "model": {
+      "frontend_max_tokens": 160,
+      "options": [
+        "-c",
+        "16384",
+        "-np",
+        "1",
+        "--offline",
+        "--host",
+        "127.0.0.1",
+        "--no-webui",
+        "-a",
+        "qwen2.5-1.5b-local"
+      ],
+      "runtime": "b98ac18a32c1f421253cdf26b304884469a9f40f585d1bab8579544ca3a3108f",
+      "temperature": 0,
+      "version": [
+        "version: 1.2.0-dev (build 13526, commit d2413cefa)",
+        "built with AppleClang 21.0.0.21000101 for Darwin arm64"
+      ],
+      "weights": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+    },
+    "order": "1357482bf0ae7575981f61cfe80d7ee3c57c2e6e8d68b99f323ab9b5b2a184e3",
+    "questions": "a9f5c58c024b5976fcc073a2a978c1b64e3bb7581edbded1486bc9f85cbf23fe",
+    "repeat": 2,
+    "source": {
+      "driver": "844086d9b6abef875f55d17bac9698d120395f71a199c63131c3ae798ad7a098",
+      "judge": "425fd1073e98b380139f5803a340f71f0fa0567d8d4d673bc971fcd862ccbfd1",
+      "product": "79eb7b07a219b0846b666d098f9d9889bf2c87fc5ca2d0635f9db057525b1863",
+      "runner": "7c0acfe1f6a10d9482283c6fafd8176e9b39c5b48a65871e659b3db6d6054c61"
+    },
+    "variant": "standard"
+  },
+  "validity2": {
+    "binary": {
+      "pilot": "3c8ec425f517acbe1e4d2f746770f3d8a0d2c272cba028dde0aa985e15a7ab85"
+    },
+    "environment": {
+      "arch": "arm64",
+      "git": "git version 2.54.0 (Apple Git-157)",
+      "node": "v26.10.0",
+      "os": "27.2.0",
+      "platform": "Darwin",
+      "python": "3.9.6"
+    },
+    "finish": {
+      "attempts": 72,
+      "ended": "2026-12-23T10:57:19+00:00",
+      "source_unchanged": true
+    },
+    "head": "314c49648334b24bbf0da8e8444c761fe8e99122",
+    "model": {
+      "frontend_max_tokens": 160,
+      "options": [
+        "-c",
+        "16384",
+        "-np",
+        "1",
+        "--offline",
+        "--host",
+        "127.0.0.1",
+        "--no-webui",
+        "-a",
+        "qwen2.5-1.5b-local"
+      ],
+      "runtime": "b98ac18a32c1f421253cdf26b304884469a9f40f585d1bab8579544ca3a3108f",
+      "temperature": 0,
+      "version": [
+        "version: 1.2.0-dev (build 13526, commit d2413cefa)",
+        "built with AppleClang 21.0.0.21000101 for Darwin arm64"
+      ],
+      "weights": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+    },
+    "order": "1357482bf0ae7575981f61cfe80d7ee3c57c2e6e8d68b99f323ab9b5b2a184e3",
+    "questions": "a9f5c58c024b5976fcc073a2a978c1b64e3bb7581edbded1486bc9f85cbf23fe",
+    "repeat": 3,
+    "source": {
+      "driver": "0322ac96a5d8ae3c014934120953782fbe84ca853eef9723491b73818ad89cf3",
+      "judge": "425fd1073e98b380139f5803a340f71f0fa0567d8d4d673bc971fcd862ccbfd1",
+      "product": "79eb7b07a219b0846b666d098f9d9889bf2c87fc5ca2d0635f9db057525b1863",
+      "runner": "7c0acfe1f6a10d9482283c6fafd8176e9b39c5b48a65871e659b3db6d6054c61"
+    },
+    "variant": "standard"
+  },
+  "validity3": {
+    "binary": {
+      "pilot": "3c8ec425f517acbe1e4d2f746770f3d8a0d2c272cba028dde0aa985e15a7ab85"
+    },
+    "environment": {
+      "arch": "arm64",
+      "git": "git version 2.54.0 (Apple Git-157)",
+      "node": "v26.10.0",
+      "os": "27.2.0",
+      "platform": "Darwin",
+      "python": "3.9.6"
+    },
+    "finish": {
+      "attempts": 48,
+      "ended": "2026-12-23T11:03:00+00:00",
+      "source_unchanged": true
+    },
+    "head": "314c49648334b24bbf0da8e8444c761fe8e99122",
+    "model": {
+      "frontend_max_tokens": 160,
+      "options": [
+        "-c",
+        "16384",
+        "-np",
+        "1",
+        "--offline",
+        "--host",
+        "127.0.0.1",
+        "--no-webui",
+        "-a",
+        "qwen2.5-1.5b-local"
+      ],
+      "runtime": "b98ac18a32c1f421253cdf26b304884469a9f40f585d1bab8579544ca3a3108f",
+      "temperature": 0,
+      "version": [
+        "version: 1.2.0-dev (build 13526, commit d2413cefa)",
+        "built with AppleClang 21.0.0.21000101 for Darwin arm64"
+      ],
+      "weights": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+    },
+    "order": "1357482bf0ae7575981f61cfe80d7ee3c57c2e6e8d68b99f323ab9b5b2a184e3",
+    "questions": "a9f5c58c024b5976fcc073a2a978c1b64e3bb7581edbded1486bc9f85cbf23fe",
+    "repeat": 2,
+    "source": {
+      "driver": "9b10cd42a755431cdcf507aebd73b98a723b5399b1d3c5ab1778ad84c45127f9",
+      "judge": "425fd1073e98b380139f5803a340f71f0fa0567d8d4d673bc971fcd862ccbfd1",
+      "product": "79eb7b07a219b0846b666d098f9d9889bf2c87fc5ca2d0635f9db057525b1863",
+      "runner": "7c0acfe1f6a10d9482283c6fafd8176e9b39c5b48a65871e659b3db6d6054c61"
+    },
+    "variant": "standard"
+  }
+}

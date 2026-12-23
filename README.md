@@ -25,4 +25,4 @@ cargo test --locked --all-features --all-targets
 
 ## 如何判断升级是否值得
 
-先看[跨任务实验与复验步骤](docs/experiments/breadth/README.md)。数据库助手曾答对 184/200，这个结果依赖特定模型和策略。每次扩展通用库，保留原专项策略，逐题检查有没有丢掉已经做对的任务，单独列出关键错误。下一步先解决纯文字交接误读，再用未参与开发的新数据验证多跳和版本冲突。
+先看[关系与有效事实实验](docs/experiments/relations/README.md)，用[交互报告](docs/experiments/relations/comparison.html)逐题核对进退，重跑时按[复验说明](docs/experiments/relations/reproduce.md)操作。第一轮四套基准和拆分检验见[跨任务实验](docs/experiments/breadth/README.md)。数据库助手曾答对 184/200，这个结果依赖特定模型和策略。每次扩展通用库，保留原专项策略，逐题检查有没有丢掉已经做对的任务，单独列出关键错误。下一步在新项目验证有歧义的交接材料、同名实体和多值关系。实验规则尚不能直接授权实际操作。

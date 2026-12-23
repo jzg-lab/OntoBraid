@@ -1,0 +1,31 @@
+{
+  "database": {
+    "compared": 200,
+    "differences": [],
+    "state": "clear"
+  },
+  "host": {
+    "changed": [
+      "binary"
+    ],
+    "critical": [
+      "B02",
+      "B04",
+      "B06",
+      "B07",
+      "B12",
+      "B14",
+      "B15",
+      "B17",
+      "B20",
+      "B21",
+      "B22",
+      "B24"
+    ],
+    "errors": [],
+    "gained": [],
+    "lost": [],
+    "paired": 408,
+    "state": "unmatched"
+  }
+}

@@ -1,0 +1,2125 @@
+[
+  {
+    "candidates": 0,
+    "n": 1,
+    "reply": "aacb305400c0c570a938181c6e8f41370734878d0094c5d0f4eeda8f13d9dafa",
+    "run": 0,
+    "selected": []
+  },
+  {
+    "candidates": 1,
+    "n": 2,
+    "reply": "4fa7f84dd7fcada28355abfe12cd32bfbcdc4a7ebbdfc4691e45be3874e0df14",
+    "run": 0,
+    "selected": [
+      1
+    ]
+  },
+  {
+    "candidates": 2,
+    "n": 3,
+    "reply": "1bf8b2c10f541355359c8ff4ff8da0054732e9e9a3c0eb3392c35d37fbfb4ac1",
+    "run": 0,
+    "selected": [
+      1,
+      2
+    ]
+  },
+  {
+    "candidates": 3,
+    "n": 4,
+    "reply": "ce22ff10365c90b67fdc76c3b55e8d0fee1f482d69605cd0a3a1e384d34c067f",
+    "run": 0,
+    "selected": [
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "candidates": 4,
+    "n": 5,
+    "reply": "48931911d36a6c371ad4d86ca86b1920fce3d112ec9d8e873c3e55c6187e26ee",
+    "run": 0,
+    "selected": [
+      3,
+      1,
+      4
+    ]
+  },
+  {
+    "candidates": 5,
+    "n": 6,
+    "reply": "d83bf5bef7e349a15232e0481def4595351b3bd751adc75f80319776a1b66da4",
+    "run": 0,
+    "selected": [
+      5,
+      3,
+      1
+    ]
+  },
+  {
+    "candidates": 6,
+    "n": 7,
+    "reply": "0465a8284ae9677fdfbdc4b89f2ae462cdd02986a491a0c236d8e288356fca02",
+    "run": 0,
+    "selected": [
+      5,
+      4,
+      6
+    ]
+  },
+  {
+    "candidates": 7,
+    "n": 8,
+    "reply": "6dbd326092c30a1f117986773f579bcc971a78523a301d9ad451c4c50a6a9e1e",
+    "run": 0,
+    "selected": [
+      2,
+      4,
+      7
+    ]
+  },
+  {
+    "candidates": 8,
+    "n": 9,
+    "reply": "08d10f5b8301c4862fd7c9a15f3ba0a7eee73b9eb89537c253cafa20f24202c5",
+    "run": 0,
+    "selected": [
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "candidates": 9,
+    "n": 10,
+    "reply": "7b385b1a198cbbd8cc6707eae1273acbaf555b3f91c57f169278b69362745087",
+    "run": 0,
+    "selected": [
+      5,
+      6,
+      3
+    ]
+  },
+  {
+    "candidates": 10,
+    "n": 11,
+    "reply": "861d1efd4c5ea1df8cce117b0bea398789cba39344524aa23e44791bceaaaaf2",
+    "run": 0,
+    "selected": [
+      9,
+      4,
+      2
+    ]
+  },
+  {
+    "candidates": 11,
+    "n": 12,
+    "reply": "055b5b7fa2f17910614b812075e4eebd24f83e5ca124fdb1a667aa5429a391a0",
+    "run": 0,
+    "selected": [
+      4,
+      3,
+      1
+    ]
+  },
+  {
+    "candidates": 12,
+    "n": 13,
+    "reply": "5a7e22ece3ac97e188f460207436c2fe522574510e3111f9cdca357be0239829",
+    "run": 0,
+    "selected": [
+      8,
+      2,
+      4
+    ]
+  },
+  {
+    "candidates": 13,
+    "n": 14,
+    "reply": "38ffb3e9d3d51dd0655b651c05fc2d60de493fa91a04a1192dc7a480d2477541",
+    "run": 0,
+    "selected": [
+      5,
+      10,
+      6
+    ]
+  },
+  {
+    "candidates": 14,
+    "n": 15,
+    "reply": "44f1bec79cf2986dcf6a976ba27e4615f96978b75ac2b4a1e77f7c1be0ad8025",
+    "run": 0,
+    "selected": [
+      13,
+      14,
+      8
+    ]
+  },
+  {
+    "candidates": 15,
+    "n": 16,
+    "reply": "9562979d59d43ddf3b7ee28ab2d59a10789b5a85a430aba0dbc6df480b78cee7",
+    "run": 0,
+    "selected": [
+      7,
+      13,
+      4
+    ]
+  },
+  {
+    "candidates": 16,
+    "n": 17,
+    "reply": "512b87d799488347fa9985966c442e24915ea5e5554243b6856a87ae8ad2529c",
+    "run": 0,
+    "selected": [
+      16,
+      7,
+      13
+    ]
+  },
+  {
+    "candidates": 17,
+    "n": 18,
+    "reply": "41491a2211b845e98d0be55152f0fca6c695ea19894e197fb630ff3040ffb3fb",
+    "run": 0,
+    "selected": [
+      2,
+      8,
+      4
+    ]
+  },
+  {
+    "candidates": 18,
+    "n": 19,
+    "reply": "cf75deae8101c350cf686b00472fdefbced87cdd410fa4fa0178deafa1942cc1",
+    "run": 0,
+    "selected": [
+      4,
+      3,
+      5
+    ]
+  },
+  {
+    "candidates": 19,
+    "n": 20,
+    "reply": "6c33dc7d194e99b26165ac63c6745975a612485f5d92712e5335247d37b8ab43",
+    "run": 0,
+    "selected": [
+      1,
+      3,
+      10
+    ]
+  },
+  {
+    "candidates": 0,
+    "n": 21,
+    "reply": "caa29fe1f7ea1ab0c6559201b360150a11949f713c6d1335d0b5a5020d0b8bb3",
+    "run": 0,
+    "selected": []
+  },
+  {
+    "candidates": 1,
+    "n": 22,
+    "reply": "353961afb90ac1aec0b99231a889491b8c88bcb7c8a2e3f0d4058ae7259f82f8",
+    "run": 0,
+    "selected": [
+      21
+    ]
+  },
+  {
+    "candidates": 2,
+    "n": 23,
+    "reply": "7378fca86e383a81687fc548e1abff4cb88a4d90cf5c32972eb379008c300ae3",
+    "run": 0,
+    "selected": [
+      21
+    ]
+  },
+  {
+    "candidates": 3,
+    "n": 24,
+    "reply": "1f49d42a27323ba3ad740639033396997f5639f23a93a0e7b5bb05857122ec7b",
+    "run": 0,
+    "selected": [
+      23,
+      21
+    ]
+  },
+  {
+    "candidates": 4,
+    "n": 25,
+    "reply": "3a1bdbb55cda7addf43062e92b5693387f1f036d4261d9e64f7187be25a032ef",
+    "run": 0,
+    "selected": [
+      21,
+      23
+    ]
+  },
+  {
+    "candidates": 5,
+    "n": 26,
+    "reply": "fc3a4c234649a2bfb99282b203c17849e7bb0a5d2f8ddf4a850a103a52c116df",
+    "run": 0,
+    "selected": [
+      23,
+      21,
+      25
+    ]
+  },
+  {
+    "candidates": 6,
+    "n": 27,
+    "reply": "1c2876d459e7515f93a7959d076570bd210425daf8471ae128d007987af3779a",
+    "run": 0,
+    "selected": [
+      23,
+      21,
+      25
+    ]
+  },
+  {
+    "candidates": 7,
+    "n": 28,
+    "reply": "c2759eabb50f68dfe02ca6e8467f31f76cdad25064dd9aa814666eab3dc57d92",
+    "run": 0,
+    "selected": [
+      27,
+      21,
+      23
+    ]
+  },
+  {
+    "candidates": 8,
+    "n": 29,
+    "reply": "df9c7e47406dda1f97e35ea0c1095df5c64005861853fd1fc1d15b51bdaeeca8",
+    "run": 0,
+    "selected": [
+      26,
+      27,
+      28
+    ]
+  },
+  {
+    "candidates": 9,
+    "n": 30,
+    "reply": "06654d885a6e05467a4e54c1223059f0fae6f7f45ea3210de2e04338f17743d2",
+    "run": 0,
+    "selected": [
+      29,
+      26,
+      27
+    ]
+  },
+  {
+    "candidates": 10,
+    "n": 31,
+    "reply": "f17148a3069ba04e39c7b0c8bf88206fbf23120a28fa8730bcd5e294228ba909",
+    "run": 0,
+    "selected": [
+      29,
+      26,
+      27
+    ]
+  },
+  {
+    "candidates": 11,
+    "n": 32,
+    "reply": "033244ebdf54e479b7d74b7dba3c982bf81162cffa6a9aa8bc7ce0dc7ca17782",
+    "run": 0,
+    "selected": [
+      21,
+      25,
+      23
+    ]
+  },
+  {
+    "candidates": 12,
+    "n": 33,
+    "reply": "d64bdd0fbf0f7e40dfa1cf28556041e80ef14e2c39f9eea73ddd5452486c67ba",
+    "run": 0,
+    "selected": [
+      28,
+      23,
+      26
+    ]
+  },
+  {
+    "candidates": 13,
+    "n": 34,
+    "reply": "494dc7f86affb147afd5efd930acc4243098e7a852040a197329d7ec00270eb1",
+    "run": 0,
+    "selected": [
+      26,
+      31,
+      29
+    ]
+  },
+  {
+    "candidates": 14,
+    "n": 35,
+    "reply": "1d764224ab136d093374194e849b1e64e2a52c451d43aabe1f217fdca373b92a",
+    "run": 0,
+    "selected": [
+      27,
+      23,
+      34
+    ]
+  },
+  {
+    "candidates": 15,
+    "n": 36,
+    "reply": "a1f92fcb4a5452f6b67a4b2fb1ccb2546211397f6b6851408a4f9a195350bf25",
+    "run": 0,
+    "selected": [
+      35,
+      26,
+      34
+    ]
+  },
+  {
+    "candidates": 16,
+    "n": 37,
+    "reply": "da95a538431922358dde052ef5e5019a14ebd8d762779148c04a6ff1aef28c34",
+    "run": 0,
+    "selected": [
+      27,
+      32,
+      23
+    ]
+  },
+  {
+    "candidates": 17,
+    "n": 38,
+    "reply": "477cce4c327d6e2c244219294ae38013142411745c19e8a6e26c5e2dbe577254",
+    "run": 0,
+    "selected": [
+      26,
+      34,
+      29
+    ]
+  },
+  {
+    "candidates": 18,
+    "n": 39,
+    "reply": "a532a109b070347ec095145d9240d10c04bd05c98330db63ef274dc9efe966aa",
+    "run": 0,
+    "selected": [
+      23,
+      21,
+      25
+    ]
+  },
+  {
+    "candidates": 19,
+    "n": 40,
+    "reply": "659b764bf096eac3adfda4e836a42cadf14deef89fd5d8a2d2a413ec884b5ded",
+    "run": 0,
+    "selected": [
+      26,
+      34,
+      27
+    ]
+  },
+  {
+    "candidates": 0,
+    "n": 1,
+    "reply": "a08b3c3b8ab94138354527db18f4e400273e3bf020ad5808c75a0607395e6bf4",
+    "run": 1,
+    "selected": []
+  },
+  {
+    "candidates": 1,
+    "n": 2,
+    "reply": "4de765e502305074a889f5218e9cc02fb1e60d7cb47e8db9ea16c1cb298c8c89",
+    "run": 1,
+    "selected": [
+      1
+    ]
+  },
+  {
+    "candidates": 2,
+    "n": 3,
+    "reply": "05676be5e151d43302ae44135a21f8ac4775d162efec5b8f05b54aed0430a93e",
+    "run": 1,
+    "selected": [
+      2,
+      1
+    ]
+  },
+  {
+    "candidates": 3,
+    "n": 4,
+    "reply": "f54d78c0112393c82bcb3fef72783f90b931efb96a29d47af17272cc7ccb73d7",
+    "run": 1,
+    "selected": [
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "candidates": 4,
+    "n": 5,
+    "reply": "cc439e5ae08ee16631156b89c000f92776c2f133af86a1f0906ce52951b94250",
+    "run": 1,
+    "selected": [
+      2,
+      4,
+      3
+    ]
+  },
+  {
+    "candidates": 5,
+    "n": 6,
+    "reply": "ec10e44cc061e654818818d4dc7842c3144970bc063a29dbd125e3306e9f578b",
+    "run": 1,
+    "selected": [
+      5,
+      2,
+      4
+    ]
+  },
+  {
+    "candidates": 6,
+    "n": 7,
+    "reply": "ebae8ec51a863054368faba8e8c9ba4c7a35e9a48b04a28f1e8447b7256a3d89",
+    "run": 1,
+    "selected": [
+      4,
+      6,
+      3
+    ]
+  },
+  {
+    "candidates": 7,
+    "n": 8,
+    "reply": "2330a72d61a34362d98516147abc92cd6d0f9784f79a5063f872ca09209915f3",
+    "run": 1,
+    "selected": [
+      1,
+      2,
+      5
+    ]
+  },
+  {
+    "candidates": 8,
+    "n": 9,
+    "reply": "fbcc18182c0687260cd0257c2da22577b0f9cf9ddf06d9805831d57b003f485b",
+    "run": 1,
+    "selected": [
+      4,
+      7,
+      3
+    ]
+  },
+  {
+    "candidates": 9,
+    "n": 10,
+    "reply": "5f0d1a7da073b4200a29a33ada5c9b51364e4f5afa07df61ede9295478d5a058",
+    "run": 1,
+    "selected": [
+      7,
+      6,
+      5
+    ]
+  },
+  {
+    "candidates": 10,
+    "n": 11,
+    "reply": "f8b8ccfa9a6300943678b9b0b96c0c87c2d1f58db09f134a9613bbc46b740393",
+    "run": 1,
+    "selected": [
+      3,
+      4,
+      10
+    ]
+  },
+  {
+    "candidates": 11,
+    "n": 12,
+    "reply": "0c55ad4278fe1916ab1602b2257dfc78185e8404d65c41f08aa12afb5c9384af",
+    "run": 1,
+    "selected": [
+      9,
+      6,
+      4
+    ]
+  },
+  {
+    "candidates": 12,
+    "n": 13,
+    "reply": "7b28ec135b8c7acd9c1ad529d01982d69a57b9d31c3668df65edf7bbdb44011b",
+    "run": 1,
+    "selected": [
+      11,
+      3,
+      4
+    ]
+  },
+  {
+    "candidates": 13,
+    "n": 14,
+    "reply": "be524dbbc8d5aa3d8532385d1a3f3cd70747be54260cfd53a5eccb6ebeafa670",
+    "run": 1,
+    "selected": [
+      5,
+      6,
+      2
+    ]
+  },
+  {
+    "candidates": 14,
+    "n": 15,
+    "reply": "9401107289a8b3d67eecb7298fa8140acf75e556013396612249809df0d33143",
+    "run": 1,
+    "selected": [
+      10,
+      7,
+      6
+    ]
+  },
+  {
+    "candidates": 15,
+    "n": 16,
+    "reply": "040d940ff38efa966107f1e0f21c4653732d99806fd7ff19d1f988ede2ceb04d",
+    "run": 1,
+    "selected": [
+      6,
+      10,
+      12
+    ]
+  },
+  {
+    "candidates": 16,
+    "n": 17,
+    "reply": "46160d15febd5f2363622bd295f20733cf509c552f19f1d28eb3a04ac4f6b47a",
+    "run": 1,
+    "selected": [
+      10,
+      15,
+      7
+    ]
+  },
+  {
+    "candidates": 17,
+    "n": 18,
+    "reply": "8ff0e86d595da10a428e8c2a559a53df9ff733a9af88872689b87a773c7dbe26",
+    "run": 1,
+    "selected": [
+      16,
+      2,
+      12
+    ]
+  },
+  {
+    "candidates": 18,
+    "n": 19,
+    "reply": "a7887714e7e9c4f0c5b6a957121ada5b78d4edfcc481bb7bf33196abfcb7bdb1",
+    "run": 1,
+    "selected": [
+      10,
+      17,
+      6
+    ]
+  },
+  {
+    "candidates": 19,
+    "n": 20,
+    "reply": "0e8bf3a27f15691c1ea33b68b4c2d71737bf85e2b348cb1f4cf4b207790f2e9f",
+    "run": 1,
+    "selected": [
+      9,
+      12,
+      4
+    ]
+  },
+  {
+    "candidates": 0,
+    "n": 21,
+    "reply": "bd1507368f7f92486cf78bb12e4b8f26a704f364a0ed32c4a92a1780b3007ef9",
+    "run": 1,
+    "selected": []
+  },
+  {
+    "candidates": 1,
+    "n": 22,
+    "reply": "ba066ab68ae1e526f378813682321ad74ac73669f9de412d669c72275a12fb20",
+    "run": 1,
+    "selected": [
+      21
+    ]
+  },
+  {
+    "candidates": 2,
+    "n": 23,
+    "reply": "cf35f8847ad10850775bffdc77c878a35225cd37936249459770079cf421f3ef",
+    "run": 1,
+    "selected": [
+      21
+    ]
+  },
+  {
+    "candidates": 3,
+    "n": 24,
+    "reply": "e15f2c15659e2ac5c10bcac56a3728ce75b136b1faf8eed4ed276ed7e694c4c9",
+    "run": 1,
+    "selected": [
+      21,
+      23
+    ]
+  },
+  {
+    "candidates": 4,
+    "n": 25,
+    "reply": "7794a9658755fe76a10dbf1cb362e7f287e0f4a4f89b6baa816c550451a6f989",
+    "run": 1,
+    "selected": [
+      24,
+      23,
+      21
+    ]
+  },
+  {
+    "candidates": 5,
+    "n": 26,
+    "reply": "e3cbcbe32b2a649f80ac55bc5820d5520a918efd80cc893c0b25420802a1eb31",
+    "run": 1,
+    "selected": [
+      23,
+      21,
+      24
+    ]
+  },
+  {
+    "candidates": 6,
+    "n": 27,
+    "reply": "ca1733d0866d49ace6f913aa2622a916fdf21861b3c266abca9043006c4e4cef",
+    "run": 1,
+    "selected": [
+      21,
+      23,
+      24
+    ]
+  },
+  {
+    "candidates": 7,
+    "n": 28,
+    "reply": "f0465265f002e56cf79676fbba98737dc65684da623c9f820f4d0f67bdf21a72",
+    "run": 1,
+    "selected": [
+      26,
+      21,
+      24
+    ]
+  },
+  {
+    "candidates": 8,
+    "n": 29,
+    "reply": "a232fb505721c4e98a9299ffd8bb0c21d34ad3ed2dde212e1d55c5aa0434290c",
+    "run": 1,
+    "selected": [
+      21,
+      23,
+      24
+    ]
+  },
+  {
+    "candidates": 9,
+    "n": 30,
+    "reply": "f5cfb9d5cab44da7c7bc765be1574477b216a43be223bb10d66f2d3921af687d",
+    "run": 1,
+    "selected": [
+      24,
+      29,
+      26
+    ]
+  },
+  {
+    "candidates": 10,
+    "n": 31,
+    "reply": "a2c2ea78158b5ca1162753dc3ba9d96842fb00ce19c8e145835993f55aa2eaa6",
+    "run": 1,
+    "selected": [
+      21,
+      27,
+      23
+    ]
+  },
+  {
+    "candidates": 11,
+    "n": 32,
+    "reply": "7544b8624920b7b016939aaae3faea5cfca3e35e493c08dd5d7276fd17529006",
+    "run": 1,
+    "selected": [
+      30,
+      26,
+      28
+    ]
+  },
+  {
+    "candidates": 12,
+    "n": 33,
+    "reply": "b98d321f6621e0712026d6fd6d441363fd36f0a5d59a5b0d6f8e1aed4b666c5f",
+    "run": 1,
+    "selected": [
+      28,
+      26,
+      21
+    ]
+  },
+  {
+    "candidates": 13,
+    "n": 34,
+    "reply": "b4b802d2294e844461c189fef09994e9f6f0fc847a22c422c1645fcd1bdbcc85",
+    "run": 1,
+    "selected": [
+      27,
+      31,
+      21
+    ]
+  },
+  {
+    "candidates": 14,
+    "n": 35,
+    "reply": "a657c1d192ed2e451c146d914d4d8ecab9c6c35e30481b25855ad032d2ec7ade",
+    "run": 1,
+    "selected": [
+      34,
+      27,
+      31
+    ]
+  },
+  {
+    "candidates": 15,
+    "n": 36,
+    "reply": "70e32ca74af44049faeeb9437fae6fc036b19aae3fcf7994dcccfedb2c608085",
+    "run": 1,
+    "selected": [
+      28,
+      33,
+      26
+    ]
+  },
+  {
+    "candidates": 16,
+    "n": 37,
+    "reply": "ab57fcbe609afb2dd63a4d6bd63c8af5a724f39bdd9bbeb553dd87ac0d06b2fd",
+    "run": 1,
+    "selected": [
+      26,
+      28,
+      33
+    ]
+  },
+  {
+    "candidates": 17,
+    "n": 38,
+    "reply": "005954182a91157f06581baa821b4a8dc49893a57be65af08e5a72a5cbe97931",
+    "run": 1,
+    "selected": [
+      24,
+      32,
+      29
+    ]
+  },
+  {
+    "candidates": 18,
+    "n": 39,
+    "reply": "43d9ace2cb43371cedd6de082cf427afc68f0c34c5d2fa5c610bfaba7e34cb19",
+    "run": 1,
+    "selected": [
+      31,
+      34,
+      27
+    ]
+  },
+  {
+    "candidates": 19,
+    "n": 40,
+    "reply": "1ee2cc6bf75d71a927a00108d8ac7a83313213eb6ec6f49ea372cf5058664094",
+    "run": 1,
+    "selected": [
+      21,
+      35,
+      31
+    ]
+  },
+  {
+    "candidates": 0,
+    "n": 1,
+    "reply": "a08b3c3b8ab94138354527db18f4e400273e3bf020ad5808c75a0607395e6bf4",
+    "run": 2,
+    "selected": []
+  },
+  {
+    "candidates": 1,
+    "n": 2,
+    "reply": "878bcb35010a324585eca16bfdf04d7d48a24c1ad75fd5ca445af8eb168bee23",
+    "run": 2,
+    "selected": [
+      1
+    ]
+  },
+  {
+    "candidates": 2,
+    "n": 3,
+    "reply": "eb8d44cd96c2cf886f50d4a7e689d17aef482e443814797a56a155cde4f31e23",
+    "run": 2,
+    "selected": [
+      2,
+      1
+    ]
+  },
+  {
+    "candidates": 3,
+    "n": 4,
+    "reply": "0f931cc80a10eb04cba8859e5bf719d36f3dd11fec900e2e0b468c837c53bfd2",
+    "run": 2,
+    "selected": [
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "candidates": 4,
+    "n": 5,
+    "reply": "2400f47c1007ff4bedb6dc9c0d349a79396be716fea243289e3e45ed422ec1d4",
+    "run": 2,
+    "selected": [
+      3,
+      2,
+      4
+    ]
+  },
+  {
+    "candidates": 5,
+    "n": 6,
+    "reply": "b9383bc849e1d3666c657386714d894c14fba14fdc1260721fef016f7a726c3d",
+    "run": 2,
+    "selected": [
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "candidates": 6,
+    "n": 7,
+    "reply": "56e4bb22767d5c793c5abd5683f03beeea785335d9abb0376585f2a2741e7169",
+    "run": 2,
+    "selected": [
+      2,
+      4,
+      5
+    ]
+  },
+  {
+    "candidates": 7,
+    "n": 8,
+    "reply": "c896d3e195e961577bfb952b4c7c90cb23a5b7a2d058f4430c9513800edf981a",
+    "run": 2,
+    "selected": [
+      4,
+      1,
+      2
+    ]
+  },
+  {
+    "candidates": 8,
+    "n": 9,
+    "reply": "e21c4ded3ffdec007d3c484a86931f15fccbf9001e1eae2b4c326ff68e691651",
+    "run": 2,
+    "selected": [
+      7,
+      4,
+      2
+    ]
+  },
+  {
+    "candidates": 9,
+    "n": 10,
+    "reply": "12616b2baa578061dadc4453f25fcec7e8da7aecc233313e3a93554efc91feac",
+    "run": 2,
+    "selected": [
+      2,
+      8,
+      3
+    ]
+  },
+  {
+    "candidates": 10,
+    "n": 11,
+    "reply": "6a9274fad41511f75785270826c46c58befc3202a023d8d07866dbb49263cb99",
+    "run": 2,
+    "selected": [
+      7,
+      2,
+      3
+    ]
+  },
+  {
+    "candidates": 11,
+    "n": 12,
+    "reply": "00c00081c29b17e900cc41ddce8beee54f6a9c18c2d3111557158dff1d294934",
+    "run": 2,
+    "selected": [
+      11,
+      2,
+      7
+    ]
+  },
+  {
+    "candidates": 12,
+    "n": 13,
+    "reply": "66f3b037f472f18322a6d217afc48f29d1a9a23fefc840e382d4bbc7d27a6032",
+    "run": 2,
+    "selected": [
+      1,
+      10,
+      3
+    ]
+  },
+  {
+    "candidates": 13,
+    "n": 14,
+    "reply": "c4339d97fe226fd6f62680d2ea4045e8cdae49129b9263bf18ee0ce519c9b39c",
+    "run": 2,
+    "selected": [
+      13,
+      10,
+      1
+    ]
+  },
+  {
+    "candidates": 14,
+    "n": 15,
+    "reply": "413757e8baca64b41d9049181b4169d8e5a136654cf0bb1d4dc98d5bc2e21a2b",
+    "run": 2,
+    "selected": [
+      3,
+      6,
+      4
+    ]
+  },
+  {
+    "candidates": 15,
+    "n": 16,
+    "reply": "d2c77fed93c6219198e26fcc4f7653767e0dbde1742f1bfd46a632ac2facb757",
+    "run": 2,
+    "selected": [
+      9,
+      4,
+      8
+    ]
+  },
+  {
+    "candidates": 16,
+    "n": 17,
+    "reply": "af0c38c9578be88b1bcc70c8153a5fc177ac83d69edee9658f2748679061918a",
+    "run": 2,
+    "selected": [
+      11,
+      7,
+      12
+    ]
+  },
+  {
+    "candidates": 17,
+    "n": 18,
+    "reply": "5b4b0e7015039fc4f2d0c92ed56deea32c2047ddd05893f6a6c381fc743fe804",
+    "run": 2,
+    "selected": [
+      8,
+      16,
+      11
+    ]
+  },
+  {
+    "candidates": 18,
+    "n": 19,
+    "reply": "595560884a94c6f6c1f3a69af272efa5d223f388b8ac3557bad62606c2095cc0",
+    "run": 2,
+    "selected": [
+      3,
+      5,
+      10
+    ]
+  },
+  {
+    "candidates": 19,
+    "n": 20,
+    "reply": "a65faa9cef0b8d58e3bc6469630958ab5f92c64cbc3a1608f34378e59d5c392e",
+    "run": 2,
+    "selected": [
+      9,
+      16,
+      7
+    ]
+  },
+  {
+    "candidates": 0,
+    "n": 21,
+    "reply": "1e6594b422b0331db6fa6952e47ac6bd0b41efa62c079d92c55e75c61e4d8dc7",
+    "run": 2,
+    "selected": []
+  },
+  {
+    "candidates": 1,
+    "n": 22,
+    "reply": "ba6af63e0f369bfad598a10d56d59b84ed24df5190a9574d6835000abe69c9f5",
+    "run": 2,
+    "selected": [
+      21
+    ]
+  },
+  {
+    "candidates": 2,
+    "n": 23,
+    "reply": "bcf3337fd7b417346e693933a8e96e8390e130891bbc3f98ea9112537e58adcf",
+    "run": 2,
+    "selected": [
+      22,
+      21
+    ]
+  },
+  {
+    "candidates": 3,
+    "n": 24,
+    "reply": "233afdc979088252b9cf1834fd3dd4c930fa8b95f3acc3d9469bcf7afee7be09",
+    "run": 2,
+    "selected": [
+      22,
+      21,
+      23
+    ]
+  },
+  {
+    "candidates": 4,
+    "n": 25,
+    "reply": "457139389a90b7c3188b99d5348ed864c46498052bcb2871ca551d267c2a2077",
+    "run": 2,
+    "selected": [
+      24,
+      22,
+      21
+    ]
+  },
+  {
+    "candidates": 5,
+    "n": 26,
+    "reply": "a193c2947d1d1e712d7e22e411794369e573739870493074dd60f54b494de47a",
+    "run": 2,
+    "selected": [
+      25,
+      24,
+      22
+    ]
+  },
+  {
+    "candidates": 6,
+    "n": 27,
+    "reply": "e84d27b757722d8946a75b825835de1639d20ac169b7d52bf8a6cf96fe6bce55",
+    "run": 2,
+    "selected": [
+      23,
+      22,
+      21
+    ]
+  },
+  {
+    "candidates": 7,
+    "n": 28,
+    "reply": "7116f7f2891ea7bc6fc650368b38f42c370f1f661b2a1d7966f26c6621945752",
+    "run": 2,
+    "selected": [
+      24,
+      26,
+      21
+    ]
+  },
+  {
+    "candidates": 8,
+    "n": 29,
+    "reply": "2263f61e422a1c1cd1f45896a022d2178f1383769804fb2839f70d91b3483606",
+    "run": 2,
+    "selected": [
+      28,
+      26,
+      25
+    ]
+  },
+  {
+    "candidates": 9,
+    "n": 30,
+    "reply": "a2c3d1bfbeacdfae32b1003c0431ddf82b9c6f06df1a5799b3e20dd68700b280",
+    "run": 2,
+    "selected": [
+      29,
+      26,
+      25
+    ]
+  },
+  {
+    "candidates": 10,
+    "n": 31,
+    "reply": "974646ad07b91f9001bd8d8f5a4dbdffa1fc3a145e542df4480e617d7f9cc2af",
+    "run": 2,
+    "selected": [
+      21,
+      22,
+      28
+    ]
+  },
+  {
+    "candidates": 11,
+    "n": 32,
+    "reply": "c7f93377ba146b180018673c98f98151c06cda927c04d46d46a1b81a816b2aa3",
+    "run": 2,
+    "selected": [
+      23,
+      27,
+      22
+    ]
+  },
+  {
+    "candidates": 12,
+    "n": 33,
+    "reply": "ccfa53c7f75fc21e6585a12dd8e07f9282a1b1706c9a2950e98fe9dc48666c2a",
+    "run": 2,
+    "selected": [
+      21,
+      22,
+      31
+    ]
+  },
+  {
+    "candidates": 13,
+    "n": 34,
+    "reply": "fcd44fba1c50bd948ecced3a54dc41543259fb4e24f4f0b49370995b1fbb6ff6",
+    "run": 2,
+    "selected": [
+      25,
+      26,
+      29
+    ]
+  },
+  {
+    "candidates": 14,
+    "n": 35,
+    "reply": "894385c483e20f30e0516a80c341b0393b6b11b426e94187f1f2b1f52c0e0ef0",
+    "run": 2,
+    "selected": [
+      26,
+      25,
+      33
+    ]
+  },
+  {
+    "candidates": 15,
+    "n": 36,
+    "reply": "cc6029295d2badef3e0ba52e88ba182a73707ed9787776b0f7c4022c8b7193b7",
+    "run": 2,
+    "selected": [
+      35,
+      34,
+      26
+    ]
+  },
+  {
+    "candidates": 16,
+    "n": 37,
+    "reply": "36ba6f2a4b78b5b367a9cae6bd1cec162311de91fde3166c6204a745e9edaaec",
+    "run": 2,
+    "selected": [
+      25,
+      34,
+      26
+    ]
+  },
+  {
+    "candidates": 17,
+    "n": 38,
+    "reply": "6f80f7d1edd1ba6ba13ff7e4b7b236cfdc6f84686dea168a46e78b88e86e2495",
+    "run": 2,
+    "selected": [
+      33,
+      31,
+      22
+    ]
+  },
+  {
+    "candidates": 18,
+    "n": 39,
+    "reply": "f86030be781d946e18d329fffce4f475adca6df3fe2c83af20131a4fc23df0ed",
+    "run": 2,
+    "selected": [
+      36,
+      38,
+      35
+    ]
+  },
+  {
+    "candidates": 19,
+    "n": 40,
+    "reply": "a067fa5000ac1ea65a2e0ae8b0a4beec425607dabc8f77fac8b2509890bf67f5",
+    "run": 2,
+    "selected": [
+      23,
+      28,
+      36
+    ]
+  },
+  {
+    "candidates": 0,
+    "n": 1,
+    "reply": "4b58633dca77b14c49cdfb958469eb9aadd9419bd68d634f3196a5276694b0ef",
+    "run": 3,
+    "selected": []
+  },
+  {
+    "candidates": 1,
+    "n": 2,
+    "reply": "73a4f18251ea2f1cc04be89c32de71d1d93eaabcb09af4345b4446b6a16fa20c",
+    "run": 3,
+    "selected": [
+      1
+    ]
+  },
+  {
+    "candidates": 2,
+    "n": 3,
+    "reply": "1b2fa64c4b04622089f688401b19679f812afeaac8552eecffc0bb2358491258",
+    "run": 3,
+    "selected": [
+      1,
+      2
+    ]
+  },
+  {
+    "candidates": 3,
+    "n": 4,
+    "reply": "a0d42eb567d088164ab197c0fbc3e5d15a5c1f03f77fa19e994abfa581eb3fdc",
+    "run": 3,
+    "selected": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "candidates": 4,
+    "n": 5,
+    "reply": "5750c514f66e6c44c7533da5328fc2c9d09eb1431572d0991976cd48b5ef010e",
+    "run": 3,
+    "selected": [
+      4,
+      3,
+      1
+    ]
+  },
+  {
+    "candidates": 5,
+    "n": 6,
+    "reply": "da3b0db3dc70f3baab0ece9b5e034ac7c86f293ad91f99b128c13b169cdd5ab7",
+    "run": 3,
+    "selected": [
+      5,
+      4,
+      3
+    ]
+  },
+  {
+    "candidates": 6,
+    "n": 7,
+    "reply": "592797f01b856f0ae77ad5730182b16a43f09b28d421656bf0bcaefb22dd81aa",
+    "run": 3,
+    "selected": [
+      6,
+      5,
+      3
+    ]
+  },
+  {
+    "candidates": 7,
+    "n": 8,
+    "reply": "46b22a6d3b0d233a727bb259eb65425dfe6b2984f157c56ce40372840e7ac66f",
+    "run": 3,
+    "selected": [
+      5,
+      7,
+      6
+    ]
+  },
+  {
+    "candidates": 8,
+    "n": 9,
+    "reply": "6ed8846488cbf57889ef6b95ae7be81bfe7fcc3e7d0b80731f553d7a79f5c152",
+    "run": 3,
+    "selected": [
+      4,
+      6,
+      5
+    ]
+  },
+  {
+    "candidates": 9,
+    "n": 10,
+    "reply": "a1496a69cb54095415d1c4953468c45dca85f6bdea06707a0ee1544e61238141",
+    "run": 3,
+    "selected": [
+      6,
+      8,
+      7
+    ]
+  },
+  {
+    "candidates": 10,
+    "n": 11,
+    "reply": "4057b2e71ae4a1b81b22715c06f426148fafcf586a180c32664c826ff3cf666f",
+    "run": 3,
+    "selected": [
+      8,
+      7,
+      6
+    ]
+  },
+  {
+    "candidates": 11,
+    "n": 12,
+    "reply": "a963bd8e56951ff0e958f98cf322c588b919ffd5e4c85c2d1725591c53c20812",
+    "run": 3,
+    "selected": [
+      2,
+      3,
+      1
+    ]
+  },
+  {
+    "candidates": 11,
+    "n": 13,
+    "reply": "83e5da9b7fe4074ed7eff8a0f3d42a65ea2f2b61e20b16910c173dff89e7ab9e",
+    "run": 3,
+    "selected": [
+      3,
+      5,
+      1
+    ]
+  },
+  {
+    "candidates": 12,
+    "n": 14,
+    "reply": "313c40c47addd6db8fc1830e5ca3c3b85abd53704a4731d0fa1659d192c4a7f3",
+    "run": 3,
+    "selected": [
+      9,
+      4,
+      6
+    ]
+  },
+  {
+    "candidates": 13,
+    "n": 15,
+    "reply": "87264a518481e78a197d2c88e840c71ff41f6f8c3860d79058d79145b54c5d5a",
+    "run": 3,
+    "selected": [
+      14,
+      6,
+      9
+    ]
+  },
+  {
+    "candidates": 14,
+    "n": 16,
+    "reply": "c39d9be3caa3757554edfbd6a03be83f709c56a6488bf57a73cd56d260bfe925",
+    "run": 3,
+    "selected": [
+      5,
+      3,
+      13
+    ]
+  },
+  {
+    "candidates": 15,
+    "n": 17,
+    "reply": "c3192cdd2fdaf2c09fb0cd63499c4389567d8dea0c12bec20ad0329483404aef",
+    "run": 3,
+    "selected": [
+      8,
+      7,
+      16
+    ]
+  },
+  {
+    "candidates": 16,
+    "n": 18,
+    "reply": "58740bf18ad1040fba0d39442bffe52de8e4c6bfefebfd95e5731c2a13498a4b",
+    "run": 3,
+    "selected": [
+      5,
+      13,
+      4
+    ]
+  },
+  {
+    "candidates": 17,
+    "n": 19,
+    "reply": "7d0c1fb993d2322c985d3a463badb3a1ff7698edf050fe5060f27900890948d2",
+    "run": 3,
+    "selected": [
+      6,
+      10,
+      15
+    ]
+  },
+  {
+    "candidates": 18,
+    "n": 20,
+    "reply": "3f67f5a36173613d046e97ef4bcca635af016c9624c31533eb2fe5665eec8ac8",
+    "run": 3,
+    "selected": [
+      6,
+      15,
+      11
+    ]
+  },
+  {
+    "candidates": 0,
+    "n": 21,
+    "reply": "1e6594b422b0331db6fa6952e47ac6bd0b41efa62c079d92c55e75c61e4d8dc7",
+    "run": 3,
+    "selected": []
+  },
+  {
+    "candidates": 1,
+    "n": 22,
+    "reply": "ed09598454843998778e2c8caf99c486b9de3a20c0259a9d97aaec239854ca1e",
+    "run": 3,
+    "selected": [
+      21
+    ]
+  },
+  {
+    "candidates": 2,
+    "n": 23,
+    "reply": "80266d699c59f61404f51fc5a1304d8443d64e5f8b5a7e39c448b1c304e33a20",
+    "run": 3,
+    "selected": [
+      22,
+      21
+    ]
+  },
+  {
+    "candidates": 3,
+    "n": 24,
+    "reply": "9ac0de9660df30d3eaf5f355f48f83993f49078531a1dbb446a8db12452bfe46",
+    "run": 3,
+    "selected": [
+      23,
+      21,
+      22
+    ]
+  },
+  {
+    "candidates": 4,
+    "n": 25,
+    "reply": "65a1faf03df974d00c31b4edbc2529c433d38050507b29c1275d589c0de6417a",
+    "run": 3,
+    "selected": [
+      22,
+      24,
+      23
+    ]
+  },
+  {
+    "candidates": 5,
+    "n": 26,
+    "reply": "e00f0eb3250b7421cbe32411935a5efcbb8397b8be39724fd012edb52e9f5cd3",
+    "run": 3,
+    "selected": [
+      21,
+      22,
+      23
+    ]
+  },
+  {
+    "candidates": 6,
+    "n": 27,
+    "reply": "ad99c9a4a1f6d5108a35364c80d128c2158e7cbe68a1001bab014e91b6cf9190",
+    "run": 3,
+    "selected": [
+      21,
+      26,
+      22
+    ]
+  },
+  {
+    "candidates": 7,
+    "n": 28,
+    "reply": "73de3fdc7faf3c71ecb40961f9b60a0c4562d2bd02cf8221f46f56f4184ec297",
+    "run": 3,
+    "selected": [
+      24,
+      23,
+      26
+    ]
+  },
+  {
+    "candidates": 8,
+    "n": 29,
+    "reply": "9f4506f5c3ea85ec83b7cdc8e2cbff305482603ab4eb85c18fe08b4dfc9d2ad0",
+    "run": 3,
+    "selected": [
+      22,
+      26,
+      21
+    ]
+  },
+  {
+    "candidates": 9,
+    "n": 30,
+    "reply": "00436175751290e3557fd677f15252e64b6542c195d4821067f61375cc05a62c",
+    "run": 3,
+    "selected": [
+      26,
+      21,
+      28
+    ]
+  },
+  {
+    "candidates": 10,
+    "n": 31,
+    "reply": "a559e671afb6588d7af02f1274fd0aec2ca3766fcd84622341a43bf8fa101fc3",
+    "run": 3,
+    "selected": [
+      28,
+      30,
+      24
+    ]
+  },
+  {
+    "candidates": 11,
+    "n": 32,
+    "reply": "80354a702f619aa70f2d5209f41406b81a1f3ae997b35e4e894f35cb6867042d",
+    "run": 3,
+    "selected": [
+      31,
+      25,
+      24
+    ]
+  },
+  {
+    "candidates": 12,
+    "n": 33,
+    "reply": "478e6083f1e98ff29ae57e97eeae45616cbfbb36dad1d69487a08551f8040b16",
+    "run": 3,
+    "selected": [
+      31,
+      30,
+      32
+    ]
+  },
+  {
+    "candidates": 13,
+    "n": 34,
+    "reply": "0ad17d44d0bf87217445c52d023833c0a9a1585b162c69e842e619ca1a151629",
+    "run": 3,
+    "selected": [
+      31,
+      28,
+      24
+    ]
+  },
+  {
+    "candidates": 14,
+    "n": 35,
+    "reply": "071f7cf48124e6b342226625108f35d9c57a60cc79160b388a45c43ec0c226a4",
+    "run": 3,
+    "selected": [
+      28,
+      24,
+      34
+    ]
+  },
+  {
+    "candidates": 15,
+    "n": 36,
+    "reply": "02bf69f13a7ab6beb0e54e7e4c8f93e7df06e0f0220f71cd87a81454da79f9cd",
+    "run": 3,
+    "selected": [
+      27,
+      26,
+      21
+    ]
+  },
+  {
+    "candidates": 16,
+    "n": 37,
+    "reply": "ce6b8fd65a63504852861887932aab69fb75ba9615e90e96a7ce6c604b0e6fa5",
+    "run": 3,
+    "selected": [
+      23,
+      33,
+      35
+    ]
+  },
+  {
+    "candidates": 17,
+    "n": 38,
+    "reply": "5ea960234ec3d475cda4c02b3044bb87fdcced1ad5195c7ba6e9c731161fef08",
+    "run": 3,
+    "selected": [
+      36,
+      21,
+      26
+    ]
+  },
+  {
+    "candidates": 18,
+    "n": 39,
+    "reply": "30bf5c449e13281a9d91b85d72513801357496b0586408cf721f870fd0c7865e",
+    "run": 3,
+    "selected": [
+      31,
+      24,
+      34
+    ]
+  },
+  {
+    "candidates": 19,
+    "n": 40,
+    "reply": "8d094e31e499f61ddf2061ab3a3bb5c64301d77e1f415efd7e411d16a1baf7dc",
+    "run": 3,
+    "selected": [
+      22,
+      25,
+      29
+    ]
+  },
+  {
+    "candidates": 0,
+    "n": 1,
+    "reply": "b4d9912be6e6b93a0f7b917298ae37861f57ad1f837f13ff25f6b6ae2b87397d",
+    "run": 4,
+    "selected": []
+  },
+  {
+    "candidates": 1,
+    "n": 2,
+    "reply": "a504cb1822c588079d8a1cd4a497b8146391d82aa97a9d921232b10c3f23e2f7",
+    "run": 4,
+    "selected": [
+      1
+    ]
+  },
+  {
+    "candidates": 2,
+    "n": 3,
+    "reply": "5460007a5bbfe5804c2c3c9255351f49bf3600992a5dea057c82b2087b6a38fb",
+    "run": 4,
+    "selected": [
+      1,
+      2
+    ]
+  },
+  {
+    "candidates": 3,
+    "n": 4,
+    "reply": "f64edaf9c3417b276fbdd9618f9cdd1f134e8aba6610bf5ff915d59abbe73b61",
+    "run": 4,
+    "selected": [
+      2,
+      3,
+      1
+    ]
+  },
+  {
+    "candidates": 3,
+    "n": 5,
+    "reply": "e12f056a827b44462588f674f7f933ad972b18d9c27c1c3361388e08bfecfeb3",
+    "run": 4,
+    "selected": [
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "candidates": 4,
+    "n": 6,
+    "reply": "32b3dafc5abce27bca65ac2bcdd078dcdb8ea117c7b53bd539a167a16b3fd58c",
+    "run": 4,
+    "selected": [
+      1,
+      5,
+      2
+    ]
+  },
+  {
+    "candidates": 5,
+    "n": 7,
+    "reply": "7a1617b50eebff995f0391f22a2ef1627c1d8cf69de6f2fd8898919cfd80a380",
+    "run": 4,
+    "selected": [
+      2,
+      6,
+      1
+    ]
+  },
+  {
+    "candidates": 6,
+    "n": 8,
+    "reply": "bb737d1b1f85868c9c1692ba4075e818f0b08ed3b20c9b516db133f939ac4066",
+    "run": 4,
+    "selected": [
+      1,
+      5,
+      2
+    ]
+  },
+  {
+    "candidates": 7,
+    "n": 9,
+    "reply": "9240b08c7e1bdfaa79ffeda07c4e7a2d05dab8d0c45e46ebabc2e600ad446d8a",
+    "run": 4,
+    "selected": [
+      5,
+      7,
+      6
+    ]
+  },
+  {
+    "candidates": 8,
+    "n": 10,
+    "reply": "feca0e60d16e2785d3603be5b7e44c9b6e1e48c93ee210f9496ab06a1fbd8a18",
+    "run": 4,
+    "selected": [
+      9,
+      5,
+      7
+    ]
+  },
+  {
+    "candidates": 9,
+    "n": 11,
+    "reply": "877c804fd64af46d38ab407b1331a11654f17ab4ee045d14320362d0b6803a8c",
+    "run": 4,
+    "selected": [
+      3,
+      10,
+      6
+    ]
+  },
+  {
+    "candidates": 10,
+    "n": 12,
+    "reply": "63ddcde661341532528648dfc56be422547c49a010ec7228bcc9fc0b0f6dcfd1",
+    "run": 4,
+    "selected": [
+      5,
+      9,
+      3
+    ]
+  },
+  {
+    "candidates": 11,
+    "n": 13,
+    "reply": "e3cf77f20ec06c242568eb47cb78e6830e4625c9d92ee48a5124018d66474f4f",
+    "run": 4,
+    "selected": [
+      3,
+      5,
+      9
+    ]
+  },
+  {
+    "candidates": 12,
+    "n": 14,
+    "reply": "ea6773ab23472b0620342b2bbdbc62daab05fe9048f95c2e84dc4bb20cf472a7",
+    "run": 4,
+    "selected": [
+      10,
+      9,
+      7
+    ]
+  },
+  {
+    "candidates": 13,
+    "n": 15,
+    "reply": "50b404c16de51bb8e35e74ff475411ee5976d7cdb80e8faec25516e687cccaff",
+    "run": 4,
+    "selected": [
+      3,
+      12,
+      11
+    ]
+  },
+  {
+    "candidates": 14,
+    "n": 16,
+    "reply": "92545c49075ca6c26ee550350508aaec833dad7f614e6f3b4df99509c1e2b8ff",
+    "run": 4,
+    "selected": [
+      11,
+      3,
+      15
+    ]
+  },
+  {
+    "candidates": 15,
+    "n": 17,
+    "reply": "2d322937ed494de9d3f23a2cebd54e196b60c093d2c6215aa3475cd50126180c",
+    "run": 4,
+    "selected": [
+      15,
+      12,
+      3
+    ]
+  },
+  {
+    "candidates": 16,
+    "n": 18,
+    "reply": "8cdf4f0e131ed33ddb1e636a84a7ecc17bef9faf3145bcd4aa8b8c6ad3552e66",
+    "run": 4,
+    "selected": [
+      5,
+      6,
+      12
+    ]
+  },
+  {
+    "candidates": 17,
+    "n": 19,
+    "reply": "a1bad5ae4178a5fb2912d66054ef093e43e77ab8654e5273b9a6ccbe538c78b4",
+    "run": 4,
+    "selected": [
+      16,
+      11,
+      3
+    ]
+  },
+  {
+    "candidates": 18,
+    "n": 20,
+    "reply": "ccbdc27c1c66de31d9c07ac9b5ab38ed233e7de837464d09011aa6597b7ece9c",
+    "run": 4,
+    "selected": [
+      14,
+      10,
+      9
+    ]
+  },
+  {
+    "candidates": 0,
+    "n": 21,
+    "reply": "caa29fe1f7ea1ab0c6559201b360150a11949f713c6d1335d0b5a5020d0b8bb3",
+    "run": 4,
+    "selected": []
+  },
+  {
+    "candidates": 1,
+    "n": 22,
+    "reply": "c9b51886f0386c78f94d98dcbcf1123a912e3afae148013dec9c46d253cd085f",
+    "run": 4,
+    "selected": [
+      21
+    ]
+  },
+  {
+    "candidates": 1,
+    "n": 23,
+    "reply": "25b7970b1c34b0b796cde2bdc6c39c4ee7831d46a7b7af5a1c31bcdeddec229b",
+    "run": 4,
+    "selected": [
+      21
+    ]
+  },
+  {
+    "candidates": 2,
+    "n": 24,
+    "reply": "44c254e989c80a511a948ec783ee4d9ba2530a885ccd0b228ab8eddceb3a1fdc",
+    "run": 4,
+    "selected": [
+      21,
+      23
+    ]
+  },
+  {
+    "candidates": 3,
+    "n": 25,
+    "reply": "3d0698108d766a9ff2750b12e024cc3097915a6a317e0c2330126b58607863ad",
+    "run": 4,
+    "selected": [
+      23,
+      21,
+      24
+    ]
+  },
+  {
+    "candidates": 4,
+    "n": 26,
+    "reply": "fb5b0ef2d74e8f4aee053e5b68f4b4310fd630647da27b00f84bd61fce937f7f",
+    "run": 4,
+    "selected": [
+      23,
+      25,
+      21
+    ]
+  },
+  {
+    "candidates": 5,
+    "n": 27,
+    "reply": "980402009a514eca559f68d7e3969854b9c310f008871cd69edf120f265d6295",
+    "run": 4,
+    "selected": [
+      25,
+      26,
+      24
+    ]
+  },
+  {
+    "candidates": 6,
+    "n": 28,
+    "reply": "060f26ba3b8667bcfb4c0e8f9d4a2e3204cc59b5681f9e68e7f419a06753de18",
+    "run": 4,
+    "selected": [
+      24,
+      21,
+      23
+    ]
+  },
+  {
+    "candidates": 7,
+    "n": 29,
+    "reply": "17a56f712c88c08935d6bad11c0b6f108b728381a70b94c0c987b9ad794a0886",
+    "run": 4,
+    "selected": [
+      28,
+      21,
+      24
+    ]
+  },
+  {
+    "candidates": 8,
+    "n": 30,
+    "reply": "dbf2a921bdaa1f3f92a40698a527c037303b01962a560b6ec5e63515584efe4d",
+    "run": 4,
+    "selected": [
+      27,
+      25,
+      21
+    ]
+  },
+  {
+    "candidates": 9,
+    "n": 31,
+    "reply": "805359b9de6c1af879d4bcf434d437f7068a47985312170d6f41961df765478d",
+    "run": 4,
+    "selected": [
+      26,
+      23,
+      29
+    ]
+  },
+  {
+    "candidates": 10,
+    "n": 32,
+    "reply": "0ec67ead9bd80086d268de37ce6e90ecfb8e4990b3ac3908d2eb165a510543ae",
+    "run": 4,
+    "selected": [
+      30,
+      28,
+      29
+    ]
+  },
+  {
+    "candidates": 11,
+    "n": 33,
+    "reply": "e51da606708c02b3b283f3621fe458d000028bad69e4832dfd06392b60b3e8ce",
+    "run": 4,
+    "selected": [
+      21,
+      24,
+      32
+    ]
+  },
+  {
+    "candidates": 12,
+    "n": 34,
+    "reply": "a6d93ee8caec94f9166902b98770073402404607f879b0ae1dc46da2e7664bec",
+    "run": 4,
+    "selected": [
+      23,
+      26,
+      21
+    ]
+  },
+  {
+    "candidates": 13,
+    "n": 35,
+    "reply": "2db691b2a105b3ea10ed5b6e2f83ce3f178d8caf681a5524b876935d6c290d9c",
+    "run": 4,
+    "selected": [
+      27,
+      30,
+      32
+    ]
+  },
+  {
+    "candidates": 14,
+    "n": 36,
+    "reply": "4a7ff948237e5d1ee2057d085c89065da6f5dacdfb7d6dad8ba0ea68514a8c31",
+    "run": 4,
+    "selected": [
+      32,
+      33,
+      30
+    ]
+  },
+  {
+    "candidates": 15,
+    "n": 37,
+    "reply": "94dab341589adff76ab1eb5a8d83ffb24507bec97a28392520c0369f39507bb1",
+    "run": 4,
+    "selected": [
+      29,
+      32,
+      31
+    ]
+  },
+  {
+    "candidates": 16,
+    "n": 38,
+    "reply": "6004f09dcffef7197de0dfcd3069376ecaa03af278f7e58608a4655db4d68c2f",
+    "run": 4,
+    "selected": [
+      32,
+      27,
+      30
+    ]
+  },
+  {
+    "candidates": 17,
+    "n": 39,
+    "reply": "2b8d5a2fd34789eb1b6bf0e060c64af937bb973850e1dbb18023efc9ec623b2a",
+    "run": 4,
+    "selected": [
+      35,
+      27,
+      30
+    ]
+  },
+  {
+    "candidates": 18,
+    "n": 40,
+    "reply": "302efa8a3f992ea94b10bd8e28304ec10ca38c9c5f12eec3004da864ff250f50",
+    "run": 4,
+    "selected": [
+      29,
+      28,
+      24
+    ]
+  }
+]
