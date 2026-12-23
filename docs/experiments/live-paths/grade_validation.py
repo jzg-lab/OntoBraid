@@ -1,0 +1,195 @@
+"""Score only after every model output and sentence pointer has been recorded."""
+
+import ast
+from collections import Counter
+from contextlib import redirect_stdout
+import io
+import json
+import math
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+from validation import METHODS
+from grade import archive, sha
+from lab import W, unique, digest
+from transfer import from_shard
+
+
+def ratio(tp, predicted, target):
+    p = tp / predicted if predicted else 0.0
+    r = tp / target if target else 0.0
+    return p, r
+
+
+def f1(p, r):
+    return 2 * p * r / (p + r) if p + r else 0.0
+
+
+def scores(pred, expected, chosen, want, normalize):
+    a, b = normalize(pred), normalize(expected)
+    hit = float(a == b)
+    overlap = sum((Counter(a.split()) & Counter(b.split())).values())
+    if a != b and ({a, b} & {"yes", "no", "noanswer"}):
+        overlap = 0
+    ap, ar = ratio(overlap, len(a.split()), len(b.split()))
+    s, t = set(map(tuple, chosen)), set(map(tuple, want))
+    sp, sr = ratio(len(s & t), len(s), len(t))
+    exact = float(s == t)
+    return dict(
+        em=hit,
+        f1=f1(ap, ar),
+        prec=ap,
+        recall=ar,
+        sp_em=exact,
+        sp_f1=f1(sp, sr),
+        sp_prec=sp,
+        sp_recall=sr,
+        joint_em=hit * exact,
+        joint_f1=f1(ap * sp, ar * sr),
+        joint_prec=ap * sp,
+        joint_recall=ar * sr,
+    )
+
+
+def run(dest):
+    assert not (W / "port").exists()
+    plans = unique(W / "dev-support.jsonl")
+    predictions = unique(W / "validation-pred.jsonl")
+    assert len(plans) == 7405 and len(predictions) == 9348
+    assert set(predictions) == {
+        x["request"] for r in plans.values() for x in r["out"].values()
+    }
+    assert all(
+        not v.get("error") and v["key"] == v["request"] for v in predictions.values()
+    )
+    manifests = json.loads((W / "validation-inputs.json").read_text())
+    for name in METHODS:
+        tag = "dev-" + name
+        assert manifests[tag] == sha(W / (tag + ".jobs"))
+        for key, job in unique(W / (tag + ".jobs")).items():
+            assert (
+                job["request"]
+                == digest(job["prompt"])
+                == plans[key]["out"][name]["request"]
+            )
+    scorer_root = W / "hpcode"
+    rev = subprocess.check_output(
+        ["git", "-C", scorer_root, "rev-parse", "HEAD"], text=True
+    ).strip()
+    assert rev == "3635853403a8735609ee997664e1528f4480762a"
+    file = scorer_root / "hotpot_evaluate_v1.py"
+    assert file.read_bytes() == subprocess.check_output(
+        ["git", "-C", scorer_root, "show", rev + ":" + file.name]
+    )
+    sys.path.insert(0, str(scorer_root))
+    import hotpot_evaluate_v1 as hp
+
+    gold = []
+    rows = []
+    for i, t in enumerate(
+        from_shard("dev", ["id", "type", "answer", "supporting_facts"])
+    ):
+        support = t["supporting_facts"]
+        facts = list(zip(support["title"], support["sent_id"], strict=True))
+        gold.append(dict(_id=t["id"], answer=t["answer"], supporting_facts=facts))
+        record = plans[str(i)]
+        rows.append(
+            dict(key=str(i), question=record["question"], group=t["type"], out={})
+        )
+    assert len(gold) == len({t["_id"] for t in gold}) == 7405
+    actual = {}
+    with tempfile.TemporaryDirectory() as temp:
+        g = Path(temp) / "gold.json"
+        p = Path(temp) / "answer.json"
+        g.write_text(json.dumps(gold))
+        for name in METHODS:
+            actual[name] = {}
+            for strategy in ("selected", "first"):
+                sums = Counter()
+                submission = {"answer": {}, "sp": {}}
+                for i, (t, row) in enumerate(zip(gold, rows, strict=True)):
+                    info = plans[str(i)]["out"][name]
+                    pred = predictions[info["request"]]
+                    text = pred["prediction"]
+                    support = info[strategy]
+                    submission["answer"][t["_id"]] = text
+                    submission["sp"][t["_id"]] = support
+                    m = scores(
+                        text,
+                        t["answer"],
+                        support,
+                        t["supporting_facts"],
+                        hp.normalize_answer,
+                    )
+                    sums.update(m)
+                    if strategy == "selected":
+                        row["out"][name] = dict(
+                            request=info["request"],
+                            response=digest(text),
+                            support=digest(support),
+                            finish=pred["finish"],
+                            tokens=pred["usage"]["total_tokens"],
+                            coverage={f[0] for f in t["supporting_facts"]}
+                            <= set(info["titles"]),
+                            **{
+                                k: m[k]
+                                for k in (
+                                    "em",
+                                    "f1",
+                                    "sp_em",
+                                    "sp_f1",
+                                    "joint_em",
+                                    "joint_f1",
+                                )
+                            },
+                        )
+                    else:
+                        row["out"][name]["first"] = {
+                            k: m[k] for k in ("sp_em", "sp_f1", "joint_em", "joint_f1")
+                        }
+                p.write_text(json.dumps(submission))
+                with redirect_stdout(io.StringIO()) as buf:
+                    hp.eval(str(p), str(g))
+                result = ast.literal_eval(buf.getvalue())
+                assert result.keys() == sums.keys()
+                for key, value in result.items():
+                    assert math.isclose(value, sums[key] / len(gold), abs_tol=1e-12), (
+                        key,
+                        value,
+                        sums[key] / len(gold),
+                    )
+                actual[name][strategy] = result
+                print(
+                    name,
+                    strategy,
+                    {
+                        k: round(v * 100, 3)
+                        for k, v in result.items()
+                        if "f1" in k or "em" in k
+                    },
+                    flush=True,
+                )
+    archive(dest, "validation", rows)
+    with (dest / "validation.json").open("x") as f:
+        json.dump(
+            dict(
+                upstream=rev,
+                scorer=sha(file),
+                shard=sha(W / "hotpot.parquet"),
+                unique=len(predictions),
+                source=manifests,
+                predicted=sha(W / "validation-pred.jsonl"),
+                support=sha(W / "dev-support.jsonl"),
+                metrics=actual,
+            ),
+            f,
+            sort_keys=True,
+            indent=2,
+        )
+        f.write("\n")
+
+
+if __name__ == "__main__":
+    run(Path(sys.argv[1]))
