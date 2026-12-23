@@ -56,8 +56,8 @@ def scores(pred, expected, chosen, want, normalize):
     }
 
 
-def evaluate(methods, plans, predictions):
-    """Both trials call precisely the same upstream source and score all tasks."""
+def evaluate(methods, plans, predictions, *, held_out=False):
+    """Every trial uses the same upstream scorer with all its planned tasks."""
     scorer_root = W / "hpcode"
     rev = subprocess.check_output(
         ["git", "-C", scorer_root, "rev-parse", "HEAD"], text=True
@@ -72,9 +72,13 @@ def evaluate(methods, plans, predictions):
 
     gold = []
     rows = []
+    split = "unseen" if held_out else "dev"
+    strategies = ("selected",) if held_out else ("selected", "first")
     for i, t in enumerate(
-        from_shard("dev", ["id", "type", "answer", "supporting_facts"])
+        from_shard(split, ["id", "type", "answer", "supporting_facts"])
     ):
+        if held_out and str(i) not in plans:
+            continue
         support = t["supporting_facts"]
         facts = list(zip(support["title"], support["sent_id"], strict=True))
         gold.append({"_id": t["id"], "answer": t["answer"], "supporting_facts": facts})
@@ -87,7 +91,12 @@ def evaluate(methods, plans, predictions):
                 "out": {},
             }
         )
-    assert len(gold) == len({t["_id"] for t in gold}) == 7405
+    assert (
+        len(gold)
+        == len(plans)
+        == len({t["_id"] for t in gold})
+        == (1200 if held_out else 7405)
+    )
     actual = {}
     with tempfile.TemporaryDirectory() as temp:
         g = Path(temp) / "gold.json"
@@ -95,11 +104,11 @@ def evaluate(methods, plans, predictions):
         g.write_text(json.dumps(gold))
         for name in methods:
             actual[name] = {}
-            for strategy in ("selected", "first"):
+            for strategy in strategies:
                 sums = Counter()
                 submission = {"answer": {}, "sp": {}}
-                for i, (t, row) in enumerate(zip(gold, rows, strict=True)):
-                    info = plans[str(i)]["out"][name]
+                for t, row in zip(gold, rows, strict=True):
+                    info = plans[row["key"]]["out"][name]
                     pred = predictions[info["request"]]
                     text = pred["prediction"]
                     support = info[strategy]
@@ -166,7 +175,7 @@ def evaluate(methods, plans, predictions):
     return rows, {
         "upstream": rev,
         "scorer": sha(file),
-        "shard": sha(W / "hotpot.parquet"),
+        "shard": sha(W / ("hotpot-extra.parquet" if held_out else "hotpot.parquet")),
         "metrics": actual,
     }
 

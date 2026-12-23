@@ -7,6 +7,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import articles
+import hints
+import maintenance
 import report
 from intent_cases import cases
 
@@ -125,6 +128,69 @@ class OfflineTests(unittest.TestCase):
                     example.expected is not None,
                 )
         report.semantic(ROOT)
+
+    def test_development_official_totals(self):
+        self.copy("validation.jsonl.gz")
+        record = json.loads((ROOT / "validation.json").read_text())
+        record["metrics"]["linked"]["selected"]["joint_f1"] += 0.000001
+        (self.root / "validation.json").write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "joint_f1 upstream"):
+            articles.verify_development(self.root)
+
+    def test_paired_questions_cannot_be_swapped(self):
+        rows = report.table(ROOT, "validation")
+        rows["0"]["question"], rows["1"]["question"] = (
+            rows["1"]["question"],
+            rows["0"]["question"],
+        )
+        with self.assertRaisesRegex(ValueError, "paired question"):
+            articles.verify_trial(ROOT, "pairs", articles.RANK, rows)
+
+    def test_support_has_to_use_same_answer(self):
+        rows = report.table(ROOT, "pairs")
+        rows["0"]["out"]["connected"]["response"] = "substituted"
+        with self.assertRaisesRegex(ValueError, "response changed"):
+            articles.verify_trial(ROOT, "support-first", articles.CITE, rows)
+
+    def test_no_path_can_change_after_upkeep(self):
+        plan = report.load(ROOT, "upkeep")[1]
+        ref = report.table(ROOT, "walks")
+        maintenance.check_plan(plan, ref, 0, "local")
+        plan["rows"][100]["digest"] = "substituted"
+        with self.assertRaisesRegex(ValueError, "changed path"):
+            maintenance.check_plan(plan, ref, 0, "local")
+
+    def test_no_immediate_write_in_delayed_group(self):
+        plan = report.load(ROOT, "batches")[1]
+        ref = report.table(ROOT, "walks")
+        maintenance.check_plan(plan, ref, 0, "batch8")
+        plan["rows"][0]["edits"] = 1
+        with self.assertRaisesRegex(ValueError, "unscheduled commit"):
+            maintenance.check_plan(plan, ref, 0, "batch8")
+
+    def test_selected_project_is_not_a_fallback(self):
+        runs = report.load(ROOT, "named")
+        runs[0]["out"]["unrelated"]["devices"] = [21]
+        with self.assertRaisesRegex(ValueError, "hint mismatch"):
+            hints.audit(runs, True)
+
+    def test_exposure_cannot_leak_annotated_titles(self):
+        earlier = list(report.table(ROOT, "pairs").values())
+        items = report.load(ROOT, "novelty")
+        item = next(x for x in items if x["all_new"])
+        item["known"] = 1
+        mutate(self.root, "novelty", items)
+        with self.assertRaisesRegex(ValueError, "title counts"):
+            articles.exposure(self.root, earlier)
+
+    def test_no_success_when_both_starts_are_missing(self):
+        earlier = list(report.table(ROOT, "pairs").values())
+        items = report.load(ROOT, "starts")
+        item = next(x for x in items if x["first"] > 1)
+        item["hit"]["1"] = True
+        mutate(self.root, "starts", items)
+        with self.assertRaisesRegex(ValueError, "impossible pair"):
+            articles.start_counts(self.root, earlier)
 
     def test_negative_change_is_visible(self):
         sample = [

@@ -10,6 +10,8 @@
 python3 -B -S report.py
 python3 -B -S measurements.py
 python3 -B -S articles.py
+python3 -B -S maintenance.py
+python3 -B -S hints.py
 python3 -B -S -m unittest -v test_report.py
 python3 -B -S page.py
 ```
@@ -51,6 +53,8 @@ OUT="$W/record"
 mkdir "$OUT"
 cargo run --locked --example current_paths > "$OUT/example.jsonl"
 python "$F/topology.py" "$OUT"
+python -S "$F/hints.py" "$OUT"
+python -S "$F/hints.py" "$OUT" --named
 ```
 
 在下文相应步骤前准备所需文件。公开数据仍须遵循各自的授权。不要把原题、原文、模型回答、服务运行日志或身份信息放进 Git。
@@ -132,6 +136,8 @@ python predict.py fresh live after literal shuffled priority focused length
 python meaning.py prepare
 python "$W/mab/utils/audit_factconsolidation.py" "$W/Conflict_Resolution.parquet" "$W/mquake/datasets" > "$W/gold-audit.private.jsonl"
 python grade.py "$OUT"
+python upkeep.py "$OUT"
+python upkeep.py "$OUT" --batches
 python residual.py grade "$OUT"
 python meaning.py grade "$OUT"
 for name in repeat final; do
@@ -150,6 +156,8 @@ python final_checks.py inputs "$OUT"
 python final_checks.py host "$OUT"
 ```
 
+[整理时机复验](upkeep-plan.md)使用当前版实验程序。它读取前面生成的 walks 归档，原状态和延后整理组分别建独立库。两次固定来源，前台核验时点一致。若切换了旧版实验二进制，先恢复当前版再运行这两条 upkeep 命令。
+
 首次试验用首版内核进行检索、实答和复跑，再由最终版复算输入。上述命令在当前内核重跑三次。若需逐步还原，先在 `$W/first` 的实验 Cargo 构建全部二进制，设置 `LIVE_BIN`、`CONCEPT_BIN`、`PROJECT_BIN` 指向其 `live-paths`、`bridge`、`project`。在创建 final 目录前取消这三个变量，单独用当前版重建 final。所有输入和决策应相同，耗时会变。分析阶段只用上游审计和参考列计算分数。
 
 ### 百科迁移、完整开发集与学习排序
@@ -163,6 +171,8 @@ python validation.py prepare
 python pairs.py fit
 python pairs.py prepare
 python support_first.py prepare
+python novelty.py prepare
+python starts.py prepare
 python predict.py validation dev-independent dev-linked dev-route dev-pair
 python validation.py locate
 python grade_validation.py "$OUT"
@@ -170,9 +180,11 @@ python predict.py extra extra
 python grade_pairs.py locate
 python grade_pairs.py grade "$OUT"
 python support_first.py grade "$OUT"
+python novelty.py grade "$OUT"
+python starts.py grade "$OUT"
 ```
 
-[原四组](validation-plan.md)、[学习排序](pairing-plan.md)和[答前支撑句](support-plan.md)按顺序对照。冻结输入分别见 [validation-inputs](validation-inputs.json)、[pairing-inputs](pairing-inputs.json) 和 [support-inputs](support-inputs.json)。更换上游、训练顺序、模型和数值环境可能改变摘要。若变化，应另立批次和同条件对照，不能覆盖本轮记录。脚本的 `locate` 阶段不读开发集答案，计分时才把应答与开发集标注接上。
+[原四组](validation-plan.md)、[学习排序](pairing-plan.md)和[答前支撑句](support-plan.md)按顺序对照。冻结输入分别见 [validation-inputs](validation-inputs.json)、[pairing-inputs](pairing-inputs.json) 和 [support-inputs](support-inputs.json)。[陌生标题分组](novelty-plan.md)另按[冻结摘要](novelty-inputs.json)核对训练题目顺序、标题集合和关闭连接的选择。[多个入口](starts-plan.md)另按[入口摘要](starts-inputs.json)核对题位、初始顺序和最终组合。更换上游、训练顺序、模型和数值环境可能改变摘要。若变化，应另立批次和同条件对照，不能覆盖本轮记录。脚本的 `locate` 阶段不读开发集答案，计分时才把应答与开发集标注接上。
 
 ### 检查新证据
 

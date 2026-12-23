@@ -159,6 +159,146 @@ def verify_all(root):
     return merged
 
 
+def exposure(root, data):
+    lock = config("novelty-inputs.json")
+    frozen = config("pairing-inputs.json")
+    require(
+        lock["order"] == frozen["train-order"]
+        and lock["pairs"] == frozen["pair-plan.jsonl"],
+        "title training data",
+    )
+    annotations = table(root, "novelty")
+    require(
+        len(data) == len(annotations) == 7405
+        and {x["key"] for x in data} == annotations.keys(),
+        "title groups",
+    )
+    joined = []
+    for r in data:
+        k = r["key"]
+        item = annotations[k]
+        require(r["question"] == item["question"], k + " title alignment")
+        require(
+            item["known"] in (0, 1, 2)
+            and all(isinstance(item[f], bool) for f in ("same", "zero", "all_new"))
+            and (not item["all_new"] or not item["known"]),
+            k + " title counts",
+        )
+        require(
+            not item["same"] or item["zero"] == r["out"]["connected"]["coverage"],
+            k + " masked coverage",
+        )
+        joined.append({**r, **item})
+    groups = {}
+    for name in GROUPS:
+        subset = [x for x in joined if name == "all" or x["group"] == name]
+        by_seen = {str(i): [x for x in subset if x["known"] == i] for i in (0, 1, 2)}
+        by_seen["all_new"] = [x for x in subset if x["all_new"]]
+        groups[name] = {}
+        for n, items in {"all": subset, **by_seen}.items():
+            if not items:
+                groups[name][n] = {"n": 0}
+                continue
+            v = summary(items, RANK)
+            diffs = [
+                r["out"]["connected"]["em"] - r["out"]["lexical"]["em"] for r in items
+            ]
+            groups[name][n] = {
+                "n": len(items),
+                "zero": total(items, "zero"),
+                "rewired": total(items, "rewired"),
+                "changed": len(items) - total(items, "same"),
+                "gain": diffs.count(1),
+                "loss": diffs.count(-1),
+                **{
+                    k: {f: v[k][f] for f in ("coverage", "em", "joint_f1", "joint_em")}
+                    for k in RANK
+                },
+            }
+    return groups
+
+
+def show_exposure(groups):
+    print(
+        "Training title exposure: group, known, size, coverage (lexical, zero, rewired, connected), EM, joint F1, gain, loss"
+    )
+    for group, partitions in groups.items():
+        for n, r in partitions.items():
+            if r["n"]:
+                a, b = r["lexical"], r["connected"]
+                print(
+                    group,
+                    n,
+                    r["n"],
+                    a["coverage"],
+                    r["zero"],
+                    r["rewired"],
+                    b["coverage"],
+                    a["em"],
+                    b["em"],
+                    a["joint_f1"],
+                    b["joint_f1"],
+                    r["gain"],
+                    r["loss"],
+                )
+
+
+def start_counts(root, data):
+    require(
+        config("starts-inputs.json")["source"]
+        == config("pairing-inputs.json")["pair-plan.jsonl"],
+        "entry protocol",
+    )
+    rows = table(root, "starts")
+    require(
+        len(rows) == len(data) == 7405 and rows.keys() == {x["key"] for x in data},
+        "entry rows",
+    )
+    modes = ("1", "2", "4", "10")
+    groups = {g: {n: Counter() for n in modes} for g in GROUPS}
+    for r in data:
+        v = rows[r["key"]]
+        n = v["n"]
+        require(
+            v["question"] == r["question"] and 1 <= v["first"] < n <= 10,
+            "entry alignment",
+        )
+        require(
+            set(v["hit"]) == set(modes)
+            and v["hit"]["10"] == r["out"]["connected"]["coverage"],
+            "full choice",
+        )
+        for width, hit in v["hit"].items():
+            top = min(int(width), n)
+            ceiling = v["first"] <= top
+            require(isinstance(hit, bool) and (not hit or ceiling), "impossible pair")
+            require(top < n - 1 or hit == v["hit"]["10"], "unrestricted pair")
+            count = n * (n - 1) // 2 - (n - top) * (n - top - 1) // 2
+            for g in ("all", r["group"]):
+                groups[g][width].update(
+                    {
+                        "n": 1,
+                        "pairs": count,
+                        "upper": int(ceiling),
+                        "hits": int(hit),
+                        "gain": int(hit and not v["hit"]["1"]),
+                        "loss": int(not hit and v["hit"]["1"]),
+                    }
+                )
+    return groups
+
+
+def show_starts(groups):
+    print("Entry group width cases pairs upper actual gain loss")
+    for group, metrics in groups.items():
+        for width, c in metrics.items():
+            print(
+                group,
+                width,
+                *(c[k] for k in ("n", "pairs", "upper", "hits", "gain", "loss")),
+            )
+
+
 def summary(data, arms):
     output = {}
     for arm in arms:
@@ -247,4 +387,8 @@ def show(data, arms=BASE + RANK + CITE):
 
 
 if __name__ == "__main__":
-    show(verify_all(HERE / "results"))
+    root = HERE / "results"
+    rows = verify_all(root)
+    show(rows)
+    show_exposure(exposure(root, rows))
+    show_starts(start_counts(root, rows))

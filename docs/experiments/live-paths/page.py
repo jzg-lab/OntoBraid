@@ -6,6 +6,8 @@ import re
 from pathlib import Path
 
 import articles
+import hints
+import maintenance
 import measurements
 import report
 
@@ -44,7 +46,7 @@ def payload():
             for r in rows
         ]
 
-    def group(name):
+    def training_summary(name):
         part = [r for r in natural if name == r["group"] or name == "all"]
         return {
             a: [
@@ -57,22 +59,22 @@ def payload():
         }
 
     root = ROOT / "results"
-    full = None
-    if (root / "support-first.json").exists():
-        records = articles.verify_all(root)
-        full = articles.sections(records)
-        for group, metrics in full.items():
-            items = (
-                records
-                if group == "all"
-                else [r for r in records if r["group"] == group]
-            )
-            changes = [
-                r["out"]["connected"]["em"] - r["out"]["lexical"]["em"] for r in items
-            ]
-            metrics["direct"] = [changes.count(1), changes.count(-1)]
+    records = articles.verify_all(root)
+    full = articles.sections(records)
+    for group, metrics in full.items():
+        items = (
+            records if group == "all" else [r for r in records if r["group"] == group]
+        )
+        changes = [
+            r["out"]["connected"]["em"] - r["out"]["lexical"]["em"] for r in items
+        ]
+        metrics["direct"] = [changes.count(1), changes.count(-1)]
     return {
         "validation": full,
+        "management": maintenance.audit(root),
+        "hints": {k: v["total"] for k, v in hints.combined(root).items()},
+        "starts": articles.start_counts(root, records),
+        "exposure": articles.exposure(root, records),
         "meaning": report.semantic(root),
         "scale": measurements.audit(root),
         "paths": report.topology(root),
@@ -81,7 +83,7 @@ def payload():
         "checks": checks,
         "project": project(before),
         "published": project(after),
-        "transfer": {k: group(k) for k in ("all", "bridge", "comparison")},
+        "transfer": {k: training_summary(k) for k in ("all", "bridge", "comparison")},
         "stable": len(comp["groups"]["stable_pass"]),
         "critical": len(comp["critical"]),
     }

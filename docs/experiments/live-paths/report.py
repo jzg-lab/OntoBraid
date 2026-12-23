@@ -524,13 +524,38 @@ def audit(root):
         == ["disputed", "expired"],
         "example",
     )
-    comp = host(root, protocol)
+    host(root, protocol)
+    latest = json.loads((root / "indexed-host.json").read_text())
+    old = protocol["host"]["runs"]
+    runs = latest["host"]["runs"]
+    require(runs["initialpaths"] == old["initialpaths"], "indexed baseline")
+    require(
+        old["currentpaths"]["source"]["product"]
+        != runs["indexedpaths"]["source"]["product"]
+        and old["currentpaths"]["binary"] != runs["indexedpaths"]["binary"],
+        "index not applied",
+    )
+    comp = host(root, latest, "indexedpaths", "indexed-host")
+    first = table(root, "host")
+    last = table(root, "indexed-host")
+    require(
+        first.keys() == last.keys()
+        and all(v["initialpaths"] == last[k]["initialpaths"] for k, v in first.items()),
+        "baseline receipt change",
+    )
     return data, walks, previous, synced, natural(root), examples, comp
 
 
 def main():
+    import articles
+    import hints
+    import maintenance
+
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "results"
     data, walks, previous, synced, natural_rows, _, comp = audit(root)
+    for mode, c in hints.combined(root).items():
+        print("Concept route", mode, c["total"])
+    maintenance.show(maintenance.audit(root))
     print("Topology", topology(root))
     print("Intent", semantic(root))
     print("MAB single multi total strict tokens direct supported-on-match")
@@ -581,6 +606,10 @@ def main():
             total(items, "tokens"),
             compare(natural_rows, "independent", a, "em"),
         )
+    full = articles.verify_all(root)
+    articles.show(full)
+    articles.show_exposure(articles.exposure(root, full))
+    articles.show_starts(articles.start_counts(root, full))
     print(
         "Host",
         len(comp["groups"]["stable_pass"]),
