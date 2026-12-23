@@ -1,0 +1,11 @@
+{
+  "dev-trees.jsonl": "92ce1cb760d9804288af6112f1a7851c8e9aaa2b4aa585c9e05d786679b6e240",
+  "edges.cbm": "a83204a92ead567123ead00af4e809b0aad384fc8591208413ab25e54f2956e2",
+  "extra-pred.jsonl": "a9d77ad23062648bf734c423b78541666aec4d9c75f10646b193753ae48c20f7",
+  "full.cbm": "21a7bf343fb24bbdbfc41234c9f70a26680d0f3bfb81be0b077d59bdb9f5b440",
+  "nonlinear.jobs": "332c8f2a3a4575dd9136f6172df07db35245f2372c36cf8aa0d2c4c11f0f2301",
+  "reading-pred.jsonl": "81cbc459f73a2e4880e74c419a85eb918cecf79c47023dcb3ccf2d387323748b",
+  "unseen-trees.jsonl": "7825b9b2b3da15e7c3fe8dc9acc1de291e8f91579c2205a92a3e0ad6db1f906d",
+  "validation-pred.jsonl": "af6cf11627300147d88023fe02dc59f341e081a6d7549df9cea0c7f16d07f5f1",
+  "words.cbm": "e6bff36e17d2821060e316b4f4f92cb0e1fe308953a1fa6a25a1549ad3f85eb6"
+}
