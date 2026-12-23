@@ -91,6 +91,7 @@ fn search(
     task: &str,
     policy: [LinkPolicy; 4],
     selected: Option<Id>,
+    named: bool,
 ) -> Outcome<Value> {
     let c = Context {
         subject: "reader",
@@ -101,13 +102,15 @@ fn search(
     let start = k.query(
         &c,
         Query::ResolveName {
-            term: "归档".into(),
+            term: if named { "每日备份" } else { "归档" }.into(),
             class: Class::Concept,
             after: None,
             limit: 2,
         },
     )?;
-    assert_eq!(start.nodes.len(), 1);
+    if start.truncated || start.nodes.len() != 1 || (named && start.nodes[0].id != 2) {
+        return Err(Fault::Conflict);
+    }
     let mut frontier = vec![start.reference(start.nodes[0].id).ok_or(Fault::Stale)?];
     let mut stats = vec![];
     let mut calls = 0;
@@ -120,6 +123,7 @@ fn search(
     .into_iter()
     .zip(policy)
     .enumerate()
+    .skip(usize::from(named))
     {
         let mut next = BTreeMap::new();
         let (mut verified, mut registered, mut blocked) = (0, 0, 0);
@@ -175,18 +179,31 @@ fn search(
 
 fn main() -> Outcome<()> {
     use LinkPolicy::{RequireObserved as strict, WhenObserved as cue};
+    let named = match std::env::args().nth(1).as_deref() {
+        None => false,
+        Some("--named") => true,
+        _ => return Err(Fault::Invalid("mode")),
+    };
+    let modes: &[(&str, [LinkPolicy; 4], Option<Id>)] = if named {
+        &[
+            ("selected", [strict; 4], Some(7)),
+            ("unrelated", [strict; 4], Some(8)),
+        ]
+    } else {
+        &[
+            ("strict", [strict; 4], None),
+            ("registered", [cue; 4], None),
+            ("split", [cue, strict, strict, strict], None),
+            ("bound", [cue, strict, strict, strict], Some(7)),
+        ]
+    };
     let mut results = vec![];
     for id in 0..256 {
         let states = [(id / 16) % 4, (id / 4) % 4, id % 4];
         let mut k = setup(id / 64, states)?;
         let mut out = BTreeMap::new();
-        for (name, policy, selected) in [
-            ("strict", [strict; 4], None),
-            ("registered", [cue; 4], None),
-            ("split", [cue, strict, strict, strict], None),
-            ("bound", [cue, strict, strict, strict], Some(7)),
-        ] {
-            out.insert(name, search(&mut k, name, policy, selected)?);
+        for &(name, policy, selected) in modes {
+            out.insert(name, search(&mut k, name, policy, selected, named)?);
         }
         results.push(json!({"key":id.to_string(),"cue":id/64,"states":states,"out":out}));
     }

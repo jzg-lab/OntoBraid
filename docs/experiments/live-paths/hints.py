@@ -57,8 +57,9 @@ def oracle(cue, states, mode):
     return expected, {"steps": counts, "devices": sorted(candidates), "calls": calls}
 
 
-def audit(records):
-    summary = {mode: [Counter() for _ in range(4)] for mode in MODES}
+def audit(records, named=False):
+    modes = ("selected", "unrelated") if named else MODES
+    summary = {mode: [Counter() for _ in range(4)] for mode in modes}
     require(len(records) == 256, "case count")
     for i, record in enumerate(records):
         cue = i // 64
@@ -67,9 +68,21 @@ def audit(records):
             (record["key"], record["states"], record["cue"]) == (str(i), states, cue),
             "fixture",
         )
-        require(set(record["out"]) == set(MODES), "hint conditions")
+        require(set(record["out"]) == set(modes), "hint conditions")
         for mode, read in record["out"].items():
-            expected, prediction = oracle(cue, states, mode)
+            if named:
+                expected, prediction = oracle(0, states, "strict")
+                prediction["steps"] = prediction["steps"][1:]
+                prediction["calls"] -= 1
+                if mode == "unrelated":
+                    expected = set()
+                    prediction = {
+                        "steps": [prediction["steps"][0], [0, 0, 0], [0, 0, 0]],
+                        "calls": 1,
+                        "devices": [],
+                    }
+            else:
+                expected, prediction = oracle(cue, states, mode)
             require(read == prediction, f"hint mismatch {i} {mode}")
             actual = set(read["devices"])
             summary[mode][cue].update(
@@ -88,20 +101,30 @@ def audit(records):
     return {k: {"total": sum(v, Counter()), "by_cue": v} for k, v in summary.items()}
 
 
-def run(dest):
+def combined(root):
+    return {**audit(load(root, "hints")), **audit(load(root, "named"), True)}
+
+
+def run(dest, named):
     exe = Path(os.environ.get("HINTS_BIN", HERE.parents[2] / "target/release/hints"))
-    items = json.loads(subprocess.check_output([exe]))
-    audit(items)
+    items = json.loads(subprocess.check_output([exe, "--named"] if named else [exe]))
+    audit(items, named)
     content = "".join(
         json.dumps(x, sort_keys=True, separators=(",", ":")) + "\n" for x in items
     )
-    with (dest / "hints.jsonl.gz").open("xb") as f:
+    name = "named" if named else "hints"
+    with (dest / (name + ".jsonl.gz")).open("xb") as f:
         f.write(gzip.compress(content.encode(), mtime=0))
 
 
 if __name__ == "__main__":
     folder = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "results"
     if len(sys.argv) > 1:
-        run(folder)
-    for mode, summary in audit(load(folder, "hints")).items():
+        require(sys.argv[2:] in ([], ["--named"]), "unexpected argument")
+        named = bool(sys.argv[2:])
+        run(folder, named)
+        data = audit(load(folder, "named" if named else "hints"), named)
+    else:
+        data = combined(folder)
+    for mode, summary in data.items():
         print(mode, dict(summary["total"]), [row["exact"] for row in summary["by_cue"]])
