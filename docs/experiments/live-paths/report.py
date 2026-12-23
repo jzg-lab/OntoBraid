@@ -550,6 +550,7 @@ def main():
     import articles
     import hints
     import maintenance
+    import reading_report
 
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "results"
     data, walks, previous, synced, natural_rows, _, comp = audit(root)
@@ -610,6 +611,7 @@ def main():
     articles.show(full)
     articles.show_exposure(articles.exposure(root, full))
     articles.show_starts(articles.start_counts(root, full))
+    reading_report.show(reading_report.verified(root, full))
     print(
         "Host",
         len(comp["groups"]["stable_pass"]),

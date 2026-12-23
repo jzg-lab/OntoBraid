@@ -10,6 +10,7 @@
 python3 -B -S report.py
 python3 -B -S measurements.py
 python3 -B -S articles.py
+python3 -B -S reading_report.py
 python3 -B -S maintenance.py
 python3 -B -S hints.py
 python3 -B -S -m unittest -v test_report.py
@@ -185,6 +186,21 @@ python starts.py grade "$OUT"
 ```
 
 [原四组](validation-plan.md)、[学习排序](pairing-plan.md)和[答前支撑句](support-plan.md)按顺序对照。冻结输入分别见 [validation-inputs](validation-inputs.json)、[pairing-inputs](pairing-inputs.json) 和 [support-inputs](support-inputs.json)。[陌生标题分组](novelty-plan.md)另按[冻结摘要](novelty-inputs.json)核对训练题目顺序、标题集合和关闭连接的选择。[多个入口](starts-plan.md)另按[入口摘要](starts-inputs.json)核对题位、初始顺序和最终组合。更换上游、训练顺序、模型和数值环境可能改变摘要。若变化，应另立批次和同条件对照，不能覆盖本轮记录。脚本的 `locate` 阶段不读开发集答案，计分时才把应答与开发集标注接上。
+
+### 新问题与原文交接
+
+[阅读预案](read-plan.md)的五组使用相同问题和模型。只有模型接收的材料发生改变。[引用预案](pointers-plan.md)固定完整两篇组实答再改变定位原句的方法。两组都在同一个私有工作区顺序运行。后一组还要读取上一步完整开发集的本机预测，只有摘要不能重做引用。
+
+```sh
+cd "$F"
+python reader.py prepare
+python predict.py reading reading
+python grade_reader.py "$OUT"
+python pointers.py prepare
+python pointers.py grade "$OUT"
+```
+
+[阅读输入](read-inputs.json)在实答前冻结，包含规范化问句集合的摘要和两种选择器的权重文件摘要。前 500 个位置和后续抽取的 1,000 个题位均按规范化问句排除。未训练部分的选题前缀见 [reader.py](reader.py)。[引用输入](pointers-inputs.json)依赖那次的真实短答。若另一次推理结果不同，不能把新旧引用混配。先保存差异，再在独立副本中以新批次的输入和回答冻结引用，重新判定所有组。原先三次开发集评分在接入留出题后用相同预测重新计算，六份评分文件逐字节相同。
 
 ### 检查新证据
 

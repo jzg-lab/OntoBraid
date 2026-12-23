@@ -309,19 +309,12 @@ def summary(data, arms):
                 k: int(total(scores, k))
                 for k in ("coverage", "em", "sp_em", "joint_em", "tokens", "count")
             },
-            **{
-                k: round(100 * total(scores, k) / n, 3)
-                for k in ("f1", "sp_f1", "joint_f1")
-            },
+            **{k: total(scores, k) / n * 100 for k in ("f1", "sp_f1", "joint_f1")},
             "truncated": sum(x["finish"] == "length" for x in scores),
-            "unsupported": sum(x["em"] and not x["coverage"] for x in scores),
-            "initial_f1": round(
-                100 * sum(x["first"]["joint_f1"] for x in scores) / n, 3
-            ),
+            "unsupported": sum(bool(x["em"]) and not x["coverage"] for x in scores),
+            "initial_f1": sum(x["first"]["joint_f1"] for x in scores) / n * 100,
             "initial_sp_em": int(sum(x["first"]["sp_em"] for x in scores)),
-            "initial_sp_f1": round(
-                100 * sum(x["first"]["sp_f1"] for x in scores) / n, 3
-            ),
+            "initial_sp_f1": sum(x["first"]["sp_f1"] for x in scores) / n * 100,
             "initial_em": int(sum(x["first"]["joint_em"] for x in scores)),
         }
         if arm != "independent":

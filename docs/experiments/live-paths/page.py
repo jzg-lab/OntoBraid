@@ -9,6 +9,7 @@ import articles
 import hints
 import maintenance
 import measurements
+import reading_report
 import report
 
 ROOT = Path(__file__).resolve().parent
@@ -60,6 +61,7 @@ def payload():
 
     root = ROOT / "results"
     records = articles.verify_all(root)
+    trials = reading_report.verified(root, records)
     full = articles.sections(records)
     for group, metrics in full.items():
         items = (
@@ -71,6 +73,11 @@ def payload():
         metrics["direct"] = [changes.count(1), changes.count(-1)]
     return {
         "validation": full,
+        "reading": reading_report.sections(trials["reading"], reading_report.READ),
+        "pointers": {
+            part: reading_report.sections(trials[part], reading_report.POINTERS)
+            for part in ("dev", "held")
+        },
         "management": maintenance.audit(root),
         "hints": {k: v["total"] for k, v in hints.combined(root).items()},
         "starts": articles.start_counts(root, records),

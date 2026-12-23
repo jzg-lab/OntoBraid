@@ -10,6 +10,7 @@ from pathlib import Path
 import articles
 import hints
 import maintenance
+import reading_report
 import report
 from intent_cases import cases
 
@@ -137,6 +138,20 @@ class OfflineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "joint_f1 upstream"):
             articles.verify_development(self.root)
 
+    def test_display_aggregates_use_raw_scores(self):
+        rows = articles.verify_all(ROOT)
+        original = json.loads((ROOT / "pairs.json").read_text())["metrics"]
+        data = articles.summary(rows, articles.RANK)
+        for name in articles.RANK:
+            for field in ("f1", "sp_f1", "joint_f1"):
+                self.assertAlmostEqual(
+                    data[name][field], 100 * original[name]["selected"][field], places=9
+                )
+                self.assertEqual(
+                    f"{data[name][field]:.2f}",
+                    f"{100 * original[name]['selected'][field]:.2f}",
+                )
+
     def test_paired_questions_cannot_be_swapped(self):
         rows = report.table(ROOT, "validation")
         rows["0"]["question"], rows["1"]["question"] = (
@@ -191,6 +206,20 @@ class OfflineTests(unittest.TestCase):
         mutate(self.root, "starts", items)
         with self.assertRaisesRegex(ValueError, "impossible pair"):
             articles.start_counts(self.root, earlier)
+
+    def test_distinct_held_out_questions(self):
+        self.copy("reading.json", "passages.jsonl.gz")
+        rows = report.load(ROOT, "reading")
+        rows[0]["question"] = "different"
+        mutate(self.root, "reading", rows)
+        with self.assertRaisesRegex(ValueError, "held-out selection"):
+            reading_report.reading(self.root)
+
+    def test_references_cannot_be_used_to_replace_answer(self):
+        rows = report.load(ROOT, "reading")
+        rows[1]["out"]["connected"]["response"] = "different"
+        with self.assertRaisesRegex(ValueError, "answer changed"):
+            reading_report.pointers(ROOT, rows, True)
 
     def test_negative_change_is_visible(self):
         sample = [
