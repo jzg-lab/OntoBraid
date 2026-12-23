@@ -178,6 +178,10 @@ def summary(data, arms):
             "initial_f1": round(
                 100 * sum(x["first"]["joint_f1"] for x in scores) / n, 3
             ),
+            "initial_sp_em": int(sum(x["first"]["sp_em"] for x in scores)),
+            "initial_sp_f1": round(
+                100 * sum(x["first"]["sp_f1"] for x in scores) / n, 3
+            ),
             "initial_em": int(sum(x["first"]["joint_em"] for x in scores)),
         }
         if arm != "independent":

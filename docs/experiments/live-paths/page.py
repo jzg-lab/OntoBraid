@@ -6,15 +6,17 @@ import json
 import re
 
 import report
+import articles
+import measurements
 
 ROOT = Path(__file__).resolve().parent
 BLOCK = re.compile(
-    r'(<script type="application/json" id="observations">).*?(</script>)', re.S
+    r'(<script type="application/json" id="observations">).*?(</script>)', re.DOTALL
 )
 
 
 def payload():
-    data, walks, before, after, natural, example, comp = report.audit(ROOT / "results")
+    data, _, before, after, natural, example, comp = report.audit(ROOT / "results")
     checks = []
     for r in data:
         attrs = []
@@ -54,7 +56,26 @@ def payload():
             for a in report.NATURAL
         }
 
+    root = ROOT / "results"
+    full = None
+    if (root / "support-first.json").exists():
+        records = articles.verify_all(root)
+        full = articles.sections(records)
+        for group, metrics in full.items():
+            items = (
+                records
+                if group == "all"
+                else [r for r in records if r["group"] == group]
+            )
+            changes = [
+                r["out"]["connected"]["em"] - r["out"]["lexical"]["em"] for r in items
+            ]
+            metrics["direct"] = [changes.count(1), changes.count(-1)]
     return dict(
+        validation=full,
+        meaning=report.semantic(root),
+        scale=measurements.audit(root),
+        paths=report.topology(root),
         example=example,
         arms=report.ARMS,
         checks=checks,
