@@ -7,6 +7,7 @@ import hashlib
 import subprocess
 import sys
 import tomllib
+import tempfile
 from pathlib import Path
 
 from prepare import HERE
@@ -63,7 +64,7 @@ def closure(n, relations):
     return expect
 
 
-def run(dest):
+def run(dest, publish):
     (prev, old), (nodes, new) = [extract(*x) for x in SOURCES.items()]
     assert (
         prev < nodes
@@ -72,9 +73,9 @@ def run(dest):
     )
     ids = {name: i for i, name in enumerate(sorted(nodes), 1)}
     edges = {i: (ids[a], ids[b]) for i, (a, b) in enumerate(sorted(new), 1)}
-    common = [(ids[a], ids[b]) for a, b in old]
+    old_rows = {(ids[a], ids[b]) for a, b in old}
     common, added = (
-        [[i, a, b] for i, (a, b) in edges.items() if ((a, b) in common) == present]
+        [[i, a, b] for i, (a, b) in edges.items() if ((a, b) in old_rows) == present]
         for present in (True, False)
     )
     n = len(nodes)
@@ -82,7 +83,11 @@ def run(dest):
     exe = Path(
         os.environ.get("PROJECT_BIN", HERE.parents[2] / "target/release/project")
     )
-    phases = json.loads(subprocess.check_output([exe], input=json.dumps(data).encode()))
+    with tempfile.TemporaryDirectory() as tmp:
+        args = [exe, Path(tmp) / "switch.sqlite"] if publish else [exe]
+        phases = json.loads(
+            subprocess.check_output(args, input=json.dumps(data).encode())
+        )
     oracle = {"old": closure(n, common), "new": closure(n, common + added)}
     modes = ("registered", "checked", "strict")
     rows = []
@@ -142,6 +147,11 @@ def run(dest):
             partial=phase["partial"],
             modes=summary,
         )
+        if publish:
+            assert all(
+                x["exact"] and not x["blocked"] for m in summary.values() for x in m
+            )
+            r["sync"] = phase["sync"]
         rows.append(r)
         print(
             name,
@@ -158,9 +168,9 @@ def run(dest):
                 for y in summary.values()
             ],
         )
-    assert len(rows) == 8
-    archive(dest, "project", rows)
+    assert len(rows) == (4 if publish else 8)
+    archive(dest, "published" if publish else "project", rows)
 
 
 if __name__ == "__main__":
-    run(Path(sys.argv[1]))
+    run(Path(sys.argv[1]), "--publish" in sys.argv[2:])

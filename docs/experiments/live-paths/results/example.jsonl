@@ -1,0 +1,4 @@
+{"devices":[21,22],"links":{"blocked":0,"confirmed":6,"gaps":[],"partial":false,"policy":"require_observed","registered":0},"reviewed":0,"revision":1,"task":"start"}
+{"devices":[22],"links":{"blocked":1,"confirmed":5,"gaps":[{"reason":"disputed","relation":14}],"partial":false,"policy":"require_observed","registered":0},"reviewed":1,"revision":1,"task":"dispute"}
+{"devices":[21,22],"links":{"blocked":0,"confirmed":6,"gaps":[],"partial":false,"policy":"require_observed","registered":0},"reviewed":0,"revision":1,"task":"resolved"}
+{"devices":[22],"links":{"blocked":1,"confirmed":5,"gaps":[{"reason":"expired","relation":14}],"partial":false,"policy":"require_observed","registered":0},"reviewed":1,"revision":1,"task":"outdated"}

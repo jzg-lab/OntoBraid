@@ -133,16 +133,90 @@ fn sample(k: &mut Kernel, n: Id, now: i64, task: &str) -> Outcome<Value> {
         json!({"task":task,"revision":stamp.revision,"rows":rows,"pending":keys,"partial":gaps.partial}),
     )
 }
+// Only the trusted host calls this function. The caller has already checked
+// both source digests and computed their exact difference. Hold the read
+// surface closed during the switch. No live execution takes place here.
+fn reconcile_delta(k: &mut Kernel, task: &str, changes: &[Edit], now: i64) -> Outcome<Value> {
+    let c = Context {
+        subject: "host",
+        task,
+        now,
+    };
+    let prior = k.begin_task(&c)?;
+    let keys = changes.iter().map(Edit::key).collect::<BTreeSet<_>>();
+    assert_eq!(keys.len(), changes.len());
+    let batch = Batch {
+        at: prior.clone(),
+        evidence: format!("pinned-{task}"),
+        changes: changes.to_vec(),
+    };
+    let preview = k.preview(&c, &batch)?;
+    assert_eq!(preview.changes.len(), keys.len());
+    let mut withdrawn = 0;
+    for (delta, request) in preview.changes.iter().zip(changes) {
+        match (&delta.before, &delta.after, request) {
+            (None, Some(doc), Edit::Put(f)) if *f == doc.fact => (),
+            (Some(doc), None, Edit::Remove(key)) if doc.fact.key() == *key => withdrawn += 1,
+            _ => return Err(Fault::Conflict),
+        }
+    }
+    assert_eq!(preview.needs_confirmation, withdrawn > 0);
+    // The local fixture explicitly allows just this rollback.
+    if withdrawn > 0 {
+        assert_eq!(task, "sync-rollback");
+        k.confirm(&c, &batch)?;
+    } else {
+        k.apply(&c, &batch)?;
+    }
+    update(k, changes, now + 1)?;
+    k.trace_tool(
+        &Context { now: now + 1, ..c },
+        "checkout_delta",
+        json!({"entries":keys.len(),"withdrawn":withdrawn}),
+    )?;
+    let admin = Context {
+        subject: "reviewer",
+        task,
+        now: now + 1,
+    };
+    k.end_task(&admin, TaskState::Completed)?;
+    let report = k.review_current(&admin, &keys)?;
+    assert!(report.corrected.is_empty());
+    assert_eq!(report.review.at.revision, prior.revision + 1);
+    assert_eq!(report.review.findings.len(), keys.len());
+    assert!(
+        report
+            .review
+            .findings
+            .iter()
+            .all(|f| keys.contains(&f.key) && f.verdict == Verdict::Consistent)
+    );
+    let journal = k.journal(&admin)?;
+    assert_eq!(journal.operations.len(), keys.len());
+    assert_eq!(journal.actions.len(), 2);
+    assert!(
+        matches!(&journal.actions[0].event,Event::Commit{keys:actual,..} if actual.iter().cloned().collect::<BTreeSet<_>>()==keys)
+    );
+    assert!(matches!(&journal.actions[1].event,Event::Tool{name,..} if name=="checkout_delta"));
+    Ok(
+        json!({"keys":keys.len(),"withdrawn":withdrawn,"operations":journal.operations.len(),"actions":journal.actions.len(),"consistent":report.review.findings.len()}),
+    )
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let data: ChangeSet = serde_json::from_reader(io::stdin().lock())?;
-    let mut k = Kernel::open(":memory:")?;
-    for name in ["agent", "host"] {
+    let dest = std::env::args_os().nth(1).map(std::path::PathBuf::from);
+    if let Some(path) = &dest {
+        assert!(!path.is_symlink() && !path.exists());
+    }
+    let mut k = Kernel::open(dest.as_deref().unwrap_or(std::path::Path::new(":memory:")))?;
+    for name in ["agent", "host", "reviewer"] {
         let mut p = Policy::reader(name, 1, 1, 200, []);
         p.objects = None;
         p.relations = None;
-        if name == "host" {
-            p.write = true;
-            p.confirm = true;
+        if name != "agent" {
+            p.write = name == "host";
+            p.confirm = name == "host";
             p.wiki = true;
             p.audit = true;
             p.evidence = true;
@@ -167,6 +241,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         })
         .collect::<Vec<_>>();
     setup.extend(common.iter().cloned());
+    if let Some(path) = dest {
+        let mut phases = vec![];
+        for (now, task, delta) in [
+            (10, "old", &setup),
+            (12, "upgrade", &added),
+            (14, "rollback", &remove),
+            (16, "restored", &added),
+        ] {
+            let log = reconcile_delta(&mut k, &format!("sync-{task}"), delta, now)?;
+            drop(k);
+            k = Kernel::open(&path)?;
+            let mut r = sample(&mut k, n, now + 1, task)?;
+            r["sync"] = log;
+            phases.push(r);
+        }
+        serde_json::to_writer(io::stdout().lock(), &phases)?;
+        return Ok(());
+    }
     stage(&mut k, setup, 10)?;
     let mut phases = vec![sample(&mut k, n, 10, "old-unchecked")?];
     update(&mut k, &common, 11)?;
