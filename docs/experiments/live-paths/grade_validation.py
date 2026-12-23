@@ -110,6 +110,7 @@ def evaluate(methods, plans, predictions):
                             request=info["request"],
                             response=digest(text),
                             support=digest(support),
+                            count=len(support),
                             finish=pred["finish"],
                             tokens=pred["usage"]["total_tokens"],
                             coverage={f[0] for f in t["supporting_facts"]}
@@ -136,7 +137,9 @@ def evaluate(methods, plans, predictions):
                 result = ast.literal_eval(buf.getvalue())
                 assert result.keys() == sums.keys()
                 for key, value in result.items():
-                    assert math.isclose(value, sums[key] / len(gold), abs_tol=1e-12), (
+                    assert math.isclose(
+                        value, sums[key] / len(gold), rel_tol=0.0, abs_tol=1e-12
+                    ), (
                         key,
                         value,
                         sums[key] / len(gold),
@@ -172,10 +175,15 @@ def run(dest):
         not v.get("error") and v["key"] == v["request"] for v in predictions.values()
     )
     manifests = json.loads((W / "validation-inputs.json").read_text())
+    assert manifests == json.loads(
+        Path(__file__).with_name("validation-inputs.json").read_text()
+    )
     for name in METHODS:
         tag = "dev-" + name
         assert manifests[tag] == sha(W / (tag + ".jobs"))
-        for key, job in unique(W / (tag + ".jobs")).items():
+        jobs = unique(W / (tag + ".jobs"))
+        assert jobs.keys() == plans.keys()
+        for key, job in jobs.items():
             assert (
                 job["request"]
                 == digest(job["prompt"])
