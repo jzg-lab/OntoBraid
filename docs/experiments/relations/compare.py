@@ -164,6 +164,10 @@ if __name__ == "__main__":
             "quote",
             "fields",
             "plain",
+            "raw_anchor",
+            "raw_linked",
+            "late",
+            "late_ordered",
         ],
     )
     options = parser.parse_args()

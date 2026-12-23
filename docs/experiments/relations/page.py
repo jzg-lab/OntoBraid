@@ -20,10 +20,15 @@ def build(directory):
         "quote",
         "fields",
         "plain",
+        "raw_anchor",
+        "raw_linked",
+        "late",
+        "late_ordered",
     ]
     old = view.cases("previous")
     arms = [view.cases(n) for n in labels[2:]]
     budget = view.cases("budget", 730)
+    trace = view.cases("indirect")
     data = []
     for key, r in old.items():
         models = [a[key] for a in arms]
@@ -39,6 +44,8 @@ def build(directory):
                 "".join(str(p["strict"]) for p in points),
                 [p["tokens"] for p in models],
                 [p.get("count", 0) for p in models],
+                trace[key]["introduced"],
+                trace[key]["exposed"],
             ]
         )
     coverage = {}

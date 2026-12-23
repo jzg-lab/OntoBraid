@@ -24,6 +24,13 @@
 <div id="coverage" class="bars"></div><small id="cap" style="display:block;margin-top:16px"></small></div>
 <div class="box"><h2>去掉无关事实，保留原文</h2><strong class="big green" id="compact"></strong><p id="brief"></p><div id="budgetbars" class="bars"></div><p class="note" style="margin-top:12px">这一组最多 8 条，不再补满。比较同样的可达证据按时间或路径顺序展示。</p></div>
 </section>
+<section class="box" style="margin-bottom:24px">
+<div class="line"><h2>什么时候排除失效的关系？</h2><select id="timing" aria-label="过期关系实验"><option value="fixed">固定 8 条</option><option value="short">只保留可达记录</option></select></div>
+<p class="sub">两组都只向模型展示当前有效的事实。差别在于，走到下一步时，能不能经过已经失效的连接。</p>
+<div id="timingBars" class="bars"></div>
+<p id="timingNote" style="margin-top:16px" aria-live="polite"></p>
+<p class="note" style="margin-top:8px">例如，应用已迁出旧主机。旧主机的现任负责人依然是真实信息，但不能再沿旧路径用他回答这个应用的维护问题。</p>
+</section>
 <section class="box"><div class="line"><h2>逐题核对</h2><select id="audit" aria-label="证据一致性"><option value="all">保留所有题</option><option value="match">证据与参考答案一致</option><option value="different">证据指向其他答案</option><option value="missing_edge">缺少连接</option></select></div>
 <p class="sub">沿用上方跳数和判分设置。编号是公开数据的分组位置和题内序号，均从 0 开始。</p>
 <div class="controls"><label>原方案<select id="left"></select></label><label>对照方案<select id="right"></select></label><label>显示范围<select id="state"><option value="loss">由对变错</option><option value="gain">由错变对</option><option value="wrong">两次都错</option><option value="all">全部题目</option></select></label></div>
@@ -45,11 +52,11 @@
 <div><strong>50.0% → 57.4%</strong><h3>跨文章问答</h3><p>HotpotQA 的 500 道抽样题，整答匹配净增 37 题。其中桥接题增加 37 题，并列比较题没有净变化。</p></div>
 <div><strong>0.59 微秒</strong><h3>一次局部查询</h3><p>约 6.8 万条边的本地微基准。CSR、索引表、键索引和扫描的证据相同。纯内存键索引约 0.48 微秒。</p></div>
 <div><strong>390 / 408</strong><h3>原宿主复跑</h3><p>逐题结果不变，仍有 12 次关键误读。新构建摘要有差异。受控句式下的改进尚不能推广到任意交接。</p></div>
-</div><details><summary>口径与限制</summary><p>MemoryAgentBench 的冲突题共 800 个位置，包含 760 种不同问法。52 题按最新事实得到不同答案，18 题缺连接。主分数保留全部题目。使用本机 Qwen2.5 1.5B，种子 42，温度 0。相同输入共享一次输出。该实验使用公开材料做开发对照，未提交排行榜。</p><p>时间与授权另测。受控句式能通过交接试验，换说法后仍存在误放行或过度拒绝。所有实验只在本机运行。<a href="README.md">查看研究记录</a> · <a href="reproduce.md">复核方法</a></p></details></section>
+</div><details><summary>口径与限制</summary><p>MemoryAgentBench 的冲突题共 800 个位置，包含 760 种不同问法。52 题按最新事实得到不同答案，18 题缺连接。主分数保留全部题目。使用本机 Qwen2.5 1.5B，种子 42，温度 0。相同输入共享一次输出。该实验使用公开材料做开发对照，未提交排行榜。</p><p>同名设备的临时负责人到期后，图的版本号没有改变。登记源冲突时，后台已标记争议，普通查询仍返回登记值。受控句式能通过交接试验，换说法后仍存在误放行或过度拒绝。所有实验只在本机运行。<a href="README.md">查看研究记录</a> · <a href="reproduce.md">复核方法</a></p></details></section>
 </main><footer><span>Oh My Brain　·　实验数据已嵌入本页，可离线查看</span><a href="#top" class="toplink">返回顶部 ↑</a></footer>
 <script>
 const data=/*FROZEN*/null;
-const $=s=>document.getElementById(s), labels=['上轮 · 全历史','上轮 · 最新值','全历史词项','当前词项','只加起点','后继错接','沿真实连接','可达 · 时间顺序','可达 · 路径顺序','原句选编号','拆字段选编号','纯文本选编号'];
+const $=s=>document.getElementById(s), labels=['上轮 · 全历史','上轮 · 最新值','全历史词项','当前词项','只加起点','后继错接','沿真实连接','可达 · 时间顺序','可达 · 路径顺序','原句选编号','拆字段选编号','纯文本选编号','历史 · 只加起点','历史 · 沿边','最后过滤 · 8 条','最后过滤 · 精简'];
 let hop='mh',budget=3;
 const sum=(rows,f)=>rows.reduce((a,r)=>a+Number(f(r)),0);
 const pct=(n,m)=>m?(n*100/m).toFixed(2)+'%':'—';
@@ -67,7 +74,16 @@ $('cap').textContent='本组 '+count+' 题。仅核对能否集齐证据，未�
 $('compact').textContent=pct(score(6),n)+' → '+pct(score(8),n);
 $('brief').textContent='平均呈现 '+(sum(set,r=>r[8][6])/n).toFixed(2)+' 条。对照补满 8 条，单题总 Token 从 '+(sum(set,r=>r[7][4])/n).toFixed(1)+' 变为 '+(sum(set,r=>r[7][6])/n).toFixed(1)+'。';
 $('budgetbars').innerHTML=[6,7,8].map((i,j)=>makebar(['补满 8 条','时间顺序','路径顺序'][j],score(i),n,['#81999f','#46668e','#007568'][j])).join('');
-drawTable()}
+drawTiming();drawTable()}
+function drawTiming(){
+const set=pick(),n=set.length,metric=+$('score').value,short=$('timing').value==='short';
+const early=short?8:6,late=short?15:14;
+const score=i=>sum(set,r=>r[metric][i]),extra=sum(set,r=>r[short?10:9]>0);
+$('timingBars').innerHTML=[late,early].map((i,j)=>makebar(j?'先过滤再走':'走完再过滤',score(i),n,j?'#007568':'#b97257')).join('');
+const change=score(early)-score(late);
+$('timingNote').textContent='先过滤再走，答对题数变化 '+(change>0?'+':'')+change+'。走完再过滤时，'+extra+' / '+n+' 道题'+(short?'会看到':'会额外看到')+'有效路径四步内无法到达的资料。';
+}
+$('timing').onchange=drawTiming;
 function drawTable(){
 const left=+$('left').value,right=+$('right').value,m=+$('score').value,st=$('state').value,scope=$('audit').value;
 const group=pick().filter(r=>scope==='all'||r[3]===scope);

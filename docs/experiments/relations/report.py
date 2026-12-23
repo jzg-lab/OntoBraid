@@ -382,6 +382,150 @@ def database(r):
     return dict(replay=replay, trials=trials)
 
 
+def filter_timing(results):
+    """Separate pre-traversal validity from removing old sentences in the answer."""
+    names = [
+        "raw_anchor",
+        "raw_linked",
+        "anchor",
+        "linked",
+        "late",
+        "ordered",
+        "late_ordered",
+    ]
+    all_cases = {n: results.cases(n) for n in names}
+    clusters = results.file("clusters")
+    trace = results.cases("indirect")
+    keys = sorted(clusters)
+    require(
+        all(set(arm) == set(keys) for arm in [trace, *all_cases.values()]),
+        "time ablation keys",
+    )
+    for k in keys:
+        base = all_cases["anchor"][k]
+        for name, arm in all_cases.items():
+            row = arm[k]
+            require(
+                row["group"] == base["group"]
+                and row["audit"] == base["audit"]
+                and row["arm"] == name,
+                "time ablation identity",
+            )
+            require(
+                0 < row["count"] <= 8 and ("ordered" in name or row["count"] == 8),
+                "time ablation budget",
+            )
+        require(
+            0 <= trace[k]["introduced"] <= trace[k]["via_expired"]
+            and 0 <= trace[k]["exposed"] <= trace[k]["via_expired"],
+            "indirect coverage",
+        )
+    for early, late in [("linked", "late"), ("ordered", "late_ordered")]:
+        pairs = [
+            (all_cases[late][k], all_cases[early][k])
+            for k in keys
+            if all_cases[early][k]["audit"] == "match"
+            and "_mh_" in all_cases[early][k]["group"]
+        ]
+        for pattern in [(False, False), (False, True), (True, False), (True, True)]:
+            group = [
+                (x, y) for x, y in pairs if (x["coverage"], y["coverage"]) == pattern
+            ]
+            print(
+                "paired coverage, hit late/early",
+                early,
+                pattern,
+                len(group),
+                sum(x["hit"] for x, y in group),
+                sum(y["hit"] for x, y in group),
+            )
+    print(
+        "filter length finishes",
+        {
+            n: sum(t["finish"] == "length" for t in arm.values())
+            for n, arm in all_cases.items()
+        },
+    )
+    used = {
+        v["request"]
+        for n in [
+            "history",
+            "current",
+            "anchor",
+            "linked",
+            "shuffled",
+            "compact",
+            "ordered",
+        ]
+        for v in results.cases(n).values()
+    }
+    extra = {
+        v["request"]
+        for n in ["raw_anchor", "raw_linked", "late", "late_ordered"]
+        for v in all_cases[n].values()
+    }
+    print("filter timing added/reused", len(extra - used), len(extra & used))
+    for label, namesub in [
+        ("all", keys),
+        ("sh", [k for k in keys if "_sh_" in all_cases["anchor"][k]["group"]]),
+        ("mh", [k for k in keys if "_mh_" in all_cases["anchor"][k]["group"]]),
+    ]:
+        consistent = [k for k in namesub if all_cases["anchor"][k]["audit"] == "match"]
+        print(
+            "filter timing",
+            label,
+            len(namesub),
+            "auditable",
+            len(consistent),
+            "any expired-only path, new in 8, shown in ordered",
+            [
+                sum(trace[k][m] > 0 for k in namesub)
+                for m in ("via_expired", "introduced", "exposed")
+            ],
+        )
+        for name, arm in all_cases.items():
+            print(
+                label,
+                name,
+                "hit, strict, tokens, covered",
+                *[sum(arm[k][m] for k in namesub) for m in ("hit", "strict", "tokens")],
+                sum(arm[k]["coverage"] for k in consistent),
+            )
+        for before, after in [
+            ("raw_anchor", "raw_linked"),
+            ("anchor", "linked"),
+            ("late", "linked"),
+            ("late_ordered", "ordered"),
+        ]:
+            print(
+                label,
+                before,
+                "->",
+                after,
+                paired(
+                    [
+                        all_cases[after][k]["hit"] - all_cases[before][k]["hit"]
+                        for k in namesub
+                    ],
+                    [clusters[k] for k in namesub],
+                ),
+            )
+        effects = [
+            all_cases["linked"][k]["hit"]
+            - all_cases["anchor"][k]["hit"]
+            - all_cases["raw_linked"][k]["hit"]
+            + all_cases["raw_anchor"][k]["hit"]
+            for k in namesub
+        ]
+        estimate = paired(effects, [clusters[k] for k in namesub])
+        print(
+            label,
+            "interaction (percentage points)",
+            estimate["delta_pct"],
+            estimate["interval"],
+        )
+
+
 def engine(r):
     profiles = r.rows("scale", 12)
     require(len({x["digest"] for x in profiles}) == 1, "unstable local traversal")
@@ -429,3 +573,5 @@ if __name__ == "__main__":
     handoff(results)
     engine(results)
     print("graph-free replay and original SQL scores", database(results))
+    filter_timing(results)
+    print("curator handoff", results.rows("native", 1)[0])

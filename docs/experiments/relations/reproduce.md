@@ -32,7 +32,7 @@ python3 compare.py results --arm linked
 | host、embedded | [ClusterPilot 314c4964](https://github.com/jzg-lab/ClusterPilot/tree/314c49648334b24bbf0da8e8444c761fe8e99122) 两份独立检出，后者始终用原模块 |
 | cl、model.onnx、tokenizer.json | [CL-Bench 固定版](https://github.com/pgasawa/continual-learning-bench/tree/5f8c50eb1e84b2eda2ef4faff757dfc812a0ea26) 及 host/docs/experiments/benchmark/official/plan.json 指定的 MiniLM |
 
-本地语言模型按[上轮配置](../breadth/reproduce.md)启动 Qwen2.5 1.5B，指定端口并把号码写到私有工作区的 port 文件。权重 SHA-256、llama.cpp 版本见 [host.json](results/host.json)。文字组使用 32,768 总上下文与 8 个并发槽，宿主另行启动自己的单槽服务。仅向回环地址发送题目。模型请求可按摘要复用，计分时仍对每个位置独立统计。本机使用了 4,222 条主请求、800 条独立复跑、594 条文章请求、320 条整段判断、208 条逐句分类、1,600 条 JSON 编号与 800 条纯文本编号。宿主的调用另计。
+本地语言模型按[上轮配置](../breadth/reproduce.md)启动 Qwen2.5 1.5B，指定端口并把号码写到私有工作区的 port 文件。权重 SHA-256、llama.cpp 版本见 [host.json](results/host.json)。文字组使用 32,768 总上下文与 8 个并发槽，宿主另行启动自己的单槽服务。仅向回环地址发送题目。模型请求可按摘要复用，计分时仍对每个位置独立统计。本机使用了 4,222 条主请求、1,977 条额外过滤顺序请求、800 条独立复跑、594 条文章请求、320 条整段判断、208 条逐句分类、1,600 条 JSON 编号与 800 条纯文本编号。宿主的调用另计。
 
 从仓库根目录准备实验可执行文件。以下 shell 片段在同一会话中运行。Python 命令使用已安装依赖的实验环境。
 
@@ -49,6 +49,8 @@ python rank.py
 python walk.py
 python focus.py
 python pool.py
+python timing.py prepare
+python timing.py predict
 python pointer.py run
 python plain.py predict
 python controls.py predict
@@ -61,7 +63,7 @@ python passage.py predict
 
 ```sh
 python "$W/mab/utils/audit_factconsolidation.py" "$W/Conflict_Resolution.parquet" "$W/mquake/datasets" > "$W/gold-audit.private.jsonl"
-python audit.py previous history current anchor linked shuffled compact ordered
+python audit.py previous history current anchor linked shuffled compact ordered raw_anchor raw_linked late late_ordered
 python controls.py grade
 python pointer.py grade
 python plain.py grade
@@ -70,6 +72,7 @@ python hotpot.py grade
 python transfer.py grade
 python passage.py grade
 python temporal.py
+python native.py
 python handoff_gate.py
 python edge_cases.py
 python strict.py
@@ -82,6 +85,8 @@ python workspaces.py
 python project.py
 python scale.py
 ```
+
+[timing.py](timing.py) 在主实验后立项，在四组单独的请求里重建全历史路径与当前路径。打包前可用 report.py 查看按证据齐全情况拆分的多跳配对。[native.py](native.py) 只向临时目录内的空数据库写入本地样本，重新打开验证任务与两份日志后自动清理。
 
 scale.py 先暖机，再按轮次改变执行次序。单独在本机模型停止且没有其他重负载时运行更便于比较。首轮机器并非独占，不能把小的耗时差异当绝对优势。
 

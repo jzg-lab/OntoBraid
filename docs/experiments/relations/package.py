@@ -6,7 +6,7 @@ from lab import W, rows, source, digest
 
 SETS = """previous list quote fields plain dependency history current anchor linked shuffled compact ordered budget damage repeat
 hp dev unseen passage graphbaseline validity1 validity2 validity3 handoff rules strict-pilot strict extend
-language voting classify time binding shapes scale""".split()
+language voting classify time binding shapes scale native raw_anchor raw_linked late late_ordered indirect""".split()
 FORBIDDEN = {
     "answer",
     "answers",

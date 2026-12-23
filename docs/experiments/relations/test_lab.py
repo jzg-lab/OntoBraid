@@ -17,6 +17,7 @@ from pathlib import Path
 from report import Results
 from compare import verify
 from database_flat import ListMemory
+from timing import filtered_path
 
 
 class Semantics(unittest.TestCase):
@@ -55,6 +56,33 @@ class Semantics(unittest.TestCase):
         t = Timeline([e, replace(e, number=2, value="y")])
         self.assertEqual(t.at(e.key, 2, 2, "set")[:2], ("known", ("x", "y")))
         self.assertEqual(t.at(e.key, 2, 2)[0], "conflict")
+
+    def test_disconnected_but_current(self):
+        # The former host's owner is still a fact. It is not reachable
+        # through a current link from the application.
+        whole = [(1, 10), (1, 11), (2, 20), (2, 21)]
+        current_paths = [(1, 11), (2, 21)]
+        visible = {11, 20, 21}
+        late = filtered_path(whole, visible)
+        self.assertIn((2, 20), late)
+        self.assertNotIn((2, 20), current_paths)
+        self.assertEqual(order(late, [21, 20], 1), order(current_paths, [21, 20], 1))
+
+    def test_scheduled_out_of_order(self):
+        old = Event(1, "news", "mirror", "owner", "team", 1, 1)
+        later = replace(
+            old, number=2, value="personal", start=20, learned=13, retires=(1,)
+        )
+        t = Timeline([later, old])
+        self.assertEqual(t.at(old.key, 19, 19)[1], ("team",))
+        self.assertEqual(t.at(old.key, 25, 12)[1], ("team",))
+        self.assertEqual(t.at(old.key, 20, 20)[1], ("personal",))
+        self.assertEqual(t.at(("work", "mirror", "owner"), 20, 20)[0], "unknown")
+
+    def test_duplicate_receipt_disagreement(self):
+        old = Event(1, "news", "mirror", "owner", "team", 1, 1)
+        with self.assertRaisesRegex(ValueError, "conflicting receipt"):
+            Timeline([old, replace(old, value="personal")])
 
     def test_deadline(self):
         h = [dict(编号="一", 生效="2026-01-01", 截止="2026-01-06")]
