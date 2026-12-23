@@ -34,3 +34,5 @@ cargo test --locked --all-features --all-targets
 要判断收益是否来自连接，先看[相同训练条件下的对照](docs/experiments/live-paths/README.md#公开开发集的三次测量)和[未见标题](docs/experiments/live-paths/README.md#陌生资料和错误连接)。交给新助手的材料按[原文交接](docs/experiments/live-paths/README.md#给新助手看多少原文)复验。接入实际宿主前，先核对[尚未解决的跨会话条件误读](docs/experiments/live-paths/README.md#旧能力保住了吗)。
 
 追溯方向选择时看[关系与有效事实实验](docs/experiments/relations/README.md)，用[交互报告](docs/experiments/relations/comparison.html)逐题核对进退，重跑时按[复验说明](docs/experiments/relations/reproduce.md)操作。第一轮四套基准和拆分检验见[跨任务实验](docs/experiments/breadth/README.md)。数据库助手曾答对 184/200，这个结果依赖特定模型和策略。每次扩展通用库，保留原专项策略，逐题检查有没有丢掉已经做对的任务，单独列出关键错误。下一步在新项目验证有歧义的交接材料、同名实体和多值关系。实验规则尚不能直接授权实际操作。
+
+需要判断当前成绩与公开榜单能否直接比较时，先读[五套测评对照预案](docs/experiments/standings/plan.md)。
