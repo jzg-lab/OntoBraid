@@ -102,8 +102,8 @@ def grade(dest):
     )
 
 
-def host(dest):
-    comparison = json.loads((W / "comparison.json").read_text())
+def host(dest, compare="comparison.json", archive_name="host", control="control"):
+    comparison = json.loads((W / compare).read_text())
     assert set(comparison) == set(
         "base new gate incompatible changed added removed critical errors comparable variants product_changed binaries_changed groups costs".split()
     )
@@ -138,9 +138,9 @@ def host(dest):
                     "pi_calls",
                 ]
             }
-    archive(dest, "host", [dict(key=k, **v) for k, v in sorted(outcomes.items())])
+    archive(dest, archive_name, [dict(key=k, **v) for k, v in sorted(outcomes.items())])
     standard = json.loads((OLD / "selection.json").read_text())
-    current = json.loads((W / "control/selection.json").read_text())
+    current = json.loads((W / control / "selection.json").read_text())
     assert len(standard) == 200 and standard == current
     return dict(runs=runs, comparison=comparison, selection=digest(current))
 

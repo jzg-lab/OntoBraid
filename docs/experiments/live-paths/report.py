@@ -8,9 +8,11 @@ from pathlib import Path
 import sys
 import statistics
 
+import measurements
+
 HERE = Path(__file__).resolve().parent
 OLD = HERE.parent / "relations/results"
-sys.path.insert(0, str(OLD.parent))
+sys.path.insert(1, str(OLD.parent))
 from stability import paired
 
 ARMS = (
@@ -24,6 +26,7 @@ ARMS = (
     "terminal",
     "closed",
     "loose",
+    "ordered",
 )
 NATURAL = ("independent", "linked", "route", "residual", "senses")
 
@@ -78,9 +81,15 @@ def questions(root, protocol):
     residual = table(root, "residual")
     walks = table(root, "walks")
     repeat = table(root, "recheck")
+    ordered = table(root, "ordered")
     keys = {f"{i}.{j}" for i in range(8) for j in range(100)}
     require(
-        data.keys() == residual.keys() == walks.keys() == repeat.keys() == keys,
+        data.keys()
+        == residual.keys()
+        == walks.keys()
+        == repeat.keys()
+        == ordered.keys()
+        == keys,
         "incomplete MAB run",
     )
     require(len({x["question"] for x in data.values()}) == 760, "question clusters")
@@ -116,7 +125,7 @@ def questions(root, protocol):
     calls = {}
     for k, r in data.items():
         out = r["out"]
-        require(set(out) == set(ARMS[:-2]), k + " methods")
+        require(set(out) == set(ARMS[:-3]), k + " methods")
         require(
             out["shuffled"] == out["live"]
             and out["focused"]["count"] == out["length"]["count"],
@@ -139,13 +148,23 @@ def questions(root, protocol):
                 and all(out[arm][z] == v for z, v in rerun.items()),
                 k + " independent rerun",
             )
+        item = ordered[k]
+        require(item.pop("key") == k, "ordered key")
+        if item["request"] is not None:
+            require(
+                all(out["priority"][z] == v for z, v in item.items()),
+                k + " ordered fallback",
+            )
+        out["ordered"] = item
+        require(("_mh_" in r["group"]) == (int(k.split(".")[0]) < 4), "question order")
         for a, x in out.items():
             require(
                 0 <= x["strict"] <= x["hit"] <= 1 and 1 <= x["count"] <= 8, k + " score"
             )
             if x["request"] is None:
                 require(
-                    x["tokens"] == 0 and a in ("terminal", "loose", "closed"),
+                    x["tokens"] == 0
+                    and a in ("terminal", "loose", "closed", "ordered"),
                     k + " direct",
                 )
             else:
@@ -254,10 +273,8 @@ def project(root):
     return before, after
 
 
-def host(root, protocol):
-    old, new = (
-        protocol["host"]["runs"][name] for name in ("initialpaths", "currentpaths")
-    )
+def host(root, protocol, candidate="currentpaths", name="host"):
+    old, new = (protocol["host"]["runs"][name] for name in ("initialpaths", candidate))
     require(
         all(
             old[k] == new[k]
@@ -299,14 +316,59 @@ def host(root, protocol):
         ),
         "incompatible host",
     )
-    checks = table(root, "host")
+    require(
+        comp["base"] == "initialpaths" and comp["new"] == candidate,
+        "host comparison ids",
+    )
+    require(
+        comp["product_changed"] and comp["binaries_changed"], "host target unchanged"
+    )
+    require(
+        old["model"]
+        == json.loads((OLD / "host.json").read_text())["graphbaseline"]["model"],
+        "model drift",
+    )
+    require(comp["gate"] == 1 and len(comp["critical"]) == 12, "risk gate")
+    require(
+        all(
+            not ids
+            for group, ids in comp["groups"].items()
+            if group not in ("stable_pass", "stable_fail")
+        ),
+        "case movement",
+    )
+    checks = table(root, name)
     require(
         len(checks) == 408
         and set(checks)
         == set(comp["groups"]["stable_pass"] + comp["groups"]["stable_fail"]),
         "host case set",
     )
-    for tag in ("initialpaths", "currentpaths"):
+    for tag in ("initialpaths", candidate):
+        results = [r[tag] for r in checks.values()]
+        require(
+            all(
+                r["status"] == ("pass" if r["passed"] else "fail") and not r["errors"]
+                for r in results
+            ),
+            "case status",
+        )
+        suites = list(protocol["host"]["runs"][tag]["suites"].values())
+        for field in (
+            "passed",
+            "errors",
+            "critical",
+            "calls",
+            "tokens",
+            "pi_tokens",
+            "pi_calls",
+            "tools",
+            "reads",
+            "edits",
+        ):
+            require(
+                total(results, field) == total(suites, field), "host total " + field
+            )
         require(
             {k for k, r in checks.items() if r[tag]["passed"]}
             == set(comp["groups"]["stable_pass"]),
@@ -352,15 +414,113 @@ def natural(root):
     return list(rows.values())
 
 
+def semantic(root):
+    rows = table(root, "meaning")
+    names = {r["family"] for r in rows.values()}
+    require(
+        len(names) == 32
+        and set(rows) == {f"{n}.{f}" for n in range(16) for f in names},
+        "intent keys",
+    )
+    for item in rows.values():
+        require(set(item["out"]) == {"closed", "loose", "ordered"}, "intent methods")
+        for value in item["out"].values():
+            require(
+                value
+                in (
+                    ("right", "wrong", "miss") if item["single"] else ("defer", "wrong")
+                ),
+                "single-value classification",
+            )
+    return {
+        k: Counter(r["out"][k] for r in rows.values())
+        for k in ("closed", "loose", "ordered")
+    }
+
+
+def topology(root):
+    records = table(root, "topology")
+    require(
+        len(records) == 776 and len({r["input"] for r in records.values()}) == 33,
+        "graph samples",
+    )
+    shapes = Counter()
+    for key, r in records.items():
+        workspace, node, direction, mode = key.split(".")
+        require(
+            r["mode"] == mode and direction in ("outgoing", "incoming"), "walk identity"
+        )
+        require(
+            0 <= r["registered"] + r["blocked"] <= r["scans"]
+            and (
+                mode == "when_observed"
+                or mode == "require_observed"
+                and not r["registered"]
+            ),
+            "scope",
+        )
+        require(
+            r["expected"] == r["actual"]
+            and r["small_calls"] == max(1, (r["scans"] + r["page"] - 1) // r["page"]),
+            "closure",
+        )
+        require(0 <= r["connected"] + r["unknown"] <= r["routes"], "route outcomes")
+        shapes[(workspace, node)] += 1
+    require(all(n == 4 for n in shapes.values()), "missing traversal mode")
+    return {
+        k: total(records.values(), k)
+        for k in ("routes", "connected", "unknown", "small_calls", "scans", "blocked")
+    }
+
+
+def final_inputs(root, protocol, walks):
+    rc = json.loads((root / "final-inputs.json").read_text())
+    require(rc["tree"] == "d52baa4c65435b8690bc992806bb03ae9bf818ad", "tested kernel")
+    require(rc["selection"] == protocol["host"]["selection"], "selection")
+    require(
+        rc["model"] == protocol["host"]["runs"]["initialpaths"]["model"]["weights"],
+        "model",
+    )
+    for key in ("example.jsonl", "project.jsonl.gz", "published.jsonl.gz"):
+        require(
+            rc["inputs"][key] == hashlib.sha256((root / key).read_bytes()).hexdigest(),
+            "project rerun",
+        )
+    for k, v in {**protocol["qa"]["inputs"], **rc["recheck"]}.items():
+        require(rc["inputs"][k + ".jobs"] == v, "final prompts")
+    clean = {
+        r["key"]: {
+            **r,
+            "modes": {
+                k: {field: v for field, v in m.items() if field != "micros"}
+                for k, m in r["modes"].items()
+            },
+        }
+        for r in walks
+    }
+    body = json.dumps(
+        clean, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode()
+    require(hashlib.sha256(body).hexdigest() == rc["walks"], "final walk ids")
+
+
 def audit(root):
     verify_manifest(root)
+    verify_manifest(OLD)
+    measurements.audit(root)
+    semantic(root)
+    topology(root)
     protocol = json.loads((root / "protocol.json").read_text())
     data, walks = questions(root, protocol)
+    final_inputs(root, protocol, walks)
     previous, synced = project(root)
     examples = list(map(json.loads, (root / "example.jsonl").read_text().splitlines()))
     require(
         [r["devices"] for r in examples] == [[21, 22], [22], [21, 22], [22]]
-        and {r["revision"] for r in examples} == {1},
+        and {r["revision"] for r in examples} == {1}
+        and [r["reviewed"] for r in examples] == [0, 1, 0, 1]
+        and [g["reason"] for r in examples for g in r["links"]["gaps"]]
+        == ["disputed", "expired"],
         "example",
     )
     comp = host(root, protocol)
@@ -368,9 +528,10 @@ def audit(root):
 
 
 def main():
-    data, walks, previous, synced, natural_rows, _, comp = audit(
-        Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "results"
-    )
+    root = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "results"
+    data, walks, previous, synced, natural_rows, _, comp = audit(root)
+    print("Topology", topology(root))
+    print("Intent", semantic(root))
     print("MAB single multi total strict tokens direct supported-on-match")
     for arm in ARMS:
         scores = [x["out"][arm] for x in data]
@@ -390,6 +551,7 @@ def main():
         ("length", "focused"),
         ("live", "closed"),
         ("live", "loose"),
+        ("live", "ordered"),
     ]:
         print(a, b, compare(data, a, b, "hit"))
     for a in ("registered", "checked", "strict", "step"):
