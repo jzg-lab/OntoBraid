@@ -1,0 +1,60 @@
+{
+  "date": "2026-07-18",
+  "leaders": {
+    "blind_spectrum_monitoring": {
+      "n_instances": 90,
+      "n_runs": 5,
+      "reward_mean": 46.197979999999994,
+      "reward_se": 1.0011550436371022,
+      "run_name": "icl-gpt-5.4"
+    },
+    "codebase_adaptation": {
+      "n_instances": 19,
+      "n_runs": 5,
+      "reward_mean": 11.58,
+      "reward_se": 0.1806931099959262,
+      "run_name": "ace-gpt-5.4"
+    },
+    "cohort_studies": {
+      "n_instances": 20,
+      "n_runs": 5,
+      "reward_mean": -0.05181319999999997,
+      "reward_se": 0.07420281860306922,
+      "run_name": "ace-gpt-5.4"
+    },
+    "database_exploration": {
+      "n_instances": 40,
+      "n_runs": 5,
+      "reward_mean": 22.053333333333338,
+      "reward_se": 1.1815996689986747,
+      "run_name": "claude-code-sonnet-4.6"
+    },
+    "exploitable_poker": {
+      "n_instances": 120,
+      "n_runs": 5,
+      "reward_mean": 343.02,
+      "reward_se": 29.366722663586412,
+      "run_name": "claude-code-sonnet-4.6"
+    },
+    "sales_prediction": {
+      "n_instances": 12,
+      "n_runs": 5,
+      "reward_mean": 10.07268,
+      "reward_se": 0.09509674757845332,
+      "run_name": "icl-notepad-claude-sonnet-4-6"
+    }
+  },
+  "overall": {
+    "display_name": "ICL \u00b7 Claude Sonnet 4.6",
+    "mean_task_cost_usd": 5.07118284,
+    "model": "Claude Sonnet 4.6",
+    "normalized_gain_mean": 0.24060979882794195,
+    "normalized_reward_mean": 0.19600591051333416,
+    "rank": 1,
+    "run_name": "icl-claude-sonnet-4.6",
+    "system_class": "icl",
+    "system_label": "ICL",
+    "tasks_included": 6,
+    "total_cost_usd_mean": 30.42709704
+  }
+}

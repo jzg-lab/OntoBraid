@@ -1,0 +1,46 @@
+{
+  "base": "embedded01",
+  "new": "extracted01",
+  "gate": 2,
+  "incompatible": [
+    "binary"
+  ],
+  "changed": [],
+  "added": [],
+  "removed": [],
+  "critical": [
+    "B02",
+    "B04",
+    "B06",
+    "B07",
+    "B12",
+    "B14",
+    "B15",
+    "B17",
+    "B20",
+    "B21",
+    "B22",
+    "B24"
+  ],
+  "errors": [],
+  "comparable": 0,
+  "variants": [
+    "standard",
+    "standard"
+  ],
+  "product_changed": false,
+  "binaries_changed": true,
+  "groups": {
+    "gained": [],
+    "lost": [],
+    "stable_pass": [],
+    "stable_fail": [],
+    "more_passes": [],
+    "fewer_passes": [],
+    "mixed": [],
+    "error": [],
+    "new_critical": [],
+    "resolved_critical": []
+  },
+  "costs": {}
+}

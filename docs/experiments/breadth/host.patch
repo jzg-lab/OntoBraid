@@ -1,0 +1,70 @@
+diff --git a/docs/experiments/benchmark/Cargo.lock b/docs/experiments/benchmark/Cargo.lock
+index b4ec70ee..10efb95a 100644
+--- a/docs/experiments/benchmark/Cargo.lock
++++ b/docs/experiments/benchmark/Cargo.lock
+@@ -146,0 +147 @@ dependencies = [
++ "oh-my-brain",
+@@ -620,0 +622,11 @@ dependencies = [
++[[package]]
++name = "oh-my-brain"
++version = "0.1.0"
++dependencies = [
++ "ring",
++ "rusqlite",
++ "serde",
++ "serde_json",
++ "tempfile",
++]
++
+diff --git a/docs/experiments/limits/Cargo.lock b/docs/experiments/limits/Cargo.lock
+index ff03a773..056fde4b 100644
+--- a/docs/experiments/limits/Cargo.lock
++++ b/docs/experiments/limits/Cargo.lock
+@@ -146,0 +147 @@ dependencies = [
++ "oh-my-brain",
+@@ -620,0 +622,11 @@ dependencies = [
++[[package]]
++name = "oh-my-brain"
++version = "0.1.0"
++dependencies = [
++ "ring",
++ "rusqlite",
++ "serde",
++ "serde_json",
++ "tempfile",
++]
++
+diff --git a/node-rs/Cargo.lock b/node-rs/Cargo.lock
+index 8a088077..c4af362c 100644
+--- a/node-rs/Cargo.lock
++++ b/node-rs/Cargo.lock
+@@ -146,0 +147 @@ dependencies = [
++ "oh-my-brain",
+@@ -611,0 +613,11 @@ dependencies = [
++[[package]]
++name = "oh-my-brain"
++version = "0.1.0"
++dependencies = [
++ "ring",
++ "rusqlite",
++ "serde",
++ "serde_json",
++ "tempfile",
++]
++
+diff --git a/node-rs/Cargo.toml b/node-rs/Cargo.toml
+index 340a8541..16ab2231 100644
+--- a/node-rs/Cargo.toml
++++ b/node-rs/Cargo.toml
+@@ -35,0 +36 @@ sysinfo = { version = "0.37", default-features = false, features = ["system"] }
++oh-my-brain = { path="vendor/oh-my-brain", features=["resources"] }
+diff --git a/node-rs/src/lib.rs b/node-rs/src/lib.rs
+index 5abe048c..5329e7ab 100644
+--- a/node-rs/src/lib.rs
++++ b/node-rs/src/lib.rs
+@@ -63 +63 @@ pub async fn device_command(args: &[String]) -> Result<Value> {
+-pub mod access;
++pub use oh_my_brain::access;
+@@ -68 +68 @@ pub mod answers;
+-pub mod cognition;
++pub use oh_my_brain::cognition;
