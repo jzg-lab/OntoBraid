@@ -215,6 +215,7 @@ impl Kernel {
         }
         let owner = (at.subject.clone(), at.policy, ctx.task.to_owned());
         let view = View {
+            current: None,
             db: &tx,
             graph: &self.store.graph,
             guards: &self.guards,

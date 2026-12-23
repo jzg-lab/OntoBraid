@@ -63,6 +63,7 @@ impl Kernel {
         let tx = self.store.db.unchecked_transaction()?;
         let (at, p) = self.access(&tx, ctx)?;
         let mut view = View {
+            current: None,
             db: &tx,
             graph: &self.store.graph,
             guards: &self.guards,
@@ -99,6 +100,7 @@ impl Kernel {
         let run =
             |graph: &Graph, guards: &HashMap<Id, Guard>, candidate: bool| -> Outcome<Answer> {
                 let mut view = View {
+                    current: None,
                     db: &tx,
                     graph,
                     guards,

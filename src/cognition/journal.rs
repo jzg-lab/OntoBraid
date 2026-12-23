@@ -329,6 +329,7 @@ impl Kernel {
                     params![k, observation.observed, encode(&body)?],
                 )?;
                 db.commit()?;
+                self.invalidate_observation(&observation.record.key());
                 return Err(Fault::Conflict);
             }
             // An equal legacy sample may acquire its first sequence if the
@@ -339,6 +340,7 @@ impl Kernel {
                     params![encode(&body)?, k],
                 )?;
                 db.commit()?;
+                self.invalidate_observation(&observation.record.key());
                 return Ok(false);
             }
             if !order.is_gt() {
@@ -351,6 +353,7 @@ impl Kernel {
         )?;
         db.execute("DELETE FROM cognition_dispute WHERE k=?", [k])?;
         db.commit()?;
+        self.invalidate_observation(&observation.record.key());
         Ok(true)
     }
 }
@@ -390,7 +393,47 @@ pub struct Review {
     pub findings: Vec<Finding>,
 }
 
+/// A task-local sample for the data administrator. A read is not an execution
+/// receipt. This separate pass can never trigger automatic reconciliation.
+#[derive(Debug, Serialize)]
+pub struct LinkReview {
+    pub review: Review,
+    pub partial: bool,
+}
+
 impl Kernel {
+    /// Revisit only the gaps recorded by current-link reads for this task.
+    /// Recompute findings from the latest registry, ignoring any logged verdict.
+    pub fn review_link_gaps(&self, ctx: &Context<'_>) -> Outcome<LinkReview> {
+        let tx = self.store.db.unchecked_transaction()?;
+        let (at, policy) = self.access(&tx, ctx)?;
+        review_access(&policy)?;
+        let mut entries = tx.prepare(
+            "SELECT revision, json_extract(event, '$.tool.result')
+             FROM cognition_trace WHERE task=? AND json_extract(event, '$.tool.name')='current_links'",
+        )?;
+        let mut rows = entries.query([ctx.task])?;
+        let mut keys = BTreeMap::new();
+        let mut partial = false;
+        while let Some(row) = rows.next()? {
+            let seen = row.get::<_, i64>(0)?;
+            let report: super::LinkReport = decode(&row.get::<_, String>(1)?)?;
+            partial |= report.partial;
+            for gap in report.gaps {
+                let last = keys.entry(Key::Link(gap.relation)).or_insert(seen);
+                *last = (*last).max(seen);
+            }
+        }
+        let mut findings = Vec::new();
+        for (key, seen) in keys {
+            findings.push(Self::finding(&tx, ctx, key, seen)?);
+        }
+        Ok(LinkReview {
+            review: Review { at, findings },
+            partial,
+        })
+    }
+
     pub fn review(&self, ctx: &Context<'_>) -> Outcome<Review> {
         let tx = self.store.db.unchecked_transaction()?;
         self.review_in(&tx, ctx)

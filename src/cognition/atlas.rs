@@ -52,6 +52,7 @@ impl Kernel {
             return Err(Fault::Stale);
         }
         let view = View {
+            current: None,
             db: &db,
             graph: &self.store.graph,
             guards: &self.guards,

@@ -1,6 +1,8 @@
 //! Scoped local RPC. Credentials, task identity and time come from the host.
 #[path = "atlas.rs"]
 mod atlas;
+#[path = "current.rs"]
+mod current;
 #[path = "patterns.rs"]
 mod patterns;
 #[path = "projection.rs"]
@@ -12,6 +14,7 @@ use super::{
     model::*,
 };
 pub use atlas::*;
+pub use current::*;
 pub use patterns::*;
 pub use projection::*;
 use rusqlite::{Connection, OptionalExtension, params};
@@ -278,6 +281,7 @@ pub(super) struct Continuation {
     from: i64,
     until: i64,
     traversal: Traversal,
+    prefix: Option<current::Prefix>,
 }
 enum Traversal {
     Walk(WalkState),
@@ -328,6 +332,7 @@ struct View<'a> {
     graph: &'a Graph,
     guards: &'a HashMap<Id, Guard>,
     p: Policy,
+    current: Option<current::Checking<'a>>,
     answer: Answer,
 }
 impl View<'_> {
@@ -398,7 +403,7 @@ impl View<'_> {
         }
         self.answer.facts.push(d);
     }
-    fn links(&self, id: Id, dir: Direction, kind: Kind) -> Outcome<Vec<(Id, Document)>> {
+    fn links(&mut self, id: Id, dir: Direction, kind: Kind) -> Outcome<Vec<(Id, Document)>> {
         let mut links = Vec::new();
         if !self.p.sees(id) {
             return Ok(links);
@@ -409,6 +414,7 @@ impl View<'_> {
                     && self.p.relation(edge.relation)
                     && let Some(doc) = self.document(&Key::Link(edge.relation))?
                     && matches!(&doc.fact,Fact::Link{kind:k,..} if *k==kind)
+                    && self.usable(&doc)?
                 {
                     links.push((edge.node, doc))
                 }
@@ -452,10 +458,21 @@ impl Kernel {
         request: Query,
         project: bool,
     ) -> Outcome<(Answer, Vec<super::RankedLevel>)> {
+        self.read_scoped(ctx, request, project, None)
+    }
+
+    fn read_scoped(
+        &mut self,
+        ctx: &Context<'_>,
+        request: Query,
+        project: bool,
+        report: Option<&mut LinkReport>,
+    ) -> Outcome<(Answer, Vec<super::RankedLevel>)> {
         let tx = self.store.db.unchecked_transaction()?;
         let (at, p) = self.access(&tx, ctx)?;
         let answer = Answer::empty(at, ctx.now, p.until);
         let mut view = View {
+            current: report.map(|r| current::Checking::new(&tx, r)).transpose()?,
             db: &tx,
             graph: &self.store.graph,
             guards: &self.guards,
@@ -565,11 +582,15 @@ impl Kernel {
                     return Err(Fault::Stale);
                 }
                 let link = view.document(&Key::Link(id))?.ok_or(Fault::Denied)?;
-                for object in link.fact.objects() {
-                    view.answer.nodes.push(view.card(object)?);
-                }
                 view.answer.scanned = 1;
-                view.push(link);
+                if view.usable(&link)? {
+                    for object in link.fact.objects() {
+                        view.answer.nodes.push(view.card(object)?);
+                    }
+                    view.push(link);
+                } else {
+                    view.answer.decision = Some(Decision::Unknown);
+                }
                 None
             }
             Query::Details { object, wiki } => {
@@ -642,11 +663,16 @@ impl Kernel {
                 if current.at != view.answer.at
                     || ctx.task != current.task
                     || ctx.now < current.from
+                    || current.prefix.as_ref().map(|p| p.policy)
+                        != view.current.as_ref().map(|c| c.report.policy)
                 {
                     return Err(Fault::Stale);
                 }
                 view.answer.until = current.until;
                 let state = self.cursors.remove(&cursor).ok_or(Fault::Stale)?;
+                if let (Some(checking), Some(prefix)) = (&mut view.current, state.prefix) {
+                    checking.resume(&tx, ctx.now, prefix)?;
+                }
                 view.advance(state.traversal, budget)?
             }
         };
@@ -680,6 +706,18 @@ impl Kernel {
                     .collect(),
             },
         )?;
+        if let Some(checking) = &view.current {
+            journal::record(
+                &tx,
+                ctx,
+                answer.at.revision,
+                &Event::Tool {
+                    name: "current_links".into(),
+                    result: serde_json::to_value(&*checking.report)?,
+                },
+            )?;
+        }
+        let prefix = view.current.map(|c| c.prefix);
         tx.commit()?;
         if let Some(traversal) = pending {
             let state = Continuation {
@@ -687,6 +725,7 @@ impl Kernel {
                 task: ctx.task.to_owned(),
                 from: ctx.now,
                 until: answer.until,
+                prefix,
                 traversal,
             };
             let id = crate::support::nonce().map_err(|_| Fault::Invalid("continuation"))?;
@@ -747,6 +786,9 @@ impl View<'_> {
                 let doc = self
                     .document(&Key::Link(edge.relation))?
                     .ok_or(Fault::Conflict)?;
+                if !self.usable(&doc)? {
+                    continue;
+                }
                 self.push(doc);
                 if state.shown.insert(edge.node) {
                     self.answer.nodes.push(self.card(edge.node)?);
@@ -1121,12 +1163,13 @@ impl View<'_> {
 
 impl View<'_> {
     /// Only an explicit ongoing rule is inherited. A summary has no effect.
-    fn responsibility(&self, id: Id) -> Outcome<(Decision, Vec<Document>)> {
+    fn responsibility(&mut self, id: Id) -> Outcome<(Decision, Vec<Document>)> {
         use Direction::Incoming;
         if !self.p.full_topology() {
             return Ok((Decision::Unknown, vec![]));
         }
         let mut facts = vec![];
+        let before = self.blocked();
         let mut owners = BTreeSet::new();
         let mut excluded = BTreeSet::new();
         for (owner, doc) in self.links(id, Incoming, Kind::Excluded)? {
@@ -1136,6 +1179,10 @@ impl View<'_> {
         for (owner, doc) in self.links(id, Incoming, Kind::Owner)? {
             owners.insert(owner);
             facts.push(doc);
+        }
+        // An unresolved exception cannot silently become a default assignment.
+        if self.blocked() > before {
+            return Ok((Decision::Unknown, facts));
         }
         if owners.is_empty() {
             let mut queue = VecDeque::from([id]);
@@ -1155,6 +1202,9 @@ impl View<'_> {
                 }
             }
         }
+        if self.blocked() > before {
+            return Ok((Decision::Unknown, facts));
+        }
         let result = match owners.first() {
             Some(owner) if owners.len() == 1 && !excluded.contains(owner) => {
                 Decision::Owner(*owner)
@@ -1172,7 +1222,7 @@ impl View<'_> {
         {
             self.answer.nodes.push(self.card(owner)?)
         }
-        self.answer.scanned = docs.len();
+        self.answer.scanned = docs.len() + self.blocked();
         for doc in docs {
             self.push(doc)
         }
@@ -1226,6 +1276,9 @@ impl View<'_> {
             }
             self.answer.nodes.push(self.card(id)?);
         }
+        if self.blocked() > 0 {
+            self.answer.decision = Some(Decision::Unknown);
+        }
         Ok(())
     }
 
@@ -1266,6 +1319,12 @@ impl View<'_> {
                 if duplicate {
                     continue;
                 }
+                let doc = self
+                    .document(&Key::Link(edge.relation))?
+                    .ok_or(Fault::Conflict)?;
+                if !self.usable(&doc)? {
+                    continue;
+                }
                 if discovered.is_none() {
                     state.discovered.insert(edge.node, state.direction);
                     self.answer.nodes.push(self.card(edge.node)?);
@@ -1274,9 +1333,6 @@ impl View<'_> {
                         pivots.push_back(edge.node);
                     }
                 }
-                let doc = self
-                    .document(&Key::Link(edge.relation))?
-                    .ok_or(Fault::Conflict)?;
                 self.push(doc);
             }
             if row.len() < 256 {
@@ -1299,6 +1355,7 @@ impl View<'_> {
         let proof=self.db.query_row("SELECT until,evidence FROM cognition_coverage WHERE node=?1 AND revision=?2 AND at<=?3 AND until>?3",
             params![id,self.answer.at.revision,self.answer.as_of],|r|Ok((r.get::<_,i64>(0)?,r.get::<_,String>(1)?))).optional()?;
         let complete = if !self.answer.truncated
+            && self.blocked() == 0
             && self.p.full_topology()
             && let Some((until, evidence)) = proof
         {
@@ -1376,8 +1433,8 @@ impl View<'_> {
         }
     }
 
-    // The shortest path is computed over the authorized graph. Only decode
-    // documents for the requested prefix and suffix, not every visited edge.
+    // The registered route only decodes the displayed prefix and suffix.
+    // With evidence checks even omitted steps must support the conclusion.
     fn route(&mut self, from: Id, to: Id, plan: RoutePlan, budget: Budget) -> Outcome<()> {
         let reverse = matches!(plan, RoutePlan::Dependencies { reverse: true });
         let (start, goal) = if reverse { (to, from) } else { (from, to) };
@@ -1414,6 +1471,14 @@ impl View<'_> {
                         return Ok(());
                     }
                     self.answer.scanned += 1;
+                    if self.current.is_some() {
+                        let doc = self
+                            .document(&Key::Link(edge.relation))?
+                            .ok_or(Fault::Conflict)?;
+                        if !self.usable(&doc)? {
+                            continue;
+                        }
+                    }
                     if let std::collections::hash_map::Entry::Vacant(slot) = parent.entry(edge.node)
                     {
                         slot.insert((node, edge.relation));
@@ -1430,7 +1495,11 @@ impl View<'_> {
             }
         }
         if !parent.contains_key(&goal) {
-            self.answer.decision = Some(Decision::NoPathInScope);
+            self.answer.decision = Some(if self.blocked() > 0 {
+                Decision::Unknown
+            } else {
+                Decision::NoPathInScope
+            });
             return Ok(());
         }
         let mut route = vec![];
