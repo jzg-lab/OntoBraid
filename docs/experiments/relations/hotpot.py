@@ -50,7 +50,7 @@ def run():
     predictions=[predict(**r) for r in data]
     write(W/'hp.pred',predictions)
 def evaluate():
-    gold=dataset(['context.title','supporting_facts.title','type'])
+    gold=dataset(['context','supporting_facts','type'])
     records=[]
     for i,(t,p) in enumerate(zip(gold,rows(W/'hp.pred'),strict=True)):
         expected=set(t['supporting_facts']['title'])
