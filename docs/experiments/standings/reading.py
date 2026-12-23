@@ -28,7 +28,7 @@ START = "Copy the shortest exact answer from the passages, or say yes or no. If 
 TAG = "extract"
 
 
-def sample():
+def sample(start=1200):
     path = W / "second.private"
     assert sha(path) == json.loads((HERE / "second-lock.json").read_bytes())[path.name]
     index = byid(path)
@@ -38,12 +38,15 @@ def sample():
     assert len(keys) == 45211 and set(keys[:1200]) == {
         k for k, r in index.items() if r["requests"]
     }
-    assert not any(index[k]["requests"] for k in keys[1200:2400])
-    return {k: index[k] for k in keys[1200:2400]}
+    assert start in (1200, 2400)
+    chosen = keys[start : start + 1200]
+    assert not any(index[k]["requests"] for k in chosen)
+    assert len({index[k]["question"] for k in keys[: start + 1200]}) == start + 1200
+    return {k: index[k] for k in chosen}
 
 
-def inputs():
-    frozen = sample()
+def inputs(start=1200):
+    frozen = sample(start)
     for i, r in enumerate(from_shard("second", ["question", "context"])):
         k = str(i)
         if k not in frozen:
@@ -53,15 +56,16 @@ def inputs():
         yield k, q, r["context"], frozen[k]["ids"]["full"]
 
 
-def prepare():
+def prepare(*, repeat=False):
     from citations import MODEL, features, take, CatBoostClassifier
 
     calibration = json.loads((OUT / "calibration.json").read_bytes())
     assert calibration["model"] == sha(MODEL)
     model = CatBoostClassifier().load_model(str(MODEL))
     count = 0
-    with (W / (TAG + ".jobs")).open("x") as f:
-        for k, q, doc, ids in inputs():
+    path = W / ("repeat.jobs" if repeat else TAG + ".jobs")
+    with path.open("x") as f:
+        for k, q, doc, ids in inputs(2400 if repeat else 1200):
             pos, x = features(q, doc, ids)
             hint = set(
                 take(
@@ -94,7 +98,13 @@ def prepare():
 
             prompts = [prompt(q, doc, ids), prompt_for(raw), prompt_for(new)]
             assert prompts[1] == prompts[2].replace("★", "") and len(set(prompts)) == 3
-            for a, text in zip(SIMPLE, prompts, strict=True):
+            names = SIMPLE
+            if repeat:
+                from repeat import ARMS, variants
+
+                names = ARMS
+                prompts = variants(prompts[0], prompts[2].removeprefix(START))
+            for a, text in zip(names, prompts, strict=True):
                 print(
                     json.dumps(
                         dict(
@@ -106,7 +116,7 @@ def prepare():
                 )
             count += 1
     assert count == 1200
-    print("prepared", count, sha(W / (TAG + ".jobs")))
+    print("prepared", count, sha(path))
 
 
 def grade():
