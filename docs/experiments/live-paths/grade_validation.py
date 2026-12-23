@@ -53,27 +53,8 @@ def scores(pred, expected, chosen, want, normalize):
     )
 
 
-def run(dest):
-    assert not (W / "port").exists()
-    plans = unique(W / "dev-support.jsonl")
-    predictions = unique(W / "validation-pred.jsonl")
-    assert len(plans) == 7405 and len(predictions) == 9348
-    assert set(predictions) == {
-        x["request"] for r in plans.values() for x in r["out"].values()
-    }
-    assert all(
-        not v.get("error") and v["key"] == v["request"] for v in predictions.values()
-    )
-    manifests = json.loads((W / "validation-inputs.json").read_text())
-    for name in METHODS:
-        tag = "dev-" + name
-        assert manifests[tag] == sha(W / (tag + ".jobs"))
-        for key, job in unique(W / (tag + ".jobs")).items():
-            assert (
-                job["request"]
-                == digest(job["prompt"])
-                == plans[key]["out"][name]["request"]
-            )
+def evaluate(methods, plans, predictions):
+    """Both trials call precisely the same upstream source and score all tasks."""
     scorer_root = W / "hpcode"
     rev = subprocess.check_output(
         ["git", "-C", scorer_root, "rev-parse", "HEAD"], text=True
@@ -104,7 +85,7 @@ def run(dest):
         g = Path(temp) / "gold.json"
         p = Path(temp) / "answer.json"
         g.write_text(json.dumps(gold))
-        for name in METHODS:
+        for name in methods:
             actual[name] = {}
             for strategy in ("selected", "first"):
                 sums = Counter()
@@ -171,18 +152,45 @@ def run(dest):
                     },
                     flush=True,
                 )
+    return rows, {
+        "upstream": rev,
+        "scorer": sha(file),
+        "shard": sha(W / "hotpot.parquet"),
+        "metrics": actual,
+    }
+
+
+def run(dest):
+    assert not (W / "port").exists()
+    plans = unique(W / "dev-support.jsonl")
+    predictions = unique(W / "validation-pred.jsonl")
+    assert len(plans) == 7405 and len(predictions) == 9348
+    assert set(predictions) == {
+        x["request"] for r in plans.values() for x in r["out"].values()
+    }
+    assert all(
+        not v.get("error") and v["key"] == v["request"] for v in predictions.values()
+    )
+    manifests = json.loads((W / "validation-inputs.json").read_text())
+    for name in METHODS:
+        tag = "dev-" + name
+        assert manifests[tag] == sha(W / (tag + ".jobs"))
+        for key, job in unique(W / (tag + ".jobs")).items():
+            assert (
+                job["request"]
+                == digest(job["prompt"])
+                == plans[key]["out"][name]["request"]
+            )
+    rows, summary = evaluate(METHODS, plans, predictions)
     archive(dest, "validation", rows)
     with (dest / "validation.json").open("x") as f:
         json.dump(
             dict(
-                upstream=rev,
-                scorer=sha(file),
-                shard=sha(W / "hotpot.parquet"),
+                **summary,
                 unique=len(predictions),
                 source=manifests,
                 predicted=sha(W / "validation-pred.jsonl"),
                 support=sha(W / "dev-support.jsonl"),
-                metrics=actual,
             ),
             f,
             sort_keys=True,
