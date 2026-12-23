@@ -1,5 +1,6 @@
 //! This adapter accepts only opaque identity numbers, predicate IDs and roots.
 //! It cannot see questions, reference paths or answers. No live executor.
+mod upkeep;
 use oh_my_brain::cognition::*;
 use serde::{Deserialize, Serialize};
 use std::{
@@ -165,6 +166,14 @@ fn explore(
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let input: Input = serde_json::from_reader(io::stdin().lock())?;
+    if let Some(flag) = std::env::args().nth(1) {
+        assert!(matches!(flag.as_str(), "--upkeep" | "--batches"));
+        serde_json::to_writer(
+            io::stdout().lock(),
+            &upkeep::study(&input, flag == "--batches")?,
+        )?;
+        return Ok(());
+    }
     let mut k = init(&input)?;
     let mut rows = Vec::new();
     for (i, &root) in input.roots.iter().enumerate() {
