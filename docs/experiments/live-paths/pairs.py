@@ -1,22 +1,22 @@
 """One local set of candidates per question. Fit small, shared weights, never entity IDs."""
 
-from collections import Counter
 import hashlib
-from itertools import combinations
 import json
 import math
 import random
 import re
 import sys
+from collections import Counter
+from itertools import combinations
 
 from validation import prompt
+
+# isort: split
+import numpy as np
 from hotpot import norm
-from lab import W, write, unique, digest
+from lab import W, digest, unique, write
 from shared import words
 from transfer import from_shard
-
-import numpy as np
-
 
 SEED = 20261223
 TRAIN = 16_000

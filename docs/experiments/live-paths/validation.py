@@ -1,16 +1,17 @@
 """Full passage validation. No answers, source types or supporting facts in selection."""
 
-from collections import defaultdict
 import hashlib
 import math
-from pathlib import Path
 import sys
+from collections import defaultdict
 
-from prepare import HERE
-from lab import W, digest, write, unique
-from transfer import choose, from_shard
+import prepare as _prepare  # noqa: F401  (bootstrap the two prior experiment directories)
+
+# isort: split
 from hotpot import norm
+from lab import W, digest, unique, write
 from shared import words
+from transfer import choose, from_shard
 
 METHODS = ("independent", "linked", "route", "pair")
 
@@ -73,16 +74,18 @@ def prepare():
         choices = {a: sorted((p["first"], p[a])) for a in METHODS}
         key = str(i)
         plans.append(
-            dict(
-                key=key,
-                question=hashlib.sha256(q.encode()).hexdigest(),
-                choices=choices,
-            )
+            {
+                "key": key,
+                "question": hashlib.sha256(q.encode()).hexdigest(),
+                "choices": choices,
+            }
         )
         for a, ids in choices.items():
             assert len(set(ids)) == 2
             text = prompt(q, doc, ids)
-            jobs[a].append(dict(key=key, request=digest(text), prompt=text, limit=32))
+            jobs[a].append(
+                {"key": key, "request": digest(text), "prompt": text, "limit": 32}
+            )
     assert len(plans) == 7405
     write(W / "dev-plan.jsonl", plans)
     for a in METHODS:
@@ -159,14 +162,14 @@ def locate():
             if h not in cache:
                 p = predictions[h]["prediction"]
                 selected, first = support(q, doc, ids, p)
-                cache[h] = dict(
-                    request=h,
-                    selected=selected,
-                    first=first,
-                    titles=[doc["title"][x] for x in ids],
-                )
+                cache[h] = {
+                    "request": h,
+                    "selected": selected,
+                    "first": first,
+                    "titles": [doc["title"][x] for x in ids],
+                }
             out[a] = cache[h]
-        outputs.append(dict(key=k, question=plan["question"], out=out))
+        outputs.append({"key": k, "question": plan["question"], "out": out})
     assert len(outputs) == 7405 and required == set(predictions)
     write(W / "dev-support.jsonl", outputs)
 

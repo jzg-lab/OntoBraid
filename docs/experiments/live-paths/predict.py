@@ -1,18 +1,19 @@
 """Run an isolated, fingerprinted local model. No labels or old responses."""
 
 import hashlib
+import http.client
 import json
-from pathlib import Path
 import socket
 import subprocess
 import sys
 import time
-import http.client
 from contextlib import contextmanager
 
 from prepare import HERE
-from lab import W, digest, unique
+
+# isort: split
 from answer import batch
+from lab import W, digest, unique
 
 
 def sha(path):

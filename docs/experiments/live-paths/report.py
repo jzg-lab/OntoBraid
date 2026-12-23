@@ -3,17 +3,18 @@
 import gzip
 import hashlib
 import json
+import statistics
+import sys
 from collections import Counter
 from pathlib import Path
-import sys
-import statistics
 
 import measurements
 
+sys.path.insert(1, str(Path(__file__).resolve().parent.parent / "relations"))
+from stability import paired
+
 HERE = Path(__file__).resolve().parent
 OLD = HERE.parent / "relations/results"
-sys.path.insert(1, str(OLD.parent))
-from stability import paired
 
 ARMS = (
     "after",
@@ -255,13 +256,13 @@ def project(root):
         n = 64 if i else 401
         require(
             p["sync"]
-            == dict(
-                keys=n,
-                withdrawn=64 if i == 2 else 0,
-                operations=n,
-                actions=2,
-                consistent=n,
-            ),
+            == {
+                "keys": n,
+                "withdrawn": 64 if i == 2 else 0,
+                "operations": n,
+                "actions": 2,
+                "consistent": n,
+            },
             "reviewed delta",
         )
         require(

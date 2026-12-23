@@ -1,14 +1,17 @@
 """After prediction, grade with the same upstream implementation. Only export aggregates, digests and anonymous outcomes."""
 
-from pathlib import Path
 import gzip
-import json
 import hashlib
+import json
 import sys
+from pathlib import Path
 
 from prepare import HERE
+
+# isort: split
+from lab import W, digest, unique
+
 from concepts import ARMS
-from lab import W, unique, digest
 
 OLD = HERE.parent / "relations/results"
 MAIN = ("live", "after", *ARMS)
@@ -94,19 +97,33 @@ def grade(dest):
             ],
             *[sum(r["out"][a][f] for r in table) for f in ("hit", "strict", "tokens")],
         )
-    return dict(
-        inputs=manifest,
-        unique=len(preds),
-        data=sha(W / "Conflict_Resolution.parquet"),
-        predictions=sha(W / "fresh-pred.jsonl"),
-    )
+    return {
+        "inputs": manifest,
+        "unique": len(preds),
+        "data": sha(W / "Conflict_Resolution.parquet"),
+        "predictions": sha(W / "fresh-pred.jsonl"),
+    }
 
 
 def host(dest, compare="comparison.json", archive_name="host", control="control"):
     comparison = json.loads((W / compare).read_text())
-    assert set(comparison) == set(
-        "base new gate incompatible changed added removed critical errors comparable variants product_changed binaries_changed groups costs".split()
-    )
+    assert set(comparison) == {
+        "base",
+        "new",
+        "gate",
+        "incompatible",
+        "changed",
+        "added",
+        "removed",
+        "critical",
+        "errors",
+        "comparable",
+        "variants",
+        "product_changed",
+        "binaries_changed",
+        "groups",
+        "costs",
+    }
     runs = {}
     outcomes = {}
     for tag in [comparison["base"], comparison["new"]]:
@@ -142,13 +159,13 @@ def host(dest, compare="comparison.json", archive_name="host", control="control"
     standard = json.loads((OLD / "selection.json").read_text())
     current = json.loads((W / control / "selection.json").read_text())
     assert len(standard) == 200 and standard == current
-    return dict(runs=runs, comparison=comparison, selection=digest(current))
+    return {"runs": runs, "comparison": comparison, "selection": digest(current)}
 
 
 def main():
     dest = Path(sys.argv[1])
     dest.mkdir(exist_ok=True)
-    result = dict(qa=grade(dest), host=host(dest))
+    result = {"qa": grade(dest), "host": host(dest)}
     with (dest / "protocol.json").open("x") as f:
         json.dump(result, f, sort_keys=True, indent=2)
         f.write("\n")

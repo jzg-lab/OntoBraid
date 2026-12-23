@@ -1,11 +1,11 @@
 """Private file-backed SQLite: verify complete runs before summarizing."""
 
-from pathlib import Path
-import statistics
 import json
+import statistics
 import subprocess
-import tempfile
 import sys
+import tempfile
+from pathlib import Path
 
 
 def run(exe, dest):

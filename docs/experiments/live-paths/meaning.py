@@ -1,15 +1,18 @@
 """Check if an explicit chain really explains a request for a single value."""
 
-from collections import Counter
-from pathlib import Path
 import re
 import sys
+from collections import Counter
+from pathlib import Path
 
 from concepts import cues, glossary, select
+
+# isort: split
 from facts import Fact, canonical, parse_log
+from lab import W, digest, source, unique, write
+
 from grade import archive
 from intent_cases import cases
-from lab import W, digest, source, unique, write
 from residual import TYPES, remains
 
 

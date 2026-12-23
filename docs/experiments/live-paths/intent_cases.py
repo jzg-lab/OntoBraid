@@ -15,7 +15,17 @@ class Case:
 def cases(seed):
     a, b, c, d, e, f, g, h, alt = [
         f"{name}{seed}"
-        for name in "Dana Leo Rene Zen Pat Uma Maja West Westland".split()
+        for name in [
+            "Dana",
+            "Leo",
+            "Rene",
+            "Zen",
+            "Pat",
+            "Uma",
+            "Maja",
+            "West",
+            "Westland",
+        ]
     ]
     edges = [
         (a, "child", b),

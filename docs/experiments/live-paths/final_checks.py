@@ -2,11 +2,13 @@
 
 import gzip
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
-from grade import HERE, W, sha, host
+from grade import HERE, W, host, sha
+
+# isort: split
 from lab import digest, unique
 
 

@@ -2,36 +2,40 @@
 
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "relations"))
-from facts import Anchors, parse_log, current
-from lab import W, write, source, prompt, digest
+sys.path.insert(1, str(Path(__file__).resolve().parent.parent / "relations"))
+from facts import Anchors, current, parse_log
+from lab import W, digest, prompt, source, write
 from rank import Lexical
 from walk import order
 
+HERE = Path(__file__).resolve().parent
 
-def query(raw, roots):
+
+def query(raw, roots, *flags):
     names = sorted({s for f in raw for s in (f.subject, f.value)})
     ids = {s: i + 1 for i, s in enumerate(names)}
     fields = {s: i + 1 for i, s in enumerate(sorted({f.attribute for f in raw}))}
     assert all(roots) and all(f.subject for f in raw)
-    payload = dict(
-        roots=[ids[r] for r in roots],
-        nodes=len(ids),
-        edges=[
+    payload = {
+        "roots": [ids[r] for r in roots],
+        "nodes": len(ids),
+        "edges": [
             [f.serial + 1, ids[f.subject], fields[f.attribute], ids[f.value]]
             for f in raw
         ],
-    )
+    }
     exe = Path(
         os.environ.get("LIVE_BIN", HERE.parents[2] / "target/release/live-paths")
     )
     result = subprocess.run(
-        [exe], input=json.dumps(payload).encode(), stdout=subprocess.PIPE, check=True
+        [exe, *flags],
+        input=json.dumps(payload).encode(),
+        stdout=subprocess.PIPE,
+        check=True,
     )
     return json.loads(result.stdout)
 
@@ -44,7 +48,13 @@ def choose(paths, lexical):
 
 def job(k, q, a, selection, facts):
     text = prompt(q, [facts[i] for i in selection])
-    return dict(key=k, arm=a, ids=selection, request=digest(text), prompt=text)
+    return {
+        "key": k,
+        "arm": a,
+        "ids": selection,
+        "request": digest(text),
+        "prompt": text,
+    }
 
 
 def prepare():
@@ -74,18 +84,26 @@ def prepare():
             for a, path in [("live", live), ("after", after)]:
                 selection = choose(path, ranking)
                 arms[a].append(job(k, q, a, selection, by_id))
-            logs.append(dict(key=k, root=root, paths=live, after=after, order=ranking))
+            logs.append(
+                {
+                    "key": k,
+                    "root": root,
+                    "paths": live,
+                    "after": after,
+                    "order": ranking,
+                }
+            )
             measures.append(
-                dict(
-                    key=k,
-                    edges=len(raw),
-                    actual=len(active),
-                    live=digest(live),
-                    after=digest(after),
-                    paths=len(live),
-                    late_paths=len(after),
-                    modes=results,
-                )
+                {
+                    "key": k,
+                    "edges": len(raw),
+                    "actual": len(active),
+                    "live": digest(live),
+                    "after": digest(after),
+                    "paths": len(live),
+                    "late_paths": len(after),
+                    "modes": results,
+                }
             )
     for arm, data in arms.items():
         assert len(data) == 800

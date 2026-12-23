@@ -1,12 +1,14 @@
 """Generate scopes and compare a simple independent edge-set oracle with the actual Kernel."""
 
 import json
-from pathlib import Path
 import random
 import subprocess
 import sys
+from pathlib import Path
 
 from grade import archive
+
+# isort: split
 from lab import digest
 
 SEED = 20261223

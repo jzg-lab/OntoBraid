@@ -1,8 +1,8 @@
 """Portable recomputation of full HotpotQA metrics and paired losses. No raw text."""
 
-from collections import Counter
 import json
 import math
+from collections import Counter
 from pathlib import Path
 
 from report import compare, require, table, total
@@ -33,7 +33,7 @@ def verify_trial(root, name, methods, expected=None):
     results = table(root, name)
     require(set(results) == {str(i) for i in range(7405)}, "dev coverage")
     require(len({x["question"] for x in results.values()}) == 7405, "dev questions")
-    require(set(r["group"] for r in results.values()) == set(GROUPS[1:]), "dev groups")
+    require({r["group"] for r in results.values()} == set(GROUPS[1:]), "dev groups")
     distinct = {}
     scores = {name: Counter() for name in methods}
     first = {name: Counter() for name in methods}

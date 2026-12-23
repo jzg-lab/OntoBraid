@@ -1,13 +1,13 @@
 """Refresh the one local data block in comparison.html from checked aggregates."""
 
-from pathlib import Path
 import argparse
 import json
 import re
+from pathlib import Path
 
-import report
 import articles
 import measurements
+import report
 
 ROOT = Path(__file__).resolve().parent
 BLOCK = re.compile(
@@ -71,20 +71,20 @@ def payload():
                 r["out"]["connected"]["em"] - r["out"]["lexical"]["em"] for r in items
             ]
             metrics["direct"] = [changes.count(1), changes.count(-1)]
-    return dict(
-        validation=full,
-        meaning=report.semantic(root),
-        scale=measurements.audit(root),
-        paths=report.topology(root),
-        example=example,
-        arms=report.ARMS,
-        checks=checks,
-        project=project(before),
-        published=project(after),
-        transfer={k: group(k) for k in ("all", "bridge", "comparison")},
-        stable=len(comp["groups"]["stable_pass"]),
-        critical=len(comp["critical"]),
-    )
+    return {
+        "validation": full,
+        "meaning": report.semantic(root),
+        "scale": measurements.audit(root),
+        "paths": report.topology(root),
+        "example": example,
+        "arms": report.ARMS,
+        "checks": checks,
+        "project": project(before),
+        "published": project(after),
+        "transfer": {k: group(k) for k in ("all", "bridge", "comparison")},
+        "stable": len(comp["groups"]["stable_pass"]),
+        "critical": len(comp["critical"]),
+    }
 
 
 def render(page):

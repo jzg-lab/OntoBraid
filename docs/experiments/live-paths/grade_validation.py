@@ -1,20 +1,23 @@
 """Score only after every model output and sentence pointer has been recorded."""
 
 import ast
-from collections import Counter
-from contextlib import redirect_stdout
 import io
 import json
 import math
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from collections import Counter
+from contextlib import redirect_stdout
+from pathlib import Path
 
 from validation import METHODS
-from grade import archive, sha
-from lab import W, unique, digest
+
+# isort: split
+from lab import W, digest, unique
 from transfer import from_shard
+
+from grade import archive, sha
 
 
 def ratio(tp, predicted, target):
@@ -37,20 +40,20 @@ def scores(pred, expected, chosen, want, normalize):
     s, t = set(map(tuple, chosen)), set(map(tuple, want))
     sp, sr = ratio(len(s & t), len(s), len(t))
     exact = float(s == t)
-    return dict(
-        em=hit,
-        f1=f1(ap, ar),
-        prec=ap,
-        recall=ar,
-        sp_em=exact,
-        sp_f1=f1(sp, sr),
-        sp_prec=sp,
-        sp_recall=sr,
-        joint_em=hit * exact,
-        joint_f1=f1(ap * sp, ar * sr),
-        joint_prec=ap * sp,
-        joint_recall=ar * sr,
-    )
+    return {
+        "em": hit,
+        "f1": f1(ap, ar),
+        "prec": ap,
+        "recall": ar,
+        "sp_em": exact,
+        "sp_f1": f1(sp, sr),
+        "sp_prec": sp,
+        "sp_recall": sr,
+        "joint_em": hit * exact,
+        "joint_f1": f1(ap * sp, ar * sr),
+        "joint_prec": ap * sp,
+        "joint_recall": ar * sr,
+    }
 
 
 def evaluate(methods, plans, predictions):
@@ -74,10 +77,15 @@ def evaluate(methods, plans, predictions):
     ):
         support = t["supporting_facts"]
         facts = list(zip(support["title"], support["sent_id"], strict=True))
-        gold.append(dict(_id=t["id"], answer=t["answer"], supporting_facts=facts))
+        gold.append({"_id": t["id"], "answer": t["answer"], "supporting_facts": facts})
         record = plans[str(i)]
         rows.append(
-            dict(key=str(i), question=record["question"], group=t["type"], out={})
+            {
+                "key": str(i),
+                "question": record["question"],
+                "group": t["type"],
+                "out": {},
+            }
         )
     assert len(gold) == len({t["_id"] for t in gold}) == 7405
     actual = {}

@@ -2,15 +2,18 @@
 
 import gzip
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
-from prepare import prepare, HERE
-from concepts import prepare as concepts
-from residual import route
-from lab import W, digest, unique, write
-from grade import archive
+from prepare import prepare
+
+# isort: split
 from inputs import prepare as project_inputs
+from lab import W, digest, unique, write
+
+from concepts import prepare as concepts
+from grade import archive
+from residual import route
 
 
 def plan():
@@ -27,7 +30,7 @@ def plan():
         for key, d in decisions.items():
             if d[mode]:
                 assert terminals[key]["value"]
-                ready.append(dict(key=key, prediction=terminals[key]["value"]))
+                ready.append({"key": key, "prediction": terminals[key]["value"]})
             else:
                 infer.append(jobs[key])
         assert len(ready) + len(infer) == 800
@@ -68,10 +71,11 @@ def verify(dest):
                 tokens=tokens,
                 **score(prediction, t),
             )
-        rows.append(dict(key=key, out=out))
+        rows.append({"key": key, "out": out})
     assert len(rows) == 800
     # Compare against round one only after independent prediction and scoring.
-    old = {x["key"]: x for x in map(json.loads, gzip.open(dest / "questions.jsonl.gz"))}
+    with gzip.open(dest / "questions.jsonl.gz") as stream:
+        old = {x["key"]: x for x in map(json.loads, stream)}
     decisions = unique(W / "residual-plan.jsonl")
     for arm in requests:
         diffs = []

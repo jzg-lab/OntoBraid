@@ -1,17 +1,20 @@
 """Check the scoped adapter against an independent all-pairs closure of pinned manifests."""
 
-from collections import defaultdict
+import hashlib
 import json
 import os
-import hashlib
 import subprocess
 import sys
-import tomllib
 import tempfile
+import tomllib
+from collections import defaultdict
 from pathlib import Path
 
 from prepare import HERE
+
+# isort: split
 from lab import W, digest
+
 from grade import archive
 
 SOURCES = {
@@ -79,7 +82,7 @@ def run(dest, publish):
         for present in (True, False)
     )
     n = len(nodes)
-    data = dict(nodes=n, common=common, added=added)
+    data = {"nodes": n, "common": common, "added": added}
     exe = Path(
         os.environ.get("PROJECT_BIN", HERE.parents[2] / "target/release/project")
     )
@@ -124,29 +127,29 @@ def run(dest, publish):
                 omitted = len(set(wanted) - set(got))
                 distance = sum(got[k] != wanted[k] for k in got.keys() & wanted.keys())
                 observations.append(
-                    dict(
-                        root=root,
-                        direction=direction,
-                        extra=extra,
-                        missing=omitted,
-                        changed_distance=distance,
-                        changed_edges=len(expected ^ set(row["edges"])),
-                        exact=(got == wanted and set(row["edges"]) == expected),
-                        calls=row["calls"],
-                        blocked=row["blocked"],
-                        result=digest([sorted(got.items()), sorted(row["edges"])]),
-                        expected=digest([sorted(wanted.items()), sorted(expected)]),
-                    )
+                    {
+                        "root": root,
+                        "direction": direction,
+                        "extra": extra,
+                        "missing": omitted,
+                        "changed_distance": distance,
+                        "changed_edges": len(expected ^ set(row["edges"])),
+                        "exact": (got == wanted and set(row["edges"]) == expected),
+                        "calls": row["calls"],
+                        "blocked": row["blocked"],
+                        "result": digest([sorted(got.items()), sorted(row["edges"])]),
+                        "expected": digest([sorted(wanted.items()), sorted(expected)]),
+                    }
                 )
             assert len(observations) == n * 2
             summary[mode] = observations
-        r = dict(
-            task=name,
-            revision=phase["revision"],
-            pending=len(phase["pending"]),
-            partial=phase["partial"],
-            modes=summary,
-        )
+        r = {
+            "task": name,
+            "revision": phase["revision"],
+            "pending": len(phase["pending"]),
+            "partial": phase["partial"],
+            "modes": summary,
+        }
         if publish:
             assert all(
                 x["exact"] and not x["blocked"] for m in summary.values() for x in m

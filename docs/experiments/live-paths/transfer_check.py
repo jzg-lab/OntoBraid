@@ -1,18 +1,20 @@
 """Fresh sampled *answers* on natural paragraphs, separate from the graph API checks."""
 
-from collections import defaultdict
 import hashlib
 import json
 import math
-from pathlib import Path
 import sys
+from collections import defaultdict
+from pathlib import Path
 
-from prepare import HERE
-from concepts import glossary, cues
-from lab import W, write, rows, unique, digest
-from shared import words
+from concepts import cues, glossary
+
+# isort: split
 from hotpot import norm
+from lab import W, digest, unique, write
+from shared import words
 from transfer import choose, from_shard
+
 from grade import archive, sha
 
 NAMES = ("independent", "linked", "route", "residual", "senses")
@@ -99,13 +101,13 @@ def prepare():
         p["residual"], p["senses"] = pick(q, doc, p, terms)
         key = str(i)
         plans.append(
-            dict(
-                key=key,
-                question=positions[i],
-                first=p["first"],
-                parallel=p["parallel"],
-                choices={n: p[n] for n in NAMES},
-            )
+            {
+                "key": key,
+                "question": positions[i],
+                "first": p["first"],
+                "parallel": p["parallel"],
+                "choices": {n: p[n] for n in NAMES},
+            }
         )
         for name in NAMES:
             ids = sorted((p["first"], p[name]))
@@ -123,7 +125,7 @@ def prepare():
                 + "\nAnswer:"
             )
             jobs[name].append(
-                dict(key=key, request=digest(text), prompt=text, limit=32)
+                {"key": key, "request": digest(text), "prompt": text, "limit": 32}
             )
     assert len(plans) == 1000
     write(W / "passages-plan.jsonl", plans)
@@ -138,7 +140,7 @@ def prepare():
 
 def grade(dest):
     sys.path.insert(0, str(W / "hpcode"))
-    from hotpot_evaluate_v1 import f1_score, exact_match_score
+    from hotpot_evaluate_v1 import exact_match_score, f1_score
 
     plans = unique(W / "passages-plan.jsonl")
     positions = selected()
@@ -169,23 +171,23 @@ def grade(dest):
             req = jobs[name][key]["request"]
             res = answers[req]
             pred = res["prediction"]
-            outcomes[name] = dict(
-                em=int(exact_match_score(pred, r["answer"])),
-                f1=f1_score(pred, r["answer"])[0],
-                coverage=required <= selection,
-                tokens=res["usage"]["total_tokens"],
-                request=req,
-                response=digest(pred),
-                finish=res["finish"],
-            )
+            outcomes[name] = {
+                "em": int(exact_match_score(pred, r["answer"])),
+                "f1": f1_score(pred, r["answer"])[0],
+                "coverage": required <= selection,
+                "tokens": res["usage"]["total_tokens"],
+                "request": req,
+                "response": digest(pred),
+                "finish": res["finish"],
+            }
         result.append(
-            dict(
-                key=key,
-                group=r["type"],
-                question=pl["question"],
-                parallel=pl["parallel"],
-                out=outcomes,
-            )
+            {
+                "key": key,
+                "group": r["type"],
+                "question": pl["question"],
+                "parallel": pl["parallel"],
+                "out": outcomes,
+            }
         )
     assert len(result) == 1000
     archive(dest, "passages", result)

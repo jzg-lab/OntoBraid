@@ -1,16 +1,18 @@
 """Study concept-guided route selection separately from current-link validity."""
 
-from collections import defaultdict
-from pathlib import Path
 import json
 import os
 import random
 import re
 import subprocess
+from collections import defaultdict
+from pathlib import Path
 
 from prepare import HERE, job
-from lab import W, write, source, digest, unique
-from facts import FRAMES, parse_log, canonical
+
+# isort: split
+from facts import FRAMES, canonical, parse_log
+from lab import W, digest, source, unique, write
 
 ARMS = ("literal", "shuffled", "priority", "focused", "length")
 DIRECT = "terminal"
@@ -114,19 +116,19 @@ def prepare():
             order = list(dict.fromkeys(chosen + prior))[:8]
             jobs["priority"].append(job(k, q, "priority", order, facts))
             direct.append(
-                dict(
-                    key=k,
-                    ids=chosen or prior,
-                    value=facts[chosen[-1]].value if chosen else None,
-                )
+                {
+                    "key": k,
+                    "ids": chosen or prior,
+                    "value": facts[chosen[-1]].value if chosen else None,
+                }
             )
             notes.append(
-                dict(
-                    key=k,
-                    question=digest(q),
-                    cues=len(choices["focused"]),
-                    selected={a: len(b) for a, b in keep.items()},
-                )
+                {
+                    "key": k,
+                    "question": digest(q),
+                    "cues": len(choices["focused"]),
+                    "selected": {a: len(b) for a, b in keep.items()},
+                }
             )
     for arm, data in jobs.items():
         assert len(data) == 800

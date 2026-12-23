@@ -2,14 +2,17 @@
 
 import hashlib
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 from validation import prompt, support
-from grade import sha, archive
-from pairs import MODES, TRAIN
-from lab import W, unique, digest, write
+
+# isort: split
+from lab import W, digest, unique, write
 from transfer import from_shard
+
+from grade import archive, sha
+from pairs import MODES, TRAIN
 
 
 def predictions():

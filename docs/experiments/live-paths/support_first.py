@@ -3,18 +3,21 @@
 import hashlib
 import json
 import math
-from pathlib import Path
 import random
 import sys
+from pathlib import Path
 
 from validation import support
-from pairs import SEED, TRAIN, fingerprint
-from grade import sha, archive
+
+# isort: split
+import numpy as np
 from hotpot import norm
-from lab import W, unique, write, digest
+from lab import W, digest, unique, write
 from shared import words
 from transfer import from_shard
-import numpy as np
+
+from grade import archive, sha
+from pairs import SEED, TRAIN, fingerprint
 
 
 def sentences(q, doc, ids):
