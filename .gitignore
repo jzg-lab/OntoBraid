@@ -1,0 +1,9 @@
+/target/
+__pycache__/
+.venv/
+*.sqlite*
+.env
+*.gguf
+*.parquet
+
+.local/
