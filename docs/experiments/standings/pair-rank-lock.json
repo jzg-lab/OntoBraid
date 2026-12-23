@@ -1,0 +1,14 @@
+{
+  "model": {
+    "model.onnx": "3573b6b9593cb2f75987a31815d409ca3dd8808629118fd20451bb1a5d90cec7",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+  },
+  "small": {
+    "inputs": "fd7b70cf18eccb593a5808c27d7fef238ceec829626211d37dc2f0f7938d572b",
+    "orders": "43f6b8c580f55a92b910e0022e3572e5455ada202bcafd25a9948c885987a6ea"
+  },
+  "medium": {
+    "inputs": "ef7acc1daeb1dc6b42f281f771d5275f1905f16ccf8e4b0f8da5a020406124c4",
+    "orders": "293367fb44aa1b82abc2cacd82acb7b8077b2c153ee7258e4827e2c8ccb450fb"
+  }
+}
