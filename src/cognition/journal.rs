@@ -329,7 +329,6 @@ impl Kernel {
                     params![k, observation.observed, encode(&body)?],
                 )?;
                 db.commit()?;
-                self.invalidate_observation(&observation.record.key());
                 return Err(Fault::Conflict);
             }
             // An equal legacy sample may acquire its first sequence if the
@@ -340,7 +339,6 @@ impl Kernel {
                     params![encode(&body)?, k],
                 )?;
                 db.commit()?;
-                self.invalidate_observation(&observation.record.key());
                 return Ok(false);
             }
             if !order.is_gt() {
@@ -353,7 +351,6 @@ impl Kernel {
         )?;
         db.execute("DELETE FROM cognition_dispute WHERE k=?", [k])?;
         db.commit()?;
-        self.invalidate_observation(&observation.record.key());
         Ok(true)
     }
 }

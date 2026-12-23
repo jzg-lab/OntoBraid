@@ -551,3 +551,78 @@ fn a_large_unknown_neighborhood_respects_scan_and_journal_limits() {
     );
     assert!(k.review(&c).unwrap().findings.is_empty());
 }
+
+#[test]
+fn only_a_checked_continuation_installs_tracking_and_refreshes_replace_the_same_row() {
+    let mut k = setup(":memory:");
+    let c = at("tracking", 120);
+    let installed = |k: &Kernel| {
+        k.store
+            .db
+            .query_row(
+                "SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE name='cognition_link_change')",
+                [],
+                |row| row.get::<_, bool>(0),
+            )
+            .unwrap()
+    };
+    verify(&mut k, 1, 180);
+    assert!(!installed(&k));
+    let q = deps(&k, &c);
+    assert!(k.query(&c, q.clone()).unwrap().cursor.is_some());
+    inspect(&mut k, &c, 1, RequireObserved);
+    assert!(!installed(&k));
+    let next = more(
+        k.query_current(&c, q.clone(), RequireObserved)
+            .unwrap()
+            .answer,
+    );
+    assert!(installed(&k));
+    for sequence in 2..=10 {
+        k.observe_versioned(
+            &sample(Edit::Put(registered(1)), 101 + sequence, 180),
+            120,
+            sequence,
+        )
+        .unwrap();
+    }
+    let n: i64 = k
+        .store
+        .db
+        .query_row("SELECT count(*) FROM cognition_link_change", [], |r| {
+            r.get(0)
+        })
+        .unwrap();
+    assert_eq!(n, 1);
+    assert!(matches!(
+        k.query_current(&c, next, RequireObserved),
+        Err(Fault::Stale)
+    ));
+    let next = more(k.query_current(&c, q, RequireObserved).unwrap().answer);
+    k.observe(&sample(Edit::Put(registered(2)), 112, 190), 120)
+        .unwrap();
+    let answer = k.query_current(&c, next, RequireObserved).unwrap();
+    assert!(ids(&answer.answer).contains(&3));
+}
+
+#[test]
+fn legacy_observation_promoted_to_versioned_can_shorten_the_window() {
+    let mut k = setup(":memory:");
+    let c = at("legacy", 121);
+    let sample1 = sample(Edit::Put(registered(1)), 110, 180);
+    k.observe(&sample1, 110).unwrap();
+    let first = k.query_current(&c, deps(&k, &c), RequireObserved).unwrap();
+    assert_eq!(first.answer.until, 180);
+    let cursor = more(first.answer);
+    let shorter = Observation {
+        until: 120,
+        ..sample1
+    };
+    assert!(!k.observe_versioned(&shorter, 121, 1).unwrap());
+    assert!(matches!(
+        k.query_current(&c, cursor, RequireObserved),
+        Err(Fault::Stale)
+    ));
+    let now = inspect(&mut k, &c, 1, RequireObserved);
+    assert_eq!(now.evidence.gaps[0].reason, LinkIssue::Expired);
+}

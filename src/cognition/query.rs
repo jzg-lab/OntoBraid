@@ -472,7 +472,7 @@ impl Kernel {
         let (at, p) = self.access(&tx, ctx)?;
         let answer = Answer::empty(at, ctx.now, p.until);
         let mut view = View {
-            current: report.map(|r| current::Checking::new(&tx, r)).transpose()?,
+            current: report.map(current::Checking::new),
             db: &tx,
             graph: &self.store.graph,
             guards: &self.guards,
@@ -671,7 +671,7 @@ impl Kernel {
                 view.answer.until = current.until;
                 let state = self.cursors.remove(&cursor).ok_or(Fault::Stale)?;
                 if let (Some(checking), Some(prefix)) = (&mut view.current, state.prefix) {
-                    checking.resume(&tx, ctx.now, prefix)?;
+                    checking.resume(&tx, prefix)?;
                 }
                 view.advance(state.traversal, budget)?
             }
@@ -717,7 +717,10 @@ impl Kernel {
                 },
             )?;
         }
-        let prefix = view.current.map(|c| c.prefix);
+        let prefix = match (view.current, pending.is_some()) {
+            (Some(current), true) => Some(current.checkpoint(&tx)?),
+            _ => None,
+        };
         tx.commit()?;
         if let Some(traversal) = pending {
             let state = Continuation {

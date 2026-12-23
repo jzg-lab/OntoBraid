@@ -85,19 +85,6 @@ impl Kernel {
         let (answer, _) = self.read_scoped(ctx, request, false, Some(&mut evidence))?;
         Ok(CurrentAnswer { answer, evidence })
     }
-
-    // SQLite data_version excludes commits on this connection. Drop only
-    // continuations which have already made a decision about this link.
-    pub(in crate::cognition) fn invalidate_observation(&mut self, key: &Key) {
-        if let Key::Link(id) = key {
-            self.cursors.retain(|_, state| {
-                state
-                    .prefix
-                    .as_ref()
-                    .is_none_or(|p| !p.seen.contains_key(id))
-            });
-        }
-    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -161,35 +148,103 @@ pub(super) struct Prefix {
     seen: HashMap<Id, Check>,
 }
 
+// A compact invalidation index, not a history. One row per changed link.
+// Database triggers include older hosts writing through another connection.
+// A newly opened workspace needs no backfill: continuations are process-local.
+fn track_links(db: &Connection) -> Outcome<()> {
+    db.execute_batch(
+        "CREATE TABLE IF NOT EXISTS cognition_link_change(
+        relation INTEGER PRIMARY KEY, tick INTEGER NOT NULL UNIQUE
+    ) STRICT;",
+    )?;
+    for table in ["observation", "dispute"] {
+        for (verb, row) in [("INSERT", "NEW"), ("UPDATE", "NEW"), ("DELETE", "OLD")] {
+            db.execute_batch(&format!(
+                "CREATE TRIGGER IF NOT EXISTS changed_link_{table}_{verb}
+                 AFTER {verb} ON cognition_{table}
+                 WHEN json_type({row}.k,'$.link')='integer'
+                 BEGIN
+                   INSERT INTO cognition_link_change(relation,tick)
+                   VALUES(json_extract({row}.k,'$.link'),
+                          (SELECT COALESCE(MAX(tick),0)+1 FROM cognition_link_change))
+                   ON CONFLICT(relation) DO UPDATE SET tick=excluded.tick;
+                 END;"
+            ))?;
+        }
+    }
+    Ok(())
+}
+
+fn tick(db: &Connection) -> Outcome<i64> {
+    Ok(db.query_row(
+        "SELECT COALESCE(MAX(tick),0) FROM cognition_link_change",
+        [],
+        |row| row.get(0),
+    )?)
+}
+
 pub(super) struct Checking<'a> {
     pub(super) report: &'a mut LinkReport,
-    pub(super) prefix: Prefix,
+    seen: HashMap<Id, Check>,
+    version: Option<i64>,
 }
 
 impl<'a> Checking<'a> {
-    pub(super) fn new(db: &Connection, report: &'a mut LinkReport) -> Outcome<Self> {
-        let version = db.query_row("PRAGMA data_version", [], |r| r.get(0))?;
-        let prefix = Prefix {
-            policy: report.policy,
-            version,
+    pub(super) fn new(report: &'a mut LinkReport) -> Self {
+        Self {
+            report,
             seen: HashMap::new(),
-        };
-        Ok(Self { report, prefix })
+            version: None,
+        }
     }
 
-    pub(super) fn resume(&mut self, db: &Connection, now: i64, previous: Prefix) -> Outcome<()> {
-        // Another connection wrote something. Only recheck the visible prefix,
-        // including skipped links which could have become usable. This keeps
-        // unrelated writes from forcing a restart.
-        if self.prefix.version != previous.version {
-            for (&id, &expected) in &previous.seen {
-                let doc = fetch(db, &Key::Link(id))?.ok_or(Fault::Stale)?;
-                if check(db, &doc, now, self.prefix.policy)? != expected {
+    // Ordinary workspaces pay no schema or write cost. Install atomically
+    // with the first checked page which actually needs a continuation.
+    pub(super) fn checkpoint(self, db: &Connection) -> Outcome<Prefix> {
+        let version = match self.version {
+            Some(v) => v,
+            None => {
+                track_links(db)?;
+                tick(db)?
+            }
+        };
+        Ok(Prefix {
+            policy: self.report.policy,
+            version,
+            seen: self.seen,
+        })
+    }
+
+    pub(super) fn resume(&mut self, db: &Connection, previous: Prefix) -> Outcome<()> {
+        // A refresh of a previously checked link, even a formerly blocked link,
+        // invalidates the cursor. Visit the smaller of the two sets. Time and
+        // graph changes are already checked at the continuation boundary.
+        let version = tick(db)?;
+        let writes = version - previous.version;
+        if writes < 0 {
+            return Err(Fault::Stale);
+        }
+        if writes > previous.seen.len() as i64 {
+            let mut query = db.prepare_cached(
+                "SELECT EXISTS(SELECT 1 FROM cognition_link_change WHERE relation=?1 AND tick>?2)",
+            )?;
+            for &id in previous.seen.keys() {
+                if query.query_row(params![id, previous.version], |r| r.get::<_, bool>(0))? {
+                    return Err(Fault::Stale);
+                }
+            }
+        } else if writes > 0 {
+            let mut query =
+                db.prepare_cached("SELECT relation FROM cognition_link_change WHERE tick>?1")?;
+            let mut changed = query.query([previous.version])?;
+            while let Some(row) = changed.next()? {
+                if previous.seen.contains_key(&row.get::<_, Id>(0)?) {
                     return Err(Fault::Stale);
                 }
             }
         }
-        self.prefix.seen = previous.seen;
+        self.seen = previous.seen;
+        self.version = Some(version);
         Ok(())
     }
 }
@@ -207,7 +262,7 @@ impl View<'_> {
         let Fact::Link { id, .. } = doc.fact else {
             return Err(Fault::Conflict);
         };
-        let status = match current.prefix.seen.entry(id) {
+        let status = match current.seen.entry(id) {
             std::collections::hash_map::Entry::Occupied(e) => *e.get(),
             std::collections::hash_map::Entry::Vacant(e) => *e.insert(check(
                 self.db,
