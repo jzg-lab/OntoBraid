@@ -1,0 +1,46 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4041",
+  "task": "entry-4041",
+  "case": "gate",
+  "question": "请列出依赖这个库的项目。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 103,
+        "total_tokens": 109,
+        "elapsed_ms": 106,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": true
+      }
+    },
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 104,
+        "total_tokens": 112,
+        "elapsed_ms": 151,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "账目库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 798,
+  "elapsed_ms": 258,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 18,
+    "shape": "empty"
+  },
+  "experiment": "entry",
+  "index": 41,
+  "local": true
+}

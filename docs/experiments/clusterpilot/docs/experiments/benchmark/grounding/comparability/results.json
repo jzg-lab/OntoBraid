@@ -1,0 +1,107 @@
+{
+  "claude-code-sonnet-4.6": {
+    "rewards": [
+      24.5328,
+      17.5997,
+      22.1327,
+      23.2661,
+      22.7329
+    ],
+    "mean": 22.05284,
+    "sd": 2.642041,
+    "sem": 1.181557,
+    "correct": 126,
+    "queries_if_correct": 236,
+    "mean_queries_if_correct": 1.873
+  },
+  "mem0-gpt-5.4": {
+    "rewards": [
+      16.8,
+      17.2666,
+      18.4,
+      12.8666,
+      20.8665
+    ],
+    "mean": 17.23994,
+    "sd": 2.907664,
+    "sem": 1.300347,
+    "correct": 112,
+    "queries_if_correct": 387,
+    "mean_queries_if_correct": 3.4554
+  },
+  "icl-claude-sonnet-4.6": {
+    "rewards": [
+      14.6666,
+      16.7998,
+      17.333,
+      9.5998,
+      16.6665
+    ],
+    "mean": 15.01314,
+    "sd": 3.191075,
+    "sem": 1.427092,
+    "correct": 88,
+    "queries_if_correct": 194,
+    "mean_queries_if_correct": 2.2045
+  },
+  "icl-gpt-5.4": {
+    "rewards": [
+      15.4664,
+      7.4665,
+      14.7997,
+      13.9996,
+      17.6663
+    ],
+    "mean": 13.8797,
+    "sd": 3.835553,
+    "sem": 1.715311,
+    "correct": 82,
+    "queries_if_correct": 189,
+    "mean_queries_if_correct": 2.3049
+  },
+  "fresh": {
+    "rewards": [
+      11.0,
+      13.7333,
+      7.7999,
+      7.8,
+      8.6667
+    ],
+    "mean": 9.79998,
+    "sd": 2.559083,
+    "sem": 1.144457,
+    "correct": 88,
+    "queries_if_correct": 585,
+    "mean_queries_if_correct": 6.6477
+  },
+  "memory": {
+    "rewards": [
+      14.8664,
+      15.5998,
+      18.8664,
+      16.1996,
+      9.8664
+    ],
+    "mean": 15.07972,
+    "sd": 3.282064,
+    "sem": 1.467784,
+    "correct": 99,
+    "queries_if_correct": 354,
+    "mean_queries_if_correct": 3.5758
+  },
+  "reference": {
+    "rewards": [
+      12.1333,
+      11.0666,
+      6.1998,
+      10.7331,
+      10.3998
+    ],
+    "mean": 10.10652,
+    "sd": 2.278742,
+    "sem": 1.019085,
+    "correct": 59,
+    "queries_if_correct": 127,
+    "mean_queries_if_correct": 2.1525
+  }
+}

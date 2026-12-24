@@ -1,0 +1,31 @@
+{
+  "design": "Independent follow-up on data-aware explanations. First compare short usage notes with the checked solver in round4. Next retain these hints while suppressing redundant numerical distributions, with or without past examples. The same three current-epoch measurements and static checks are charged. Keep the primary selection and replication fixed. A separately labelled challenger earns an additional independent replication if it has more correct results and higher full-precision reward than the selected method. Report all arms regardless.",
+  "workers": 8,
+  "arms": [
+    {
+      "name": "notes",
+      "memory": "semantic",
+      "solver": "field_notes"
+    },
+    {
+      "name": "lean",
+      "memory": "semantic",
+      "solver": "lean"
+    },
+    {
+      "name": "plain",
+      "memory": "catalog",
+      "solver": "lean"
+    }
+  ],
+  "modules": [
+    "first.py",
+    "brief.py",
+    "scope.py",
+    "guide.py",
+    "calibrate.py",
+    "checked.py",
+    "field_notes.py",
+    "lean.py"
+  ]
+}

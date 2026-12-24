@@ -1,0 +1,120 @@
+{
+  "sources": {
+    "scope.py": "7358181a8253c4663c05b67cb22f35ea8602723273c503aee25ca56c4ff34d26",
+    "profiles.py": "fd21c9778c3859946e7c799395ffb7d6dd382b490aca7db94142de12a7a23fcf",
+    "scope_stress.py": "be4af3e4a45f3a2996f6181834f582f4994ecea4ebd6adafebee7624443fba59",
+    "scope_stress.json": "fffa338c63cad5d916667aefe51dc1863212357272d29d5743124c5207dab55d"
+  },
+  "scenarios": {
+    "clean": {
+      "bounded": {
+        "identified": 90,
+        "wrong_narrow": 0,
+        "missed": 0,
+        "correct_fallback": 0
+      },
+      "minimum_level": {
+        "identified": 90,
+        "wrong_narrow": 0,
+        "missed": 0,
+        "correct_fallback": 0
+      },
+      "trace": "209bb107df8c27d8093a5e557c1a8392719063479a7ac77d9313a90c7d084036"
+    },
+    "reversed": {
+      "bounded": {
+        "wrong_narrow": 90,
+        "identified": 0,
+        "missed": 0,
+        "correct_fallback": 0
+      },
+      "minimum_level": {
+        "identified": 90,
+        "wrong_narrow": 0,
+        "missed": 0,
+        "correct_fallback": 0
+      },
+      "trace": "d7b58d337145ebeff386ec7eea8072f6f14e200a69cb45ffd897ede4359c912f"
+    },
+    "late": {
+      "bounded": {
+        "wrong_narrow": 90,
+        "identified": 0,
+        "missed": 0,
+        "correct_fallback": 0
+      },
+      "minimum_level": {
+        "identified": 90,
+        "wrong_narrow": 0,
+        "missed": 0,
+        "correct_fallback": 0
+      },
+      "trace": "3730679e104969de187e918d05c6f232daa0a4132bfa15692626acfbb2fc269d"
+    },
+    "ambiguous": {
+      "bounded": {
+        "wrong_narrow": 90,
+        "identified": 0,
+        "missed": 0,
+        "correct_fallback": 0
+      },
+      "minimum_level": {
+        "correct_fallback": 90,
+        "identified": 0,
+        "wrong_narrow": 0,
+        "missed": 0
+      },
+      "trace": "de38d860bf8d579c3760b0413a1f1d6c416edd668904963372557ffa45755699"
+    },
+    "partial": {
+      "bounded": {
+        "identified": 60,
+        "wrong_narrow": 30,
+        "missed": 0,
+        "correct_fallback": 0
+      },
+      "minimum_level": {
+        "identified": 60,
+        "correct_fallback": 30,
+        "wrong_narrow": 0,
+        "missed": 0
+      },
+      "trace": "2019daee6a6f0991b5dd8b6bea5b38bd71415b3167407f5fe09271117ac5c804"
+    },
+    "duplicate": {
+      "bounded": {
+        "missed": 30,
+        "correct_fallback": 60,
+        "identified": 0,
+        "wrong_narrow": 0
+      },
+      "minimum_level": {
+        "identified": 30,
+        "correct_fallback": 60,
+        "wrong_narrow": 0,
+        "missed": 0
+      },
+      "trace": "541c0881a680f15720d09f7fc4850f3f03967583be9d18fba1d388003773b503"
+    },
+    "stale": {
+      "bounded": {
+        "wrong_narrow": 90,
+        "identified": 0,
+        "missed": 0,
+        "correct_fallback": 0
+      },
+      "minimum_level": {
+        "wrong_narrow": 90,
+        "identified": 0,
+        "missed": 0,
+        "correct_fallback": 0
+      },
+      "trace": "6df597d53cae51146bf471e2fc52af094e72ca592589f9a7456ce44a32fdc933"
+    }
+  },
+  "catalogs": 210,
+  "per_catalog_queries": {
+    "bounded": 1,
+    "minimum_level": 2
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "task": "intent-5348",
+  "prefix": "5348",
+  "case": "ambiguous",
+  "model": "gpt-6.2-sol",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 12,
+        "total_tokens": 238,
+        "elapsed_ms": 3281,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "skip": true
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "白榆的订货会和沙龙两个站点，帮我查其中一个现在发布的版本。",
+  "bytes": 453,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 3281,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "case": "ambiguous",
+    "seed": 83,
+    "interface": "intent"
+  },
+  "index": 3
+}

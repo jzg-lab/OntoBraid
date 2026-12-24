@@ -1,0 +1,220 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4020",
+  "task": "entry-4020",
+  "case": "extract",
+  "question": "只读。把项目到归档库的依赖链整理给我。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 98,
+        "total_tokens": 106,
+        "elapsed_ms": 148,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "归档库"
+      }
+    }
+  ],
+  "tools": 3,
+  "status": "complete",
+  "bytes": 361,
+  "plan": {
+    "status": "complete",
+    "tools": 3,
+    "scans": 27,
+    "page_sizes": [
+      8,
+      3
+    ],
+    "result": {
+      "complete_in_scope": true,
+      "answer": [
+        {
+          "project": "印花目录",
+          "via": [
+            "e40202"
+          ]
+        },
+        {
+          "project": "展会图册",
+          "via": [
+            "e40206",
+            "e40204"
+          ]
+        },
+        {
+          "project": "录音索引",
+          "via": [
+            "e40207",
+            "e40205",
+            "e40203"
+          ]
+        },
+        {
+          "project": "样张裁切",
+          "via": [
+            "e402010",
+            "e40208",
+            "e40205",
+            "e40203"
+          ]
+        },
+        {
+          "project": "海报拼版",
+          "via": [
+            "e402011",
+            "e40209",
+            "e40208",
+            "e40205",
+            "e40203"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "e40201",
+          "n40202",
+          "requires",
+          "n40201"
+        ],
+        [
+          "e40202",
+          "n40203",
+          "requires",
+          "n40201"
+        ],
+        [
+          "e40203",
+          "n40204",
+          "requires",
+          "n40201"
+        ],
+        [
+          "e40204",
+          "n40205",
+          "requires",
+          "n40201"
+        ],
+        [
+          "e40205",
+          "n40206",
+          "requires",
+          "n40204"
+        ],
+        [
+          "e40206",
+          "n40207",
+          "has_copy",
+          "n40205"
+        ],
+        [
+          "e40207",
+          "n40208",
+          "requires",
+          "n40206"
+        ],
+        [
+          "e40208",
+          "n40209",
+          "requires",
+          "n40206"
+        ],
+        [
+          "e40209",
+          "n402010",
+          "requires",
+          "n40209"
+        ],
+        [
+          "e402010",
+          "n402011",
+          "requires",
+          "n40209"
+        ],
+        [
+          "e402011",
+          "n402012",
+          "has_copy",
+          "n402010"
+        ]
+      ],
+      "objects": [
+        [
+          "n40201",
+          "database",
+          "归档库"
+        ],
+        [
+          "n40202",
+          "service",
+          "封面预取"
+        ],
+        [
+          "n40203",
+          "project",
+          "印花目录"
+        ],
+        [
+          "n40204",
+          "service",
+          "转存"
+        ],
+        [
+          "n40205",
+          "replica",
+          "校样副本"
+        ],
+        [
+          "n40206",
+          "service",
+          "预处理"
+        ],
+        [
+          "n40207",
+          "project",
+          "展会图册"
+        ],
+        [
+          "n40208",
+          "project",
+          "录音索引"
+        ],
+        [
+          "n40209",
+          "service",
+          "版式合成"
+        ],
+        [
+          "n402010",
+          "replica",
+          "夜间副本"
+        ],
+        [
+          "n402011",
+          "project",
+          "样张裁切"
+        ],
+        [
+          "n402012",
+          "project",
+          "海报拼版"
+        ]
+      ],
+      "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+      "note": "每个项目列一条可见登记路径。"
+    }
+  },
+  "elapsed_ms": 179,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "extract",
+    "seed": 12,
+    "shape": "deep"
+  },
+  "experiment": "entry",
+  "index": 20,
+  "local": true
+}

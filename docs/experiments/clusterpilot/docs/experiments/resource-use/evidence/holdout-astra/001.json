@@ -1,0 +1,129 @@
+{
+  "task": "intent-9680",
+  "prefix": "9680",
+  "case": "different",
+  "model": "gpt-6.2-astra",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 227,
+        "completion_tokens": 23,
+        "total_tokens": 250,
+        "elapsed_ms": 3300,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "brand": "青柚",
+        "use": "春展",
+        "role": "发布"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "查青柚春展当前线上发布副本的 Git 分支和完整提交号。只读就好。",
+  "bytes": 455,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "春展"
+        },
+        "reply": {
+          "项目": "p96801",
+          "当前用途": "春展",
+          "副本": [
+            [
+              "r96801",
+              "发布",
+              "机位1"
+            ],
+            [
+              "r96802",
+              "预览",
+              "机位1"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r96801"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1566": "p96801",
+      "1670": "p96802",
+      "2011": "p96803",
+      "3532": "p96804",
+      "3711": "p96805",
+      "4356": "p96806"
+    },
+    "slots": {
+      "5155": "r96801",
+      "8698": "r96802"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 5276,
+        "node": "node",
+        "project": 1566,
+        "replica": 5155,
+        "service_key": "slot-5155",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-9680"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "observed": 21,
+      "project": 1566,
+      "replica": 5155,
+      "request": "read-9680",
+      "revision": {
+        "branch": "work-17-5155",
+        "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+      },
+      "service": "slot-5155",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 3396,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "case": "different",
+    "seed": 17,
+    "interface": "holdout"
+  },
+  "index": 1
+}

@@ -1,0 +1,49 @@
+{
+  "job": {
+    "case": "restricted",
+    "method": "bundle",
+    "model": "qwen2.5-1.5b-local"
+  },
+  "prefix": "2930",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "5035aebd41a99bc7f1170d7e746c863bd3c144122dd8dbfc4121d1e3dbdcadf4",
+      "format": "object",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 433,
+        "total_tokens": 465,
+        "elapsed_ms": 525,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "归档库",
+            "via": [
+              "归档库"
+            ],
+            "state": "未知",
+            "proof": [
+              "归档库"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 525,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {},
+    "links": {},
+    "tools": 0,
+    "graph_reads": [],
+    "tables": 0,
+    "scans": 0
+  }
+}

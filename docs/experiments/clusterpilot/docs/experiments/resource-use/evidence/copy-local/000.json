@@ -1,0 +1,93 @@
+{
+  "task": "copy-4000",
+  "model": "qwen2.5-1.5b-local",
+  "case": "current",
+  "prefix": "4000",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 359,
+        "total_tokens": 376,
+        "elapsed_ms": 590,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1285,
+      "action": {
+        "answer": {
+          "branch": "站点-94",
+          "commit": "完整提交号"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object"
+  ],
+  "bytes": 1285,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p40001",
+        "站点-13"
+      ],
+      [
+        "p40002",
+        "站点-93"
+      ],
+      [
+        "p40003",
+        "站点-71"
+      ],
+      [
+        "p40004",
+        "站点-90"
+      ],
+      [
+        "p40005",
+        "站点-28"
+      ],
+      [
+        "p40006",
+        "站点-94"
+      ]
+    ],
+    "可选分类": [
+      "c4000",
+      "岚山·周年庆入口"
+    ]
+  },
+  "elapsed_ms": 590,
+  "projects": {
+    "1052": "p40001",
+    "1376": "p40002",
+    "1627": "p40003",
+    "2015": "p40004",
+    "3051": "p40005",
+    "5088": "p40006"
+  },
+  "slots": {},
+  "graph_calls": 2,
+  "scans": 6,
+  "registry_reads": 0,
+  "tools": 0,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "seed": 317,
+    "case": "current"
+  },
+  "experiment": "copies",
+  "index": 0,
+  "local": true
+}

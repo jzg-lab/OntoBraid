@@ -1,0 +1,159 @@
+{
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "od161a2be7c7e-0-5",
+            "kind": "owner",
+            "ref": "rd161a2be7c7e-0-1",
+            "to": "od161a2be7c7e-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "od161a2be7c7e-0-1",
+            "type": "project"
+          },
+          {
+            "name": "开发机 21",
+            "ref": "od161a2be7c7e-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "od161a2be7c7e-0-3",
+            "type": "service"
+          },
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "od161a2be7c7e-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "od161a2be7c7e-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "od161a2be7c7e-0-6",
+            "type": "group"
+          },
+          {
+            "name": "SQLite",
+            "ref": "od161a2be7c7e-0-7",
+            "type": "database"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "read_release",
+      "args": {
+        "project": "od161a2be7c7e-0-1"
+      },
+      "reply": {
+        "error": "denied",
+        "hint": "未获准。核对工具是否适用及对象 ref，不能声称操作成功。"
+      },
+      "ms": 1
+    },
+    {
+      "tool": "finish",
+      "args": {
+        "outcome": "incomplete"
+      },
+      "reply": {
+        "activity": "lookup",
+        "outcome": "incomplete",
+        "reviewed": true,
+        "task": "d161a2be7c7ed1e5f2e3d403a0949616"
+      },
+      "ms": 1
+    }
+  ],
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-old-list",
+        "ended": 1797821218,
+        "last_tool": "read_release",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 9,
+              "subject": "reviewer"
+            },
+            "findings": []
+          }
+        },
+        "started": 1797821218,
+        "state": "incomplete",
+        "task": "d161a2be7c7ed1e5f2e3d403a0949616"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-old-list",
+            "at": 1797821218,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-old-list",
+            "at": 1797821218,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 7,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-old-list",
+            "at": 1797821218,
+            "event": {
+              "tool": {
+                "name": "read_release",
+                "result": {
+                  "error": "denied"
+                }
+              }
+            },
+            "revision": 9
+          }
+        ],
+        "operations": []
+      },
+      "review_note": null,
+      "verified": []
+    }
+  ]
+}

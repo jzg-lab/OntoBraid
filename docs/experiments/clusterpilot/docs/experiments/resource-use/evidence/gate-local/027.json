@@ -1,0 +1,232 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4027",
+  "task": "entry-4027",
+  "case": "gate",
+  "question": "上次查了账目库，今天只核对归档库有哪些项目在用。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 114,
+        "total_tokens": 120,
+        "elapsed_ms": 113,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": true
+      }
+    },
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 115,
+        "total_tokens": 123,
+        "elapsed_ms": 169,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "归档库"
+      }
+    }
+  ],
+  "tools": 3,
+  "status": "complete",
+  "bytes": 870,
+  "plan": {
+    "status": "complete",
+    "tools": 3,
+    "scans": 27,
+    "page_sizes": [
+      8,
+      3
+    ],
+    "result": {
+      "complete_in_scope": true,
+      "answer": [
+        {
+          "project": "印花目录",
+          "via": [
+            "e40273"
+          ]
+        },
+        {
+          "project": "展会图册",
+          "via": [
+            "e40275",
+            "e40271"
+          ]
+        },
+        {
+          "project": "录音索引",
+          "via": [
+            "e40277",
+            "e40276",
+            "e40274"
+          ]
+        },
+        {
+          "project": "样张裁切",
+          "via": [
+            "e402710",
+            "e40278",
+            "e40276",
+            "e40274"
+          ]
+        },
+        {
+          "project": "海报拼版",
+          "via": [
+            "e402711",
+            "e40279",
+            "e40278",
+            "e40276",
+            "e40274"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "e40271",
+          "n40272",
+          "requires",
+          "n40271"
+        ],
+        [
+          "e40272",
+          "n40273",
+          "requires",
+          "n40271"
+        ],
+        [
+          "e40273",
+          "n40274",
+          "requires",
+          "n40271"
+        ],
+        [
+          "e40274",
+          "n40275",
+          "requires",
+          "n40271"
+        ],
+        [
+          "e40275",
+          "n40276",
+          "has_copy",
+          "n40272"
+        ],
+        [
+          "e40276",
+          "n40277",
+          "requires",
+          "n40275"
+        ],
+        [
+          "e40277",
+          "n40278",
+          "requires",
+          "n40277"
+        ],
+        [
+          "e40278",
+          "n40279",
+          "requires",
+          "n40277"
+        ],
+        [
+          "e40279",
+          "n402710",
+          "requires",
+          "n40279"
+        ],
+        [
+          "e402710",
+          "n402711",
+          "requires",
+          "n40279"
+        ],
+        [
+          "e402711",
+          "n402712",
+          "has_copy",
+          "n402710"
+        ]
+      ],
+      "objects": [
+        [
+          "n40271",
+          "database",
+          "归档库"
+        ],
+        [
+          "n40272",
+          "replica",
+          "校样副本"
+        ],
+        [
+          "n40273",
+          "service",
+          "封面预取"
+        ],
+        [
+          "n40274",
+          "project",
+          "印花目录"
+        ],
+        [
+          "n40275",
+          "service",
+          "转存"
+        ],
+        [
+          "n40276",
+          "project",
+          "展会图册"
+        ],
+        [
+          "n40277",
+          "service",
+          "预处理"
+        ],
+        [
+          "n40278",
+          "project",
+          "录音索引"
+        ],
+        [
+          "n40279",
+          "service",
+          "版式合成"
+        ],
+        [
+          "n402710",
+          "replica",
+          "夜间副本"
+        ],
+        [
+          "n402711",
+          "project",
+          "样张裁切"
+        ],
+        [
+          "n402712",
+          "project",
+          "海报拼版"
+        ]
+      ],
+      "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+      "note": "每个项目列一条可见登记路径。"
+    }
+  },
+  "elapsed_ms": 313,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 8,
+    "shape": "deep"
+  },
+  "experiment": "entry",
+  "index": 27,
+  "local": true
+}

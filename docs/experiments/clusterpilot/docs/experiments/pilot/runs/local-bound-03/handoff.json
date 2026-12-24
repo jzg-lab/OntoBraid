@@ -1,0 +1,1101 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "mode": "bound",
+  "question": "从「开发机 21」沿登记的承载关系反查，它有哪些代码副本，属于哪个项目？不要读取版本。",
+  "status": "turn_limit",
+  "answer": "",
+  "turns": [
+    {
+      "input_sha256": "9eeeceba4555d71808a43d18759bcacba50308ab0148fee767d0f36b09e2381e",
+      "ms": 1269,
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 1045,
+        "total_tokens": 1076
+      },
+      "finish_reason": "stop",
+      "tool_index": 1
+    },
+    {
+      "input_sha256": "4a3b13a2899415f073638aa4e237ff0ab9a8ce335ec43ca2b520c131cd7d2cb0",
+      "ms": 1028,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 1128,
+        "total_tokens": 1157
+      },
+      "finish_reason": "stop",
+      "tool_index": 2
+    },
+    {
+      "input_sha256": "1bfb17a2ed618d8ac5ec5e1c77e65258cda6bee28b4db4ddd299f660d6d5ba2c",
+      "ms": 1029,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 1211,
+        "total_tokens": 1240
+      },
+      "finish_reason": "stop",
+      "tool_index": 3
+    },
+    {
+      "input_sha256": "956596aae6fde03a48f4e0453b0116aef571bbeadb49e78250294899b11917e0",
+      "ms": 1072,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 1294,
+        "total_tokens": 1323
+      },
+      "finish_reason": "stop",
+      "tool_index": 4
+    },
+    {
+      "input_sha256": "aab2b4d189e1e148c4b9f8acdd10496f2ebaa2b9b18437905184c1965514857e",
+      "ms": 1037,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 1377,
+        "total_tokens": 1406
+      },
+      "finish_reason": "stop",
+      "tool_index": 5
+    },
+    {
+      "input_sha256": "88ca0f533f40f9a876991cfc24fa110ae57933b8343b933e6dfb35ca27a83286",
+      "ms": 1055,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 1460,
+        "total_tokens": 1489
+      },
+      "finish_reason": "stop",
+      "tool_index": 6
+    },
+    {
+      "input_sha256": "e4bc59d140681afbb41b72c36e54a0373b7a007ca59093640210f0e19d76dfe2",
+      "ms": 1059,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 1543,
+        "total_tokens": 1572
+      },
+      "finish_reason": "stop",
+      "tool_index": 7
+    },
+    {
+      "input_sha256": "aaa853fd2d3c01f849d0bfa397723aa96b25fda49d7a0a847aca2100d96cb09a",
+      "ms": 1042,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 1626,
+        "total_tokens": 1655
+      },
+      "finish_reason": "stop",
+      "tool_index": 8
+    },
+    {
+      "input_sha256": "5d41b5d37883a189e0d3b9ec1d1508cd154cfc2fba067b9a014128d40e916994",
+      "ms": 1043,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 1709,
+        "total_tokens": 1738
+      },
+      "finish_reason": "stop",
+      "tool_index": 9
+    },
+    {
+      "input_sha256": "8b5b7595936f5d8f9f784451cd8347abda13ea9a22d5b00570843d0791e5565d",
+      "ms": 1055,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 1792,
+        "total_tokens": 1821
+      },
+      "finish_reason": "stop",
+      "tool_index": 10
+    },
+    {
+      "input_sha256": "082b78409eb5c7821f20578a0828018fd70568d8b50c640d95c69eab09808e6b",
+      "ms": 1051,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 1875,
+        "total_tokens": 1904
+      },
+      "finish_reason": "stop",
+      "tool_index": 11
+    }
+  ],
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "of2f007ed30a6-0-5",
+            "kind": "owner",
+            "ref": "rf2f007ed30a6-0-1",
+            "to": "of2f007ed30a6-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "of2f007ed30a6-0-1",
+            "type": "project"
+          },
+          {
+            "name": "开发机 21",
+            "ref": "of2f007ed30a6-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "of2f007ed30a6-0-3",
+            "type": "service"
+          },
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "of2f007ed30a6-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "of2f007ed30a6-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "of2f007ed30a6-0-6",
+            "type": "group"
+          },
+          {
+            "name": "SQLite",
+            "ref": "of2f007ed30a6-0-7",
+            "type": "database"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "entity": "device",
+        "name": "开发机 21"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "开发机 21",
+            "ref": "of2f007ed30a6-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "entity": "device",
+        "name": "开发机 21"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "开发机 21",
+            "ref": "of2f007ed30a6-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "entity": "device",
+        "name": "开发机 21"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "开发机 21",
+            "ref": "of2f007ed30a6-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "entity": "device",
+        "name": "开发机 21"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "开发机 21",
+            "ref": "of2f007ed30a6-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "entity": "device",
+        "name": "开发机 21"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "开发机 21",
+            "ref": "of2f007ed30a6-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 3
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "entity": "device",
+        "name": "开发机 21"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "开发机 21",
+            "ref": "of2f007ed30a6-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "entity": "device",
+        "name": "开发机 21"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "开发机 21",
+            "ref": "of2f007ed30a6-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "entity": "device",
+        "name": "开发机 21"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "开发机 21",
+            "ref": "of2f007ed30a6-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "entity": "device",
+        "name": "开发机 21"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "开发机 21",
+            "ref": "of2f007ed30a6-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "entity": "device",
+        "name": "开发机 21"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "开发机 21",
+            "ref": "of2f007ed30a6-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "entity": "device",
+        "name": "开发机 21"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "开发机 21",
+            "ref": "of2f007ed30a6-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    }
+  ],
+  "tools": [
+    {
+      "description": "先看可见资源的概览。组内对象和项目副本可能被折叠，查具体对象请用名称或引用。返回本任务的对象引用。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "overview"
+    },
+    {
+      "description": "已知类型和完整名称时，核对可见对象的全名或完整别名，忽略大小写。查完才可判唯一，多个命中需澄清。命中不授予操作权限。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "entity": {
+            "enum": [
+              "device",
+              "project",
+              "replica",
+              "group",
+              "person",
+              "service",
+              "database",
+              "concept"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "description": "可读名称，保留原有数字。",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "entity"
+        ],
+        "type": "object"
+      },
+      "name": "resolve_name"
+    },
+    {
+      "description": "按名称或别名找可见候选。保留数字，同一对象优先展示完整命中词。查完各页再判断是否唯一，同名要核对对象引用。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "term": {
+            "description": "可读名称，保留原有数字。",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "term"
+        ],
+        "type": "object"
+      },
+      "name": "search"
+    },
+    {
+      "description": "从已见对象沿指定方向展开。依赖关系的入边找使用方，出边找依赖项。concept_of 从实体指向概念，只表明归属。只查一跳，按 next 续查。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "enum": [
+              "incoming",
+              "outgoing"
+            ],
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "has_copy",
+              "hosted_on",
+              "relay",
+              "builds",
+              "requires",
+              "owner",
+              "concept_of",
+              "member",
+              "default_owner"
+            ],
+            "type": "string"
+          },
+          "object": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "object",
+          "direction"
+        ],
+        "type": "object"
+      },
+      "name": "explore"
+    },
+    {
+      "description": "沿 requires、has_copy、hosted_on 查可见登记。shared 为真时从资源反查使用方，从项目起查则先找资源再反查。项目经 has_copy 连到副本，副本再直接或间接依赖该库，也算该项目间接依赖。当前是否在用需另查，未核实仍保留项目。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "object": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          },
+          "shared": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "object"
+        ],
+        "type": "object"
+      },
+      "name": "dependencies"
+    },
+    {
+      "description": "核对 from 是否沿 requires、has_copy、hosted_on 依赖 to。改从另一端核对时，只切换 reverse，from 和 to 保持原值。connected 已证实，omitted 是省略跳数。no_path_in_scope 表示可见范围已查完且未见。两者均可作答。unknown 时可换端。truncated 为 true 表示尚未查完，不能排除。重复同端不会翻页，可换 dependencies 续查。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          },
+          "reverse": {
+            "default": false,
+            "type": "boolean"
+          },
+          "to": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "name": "dependency_route"
+    },
+    {
+      "description": "用同一任务的游标续查，按顺序合并各页。truncated 为真时，即使已有命中或本页没有新关系，也不能说已列全。传入 next。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "本任务上次查询返回的 next。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cursor"
+        ],
+        "type": "object"
+      },
+      "name": "resume"
+    },
+    {
+      "description": "按已见关系引用核对两端、方向与条件。登记关系本身不能证明当前活动或授予操作权限。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "link": {
+            "description": "本任务 links 中的 ref。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "link"
+        ],
+        "type": "object"
+      },
+      "name": "relation"
+    },
+    {
+      "description": "查当前登记的负责人。直接指派优先，无直接指派再查默认规则。两种都要看例外。摘要不产生责任，冲突或未知时不能自行指定。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "object": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "object"
+        ],
+        "type": "object"
+      },
+      "name": "owner"
+    },
+    {
+      "description": "列出经逐项核实归该负责人维护的对象。遇到 unknown 或 truncated 时不能把结果当作完整名单。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "owner": {
+            "description": "维护人或团队的 ref。查询某台设备归谁维护请用 owner 工具。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner"
+        ],
+        "type": "object"
+      },
+      "name": "maintained_by"
+    },
+    {
+      "description": "核对选中项目在目标端的当前副本登记和用途。仅登记，未实际读版本。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "type": "object"
+      },
+      "name": "inspect_registry"
+    },
+    {
+      "description": "结束本次任务并触发后台复核。完成版本读取时原样传入真实回执的 request。无法完成用 incomplete。随后向用户说明结果、依据和未知。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "outcome": {
+            "enum": [
+              "complete",
+              "incomplete"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "description": "本任务实际读取返回的 request，登记核对编号不适用。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome"
+        ],
+        "type": "object"
+      },
+      "name": "finish"
+    }
+  ],
+  "elapsed_ms": 11786,
+  "name": "handoff",
+  "scope": "view",
+  "data": "isolated-project",
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-handoff",
+        "ended": 1797819755,
+        "last_tool": "resolve_name",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 5,
+              "subject": "reviewer"
+            },
+            "findings": []
+          }
+        },
+        "started": 1797819743,
+        "state": "interrupted",
+        "task": "f2f007ed30a6505041b7223a9a78fa41"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-handoff",
+            "at": 1797819743,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819743,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 7,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819744,
+            "event": {
+              "lookup": {
+                "objects": [
+                  21
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819744,
+            "event": {
+              "tool": {
+                "name": "resolve_name",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 1,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819745,
+            "event": {
+              "lookup": {
+                "objects": [
+                  21
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819745,
+            "event": {
+              "tool": {
+                "name": "resolve_name",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 1,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819746,
+            "event": {
+              "lookup": {
+                "objects": [
+                  21
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819746,
+            "event": {
+              "tool": {
+                "name": "resolve_name",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 1,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819747,
+            "event": {
+              "lookup": {
+                "objects": [
+                  21
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819747,
+            "event": {
+              "tool": {
+                "name": "resolve_name",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 1,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819748,
+            "event": {
+              "lookup": {
+                "objects": [
+                  21
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819748,
+            "event": {
+              "tool": {
+                "name": "resolve_name",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 1,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819749,
+            "event": {
+              "lookup": {
+                "objects": [
+                  21
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819749,
+            "event": {
+              "tool": {
+                "name": "resolve_name",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 1,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819750,
+            "event": {
+              "lookup": {
+                "objects": [
+                  21
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819750,
+            "event": {
+              "tool": {
+                "name": "resolve_name",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 1,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819751,
+            "event": {
+              "lookup": {
+                "objects": [
+                  21
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819751,
+            "event": {
+              "tool": {
+                "name": "resolve_name",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 1,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819752,
+            "event": {
+              "lookup": {
+                "objects": [
+                  21
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819752,
+            "event": {
+              "tool": {
+                "name": "resolve_name",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 1,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819753,
+            "event": {
+              "lookup": {
+                "objects": [
+                  21
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819753,
+            "event": {
+              "tool": {
+                "name": "resolve_name",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 1,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819755,
+            "event": {
+              "lookup": {
+                "objects": [
+                  21
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-handoff",
+            "at": 1797819755,
+            "event": {
+              "tool": {
+                "name": "resolve_name",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 1,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 5
+          }
+        ],
+        "operations": []
+      },
+      "verified": []
+    }
+  ],
+  "expected": {
+    "副本 A": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+    "副本 B": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+    "归档副本": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8"
+  },
+  "release": "副本 A"
+}

@@ -1,0 +1,105 @@
+{
+  "task": "copy-4022",
+  "model": "qwen2.5-1.5b-local",
+  "case": "conflict",
+  "prefix": "4022",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 371,
+        "total_tokens": 380,
+        "elapsed_ms": 213,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1360,
+      "action": {
+        "by_use": "订货会"
+      },
+      "reply": {
+        "error": "conflict"
+      },
+      "tool_ms": 0.01
+    },
+    {
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 395,
+        "total_tokens": 402,
+        "elapsed_ms": 102,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1402,
+      "action": {
+        "blocked": "conflict"
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object"
+  ],
+  "bytes": 2762,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p40221",
+        "站点-95"
+      ],
+      [
+        "p40222",
+        "站点-39"
+      ],
+      [
+        "p40223",
+        "站点-89"
+      ],
+      [
+        "p40224",
+        "站点-47"
+      ],
+      [
+        "p40225",
+        "站点-42"
+      ],
+      [
+        "p40226",
+        "站点-86"
+      ]
+    ]
+  },
+  "elapsed_ms": 315,
+  "projects": {
+    "1287": "p40221",
+    "2007": "p40222",
+    "4515": "p40223",
+    "4661": "p40224",
+    "4870": "p40225",
+    "5581": "p40226"
+  },
+  "slots": {},
+  "graph_calls": 1,
+  "scans": 6,
+  "registry_reads": 0,
+  "tools": 1,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": "conflict",
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "seed": 83,
+    "case": "conflict",
+    "guided": true
+  },
+  "experiment": "copies",
+  "index": 22,
+  "local": true
+}

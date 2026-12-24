@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4013",
+  "task": "entry-4013",
+  "case": "names",
+  "question": "之前说要核对库存库相关项目，我收回这个要求。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 110,
+        "total_tokens": 117,
+        "elapsed_ms": 129,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "库存库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 424,
+  "elapsed_ms": 129,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 38,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 13,
+  "local": true
+}

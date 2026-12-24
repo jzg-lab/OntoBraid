@@ -1,0 +1,119 @@
+{
+  "scope": "learn",
+  "tools": [
+    "overview",
+    "resolve_name",
+    "search",
+    "details",
+    "explore",
+    "dependencies",
+    "dependency_route",
+    "resume",
+    "relation",
+    "owner",
+    "maintained_by",
+    "inspect_registry",
+    "write_knowledge",
+    "finish"
+  ],
+  "calls": [
+    {
+      "tool": "search",
+      "args": {
+        "term": "灯塔"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "灯塔",
+            "ref": "o8bad3fae406e-0-1",
+            "type": "replica"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 3
+    },
+    {
+      "tool": "write_knowledge",
+      "args": {
+        "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+        "changes": [
+          {
+            "op": "note",
+            "object": "o8bad3fae406e-0-1",
+            "text": "无权限"
+          }
+        ]
+      },
+      "reply": {
+        "error": "Access expired or revoked",
+        "code": -32001
+      },
+      "ms": 1
+    }
+  ],
+  "report": {
+    "entry": {
+      "actor": "agent-revoked",
+      "ended": 1797896298,
+      "last_tool": "search",
+      "review": {
+        "corrected": [],
+        "review": {
+          "at": {
+            "policy": 1,
+            "revision": 6,
+            "subject": "reviewer"
+          },
+          "findings": []
+        }
+      },
+      "started": 1797896298,
+      "state": "incomplete",
+      "task": "8bad3fae406eafa38966941e32acda66"
+    },
+    "log": {
+      "actions": [
+        {
+          "actor": "agent-revoked",
+          "at": 1797896298,
+          "event": {
+            "lookup": {
+              "objects": [
+                101
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-revoked",
+          "at": 1797896298,
+          "event": {
+            "tool": {
+              "name": "search",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 6
+        }
+      ],
+      "operations": []
+    },
+    "review_note": null,
+    "verified": []
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "job": {
+    "case": "ledger",
+    "method": "page",
+    "model": "qwen2.5-1.5b-local"
+  },
+  "prefix": "8169",
+  "question": "准备迁移账目库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "format",
+  "turns": [
+    {
+      "input_digest": "724f4a24dc4208c1afbb6c2665ed5ef53545692ed8b6b403af0018eeb95d5d1f",
+      "format": "mixed",
+      "usage": {
+        "completion_tokens": 1800,
+        "prompt_tokens": 536,
+        "total_tokens": 2336,
+        "elapsed_ms": 25924,
+        "served": "qwen2.5-1.5b-local"
+      }
+    }
+  ],
+  "elapsed_ms": 25924,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {},
+    "links": {},
+    "tools": 0,
+    "graph_reads": [],
+    "tables": 0,
+    "scans": 0
+  }
+}

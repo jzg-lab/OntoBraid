@@ -1,0 +1,129 @@
+{
+  "task": "intent-1028",
+  "prefix": "1028",
+  "case": "standard",
+  "model": "gpt-6.2-sol",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 238,
+        "completion_tokens": 23,
+        "total_tokens": 261,
+        "elapsed_ms": 2923,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "brand": "岚山",
+        "use": "周年庆",
+        "role": "发布"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "只读核对岚山的「周年庆」站点当前发布副本。只给分支名和完整提交号；核实不了就说原因。",
+  "bytes": 492,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "周年庆"
+        },
+        "reply": {
+          "项目": "p10286",
+          "当前用途": "周年庆",
+          "副本": [
+            [
+              "r10281",
+              "发布",
+              "机位16"
+            ],
+            [
+              "r10282",
+              "预览",
+              "机位16"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r10281"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1052": "p10281",
+      "1376": "p10282",
+      "1627": "p10283",
+      "2015": "p10284",
+      "3051": "p10285",
+      "5088": "p10286"
+    },
+    "slots": {
+      "1363": "r10281",
+      "1828": "r10282"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 8492,
+        "node": "node",
+        "project": 5088,
+        "replica": 1363,
+        "service_key": "slot-1363",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-1028"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 8492,
+      "node": "node",
+      "observed": 21,
+      "project": 5088,
+      "replica": 1363,
+      "request": "read-1028",
+      "revision": {
+        "branch": "work-317-1363",
+        "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+      },
+      "service": "slot-1363",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 3020,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "case": "standard",
+    "seed": 317,
+    "interface": "intent"
+  },
+  "index": 7
+}

@@ -1,0 +1,103 @@
+{
+  "task": "copy-1210",
+  "model": "gpt-6.2-astra",
+  "case": "offline",
+  "prefix": "1210",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 647,
+        "completion_tokens": 14,
+        "total_tokens": 661,
+        "elapsed_ms": 3027,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1357,
+      "action": {
+        "by_use": "春展"
+      },
+      "reply": {
+        "error": "offline"
+      },
+      "tool_ms": 0.01
+    },
+    {
+      "usage": {
+        "prompt_tokens": 669,
+        "completion_tokens": 12,
+        "total_tokens": 681,
+        "elapsed_ms": 3700,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1395,
+      "action": {
+        "blocked": "offline"
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object"
+  ],
+  "bytes": 2752,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p12101",
+        "站点-77"
+      ],
+      [
+        "p12102",
+        "站点-53"
+      ],
+      [
+        "p12103",
+        "站点-20"
+      ],
+      [
+        "p12104",
+        "站点-14"
+      ],
+      [
+        "p12105",
+        "站点-90"
+      ],
+      [
+        "p12106",
+        "站点-46"
+      ]
+    ]
+  },
+  "elapsed_ms": 6726,
+  "projects": {
+    "1566": "p12101",
+    "1670": "p12102",
+    "2011": "p12103",
+    "3532": "p12104",
+    "3711": "p12105",
+    "4356": "p12106"
+  },
+  "slots": {},
+  "graph_calls": 1,
+  "scans": 6,
+  "registry_reads": 0,
+  "tools": 1,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": "offline",
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "seed": 17,
+    "case": "offline"
+  },
+  "index": 7
+}

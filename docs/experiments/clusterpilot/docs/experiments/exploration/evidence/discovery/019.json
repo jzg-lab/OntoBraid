@@ -1,0 +1,456 @@
+{
+  "job": {
+    "case": "revised",
+    "method": "menu",
+    "model": "gpt-6.2-sol",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "5811",
+  "question": "归档库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "0b338e627e0c33a1b14e921b62d580030762a2a4b6e56c58d83c44c337c757c9",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 32,
+        "total_tokens": 1035,
+        "elapsed_ms": 3149,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n58111",
+                "database",
+                "归档库"
+              ],
+              [
+                "n58112",
+                "replica",
+                "校样副本"
+              ],
+              [
+                "n58113",
+                "service",
+                "封面预取"
+              ],
+              [
+                "n58114",
+                "project",
+                "印花目录"
+              ],
+              [
+                "n58115",
+                "service",
+                "转存"
+              ],
+              [
+                "n58116",
+                "project",
+                "展会图册"
+              ],
+              [
+                "n58117",
+                "service",
+                "预处理"
+              ],
+              [
+                "n58118",
+                "service",
+                "版式合成"
+              ],
+              [
+                "n58119",
+                "project",
+                "录音索引"
+              ],
+              [
+                "n581110",
+                "replica",
+                "夜间副本"
+              ],
+              [
+                "n581111",
+                "project",
+                "样张裁切"
+              ],
+              [
+                "n581112",
+                "project",
+                "海报拼版"
+              ]
+            ],
+            "links": [
+              [
+                "e58111",
+                "n58112",
+                "requires",
+                "n58111"
+              ],
+              [
+                "e58112",
+                "n58113",
+                "requires",
+                "n58111"
+              ],
+              [
+                "e58113",
+                "n58114",
+                "requires",
+                "n58111"
+              ],
+              [
+                "e58114",
+                "n58115",
+                "requires",
+                "n58111"
+              ],
+              [
+                "e58115",
+                "n58116",
+                "has_copy",
+                "n58112"
+              ],
+              [
+                "e58116",
+                "n58117",
+                "requires",
+                "n58115"
+              ],
+              [
+                "e58117",
+                "n58118",
+                "requires",
+                "n58117"
+              ],
+              [
+                "e58118",
+                "n58119",
+                "requires",
+                "n58117"
+              ],
+              [
+                "e58119",
+                "n581110",
+                "requires",
+                "n58118"
+              ],
+              [
+                "e581110",
+                "n581111",
+                "requires",
+                "n58118"
+              ],
+              [
+                "e581111",
+                "n581112",
+                "has_copy",
+                "n581110"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 8.77
+    },
+    {
+      "input_digest": "8c9dd352dd36cb7cd3d48499bbcb09c669f2a117743f80579df1cb2e58bab713",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1598,
+        "completion_tokens": 85,
+        "total_tokens": 1683,
+        "elapsed_ms": 2965,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "归档库"
+          },
+          {
+            "change": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r74",
+              "录音索引",
+              29,
+              "访问成功"
+            ],
+            [
+              "r20",
+              "印花目录",
+              30,
+              "访问成功"
+            ],
+            [
+              "r35",
+              "海报拼版",
+              29,
+              "访问成功"
+            ],
+            [
+              "r11",
+              "样张裁切",
+              27,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c18",
+              "录音索引",
+              28,
+              "完成切走"
+            ],
+            [
+              "c93",
+              "海报拼版",
+              30,
+              "完成切走"
+            ],
+            [
+              "c46",
+              "样张裁切",
+              27,
+              "完成切走"
+            ],
+            [
+              "c57",
+              "展会图册",
+              30,
+              "完成回切"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.481
+    },
+    {
+      "input_digest": "f537dbcf63599d92c6ee73711fbc56a4cbc1fb50214b198dd64e2cedae0f82e8",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1923,
+        "completion_tokens": 156,
+        "total_tokens": 2079,
+        "elapsed_ms": 4094,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "snapshot": "样张裁切"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "routes": {
+            "样张裁切": [
+              "s91",
+              30,
+              "草稿",
+              "归档库"
+            ]
+          }
+        }
+      ],
+      "tool_ms": 0.497
+    },
+    {
+      "input_digest": "ce460dcda80df83ff2d81a0e0b15f823b86c5f67197aff9a08082d52e9d6c4a5",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 2009,
+        "completion_tokens": 442,
+        "total_tokens": 2451,
+        "elapsed_ms": 6953,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "归档库",
+            "project": "样张裁切"
+          },
+          {
+            "change": "归档库",
+            "project": "样张裁切"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r11",
+              "样张裁切",
+              27,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c46",
+              "样张裁切",
+              27,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.511
+    },
+    {
+      "input_digest": "eb5a9ed7c33a50d6f7591940d19e1d17939abf73cec44f320398d68bcbf27674",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 2212,
+        "completion_tokens": 484,
+        "total_tokens": 2696,
+        "elapsed_ms": 6386,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "印花目录",
+            "proof": [
+              "r20"
+            ],
+            "state": "在用",
+            "via": [
+              "e58113"
+            ]
+          },
+          {
+            "project": "展会图册",
+            "proof": [
+              "c57"
+            ],
+            "state": "在用",
+            "via": [
+              "e58115",
+              "e58111"
+            ]
+          },
+          {
+            "project": "录音索引",
+            "proof": [
+              "r74"
+            ],
+            "state": "在用",
+            "via": [
+              "e58118",
+              "e58116",
+              "e58114"
+            ]
+          },
+          {
+            "project": "样张裁切",
+            "proof": [
+              "r11",
+              "c46"
+            ],
+            "state": "未知",
+            "via": [
+              "e581110",
+              "e58117",
+              "e58116",
+              "e58114"
+            ]
+          },
+          {
+            "project": "海报拼版",
+            "proof": [
+              "c93"
+            ],
+            "state": "已迁",
+            "via": [
+              "e581111",
+              "e58119",
+              "e58117",
+              "e58116",
+              "e58114"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 23558,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "116": "n58111",
+      "102": "n58112",
+      "112": "n58113",
+      "114": "n58114",
+      "115": "n58115",
+      "103": "n58116",
+      "108": "n58117",
+      "101": "n58118",
+      "107": "n58119",
+      "109": "n581110",
+      "111": "n581111",
+      "106": "n581112"
+    },
+    "links": {
+      "205": "e58111",
+      "202": "e58112",
+      "207": "e58113",
+      "203": "e58114",
+      "209": "e58115",
+      "206": "e58116",
+      "208": "e58117",
+      "204": "e58118",
+      "214": "e58119",
+      "211": "e581110",
+      "212": "e581111"
+    },
+    "tools": 6,
+    "graph_reads": [
+      [
+        "search",
+        16
+      ],
+      [
+        "dependencies",
+        8
+      ],
+      [
+        "resume",
+        3
+      ]
+    ],
+    "tables": 4,
+    "scans": 27,
+    "route_lookups": [
+      "样张裁切"
+    ]
+  }
+}

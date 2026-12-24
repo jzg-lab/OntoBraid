@@ -1,0 +1,306 @@
+{
+  "job": {
+    "case": "studio",
+    "method": "batch",
+    "model": "gpt-6.2-astra"
+  },
+  "prefix": "9980",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "5f52116f6f3fb542e5100e7f86722c3427319edd12f8dd3f03221e2096f4f475",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 862,
+        "completion_tokens": 48,
+        "total_tokens": 910,
+        "elapsed_ms": 2988,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n99801",
+                "database",
+                "归档库"
+              ],
+              [
+                "n99802",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n99803",
+                "project",
+                "展厅预览"
+              ],
+              [
+                "n99804",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n99805",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n99806",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e99801",
+                "n99802",
+                "requires",
+                "n99801"
+              ],
+              [
+                "e99802",
+                "n99803",
+                "requires",
+                "n99801"
+              ],
+              [
+                "e99803",
+                "n99804",
+                "requires",
+                "n99801"
+              ],
+              [
+                "e99804",
+                "n99805",
+                "requires",
+                "n99801"
+              ],
+              [
+                "e99805",
+                "n99806",
+                "has_copy",
+                "n99804"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 2.619
+    },
+    {
+      "input_digest": "ad7e24cb50659926a46cc24afa3bf1fc6f8735da8c50c8be5299f490da805dc6",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1173,
+        "completion_tokens": 109,
+        "total_tokens": 1282,
+        "elapsed_ms": 3011,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "归档库",
+            "project": "春季画册"
+          },
+          {
+            "change": "归档库",
+            "project": "春季画册"
+          },
+          {
+            "log": "归档库",
+            "project": "展厅预览"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ]
+          ]
+        },
+        {
+          "log": [
+            [
+              "r95",
+              "展厅预览",
+              30,
+              "访问失败"
+            ],
+            [
+              "r33",
+              "展厅预览",
+              22,
+              "访问成功"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.272
+    },
+    {
+      "input_digest": "095798176296000890c8f935eea7af860eb340f512bbe0f74901ebc08a0837c4",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1382,
+        "completion_tokens": 87,
+        "total_tokens": 1469,
+        "elapsed_ms": 3101,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "change": "归档库",
+            "project": "展厅预览"
+          },
+          {
+            "log": "归档库",
+            "project": "刊物排版"
+          },
+          {
+            "change": "归档库",
+            "project": "刊物排版"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "change": [
+            [
+              "c16",
+              "展厅预览",
+              30,
+              "计划切走"
+            ]
+          ]
+        },
+        {
+          "log": [
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.345
+    },
+    {
+      "input_digest": "05cee3fff9f09e6f39471af28488fca1b6625af6d69d578e16fc916d5663a96e",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1569,
+        "completion_tokens": 155,
+        "total_tokens": 1724,
+        "elapsed_ms": 3913,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e99801"
+            ],
+            "state": "在用",
+            "proof": [
+              "r61"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e99802"
+            ],
+            "state": "未知",
+            "proof": []
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e99805",
+              "e99803"
+            ],
+            "state": "已迁",
+            "proof": [
+              "c54"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 13017,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n99801",
+      "21": "n99802",
+      "22": "n99803",
+      "24": "n99804",
+      "28": "n99805",
+      "25": "n99806"
+    },
+    "links": {
+      "31": "e99801",
+      "32": "e99802",
+      "34": "e99803",
+      "36": "e99804",
+      "33": "e99805"
+    },
+    "tools": 7,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 6,
+    "scans": 13
+  }
+}

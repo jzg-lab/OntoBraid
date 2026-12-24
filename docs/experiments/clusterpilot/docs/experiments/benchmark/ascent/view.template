@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>数据库迁移实测 · ClusterPilot 测试实验室</title>
+<style>
+:root{--ink:#143e3b;--muted:#4e6664;--pine:#006b60;--blue:#465ea0;--coral:#a13d2a;--line:#cbdcd7;--fog:#eff5f3;--soft:#dfefeb}
+*{box-sizing:border-box}
+body,select,button{font:15px/1.53 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);margin:0}
+body{background:var(--fog);padding-bottom:44px}
+main,.brand{max-width:1188px;margin:auto;padding:0 4vw}
+header{background:white;border-bottom:1px solid var(--line)}
+.brand,.between,.switch,.choices,.identity,.legend,.route{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{height:56px;font-weight:650;font-size:16px}
+.brand svg{height:26px;width:26px}
+.brand small{margin-left:auto;font-weight:450}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,3vw,31px);letter-spacing:-.03em;line-height:1.35}
+h2{font-size:20px;letter-spacing:-.015em}
+h3{font-size:15px}
+p,small,th,summary span{color:var(--muted)}
+small{font-size:13px;font-weight:450}
+p{margin-top:5px}
+a{color:var(--pine);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3e78bd;outline-offset:3px}
+button,select,summary{cursor:pointer}
+button,select{border:1px solid transparent;background:transparent;padding:6px 11px;border-radius:6px;font-size:14px}
+button:hover,select:hover{border-color:var(--pine)}
+.between{justify-content:space-between}
+.shortcuts{margin-top:12px;gap:6px;display:flex;flex-wrap:wrap;align-items:center}
+.shortcuts button{font-size:13px;border:1px solid var(--line);padding:4px 10px}
+.shortcuts button:hover,.shortcuts button[aria-pressed=true]{color:white;background:var(--pine)}
+.resilience td:not(:first-child){font-variant-numeric:tabular-nums}
+.resilience h2{margin-bottom:6px}
+.heading{margin:24px 0 17px}
+.panel,details{background:white;border:1px solid #d5e2de;border-radius:12px;margin-bottom:16px}
+.panel{padding:18px 22px}
+.choices{align-items:flex-end;gap:13px}
+.choices label{flex:1;min-width:0;color:var(--muted);font-size:13px}
+.choices select{font-size:15px;width:100%;padding:7px 8px;background:white;border-color:#a8c0bb;margin-top:4px;font-weight:560}
+.choices .swap{padding:8px;line-height:1.1;margin-bottom:2px;color:var(--muted)}
+.swap svg{vertical-align:middle}
+.switch{background:#e5efec;border-radius:8px;padding:3px;gap:2px}
+.switch button{font-weight:550;padding:5px 12px}
+button[aria-pressed=true]{color:white;background:var(--pine)}
+.comparison{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:30px;margin:17px 0;padding-top:16px;border-top:1px solid #deebe7}
+.value{font-size:34px;line-height:1.18;font-weight:650;letter-spacing:-.034em}
+.pos{color:var(--pine)}.neg{color:var(--coral)}.blue{color:var(--blue)}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scores .identity{font-size:14px;margin-bottom:4px;font-weight:550}
+.identity{gap:7px}.identity svg{flex:none}
+.scores small{display:block;margin-top:2px}
+.explain{color:var(--ink);margin-top:11px;font-size:15px}
+.chart{align-self:center;overflow:hidden}
+.line{display:grid;align-items:center;grid-template-columns:46px minmax(72px,1fr) 56px 56px;gap:7px;text-align:right;font-size:13px;line-height:1.8}
+.line>span:first-child{text-align:left}
+.rail{display:block;height:10px;position:relative;background:linear-gradient(to right,#cddcda 1px,transparent 1px) left center/25% 100%}
+.rail:before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:#d9e3e1}
+.rail i{position:absolute;height:4px;top:3px;background:var(--bar);opacity:.73}
+.rail b,.rail em{position:absolute;top:0;width:10px;height:10px;transform:translateX(-50%);border:1px solid white}
+.rail em{background:var(--blue)}.rail b{background:var(--pine);border-radius:100%}
+.rail em.close{top:4px}.rail b.close{top:-3px}
+.ticks{position:relative;height:21px;font-size:11px;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}
+.caption,.legend{font-size:13px;color:var(--muted)}
+.caption{border-top:1px solid #e0ebe9;padding-top:11px}
+.legend{gap:14px;margin-top:12px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px}
+.both{background:#d6e8e4;color:#284f4a}.won{background:#007467;color:white}.lost{background:#b24b34;color:white}.neither{color:#516664;background:#eef2f1;box-shadow:inset 0 0 0 1px #dce5e3}
+.grid{margin:14px 0 10px;display:grid;gap:4px}
+.row{display:grid;grid-template-columns:47px repeat(20,minmax(0,1fr));gap:4px;align-items:center;text-align:center}
+.row .run,.row .q{font-size:13px;color:var(--muted)}
+.row .run{text-align:left}
+.row button{padding:4px 0;font-size:14px;font-weight:600;line-height:1.52;border-radius:4px}
+.row button:hover{outline:1px solid var(--ink)}
+.row button[aria-current=true]{outline:2px solid #173b38;outline-offset:1px}
+.picked{display:grid;grid-template-columns:120px 1fr 1fr;gap:12px;background:#f4f8f7;padding:13px 15px;border-radius:7px;font-size:14px;margin-top:14px}
+.picked small,.picked b{display:block}
+.picked b{margin-bottom:2px}
+.foot{margin-top:12px;font-size:13px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;margin:10px 0 6px}
+td,th{padding:10px 9px;border-bottom:1px solid #dfebe7;text-align:right}
+th{font-size:13px;font-weight:500}
+td:first-child,th:first-child{text-align:left;padding-left:4px}
+td button{padding:1px 5px;text-align:left;color:var(--pine)}
+tr[data-active="true"]{background:#e6f4f0;font-weight:550}
+tr:last-child td{border-bottom:0}
+.res{font-weight:620}
+summary{padding:13px 20px;font-size:16px;font-weight:580}
+summary span{font-size:13px;font-weight:450;margin-left:12px}
+.detail{padding:0 21px 16px}
+.detail li{margin:7px 0;color:var(--muted)}
+.detail ul{margin:8px 0;padding-left:20px}
+footer{line-height:2;font-size:13px;color:var(--muted)}
+footer a{margin-right:15px}
+#extra[hidden]{display:none}
+@media(min-width:1200px){main,.brand{padding:0 46px}}
+@media(max-width:850px){.comparison{grid-template-columns:1fr;gap:10px}.chart{max-width:640px;width:100%}.row{grid-template-columns:36px repeat(20,minmax(0,1fr));gap:3px}.panel{padding:16px}.row button{font-size:13px}.picked{grid-template-columns:1fr 1fr}.picked>div:first-child{grid-column:span 2;display:flex;align-items:baseline;gap:12px}.brand{height:auto;min-height:54px}.brand small{font-size:12px}.panel .between{gap:7px}}
+@media(max-width:660px){main,.brand{padding:0 12px}.brand{font-size:15px}.brand small{font-size:11px}.heading{margin:18px 0 13px}.heading p{font-size:14px}.choices{display:grid;grid-template-columns:1fr 36px;gap:5px 7px}.choices .swap{grid-area:1/2/3/3;align-self:center;padding:7px;transform:rotate(90deg)}.choices select{font-size:14px}.row{grid-template-columns:32px repeat(10,minmax(0,1fr));gap:4px}.row .q,.row .run{font-size:12px}.row button{font-size:13px;padding:5px 0}.row.new{margin-top:10px}.panel{padding:14px 12px}.grid{gap:4px}.switch button{padding:5px 8px;font-size:13px}.legend{gap:7px;font-size:12px}.scores .identity{font-size:13px}.scores .value{font-size:29px}.scores small{font-size:12px}.comparison{gap:14px}.picked{padding:10px;gap:6px;font-size:13px}.picked small{font-size:12px}.line{grid-template-columns:36px minmax(56px,1fr) 48px 48px;font-size:12px}.detail{padding:0 12px 12px}summary span{display:block;margin-left:17px}td,th{padding:8px 6px}.explain{font-size:14px}h2{font-size:18px}.scroll table{font-size:13px}.brand svg{width:21px}.brand{gap:6px}.brand small{max-width:118px;text-align:right}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 16 21 6l4 16L7 16l8 10 10-4" stroke="#006b60" stroke-width="2.4" fill="none"/><g fill="#006b60" stroke="#fff" stroke-width="1.5"><circle cx="7" cy="16" r="5"/><circle cx="21" cy="6" r="4.6"/><circle cx="25" cy="22" r="5"/><circle cx="15" cy="26" r="3.3"/></g></svg>ClusterPilot 测试实验室<small>本机复现 · 未提交榜单</small></div></header>
+<main>
+<div class="between heading"><div><h1>数据库换版后，助手还答得准吗？</h1><p>CL-Bench 数据库探索单项，同一批 40 题按 5 种顺序各跑一遍。</p></div><div class="switch" id="metric"><button data-v="score" aria-pressed="true">单项得分</button><button data-v="correct" aria-pressed="false">答对数</button></div></div>
+<section class="panel" id="compare">
+<div class="choices"><label>查看方案<select id="left"></select></label><button class="swap" title="交换对照方案" aria-label="交换对照方案" id="swap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h15l-4-4M18 14H3l4 4"/></svg></button><label>对照方案<select id="right"></select></label></div>
+<div class="comparison"><div id="summary" aria-live="polite"></div><div class="chart" id="chart" aria-label="同轮两组成绩"></div></div>
+<div id="caption" class="caption"></div>
+<div class="shortcuts" id="shortcuts" aria-label="常用对照"></div>
+</section>
+<section class="panel"><div class="between"><h2>逐题核对</h2><div class="switch" id="stage"><button data-v="0" aria-pressed="true">迁移前</button><button data-v="1" aria-pressed="false">迁移后</button></div></div>
+<div class="legend" id="legend"></div>
+<div class="grid" id="matrix"></div>
+<div class="picked" id="picked" aria-live="polite"></div>
+<p class="foot">列按公开题号排列。格内数字是查看方案的查询次数，点选可看同轮交付、工具调用和历史范例数。</p>
+</section>
+<section class="panel">
+<div class="between"><h2>五轮成绩</h2><div class="switch" id="kind"><button data-v="local" aria-pressed="true">本轮实验</button><button data-v="public" aria-pressed="false">公开档案</button><button data-v="previous" aria-pressed="false">上轮实验</button></div></div>
+<p class="foot">按答对数、得分排序。点方案名称可在上方查看对照。</p>
+<div class="scroll"><table id="board"></table></div>
+<p class="caption" id="boardnote"></p>
+</section>
+<section class="panel" id="extra" hidden></section>
+<section class="panel resilience" id="pressure" hidden></section>
+<details><summary>计分、复验与适用范围<span>单项最高 40 分，按每轮总分取平均，± 为标准误</span></summary><div class="detail">
+<ul><li>答错计 0，答对计 1 减去本题查询次数除以 15。网页按完整精度比较，旁列归档逐题舍入到四位小数后的均分。误差栏为 5 轮样本标准差除以 √5。</li>
+<li>每轮 20 题后收到换库通知。重新取得结构、样本和字段证据，每次均计查询。每轮新建图，历史只取当轮同版本的已完成记录。答错后的标准答案不转交助手。</li>
+<li>同题不同顺序会改变助手可见的历史。复验使用全新会话和图，题库仍然相同。公开题经过多轮开发，无法据此估计未见任务的总体胜率。</li>
+<li>比较的是数据库探索单项累计奖励。公开逐题重置基线在迁移后仍可观察到旧库。本机另用顺序执行、每题清空记忆作对照，不把增益当作公开总榜成绩。</li>
+<li>比较对象为公开数据库探索单项。各系统的模型、工具和并发负载不同。运行档案与题序、参考值均经核对，未获得公开系统当时使用的数据库字节摘要。</li></ul>
+<div id="audit"></div></div></details>
+<footer><a href="README.md">复跑说明</a><a href="leaders.json">公开数据核对</a><a href="../official/comparison.html">上轮实验</a><a href="https://continual-learning-bench.com/leaderboard.html" target="_blank" rel="noopener noreferrer">公开榜单</a> <span id="date"></span></footer>
+</main>
+<script>
+const data=@@DATA@@;
+const $=id=>document.getElementById(id), q=(v,n=3)=>v.toFixed(n), fmt=v=>v==null?'—':v.toLocaleString('zh-CN');
+const all=data.arms, labels={local:'本轮实验',public:'公开档案',previous:'上轮实验'}, sort=k=>Object.keys(all).filter(i=>all[i].kind===k).sort((a,b)=>all[b].correct-all[a].correct||all[b].mean-all[a].mean);
+let state={metric:'score',stage:'0',kind:'local',idx:-1};
+const mobile=matchMedia('(max-width:660px)');
+const pop=(id,sel)=>{
+ $(id).innerHTML=Object.keys(labels).map(k=>'<optgroup label="'+labels[k]+'">'+sort(k).map(key=>'<option value="'+key+'">'+all[key].name+'</option>').join('')+'</optgroup>').join('');
+ $(id).value=sel;
+ $(id).onchange=()=>{state.idx=-1;render()};
+};
+pop('left',data.main);pop('right',data.leader);
+const shortcuts=[['对照公开榜首','challenge',data.leader],['比较首测和复验','challenge','notes'],['对照逐题重查','challenge','rediscover'],['比较两款 Flash','notes','flash1017'],['比较范围核实','consistent','anchored']].filter(([,a,b])=>all[a]&&all[b]);
+$('shortcuts').innerHTML=shortcuts.map(([title],i)=>'<button data-pair="'+i+'">'+title+'</button>').join('');
+$('shortcuts').onclick=e=>{const el=e.target.closest('button');if(!el)return;const [,a,b]=shortcuts[el.dataset.pair];$('left').value=a;$('right').value=b;state.kind='local';state.idx=-1;render()};
+$('swap').onclick=()=>{let l=$('left').value;$('left').value=$('right').value;$('right').value=l;render()};
+const chosen=()=>[all[$('left').value],all[$('right').value]];
+const score=pt=>pt[0]?(15-pt[1])/15:0;
+const color=n=>n>0?'pos':n<0?'neg':'';
+const sign=(n,places=0)=>(n>0?'+':'')+q(n,places);
+function draw(){
+ const [a,b]=chosen(),isScore=state.metric==='score',delta=isScore?a.mean-b.mean:a.correct-b.correct;
+ const parts=[a,b].map((s,i)=>'<div><div class="identity"><svg width="13" height="13" aria-hidden="true">'+(i?'<rect x="1" y="1" width="11" height="11" fill="#465ea0"/>':'<circle cx="6.5" cy="6.5" r="6" fill="#006b60"/>')+'</svg>'+(i?'对照方案':'查看方案')+'</div><span class="value '+(i?'blue':'pos')+'">'+(isScore?q(s.mean):s.correct)+'</span><small>'+(isScore?'± '+q(s.sem)+' · 答对 '+s.correct+'/200':'共 200 次 · 得分 '+q(s.mean))+'</small><small>迁移前 '+s.before+'/100 · 后 '+s.after+'/100</small></div>').join('');
+ const warm=a.points.reduce((v,p,i)=>v+(i%40!==0&&i%40!==20&&p[1]===1?1:0),0);
+ $('summary').innerHTML='<div class="scores">'+parts+'</div><p class="explain">相对对照方案，'+(isScore?'得分差':'答对数差')+' <b class="'+color(delta)+'">'+sign(delta,isScore?3:0)+'</b>，'+(isScore?'答对数差 <b class="'+color(a.correct-b.correct)+'">'+sign(a.correct-b.correct)+'</b>。':'得分差 <b class="'+color(a.mean-b.mean)+'">'+sign(a.mean-b.mean,3)+'</b>。')+'</p>';
+ let html='<div class="line"><span>轮次</span><div class="ticks">'+[0,10,20,30,40].map(n=>'<span style="left:'+(n*2.5)+'%">'+n+'</span>').join('')+'</div><span class="pos">查看</span><span class="blue">对照</span></div>';
+ const number=(s,i)=>isScore?s.runs[i]:s.points.slice(i*40,i*40+40).reduce((n,p)=>n+p[0],0);
+ for(let i=0;i<5;i++){
+  const x=number(a,i),y=number(b,i),cl=Math.abs(x-y)<1.55?' class="close"':'';
+  html+='<div class="line"><span style="white-space:nowrap">第'+(i+1)+'轮</span><div class="rail"><i style="left:'+Math.min(x,y)*2.5+'%;width:'+Math.abs(x-y)*2.5+'%;--bar:'+(x>=y?'var(--pine)':'var(--coral)')+'"></i><em'+cl+' style="left:'+y*2.5+'%"></em><b'+cl+' style="left:'+x*2.5+'%"></b></div><b class="pos">'+q(x,isScore?2:0)+'</b><b class="blue">'+q(y,isScore?2:0)+'</b></div>';
+ }
+ $('chart').innerHTML=html;
+ const common=a.points.map((p,i)=>[p,b.points[i]]).filter(([x,y])=>x[0]&&y[0]),saved=common.reduce((n,[x,y])=>n+y[1]-x[1],0);
+ $('caption').innerHTML='双方共同答对 <b>'+common.length+'</b> 次，查看方案在这些题上'+(saved?'合计'+(saved>0?'少':'多')+'查 <b>'+Math.abs(saved)+'</b> 次':'查询总数相同')+'。扣除各阶段首题后，查看方案有 '+warm+'/190 次只查一次。';
+ $('audit').innerHTML=[a,b].map(s=>'<p><a href="'+s.source+'">'+s.name+'</a>　完整精度 '+q(s.mean,6)+'，逐题舍入后 '+q(s.trace,5)+(s.calls!=null?'，调用 '+fmt(s.calls)+' 次，已报告 '+fmt(s.tokens)+' Token，缺用量 '+s.missing+' 次':'')+'。</p>').join('');
+}
+const categories=['both','won','lost','neither'],words=['都答对','仅查看方案答对','仅对照方案答对','都答错'];
+const cat=(a,b)=>a[0]?(b[0]?0:1):(b[0]?2:3);
+function grid(){
+ const [a,b]=chosen(),start=Number(state.stage)*20;
+ const ids=data.orders.slice(start,start+20).sort((x,y)=>x-y);
+ const options=ids.flatMap(id=>data.orders.map((x,i)=>x===id?i:-1).filter(i=>i>=0));
+ const classify=i=>cat(a.points[i],b.points[i]);
+ if(!options.includes(state.idx))state.idx=options.find(i=>classify(i)===2)??options.find(i=>classify(i)===1)??options[0];
+ $('legend').innerHTML=words.map((word,c)=>'<span><i class="key '+categories[c]+'"></i>'+word+' '+options.filter(n=>classify(n)===c).length+'</span>').join('');
+ const width=mobile.matches?10:20;
+ let html='';
+ for(let pos=0;pos<20;pos+=width){
+  const group=ids.slice(pos,pos+width);
+  html+='<div class="row'+(pos?' new':'')+'"><span class="run">题号</span>'+group.map(k=>'<span class="q">'+k+'</span>').join('')+'</div>';
+  for(let i=0;i<5;i++){
+   html+='<div class="row"><span class="run">'+(i+1)+' 轮</span>';
+   for(const id of group){
+    const j=data.orders.indexOf(id,i*40),type=classify(j),text='第 '+(i+1)+' 轮，第 '+id+' 题，'+words[type]+'，查询 '+a.points[j][1]+' 次';
+    html+='<button data-i="'+j+'" class="'+categories[type]+'" aria-current="'+(state.idx===j)+'" title="'+text+'" aria-label="'+text+'">'+a.points[j][1]+'</button>';
+   }
+   html+='</div>';
+  }
+ }
+ $('matrix').innerHTML=html;pick(state.idx)
+}
+function pick(j){
+ state.idx=j;
+ $('matrix').querySelectorAll('button').forEach(el=>el.setAttribute('aria-current',Number(el.dataset.i)===j));
+ const where=j%40+1,round=Math.floor(j/40)+1;
+ const stop={guard:'只读检查未通过',model:'未交付',budget:'用尽查询预算',deadline:'响应超时'};
+ $('picked').innerHTML='<div><b>题 '+data.orders[j]+' · 第 '+round+' 轮</b><small>当轮第 '+where+' 题</small></div>'+chosen().map((s,i)=>{
+  const p=s.points[j],ok=p[0]?'答对':stop[p[5]]||'答错',extra=p.length>2?'<small>范例 '+p[2]+' 条 · 模型 '+p[3]+' 次 · 查询报错 '+p[4]+' 次</small>':'<small>公开档案仅对照判定与查询数</small>';
+  return '<div><b class="'+(i?'blue':'pos')+'">'+s.name+'</b>'+ok+' · 查询 '+p[1]+' 次 · '+q(score(p))+' 分'+extra+'</div>'
+ }).join('');
+}
+$('matrix').onclick=e=>{const b=e.target.closest('button');if(b)pick(Number(b.dataset.i))};
+function table(){
+ const k=state.kind;
+ $('board').innerHTML='<thead><tr>'+['方案','答对 /200','前 /100','后 /100','得分 ± 标准误','查询总数','答对时平均查询','报告 Token'].map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+sort(k).map(key=>{
+  const x=all[key];
+  return '<tr data-active="'+(key===$('left').value)+'"><td><button data-arm="'+key+'">'+x.name+'</button></td><td class="res">'+x.correct+'</td><td>'+x.before+'</td><td>'+x.after+'</td><td class="res">'+q(x.mean)+' ± '+q(x.sem)+'</td><td>'+fmt(x.queries)+'</td><td>'+q(x.successful_queries/x.correct,2)+'</td><td>'+fmt(x.tokens)+'</td></tr>'
+ }).join('')+'</tbody>';
+ $('boardnote').textContent=k==='public'?'公开检索到 12 个系统。Codex 仅 1 轮，未纳入五轮比较。各模型的成本口径不同。':k==='previous'?'上轮使用相同题序和正式任务。此处按网页完整精度重新计算，与旧页末位可能略有不同。':'每种方案都从空图开始。调用失败和超时照计，Token 仅合计网关返回的用量。复验与开发批次分开列示。';
+}
+$('board').onclick=e=>{const b=e.target.closest('button');if(b){$('left').value=b.dataset.arm;state.idx=-1;render();$('compare').scrollIntoView({block:'start'});$('left').focus({preventScroll:true})}};
+function render(){
+ $('shortcuts').querySelectorAll('button').forEach((el,i)=>el.setAttribute('aria-pressed',String(shortcuts[i][1]===$('left').value&&shortcuts[i][2]===$('right').value)));
+ for(const k of ['metric','stage','kind']){
+  $(k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===state[k])));
+ }
+ draw();grid();table();
+}
+for(const k of ['metric','stage','kind'])$(k).onclick=e=>{const b=e.target.closest('button');if(!b)return;state[k]=b.dataset.v;render()};
+if(data.transfer){
+ const topic={units:'单位换算',dates:'日期与布尔值',scope:'类别与范围',join:'跨表去重',absence:'缺失关系',grain:'统计对象',union:'跨组合并',comparison:'跨组比较'};
+ let test=data.transfer, v=test.arms.selected,w=test.arms.wide;
+ $('extra').hidden=false;
+ $('extra').innerHTML='<h2>换一批数据再测</h2><p>预选方案保留本阶段全部成功范例。在三组新数据上各测 40 次，更换表名、字段编码和分类层级。</p><p class="explain">收窄范围答对 <b>'+v.correct+'/120</b>，给完整目录答对 <b>'+w.correct+'/120</b>。同题改善 '+test.paired.improved+' 次，退步 '+test.paired.regressed+' 次。</p><div class="scroll"><table><thead><tr><th>能力</th><th>题量</th><th>收窄范围答对</th><th>完整目录答对</th><th>改善 / 退步</th></tr></thead><tbody>'+Object.entries(test.by_topic).map(([k,c])=>'<tr><td>'+topic[k]+'</td><td>'+c.n+'</td><td>'+v.by_topic[k].correct+'</td><td>'+w.by_topic[k].correct+'</td><td>'+c.improved+' / '+c.regressed+'</td></tr>').join('')+'</tbody></table></div><p class="caption"><a href="shifted/results.json">合成测试记录</a>　各题答案由生成器独立计算，不计入公开单项得分。</p>';
+}
+if(data.pressure&&data.followup){
+ const initial=data.pressure.arms, next=data.followup.arms;
+ const records=[['第一批 · 取样推断',initial.notes],['第一批 · 核实根类别',initial.anchored],['新样本 · 核实根类别',next.anchored],['新样本 · 再区分行属性',next.consistent]];
+ $('pressure').hidden=false;
+ $('pressure').innerHTML='<h2>当别的类别也叫这个名字</h2><p>更换数据库后，先出现的子类别与另一组同名。每批使用三组新数据，比较同一批内的两种做法。</p><div class="scroll"><table><thead><tr><th>做法</th><th>正常答对 /60</th><th>同名答对 /60</th><th>同名时认对范围 /9</th><th>同名时未交付</th></tr></thead><tbody>'+records.map(([name,r])=>'<tr><td>'+name+'</td><td>'+r.parts[0].correct+'</td><td class="res">'+r.parts[1].correct+'</td><td>'+(r.scope?r.scope[1].identified:r.parts[1].identified)+'</td><td>'+r.parts[1].empty+'</td></tr>').join('')+'</tbody></table></div><p class="explain">新样本中，未经要求就引用主类别字段的次数从 <b>'+next.anchored.parts[1].unrequested+'</b> 降到 <b>'+(next.consistent.parts[1].unrequested||0)+'</b>。换库后明确要求按主类别查询的 9 题，两组都答对 '+next.consistent.parts[1].explicit_correct+' 题。</p><p class="caption"><a href="counter/results.json">第一批记录</a>　<a href="retest/results.json">换样本复测</a>　<a href="scope_stress_results.json">纯程序边界检查</a>　结果独立于公开题。没有测未通知的换库。</p>';
+}
+$('date').textContent='公开数据更新于 '+data.updated;
+mobile.addEventListener('change',grid);
+render();
+</script>
+</body></html>

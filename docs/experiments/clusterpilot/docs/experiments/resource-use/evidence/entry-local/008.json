@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4008",
+  "task": "entry-4008",
+  "case": "names",
+  "question": "明天再查归档库涉及的项目，今天不用。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 109,
+        "total_tokens": 117,
+        "elapsed_ms": 165,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "归档库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 412,
+  "elapsed_ms": 165,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 16,
+    "shape": "deep"
+  },
+  "experiment": "entry",
+  "index": 8,
+  "local": true
+}

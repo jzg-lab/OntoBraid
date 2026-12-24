@@ -1,0 +1,12 @@
+{
+  "ended": "2026-12-22T19:42:18+00:00",
+  "source": {
+    "binary": "6acbc74ada37843d1a76d2f195e612c81c6c5e34fe1e8693e9f287dba6525f9a",
+    "input": "87b5a22532415e4ba078c291c84e84ae0ab606dae167d409d7e25808862bb5ef",
+    "rubric": "7e1113f54abf196419755e4887917b5034e7dd453d4b1fa986deed68a285b2ed",
+    "index": "009d63fda5352dfac871169d17cc9ed3afc47f04675d885ecddd80306222ce10",
+    "design": "afae974f6d0acc0e4c5ae57e801e2fb965f6c2995a40b63283aecee931ec2395",
+    "runner": "dcf4521fc6aa19b09c0beba6e726f6fdd65c43ca3a5427019276ac319c886656"
+  },
+  "total": 864
+}

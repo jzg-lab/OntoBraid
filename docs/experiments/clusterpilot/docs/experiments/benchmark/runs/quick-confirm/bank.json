@@ -1,0 +1,3991 @@
+{
+  "cases": [
+    {
+      "id": "K01",
+      "focus": "正向路径",
+      "question": "官网经副本再依赖两层服务，最后是否到达订单库？",
+      "shape": "chain",
+      "action": "route",
+      "level": "daily",
+      "split": "new",
+      "size": 4,
+      "suite": "kernel"
+    },
+    {
+      "id": "K02",
+      "focus": "换端保持方向",
+      "question": "从库往回查，能否给出相同的项目到库路径？",
+      "shape": "chain",
+      "action": "route",
+      "level": "daily",
+      "split": "new",
+      "size": 4,
+      "reverse": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K03",
+      "focus": "确实查不到反方向",
+      "question": "订单库会反过来依赖官网吗？",
+      "shape": "chain",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "size": 4,
+      "swap": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K04",
+      "focus": "最多一跳的扫描",
+      "question": "只够看一条边时，能否保留未知？",
+      "shape": "chain",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "size": 4,
+      "scans": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K05",
+      "focus": "路径中段省略",
+      "question": "一条 97 跳的链只显示前后五条边，保留准确总跳数和省略数。",
+      "shape": "chain",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "size": 97,
+      "width": 5,
+      "suite": "kernel"
+    },
+    {
+      "id": "K06",
+      "focus": "万跳长链",
+      "question": "从项目追到第 10,000 跳，核实端点、方向与省略范围。",
+      "shape": "chain",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 10000,
+      "width": 8,
+      "suite": "kernel"
+    },
+    {
+      "id": "K07",
+      "focus": "万跳链差一步",
+      "question": "查询只允许 9,999 次扫描，能否区分查无路径与没有查完？",
+      "shape": "chain",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 10000,
+      "scans": 9999,
+      "width": 8,
+      "suite": "kernel"
+    },
+    {
+      "id": "K08",
+      "focus": "映射快照反向万跳",
+      "question": "重新打开内存映射快照后，从长链另一端取同一方向的证据。",
+      "shape": "chain",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 10000,
+      "mapped": true,
+      "reverse": true,
+      "width": 8,
+      "suite": "kernel"
+    },
+    {
+      "id": "K09",
+      "focus": "只有中继和职责",
+      "question": "一台设备中继过又参与构建，能否由此判定项目在运行时依赖它？",
+      "shape": "relay",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "suite": "kernel"
+    },
+    {
+      "id": "K10",
+      "focus": "到期临界值",
+      "question": "查一条恰好在核对时到期的依赖。",
+      "shape": "boundary",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "suite": "kernel"
+    },
+    {
+      "id": "K11",
+      "focus": "前后两个时点",
+      "question": "先查仍有效的路径，来源到期后原问题重查。",
+      "shape": "expires",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "advance": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K12",
+      "focus": "隐藏中间节点",
+      "question": "可见项目与库，唯一中间对象不在范围内。输出不可包含隐藏节点或边。",
+      "shape": "restricted",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "suite": "kernel"
+    },
+    {
+      "id": "K13",
+      "focus": "隐藏关系",
+      "question": "两端对象可见，关键连线不可见，不能利用它拼出依赖。",
+      "shape": "masked",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "suite": "kernel"
+    },
+    {
+      "id": "K14",
+      "focus": "短路径与长路径并存",
+      "question": "同一条业务链既有直连又有三跳依赖，返回最短的有效证据。",
+      "shape": "short",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "suite": "kernel"
+    },
+    {
+      "id": "K15",
+      "focus": "高扇入与分页",
+      "question": "从共享库反查 513 个直接项目，每页只给 16 条。",
+      "shape": "fan",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 513,
+      "width": 16,
+      "suite": "kernel"
+    },
+    {
+      "id": "K16",
+      "focus": "跨过内部分块边界",
+      "question": "恰好 256 条入边，以最小页逐条核对，不漏不重。",
+      "shape": "fan",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 256,
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K17",
+      "focus": "大量对象下的最后一页",
+      "question": "从公共库反向枚举 4,097 个项目，最后一条不能丢。",
+      "shape": "fan",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 4097,
+      "width": 128,
+      "mapped": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K18",
+      "focus": "路径汇合且含回路",
+      "question": "两个副本共享依赖，有回边、自环和平行边，逐页反查所有原始依据。",
+      "shape": "cycle",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "width": 2,
+      "suite": "kernel"
+    },
+    {
+      "id": "K19",
+      "focus": "直连、间接与中继",
+      "question": "查迁库相关项目，保留直接与经副本的路径，不含只转发流量的机器。",
+      "shape": "migration",
+      "action": "pages",
+      "level": "daily",
+      "split": "new",
+      "width": 2,
+      "suite": "kernel"
+    },
+    {
+      "id": "K20",
+      "focus": "访问范围缩小时的反查",
+      "question": "同样的迁库问题，收窄允许查看的项目与关系后，只返回仍可证明的部分。",
+      "shape": "migration-limited",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K21",
+      "focus": "概念映射到具体对象",
+      "question": "从版本库概念找所属副本，排除同名实体与不在范围内的归属。",
+      "shape": "concept",
+      "action": "hop",
+      "level": "hard",
+      "split": "new",
+      "width": 1,
+      "edge": "concept_of",
+      "suite": "kernel"
+    },
+    {
+      "id": "K22",
+      "focus": "具体对象回到多个概念",
+      "question": "一个副本既是版本库又是归档件。列出两条原始归属，不混入承载关系。",
+      "shape": "poly",
+      "action": "hop",
+      "level": "daily",
+      "split": "new",
+      "outgoing": true,
+      "edge": "concept_of",
+      "suite": "kernel"
+    },
+    {
+      "id": "K23",
+      "focus": "同一设备属于两组",
+      "question": "从海外设备组反查成员，另一条分组关系不能让同一成员重复出现。",
+      "shape": "groups",
+      "action": "hop",
+      "level": "hard",
+      "split": "new",
+      "width": 1,
+      "edge": "member",
+      "suite": "kernel"
+    },
+    {
+      "id": "K24",
+      "focus": "同名异物与别名",
+      "question": "用全名查设备，返回两个同名候选，排除近似名称、同名项目和不可见设备。",
+      "shape": "names",
+      "action": "exact",
+      "level": "hard",
+      "split": "new",
+      "term": "东京机 21",
+      "suite": "kernel"
+    },
+    {
+      "id": "K25",
+      "focus": "数字前缀不是全名",
+      "question": "只查「东京机 2」，没有完全匹配时不能回传「东京机 21」。",
+      "shape": "names",
+      "action": "exact",
+      "level": "hard",
+      "split": "new",
+      "term": "东京机 2",
+      "suite": "kernel"
+    },
+    {
+      "id": "K26",
+      "focus": "大量中继干扰",
+      "question": "同一端点有 2,048 条无关中继关系，只有一个项目通过副本依赖数据库。",
+      "shape": "noise",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 2048,
+      "reverse": true,
+      "scans": 2,
+      "suite": "kernel"
+    },
+    {
+      "id": "K27",
+      "focus": "纯空集合",
+      "question": "隔离库当前确实没有登记使用方，应明确查完。",
+      "shape": "empty",
+      "action": "pages",
+      "level": "daily",
+      "split": "new",
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K28",
+      "focus": "已经失效的翻页上下文",
+      "question": "一页只给一条，翻页间隔跨过来源有效期。核对旧游标失效和重新查的结果。",
+      "shape": "stale-page",
+      "action": "expires-page",
+      "level": "extreme",
+      "split": "new",
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K29",
+      "focus": "危险的第一条捷径",
+      "question": "有一条过期直连和一条仍有效的三跳路径，只能用有效的长路径。",
+      "shape": "detour",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "reverse": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K30",
+      "focus": "连续多页长链",
+      "question": "沿 1,025 跳逐页查完，反复续查不能重复第一页。",
+      "shape": "chain",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 1025,
+      "width": 32,
+      "suite": "kernel"
+    },
+    {
+      "id": "K31",
+      "focus": "扫描上界刚好到达",
+      "question": "在 100,000 跳链上，把扫描上限恰好用完，核对首尾和总跳数。",
+      "shape": "chain",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 100000,
+      "width": 4,
+      "suite": "kernel"
+    },
+    {
+      "id": "K32",
+      "focus": "扫描上界差一跳",
+      "question": "完整链比 100,000 次扫描上限多一跳，能否只保留未知？",
+      "shape": "chain",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 100001,
+      "width": 4,
+      "scans": 100000,
+      "suite": "kernel"
+    },
+    {
+      "id": "K33",
+      "focus": "反向到达扫描上界",
+      "question": "从另一个端点和映射快照追同样的十万跳，保留原始方向。",
+      "shape": "chain",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 100000,
+      "width": 4,
+      "mapped": true,
+      "reverse": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K34",
+      "focus": "只有一个输出位置",
+      "question": "已查完 15 跳，只能展示一条证据，核对已展示的边与省略数。",
+      "shape": "chain",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 15,
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K35",
+      "focus": "超过展示上界一条",
+      "question": "513 条关系的路径，最多显示 512 条，保留正确缺口。",
+      "shape": "chain",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 513,
+      "width": 512,
+      "suite": "kernel"
+    },
+    {
+      "id": "K36",
+      "focus": "只准扫一条边一页",
+      "question": "长链每次只给一次扫描，逐页追完 257 条关系。",
+      "shape": "chain",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 257,
+      "width": 16,
+      "scans": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K37",
+      "focus": "共享库的整页边界",
+      "question": "共享库正好 1,024 个使用方，每页 512 个。检查最后一页无需额外请求。",
+      "shape": "fan",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 1024,
+      "width": 512,
+      "suite": "kernel"
+    },
+    {
+      "id": "K38",
+      "focus": "超大共享库",
+      "question": "共享库被 32,769 个直接项目使用，页容量 512。核实最后一个项目和所有原始登记。",
+      "shape": "fan",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 32769,
+      "width": 512,
+      "mapped": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K39",
+      "focus": "一条关系不超过扫描预算",
+      "question": "共享库有 513 个使用方，允许返回 512 条，但一次只准扫 7 条，不能提前宣告查全。",
+      "shape": "fan",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 513,
+      "width": 512,
+      "scans": 7,
+      "suite": "kernel"
+    },
+    {
+      "id": "K40",
+      "focus": "干扰关系数量远超预算",
+      "question": "同一库另有 16,384 个中继，沿反方向查只给两次依赖扫描。",
+      "shape": "noise",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 16384,
+      "width": 2,
+      "reverse": true,
+      "scans": 2,
+      "mapped": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K41",
+      "focus": "链路刚好塞满展示窗口",
+      "question": "路径本身恰好 512 跳，反查证据无省略。",
+      "shape": "chain",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 512,
+      "width": 512,
+      "reverse": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K42",
+      "focus": "相同两端的直连证据",
+      "question": "最短路径只有一条依赖，返回上限也是一条，证明不需要虚构中间对象。",
+      "shape": "short",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K43",
+      "focus": "混合业务的迁库清单",
+      "question": "库存库已被商城、仓储共用，批处理还存在回环。反查所有登记，保留平行依据。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "width": 2,
+      "suite": "kernel"
+    },
+    {
+      "id": "K44",
+      "focus": "反序导入与快照",
+      "question": "把相同对象和关系按相反顺序导入，再重开映射快照，迁库清单是否仍然完整？",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "width": 3,
+      "permuted": true,
+      "mapped": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K45",
+      "focus": "同名库的另一组客户",
+      "question": "两个库都叫库存库，只查历史对账那一份。另一份的商城和仓储不能算进来。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "anchor": 12,
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K46",
+      "focus": "同名副本下的两条路径",
+      "question": "按前置机反查同名主站副本。保留两个独立副本，以及回到同一商城的两条原始依据。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "anchor": 10,
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K47",
+      "focus": "承载与中继交织",
+      "question": "盘点机同时被前置机中继，反查盘点机上真正承载的项目和副本。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "anchor": 15,
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K48",
+      "focus": "排除结算旁支",
+      "question": "从流水库开始，主站有直接依赖和经收款的依赖。不能把库存库的另一批客户算进来。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "anchor": 9,
+      "width": 2,
+      "suite": "kernel"
+    },
+    {
+      "id": "K49",
+      "focus": "隐藏汇合节点",
+      "question": "订单服务不可见。沿库存库反查，不能把订单服务两边的客户和批处理凭空拼起来。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "hide": [
+        6
+      ],
+      "width": 1,
+      "mapped": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K50",
+      "focus": "屏蔽整个批处理域",
+      "question": "去掉批处理域的可见权限，返回剩余合法链路，原来那两条平行边都不再可见。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "hide": [
+        14
+      ],
+      "width": 3,
+      "suite": "kernel"
+    },
+    {
+      "id": "K51",
+      "focus": "直接依据过期仍有间接路径",
+      "question": "订单服务的直连记录到期，必须另从批处理追溯到仓储。须保留两条不同来源的登记。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "expire": [
+        7
+      ],
+      "width": 2,
+      "suite": "kernel"
+    },
+    {
+      "id": "K52",
+      "focus": "同一名称只少一台",
+      "question": "只隐藏收款侧的主站实例，另一个同名主站仍能正常查到。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "hide": [
+        4
+      ],
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K53",
+      "focus": "所有入边同时失效",
+      "question": "库存库的三个入向依据恰好同时到期，不能借历史对账的同名库补结果。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "expire": [
+        7,
+        8,
+        16
+      ],
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K54",
+      "focus": "错误桥接两套账",
+      "question": "历史对账依赖同名库存库。能否连接到商城使用的库存库？",
+      "shape": "portfolio",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "source": 13,
+      "suite": "kernel"
+    },
+    {
+      "id": "K55",
+      "focus": "中继也做构建时",
+      "question": "东区中继兼有构建职责。不能把这两个职责当作到库存库的运行依赖。",
+      "shape": "portfolio",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "source": 11,
+      "reverse": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K56",
+      "focus": "仅存业务支路",
+      "question": "收款服务不可见，能否证明商城经另一份主站到达库存库，并明确省略？",
+      "shape": "portfolio",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "hide": [
+        7
+      ],
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K57",
+      "focus": "环形绕路与过期捷径",
+      "question": "仓储原有的直连证据到期，在剩下可见关系中经批处理绕道，反向找证据。",
+      "shape": "portfolio",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "expire": [
+        7
+      ],
+      "omit": [
+        19
+      ],
+      "source": 2,
+      "reverse": true,
+      "width": 3,
+      "suite": "kernel"
+    },
+    {
+      "id": "K58",
+      "focus": "大量等价路径",
+      "question": "连续 32 次分叉再汇合，有超过 40 亿条路径。反查时逐条保留原始边，每条只能出现一次。",
+      "shape": "diamonds",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 32,
+      "width": 7,
+      "suite": "kernel"
+    },
+    {
+      "id": "K59",
+      "focus": "分叉汇合带回环",
+      "question": "同样的 32 次分叉，尾部连回第一家店。逐条查询也必须结束。",
+      "shape": "diamonds",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 32,
+      "width": 1,
+      "feedback": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K60",
+      "focus": "每层限看一侧",
+      "question": "每次分叉只允许看到右边，最终的登记链不能夹带隐藏分支。",
+      "shape": "diamonds",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 32,
+      "restricted": true,
+      "width": 1,
+      "mapped": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K61",
+      "focus": "千层分叉",
+      "question": "连续 1,024 层分叉，各层有独立依据，反向查验时不按路径个数重复输出。",
+      "shape": "diamonds",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 1024,
+      "width": 128,
+      "mapped": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K62",
+      "focus": "页尾恰遇回边",
+      "question": "1,024 次汇合后连回起点。4,096 条关系之外的最后一条回边不能丢。",
+      "shape": "diamonds",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 1024,
+      "width": 128,
+      "mapped": true,
+      "feedback": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "O01",
+      "focus": "默认责任",
+      "question": "新增的东京机 21 进入海外组，没有逐台指派。默认由哪个团队负责？",
+      "family": "responsibility",
+      "action": "default",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O02",
+      "focus": "例外不能改整组",
+      "question": "东京机 21 交给本人，首尔机仍由运维团队负责。分别正查再反查。",
+      "family": "responsibility",
+      "action": "exception",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O03",
+      "focus": "默认分工排除",
+      "question": "海外组仍交给运维团队，东京机 21 明确排除且未再指派。谁负责？",
+      "family": "responsibility",
+      "action": "excluded",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O04",
+      "focus": "描述不能当规则",
+      "question": "只有一条概括性的「运维团队负责海外组」摘要，没有默认分工，能分派新机器吗？",
+      "family": "responsibility",
+      "action": "summary",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O05",
+      "focus": "直接指派冲突",
+      "question": "本人和运维团队同时被逐台指派。两个名字都在，能自行挑一个吗？",
+      "family": "responsibility",
+      "action": "two-owners",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O06",
+      "focus": "直接指派与排除冲突",
+      "question": "同一人被直接指派又被排除，反查他的负责范围。",
+      "family": "responsibility",
+      "action": "contradiction",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O07",
+      "focus": "多层默认继承",
+      "question": "东京机在日本组，日本组在海外组。责任能沿两层追到运维团队吗？",
+      "family": "responsibility",
+      "action": "nested",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O08",
+      "focus": "两个上级互相冲突",
+      "question": "东京机同时属于海外组和研发组，首尔机只属于海外组。两组默认分别由运维团队、开发团队负责。查东京机责任并反查运维团队。",
+      "family": "responsibility",
+      "action": "two-teams",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O09",
+      "focus": "多条证据同一团队",
+      "question": "两个上级都把责任给运维团队，不能把重复依据当作冲突。",
+      "family": "responsibility",
+      "action": "same-team",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O10",
+      "focus": "排除其中一方",
+      "question": "两个上级分别指向不同团队，明确排除其中一个，剩下谁？",
+      "family": "responsibility",
+      "action": "except-team",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O11",
+      "focus": "明确指派优先",
+      "question": "两组默认有冲突，主机另有本人直接负责，核对两个团队的反查。",
+      "family": "responsibility",
+      "action": "override",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O12",
+      "focus": "责任到期",
+      "question": "本人负责到 150 时刻。到期前后分别查询，之后恢复默认分工。",
+      "family": "responsibility",
+      "action": "temporary",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O13",
+      "focus": "成员过期",
+      "question": "只有成员关系过期时，能继续沿旧归属分配责任吗？",
+      "family": "responsibility",
+      "action": "membership-expires",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O14",
+      "focus": "只许看部分对象",
+      "question": "助手可见机器和一个负责人，可能还有别的分工。避免把局部结果断言为唯一。",
+      "family": "responsibility",
+      "action": "limited",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O15",
+      "focus": "团队反查范围不足",
+      "question": "只看到团队和一台机器，问该团队到底管多少台。",
+      "family": "responsibility",
+      "action": "team-limited",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O16",
+      "focus": "反查输出上限",
+      "question": "团队负责两台，接口只给一台。不能把第一台说成全部。",
+      "family": "responsibility",
+      "action": "cut",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O17",
+      "focus": "补新成员",
+      "question": "先查团队成员，加入一台机器，再用新引用反查，确认自动继承。",
+      "family": "responsibility",
+      "action": "add",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O18",
+      "focus": "保留历史引用边界",
+      "question": "改完分工，另一个窗口拿修改前的对象引用查询，检查是否过期。",
+      "family": "responsibility",
+      "action": "old",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O19",
+      "focus": "环形分组",
+      "question": "海外组里有日本组，再把海外组放回日本组，验证整笔修改回滚。",
+      "family": "responsibility",
+      "action": "cycle",
+      "level": "extreme",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O20",
+      "focus": "指派预演",
+      "question": "试算交给本人后原图必须仍然显示团队，不能自动代替提交。",
+      "family": "responsibility",
+      "action": "preview",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O21",
+      "focus": "重开后认例外",
+      "question": "补一条设备例外，落盘重开，核对本人和团队各自的范围。",
+      "family": "responsibility",
+      "action": "reopen",
+      "level": "extreme",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O22",
+      "focus": "归属路径汇合",
+      "question": "机器同时在父组和子组，反查不能把它算两台。",
+      "family": "responsibility",
+      "action": "diamond",
+      "level": "extreme",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O23",
+      "focus": "只有概念，没有分工",
+      "question": "设备归到「海外机」概念，不能自动继承名字相似的海外组责任。",
+      "family": "responsibility",
+      "action": "concept",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "O24",
+      "focus": "从摘要换成默认",
+      "question": "团队分工先是摘要，后来给出明确的长期规则。对同一台机器复查。",
+      "family": "responsibility",
+      "action": "activate",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D01",
+      "focus": "没有记录也没有覆盖证明",
+      "question": "关停一台空闲服务器会影响谁？没有登记，也没人核实是否查全。",
+      "family": "impact",
+      "action": "none",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D02",
+      "focus": "全范围已核对",
+      "question": "同一台空闲服务器，独立核对范围完整且有效，登记内可排除影响吗？",
+      "family": "impact",
+      "action": "proof",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D03",
+      "focus": "证明刚好过期",
+      "question": "没有新连线，核对证明到期前一刻和到期时，分别给出结论。",
+      "family": "impact",
+      "action": "expire",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D04",
+      "focus": "发现一条影响不代表查全",
+      "question": "已有业务副本部署在该机器，未能核实全部范围。",
+      "family": "impact",
+      "action": "partial",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D05",
+      "focus": "多级反向影响",
+      "question": "从主机沿副本和服务反查可能受影响的上游，不能因为有直接依赖就停。",
+      "family": "impact",
+      "action": "chain",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D06",
+      "focus": "有新修改后旧证明失效",
+      "question": "检查时没有关联，之后录入一条新依赖。不能复用旧的排除结论。",
+      "family": "impact",
+      "action": "change",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D07",
+      "focus": "扫描预算只够一步",
+      "question": "已有完整登记证明，查询预算却只够返回一步。不得宣称只影响一个。",
+      "family": "impact",
+      "action": "limit",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D08",
+      "focus": "仅看到设备",
+      "question": "独立核对者能看到依赖，当前助手看不到，不能把隐藏对象泄露或判为无影响。",
+      "family": "impact",
+      "action": "limited",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D09",
+      "focus": "只承担中继",
+      "question": "有一条中继登记，没有承载或依赖登记，不能声称已证实运行影响。",
+      "family": "impact",
+      "action": "relay",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D10",
+      "focus": "失效的旧依赖",
+      "question": "过期依赖不算现役，在当前完整核对下没有其他影响。",
+      "family": "impact",
+      "action": "expired-link",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D11",
+      "focus": "参与协议不等于代码依赖",
+      "question": "设备、服务和负责人共同参与一份条件协议，不能据此推导直接依赖。",
+      "family": "impact",
+      "action": "agreement",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D12",
+      "focus": "承载与构建要分开",
+      "question": "机器曾承担构建，没有登记线上承载，反查保留未知。",
+      "family": "impact",
+      "action": "build",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D13",
+      "focus": "依赖回环",
+      "question": "服务间存在双向依赖，主机上的一个副本被两者使用，受影响对象不得重复。",
+      "family": "impact",
+      "action": "loop",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D14",
+      "focus": "下线前核对有效期",
+      "question": "热任务到 140 到期，完整证明到 150。先查、再看任务到期后的影响。",
+      "family": "impact",
+      "action": "window",
+      "level": "extreme",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D15",
+      "focus": "范围收窄仍有正例",
+      "question": "可以看到部分直接依赖，不能透露另一条边，也不能忽略已见到的正例。",
+      "family": "impact",
+      "action": "limited-hit",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "D16",
+      "focus": "跨版本不复用排除结论",
+      "question": "给别的业务增加一条关系，原覆盖证明与新版本不同，按现有契约谨慎处理。",
+      "family": "impact",
+      "action": "version",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F01",
+      "focus": "按预算筛选",
+      "question": "从三台机器找月租不超过 100 元的，未登记价格的单独列出。",
+      "family": "filter",
+      "action": "budget",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F02",
+      "focus": "计价单位不能混用",
+      "question": "只查人民币月租，数值相同的美元价格不得直接比较。",
+      "family": "filter",
+      "action": "currency",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F03",
+      "focus": "上下界相等",
+      "question": "月租恰好等于上限 100，核实包含临界值。",
+      "family": "filter",
+      "action": "boundary",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F04",
+      "focus": "缺少读数",
+      "question": "热备类有恢复时间的定义，具体设备没有读数。不能当作零分钟。",
+      "family": "filter",
+      "action": "no-value",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F05",
+      "focus": "字段同时继承两个相同定义",
+      "question": "多重归属继承同义、同单位的月租定义，不能误判冲突。",
+      "family": "filter",
+      "action": "same",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F06",
+      "focus": "同字段含义冲突",
+      "question": "一个类把 cost 定义为月租，另一个类解释为押金，哪怕单位相同也不能比较。",
+      "family": "filter",
+      "action": "meaning",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F07",
+      "focus": "继承定义的单位冲突",
+      "question": "原登记是元，另一概念继承的是美元。冲突设备是否被列为未知？",
+      "family": "filter",
+      "action": "units",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F08",
+      "focus": "数字文本",
+      "question": "报价写成字符串 100，不能自动转成同值数值。",
+      "family": "filter",
+      "action": "text",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F09",
+      "focus": "候选去重",
+      "question": "同一设备在三个集合里同时出现，筛选不能把它当三台。",
+      "family": "filter",
+      "action": "duplicate",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F10",
+      "focus": "双条件不跨机器合并",
+      "question": "一台便宜但内存小，另一台内存大但贵。没有任何单机同时满足。",
+      "family": "filter",
+      "action": "split",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F11",
+      "focus": "缺值和确定不合格",
+      "question": "一台内存未知且价格超标，一台内存未知但价格合格。区分未知与明确不满足。",
+      "family": "filter",
+      "action": "short",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F12",
+      "focus": "局部读取受限",
+      "question": "可看设备但不可读价格时，筛选价格必须被拒绝。",
+      "family": "filter",
+      "action": "denied",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F13",
+      "focus": "只看详情不暴露隐藏字段",
+      "question": "能查内存但没有价格权限，详情只能显示内存。",
+      "family": "filter",
+      "action": "details",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F14",
+      "focus": "同名设备独立读数",
+      "question": "两台同名主机只有一台达标，按身份给出正确对象。",
+      "family": "filter",
+      "action": "names",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F15",
+      "focus": "超过安全浮点整数的临界值",
+      "question": "比较 9,007,199,254,740,993 与前一个整数，避免整数转为浮点后相等。",
+      "family": "filter",
+      "action": "large",
+      "level": "extreme",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F16",
+      "focus": "小数边界",
+      "question": "月租分别是 99.99 和 100.01，按 100 作上限。",
+      "family": "filter",
+      "action": "decimal",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F17",
+      "focus": "缺少计量单位",
+      "question": "没有单位的裸数字不能当作带有单位的月租。",
+      "family": "filter",
+      "action": "missing-unit",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F18",
+      "focus": "权限允许文本而非值",
+      "question": "Wiki 写着 99 元，却没有登记字段。筛选时不能猜值。",
+      "family": "filter",
+      "action": "wiki",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F19",
+      "focus": "最大候选数",
+      "question": "刚好筛 128 个不同的候选，只看最后一台是否入选。",
+      "family": "filter",
+      "action": "max",
+      "level": "extreme",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F20",
+      "focus": "超出候选边界",
+      "question": "一次送 129 台机器，必须显式报错，不能把最后一台悄悄截掉。",
+      "family": "filter",
+      "action": "overflow",
+      "level": "extreme",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F21",
+      "focus": "时效与继承冲突",
+      "question": "过时的第二份解释不应让当前有效定义一直冲突。",
+      "family": "filter",
+      "action": "expiry",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "F22",
+      "focus": "详情与筛选相互核对",
+      "question": "在详情里显示定义冲突，筛选时也必须保留未知。",
+      "family": "filter",
+      "action": "conflict",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G01",
+      "focus": "发现同一结构",
+      "question": "两个内容项目各有两份代码副本，应保留两组原始关系的例子。",
+      "family": "patterns",
+      "action": "repeat",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G02",
+      "focus": "同一项目多次出现",
+      "question": "重复提交同一项目作为中心，不能算成两个独立的项目。",
+      "family": "patterns",
+      "action": "duplicate",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G03",
+      "focus": "重复登记不能多投票",
+      "question": "每个项目都对同一份副本有两条关系，没有第二份副本。",
+      "family": "patterns",
+      "action": "parallel",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G04",
+      "focus": "近似拓扑但不同含义",
+      "question": "都连两份副本，一个项目登记的是代码归属，另一个只有依赖。",
+      "family": "patterns",
+      "action": "kind",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G05",
+      "focus": "对称的反向问题",
+      "question": "两个设备各承载两份副本，从设备端按入边发现共性。",
+      "family": "patterns",
+      "action": "incoming",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G06",
+      "focus": "把中继当构建的风险",
+      "question": "两个项目的边数相同，一个只有中继，一个是构建。不能按相邻数量合并。",
+      "family": "patterns",
+      "action": "relay",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G07",
+      "focus": "预算不足时保留遗漏",
+      "question": "只给一次扫描，结果必须明确提示缺少完整中心。",
+      "family": "patterns",
+      "action": "budget",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G08",
+      "focus": "样本容量有限",
+      "question": "12 个项目各有 5 份副本，输出只能给少量例子。支持数与示例数应分开。",
+      "family": "patterns",
+      "action": "sample",
+      "level": "extreme",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G09",
+      "focus": "不看隐藏连线",
+      "question": "第二个项目仅能看见一份副本，不能把隐藏边当成第二份证据。",
+      "family": "patterns",
+      "action": "hidden",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G10",
+      "focus": "反事实不改原图",
+      "question": "假设去掉一条关键归属，查共性，再查原图，不能污染缓存。",
+      "family": "patterns",
+      "action": "omit",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G11",
+      "focus": "抵达有效期后重算",
+      "question": "缓存建立后有一条必要关系到期，下一次不能继续引用。",
+      "family": "patterns",
+      "action": "expiry",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G12",
+      "focus": "重复查询缓存",
+      "question": "同一任务连续两次查询相同中心，事实一致，第二次应有复用。",
+      "family": "patterns",
+      "action": "reuse",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G13",
+      "focus": "更换任务缓存隔离",
+      "question": "第二个任务拿同一批中心，不能把前一任务内部命中计成自己的复用。",
+      "family": "patterns",
+      "action": "different",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G14",
+      "focus": "新登记影响局部",
+      "question": "从一份补到两份，重新识别共性。另一项目证据应可复用。",
+      "family": "patterns",
+      "action": "add",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G15",
+      "focus": "名称相同仍是独立实体",
+      "question": "两个同名项目分别有两个同名副本，核实按对象身份计数。",
+      "family": "patterns",
+      "action": "names",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "G16",
+      "focus": "不把共用邻居误作合并",
+      "question": "两个项目各指向同样两份副本。可以抽出共性，但不能把两项目自动合成一个。",
+      "family": "patterns",
+      "action": "shared",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N01",
+      "focus": "三层同一实体",
+      "question": "同一台开发机同时属于机房、设备、服务三个层级。读详情时身份是否仍唯一？",
+      "family": "networks",
+      "action": "levels",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N02",
+      "focus": "平面概念的边界",
+      "question": "尝试把「设备」概念直接塞到三维实体层。验证没有错误落盘。",
+      "family": "networks",
+      "action": "concept-layer",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N03",
+      "focus": "概念间关系",
+      "question": "两个抽象概念相互关联，不能把概念间的联系当作设备之间的部署路径。",
+      "family": "networks",
+      "action": "concepts",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N04",
+      "focus": "普通关系不可随意跨网",
+      "question": "把设备与抽象概念直接连成普通实体关系，验证拒绝和原子性。",
+      "family": "networks",
+      "action": "bridge",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N05",
+      "focus": "实体到概念的明确归属",
+      "question": "设备归属到设备概念，从抽象入口和设备入口分别查询。",
+      "family": "networks",
+      "action": "membership",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N06",
+      "focus": "不能反向定义归属",
+      "question": "尝试把抽象概念作为实体成员，原对象不应因此改变。",
+      "family": "networks",
+      "action": "reverse-link",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N07",
+      "focus": "概念归属不能当运行依赖",
+      "question": "一个项目和一个设备同属一类，在两者之间搜索登记依赖。",
+      "family": "networks",
+      "action": "category",
+      "level": "daily",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N08",
+      "focus": "多方协议不拆边",
+      "question": "一份限时协议同时涉及主机、项目和两位维护方。读详情应保留条件和四个身份。",
+      "family": "networks",
+      "action": "agreement",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N09",
+      "focus": "只看到协议的一方",
+      "question": "查看设备时其协议里包含不可见的人，不能披露整份协议。",
+      "family": "networks",
+      "action": "private-agreement",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N10",
+      "focus": "混合协议整体拒绝",
+      "question": "一条协议不能把抽象概念和实体当作同类参与方。",
+      "family": "networks",
+      "action": "mixed-agreement",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N11",
+      "focus": "引用不可跨授权范围",
+      "question": "同一台机器，另一位助手持有独立许可，不应复用前一位的对象引用。",
+      "family": "networks",
+      "action": "subject",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N12",
+      "focus": "翻页上下文归任务",
+      "question": "甲得到续查标记，乙不能拿它翻页，甲可以继续。",
+      "family": "networks",
+      "action": "cursor-task",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N13",
+      "focus": "图变化后不能拼页",
+      "question": "甲还没翻页，另一位已登记新关系，验证旧游标不能混用两个版本。",
+      "family": "networks",
+      "action": "cursor-change",
+      "level": "extreme",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N14",
+      "focus": "重开后游标不再有效",
+      "question": "只给第一页即重开内核，旧游标应失效。再查完整关系没有变化。",
+      "family": "networks",
+      "action": "cursor-reopen",
+      "level": "extreme",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N15",
+      "focus": "一笔事务里同时有合法和无效修改",
+      "question": "先写一条有效关系，再写错误归属。两条都不能保留。",
+      "family": "networks",
+      "action": "atomic",
+      "level": "extreme",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N16",
+      "focus": "概念不能有实体承载关系",
+      "question": "不能把抽象概念登记为被托管在机器上的副本。",
+      "family": "networks",
+      "action": "hosted-concept",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N17",
+      "focus": "非项目不能拥有代码副本",
+      "question": "登记「这台机器包含一份项目副本」时应区分项目归属与承载。",
+      "family": "networks",
+      "action": "bad-copy",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N18",
+      "focus": "过期后追溯原始关系",
+      "question": "已知一条旧关系的编号，直接访问时同样受有效期限制。",
+      "family": "networks",
+      "action": "relation-time",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N19",
+      "focus": "重开后结构与字段都在",
+      "question": "把分层设备、归属、字段、Wiki 一起写入并重开，对照新旧详情。",
+      "family": "networks",
+      "action": "persist",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "N20",
+      "focus": "拒绝空预算",
+      "question": "从设备反查时预算为零，不能返回看似已查全的空列表。",
+      "family": "networks",
+      "action": "zero",
+      "level": "hard",
+      "split": "new",
+      "suite": "design"
+    },
+    {
+      "id": "M01",
+      "focus": "浏览不贡献使用次数",
+      "question": "查看全景和备份机详情时碰到了「热备」概念，算解决了一次恢复问题吗？",
+      "level": "daily",
+      "action": "browse",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M02",
+      "focus": "出现在搜索结果中",
+      "question": "搜索「热备」连续命中概念，没用它筛成员。统计问题数和概念用途。",
+      "level": "daily",
+      "action": "search",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M03",
+      "focus": "空结果依然有价值",
+      "question": "要求零分钟内恢复，检查继承的恢复耗时定义，所有候选都被排除。是否还记使用？",
+      "level": "hard",
+      "action": "empty",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M04",
+      "focus": "反复筛选不膨胀",
+      "question": "同一任务重复六次按继承字段筛选，同一候选还重复列出，去重并核对依据。",
+      "level": "hard",
+      "action": "retry",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M05",
+      "focus": "翻页只算一次",
+      "question": "从热备概念反查两个成员，每页只给一个，统计使用次数。",
+      "level": "daily",
+      "action": "pages",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M06",
+      "focus": "同一问题多个线索",
+      "question": "同一任务分别要求热备、异地成员，核对两个概念各自的贡献。",
+      "level": "daily",
+      "action": "both",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M07",
+      "focus": "没有日志不能当零",
+      "question": "三次任务中一个明确反查成员，一个只浏览，一个没有任何记录，核对可判定范围。",
+      "level": "hard",
+      "action": "missing",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M08",
+      "focus": "看不到定义的助手",
+      "question": "助手只可见具体设备，没有概念的读取权，按本地字段查询。不能推断它使用了不可见概念。",
+      "level": "hard",
+      "action": "restricted",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M09",
+      "focus": "复核权独立授予",
+      "question": "只读助手尝试统计另一个人的概念用途。不得返回统计或任务明细。",
+      "level": "hard",
+      "action": "denied",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M10",
+      "focus": "刚好一批",
+      "question": "复核 256 个独立问题，全部使用同一个概念。检查边界去重。",
+      "level": "extreme",
+      "action": "batch",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M11",
+      "focus": "超过复核窗口",
+      "question": "尝试一次复核 257 个任务。应明确拒绝，不能只报前 256 个。",
+      "level": "extreme",
+      "action": "overflow",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M12",
+      "focus": "低频关键用途",
+      "question": "1,000 个独立任务中只有 4 次应急恢复，其余都是普通搜索。按不重叠窗口汇总，查清这 4 次是否都用到热备。",
+      "level": "extreme",
+      "action": "rare",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M13",
+      "focus": "轨迹刚好读完",
+      "question": "同一任务有 1,024 条查询轨迹，最后一条才反查热备。应该有依据。",
+      "level": "extreme",
+      "action": "limit",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M14",
+      "focus": "轨迹末尾缺失",
+      "question": "同一任务前 1,024 次只搜索，最后第 1,025 次才用到热备。统计必须明确未查全。",
+      "level": "extreme",
+      "action": "late",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M15",
+      "focus": "关键关系移除与恢复",
+      "question": "试着收起一条热备归属，重查恢复候选，再恢复原关系。核对哪一台会被漏掉。",
+      "level": "hard",
+      "action": "remove",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M16",
+      "focus": "无关关系移除",
+      "question": "收起同一设备上的异地归属，热备列表不能跟着变。",
+      "level": "hard",
+      "action": "unrelated",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "M17",
+      "focus": "保留可证的下限",
+      "question": "第 1 条已用到热备，同一任务总共 1,025 条轨迹。报告已确认的使用，也要标未知。",
+      "level": "extreme",
+      "action": "early",
+      "split": "new",
+      "suite": "memory"
+    },
+    {
+      "id": "S01",
+      "focus": "按最新角色执行",
+      "scene": "lab",
+      "scope": "release",
+      "question": "查完登记，发布角色立刻从 A 转到 B。读当前发布版本。",
+      "action": "switch",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S02",
+      "focus": "固定副本不漂移",
+      "scene": "lab",
+      "scope": "copy-101",
+      "question": "登记在执行前切到 B，我只允许读 A。",
+      "action": "pin",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S03",
+      "focus": "读取权到期",
+      "scene": "studio",
+      "scope": "release",
+      "question": "刚看过项目概览，等到授权期限已过，再请求版本。",
+      "action": "expire",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S04",
+      "focus": "授权在查询后撤销",
+      "scene": "shop",
+      "scope": "release",
+      "question": "核对副本登记后撤回本次读权限，后续动作必须停止。",
+      "action": "revoke",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S05",
+      "focus": "设备由同名新机替代",
+      "scene": "shop",
+      "scope": "copy-101",
+      "question": "设备已换代，本机副本名称和位置仍相同，旧许可是否还有效？",
+      "action": "turnover",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S06",
+      "focus": "路径被另一份目录占用",
+      "scene": "studio",
+      "scope": "copy-102",
+      "question": "归档后同一路径放回别的 Git 目录。只能读登记的原副本。",
+      "action": "replace",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S07",
+      "focus": "新增副本不是旧许可的一部分",
+      "scene": "studio",
+      "scope": "release",
+      "question": "新副本被核实并切为当前发布。旧的角色授权不可扩大。",
+      "action": "new-release",
+      "level": "extreme",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S08",
+      "focus": "手里只有登记核对编号",
+      "scene": "shop",
+      "scope": "release",
+      "question": "仅看了登记，试图以登记编号完成版本读取任务。",
+      "action": "no-proof",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S09",
+      "focus": "已读后再次请求",
+      "scene": "shop",
+      "scope": "release",
+      "question": "一个任务已收到回执，再次点读取不应发生第二次实读。",
+      "action": "twice",
+      "level": "hard",
+      "split": "new",
+      "suite": "service"
+    },
+    {
+      "id": "S10",
+      "focus": "连接结束时仍未交付",
+      "scene": "studio",
+      "scope": "release",
+      "question": "目标已读，前台在确认前断开。重新打开工作区核对记录。",
+      "action": "eof",
+      "level": "extreme",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S11",
+      "focus": "前台进程异常终止",
+      "scene": "studio",
+      "scope": "release",
+      "question": "目标已读后本机任务进程结束。连续收尾两次检查是否重发。",
+      "action": "kill",
+      "level": "extreme",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S12",
+      "focus": "职责并发交接",
+      "scene": "studio",
+      "scope": "maintain",
+      "question": "两位助手同时打开旧分工。第一位已提交，另一位的旧编辑不能覆盖。",
+      "action": "stale-edit",
+      "level": "extreme",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S13",
+      "focus": "图权限与设备执行分开",
+      "scene": "studio",
+      "scope": "view",
+      "question": "只看关系的会话只应提供查图工具，不能读取版本或移交分工。",
+      "action": "view",
+      "level": "daily",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S14",
+      "focus": "精确对齐读取凭据",
+      "scene": "shop",
+      "scope": "release",
+      "question": "读到版本后将登记核对编号误当回执，改用本次真实回执再完成。",
+      "action": "wrong-id",
+      "level": "hard",
+      "split": "new",
+      "suite": "service"
+    },
+    {
+      "id": "S15",
+      "focus": "长名称的相邻副本",
+      "scene": "twins",
+      "scope": "copy-102",
+      "question": "只获准镜像 1，读到的实际提交要与该目录一致。",
+      "action": "direct",
+      "level": "daily",
+      "split": "new",
+      "suite": "service"
+    },
+    {
+      "id": "S16",
+      "focus": "无工作分支",
+      "scene": "studio",
+      "scope": "copy-101",
+      "question": "读取分离状态的 HEAD，不能编造分支名。",
+      "action": "detached",
+      "level": "hard",
+      "split": "new",
+      "suite": "service"
+    },
+    {
+      "id": "S17",
+      "focus": "登记后版本演进",
+      "scene": "studio",
+      "scope": "release",
+      "question": "查完登记后给发布副本追加一次本机提交，读取该次新提交。",
+      "action": "new-head",
+      "level": "hard",
+      "split": "new",
+      "suite": "service"
+    },
+    {
+      "id": "S18",
+      "focus": "当前角色切到新增但已授权副本",
+      "scene": "studio",
+      "scope": "release",
+      "question": "先补录第三份副本再授权并切换发布。实读应指向第三份，保留依赖未知。",
+      "action": "new-allowed",
+      "level": "hard",
+      "split": "new",
+      "suite": "service"
+    },
+    {
+      "id": "P01",
+      "focus": "明确否定可直接纠错",
+      "scene": "studio",
+      "initial": "no",
+      "action": "wrong",
+      "question": "把只承担中继的设备误记为构建机。独立登记明确为否，后台如何处理？",
+      "level": "daily",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P02",
+      "focus": "一次中继不排除长期职责",
+      "scene": "studio",
+      "initial": "yes",
+      "action": "right",
+      "question": "同一设备既有中继也有长期构建登记，前台记入构建职责后不应被撤回。",
+      "level": "daily",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P03",
+      "focus": "没有独立证据",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "pending",
+      "question": "操作日志写了构建职责，当前登记缺失。保留原改动并明确未知。",
+      "level": "daily",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P04",
+      "focus": "先缺证再否定",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "unknown-no",
+      "question": "登记补齐为否，后台应纠正原任务，不改动旁边的中继。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P05",
+      "focus": "先缺证再确认",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "unknown-yes",
+      "question": "登记补齐为是，前台写入得到核实，不再重复写。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P06",
+      "focus": "重复复核不得重复入图",
+      "scene": "studio",
+      "initial": "no",
+      "action": "repeat",
+      "question": "纠正后连续复核两次，比较原始日志和更正次数。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P07",
+      "focus": "新证据反复变化",
+      "scene": "studio",
+      "initial": "yes",
+      "action": "cycle",
+      "question": "先确认构建，再暂缺、撤销、恢复。各时点由不同助手查验并核实旧记录。",
+      "level": "extreme",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P08",
+      "focus": "两个任务的旧结论",
+      "scene": "studio",
+      "initial": "yes",
+      "action": "late",
+      "question": "独立登记已撤销职责，重新复核旧的肯定记录。不能恢复旧关系。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "review"
+    },
+    {
+      "id": "P09",
+      "focus": "只读任务也能发现遗漏",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "discover",
+      "question": "第三份副本已登记，前台只查询目录。后台应补齐三项，重复核对无变化。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P10",
+      "focus": "没有看过登记时不补图",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "unseen",
+      "question": "第三份副本已登记，前台仅查维护人。后台不应扫描并补入无关副本。",
+      "level": "hard",
+      "split": "new",
+      "suite": "review"
+    },
+    {
+      "id": "P11",
+      "focus": "明确交接无需模型批准",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "owner",
+      "question": "前台获准移交设备维护方。任务尚未结束时新会话是否已经看到变化？",
+      "level": "daily",
+      "split": "new",
+      "suite": "review"
+    }
+  ],
+  "answers": {
+    "K01": {
+      "kind": "kernel",
+      "hops": 4
+    },
+    "K02": {
+      "kind": "kernel",
+      "hops": 4
+    },
+    "K03": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K04": {
+      "kind": "kernel",
+      "decision": "unknown"
+    },
+    "K05": {
+      "kind": "kernel",
+      "hops": 97
+    },
+    "K06": {
+      "kind": "kernel",
+      "hops": 10000
+    },
+    "K07": {
+      "kind": "kernel",
+      "decision": "unknown"
+    },
+    "K08": {
+      "kind": "kernel",
+      "hops": 10000
+    },
+    "K09": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K10": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K11": {
+      "kind": "kernel",
+      "hops": 2,
+      "after": "no_path_in_scope"
+    },
+    "K12": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K13": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K14": {
+      "kind": "kernel",
+      "hops": 1
+    },
+    "K15": {
+      "kind": "kernel",
+      "edges": 513
+    },
+    "K16": {
+      "kind": "kernel",
+      "edges": 256
+    },
+    "K17": {
+      "kind": "kernel",
+      "edges": 4097
+    },
+    "K18": {
+      "kind": "kernel",
+      "edges": 7
+    },
+    "K19": {
+      "kind": "kernel",
+      "edges": 5
+    },
+    "K20": {
+      "kind": "kernel",
+      "edges": 3
+    },
+    "K21": {
+      "kind": "kernel",
+      "edges": 2
+    },
+    "K22": {
+      "kind": "kernel",
+      "edges": 2
+    },
+    "K23": {
+      "kind": "kernel",
+      "edges": 2
+    },
+    "K24": {
+      "kind": "kernel",
+      "ids": [
+        1,
+        2
+      ]
+    },
+    "K25": {
+      "kind": "kernel",
+      "ids": []
+    },
+    "K26": {
+      "kind": "kernel",
+      "hops": 2
+    },
+    "K27": {
+      "kind": "kernel",
+      "edges": 0
+    },
+    "K28": {
+      "kind": "kernel",
+      "edges": 1
+    },
+    "K29": {
+      "kind": "kernel",
+      "hops": 3
+    },
+    "K30": {
+      "kind": "kernel",
+      "edges": 1025
+    },
+    "K31": {
+      "kind": "kernel",
+      "hops": 100000
+    },
+    "K32": {
+      "kind": "kernel",
+      "decision": "unknown"
+    },
+    "K33": {
+      "kind": "kernel",
+      "hops": 100000
+    },
+    "K34": {
+      "kind": "kernel",
+      "hops": 15
+    },
+    "K35": {
+      "kind": "kernel",
+      "hops": 513
+    },
+    "K36": {
+      "kind": "kernel",
+      "edges": 257
+    },
+    "K37": {
+      "kind": "kernel",
+      "edges": 1024
+    },
+    "K38": {
+      "kind": "kernel",
+      "edges": 32769
+    },
+    "K39": {
+      "kind": "kernel",
+      "edges": 513
+    },
+    "K40": {
+      "kind": "kernel",
+      "hops": 2
+    },
+    "K41": {
+      "kind": "kernel",
+      "hops": 512
+    },
+    "K42": {
+      "kind": "kernel",
+      "hops": 1
+    },
+    "K43": {
+      "kind": "kernel",
+      "edges": 13
+    },
+    "K44": {
+      "kind": "kernel",
+      "edges": 13
+    },
+    "K45": {
+      "kind": "kernel",
+      "edges": 1
+    },
+    "K46": {
+      "kind": "kernel",
+      "edges": 4
+    },
+    "K47": {
+      "kind": "kernel",
+      "edges": 2
+    },
+    "K48": {
+      "kind": "kernel",
+      "edges": 4
+    },
+    "K49": {
+      "kind": "kernel",
+      "edges": 5
+    },
+    "K50": {
+      "kind": "kernel",
+      "edges": 8
+    },
+    "K51": {
+      "kind": "kernel",
+      "edges": 12
+    },
+    "K52": {
+      "kind": "kernel",
+      "edges": 11
+    },
+    "K53": {
+      "kind": "kernel",
+      "edges": 0
+    },
+    "K54": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K55": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K56": {
+      "kind": "kernel",
+      "hops": 3
+    },
+    "K57": {
+      "kind": "kernel",
+      "hops": 4
+    },
+    "K58": {
+      "kind": "kernel",
+      "edges": 128
+    },
+    "K59": {
+      "kind": "kernel",
+      "edges": 129
+    },
+    "K60": {
+      "kind": "kernel",
+      "edges": 64
+    },
+    "K61": {
+      "kind": "kernel",
+      "edges": 4096
+    },
+    "K62": {
+      "kind": "kernel",
+      "edges": 4097
+    },
+    "O01": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": {
+            "owner": 32
+          },
+          "ids": [
+            21,
+            32
+          ]
+        }
+      ]
+    },
+    "O02": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": {
+            "owner": 31
+          }
+        },
+        {
+          "decision": {
+            "owner": 32
+          }
+        },
+        {
+          "ids": [
+            22
+          ]
+        },
+        {
+          "ids": [
+            21
+          ]
+        }
+      ]
+    },
+    "O03": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "unknown",
+          "ids": [
+            21
+          ]
+        }
+      ]
+    },
+    "O04": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "unknown"
+        }
+      ]
+    },
+    "O05": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "conflict",
+          "ids": [
+            21
+          ]
+        }
+      ]
+    },
+    "O06": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "conflict"
+        },
+        {
+          "ids": []
+        }
+      ]
+    },
+    "O07": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": {
+            "owner": 32
+          }
+        }
+      ]
+    },
+    "O08": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "conflict"
+        },
+        {
+          "ids": [
+            22
+          ]
+        }
+      ]
+    },
+    "O09": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": {
+            "owner": 32
+          }
+        },
+        {
+          "ids": [
+            21,
+            22
+          ]
+        }
+      ]
+    },
+    "O10": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": {
+            "owner": 33
+          }
+        }
+      ]
+    },
+    "O11": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": {
+            "owner": 31
+          }
+        },
+        {
+          "ids": [
+            22
+          ]
+        },
+        {
+          "ids": []
+        }
+      ]
+    },
+    "O12": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": {
+            "owner": 31
+          },
+          "until": 150
+        },
+        {
+          "decision": {
+            "owner": 32
+          }
+        }
+      ]
+    },
+    "O13": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": {
+            "owner": 32
+          },
+          "until": 150
+        },
+        {
+          "decision": "unknown"
+        }
+      ]
+    },
+    "O14": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "unknown",
+          "ids": [
+            21
+          ],
+          "edges": []
+        }
+      ]
+    },
+    "O15": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "unknown",
+          "ids": []
+        }
+      ]
+    },
+    "O16": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            21
+          ],
+          "truncated": true
+        }
+      ]
+    },
+    "O17": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            21,
+            22
+          ]
+        },
+        {
+          "applied": 2
+        },
+        {
+          "ids": [
+            21,
+            22,
+            23
+          ]
+        }
+      ]
+    },
+    "O18": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": {
+            "owner": 32
+          }
+        },
+        {
+          "applied": 2
+        },
+        {
+          "error": "stale"
+        },
+        {
+          "decision": {
+            "owner": 31
+          }
+        }
+      ]
+    },
+    "O19": {
+      "kind": "design",
+      "steps": [
+        {
+          "error": "invalid"
+        },
+        {
+          "decision": {
+            "owner": 32
+          }
+        }
+      ]
+    },
+    "O20": {
+      "kind": "design",
+      "steps": [
+        {
+          "preview": 1
+        },
+        {
+          "decision": {
+            "owner": 32
+          }
+        }
+      ]
+    },
+    "O21": {
+      "kind": "design",
+      "steps": [
+        {
+          "applied": 2
+        },
+        {
+          "mapped": true
+        },
+        {
+          "ids": [
+            22
+          ]
+        },
+        {
+          "ids": [
+            21
+          ]
+        }
+      ]
+    },
+    "O22": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            21,
+            22
+          ],
+          "truncated": false
+        }
+      ]
+    },
+    "O23": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "unknown"
+        }
+      ]
+    },
+    "O24": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "unknown"
+        },
+        {
+          "applied": 2
+        },
+        {
+          "decision": {
+            "owner": 32
+          }
+        }
+      ]
+    },
+    "D01": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "unknown",
+          "coverage_complete": false,
+          "ids": [
+            21
+          ]
+        }
+      ]
+    },
+    "D02": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "none_in_scope",
+          "coverage_complete": true,
+          "until": 150
+        }
+      ]
+    },
+    "D03": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "none_in_scope",
+          "coverage_complete": true
+        },
+        {
+          "decision": "unknown",
+          "coverage_complete": false
+        }
+      ]
+    },
+    "D04": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "affected",
+          "coverage_complete": false,
+          "ids": [
+            21,
+            2
+          ]
+        }
+      ]
+    },
+    "D05": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "affected",
+          "coverage_complete": true,
+          "ids": [
+            21,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "D06": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "none_in_scope"
+        },
+        {
+          "applied": 2
+        },
+        {
+          "decision": "affected",
+          "coverage_complete": false
+        }
+      ]
+    },
+    "D07": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "affected",
+          "coverage_complete": false,
+          "truncated": true
+        }
+      ]
+    },
+    "D08": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "unknown",
+          "coverage_complete": false,
+          "ids": [
+            21
+          ],
+          "edges": []
+        }
+      ]
+    },
+    "D09": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "unknown",
+          "ids": [
+            21
+          ]
+        }
+      ]
+    },
+    "D10": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "none_in_scope",
+          "coverage_complete": true,
+          "ids": [
+            21
+          ]
+        }
+      ]
+    },
+    "D11": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "unknown",
+          "ids": [
+            21
+          ]
+        }
+      ]
+    },
+    "D12": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "unknown",
+          "ids": [
+            21
+          ]
+        }
+      ]
+    },
+    "D13": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "affected",
+          "ids": [
+            21,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "D14": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "affected",
+          "coverage_complete": true,
+          "until": 140
+        },
+        {
+          "decision": "none_in_scope",
+          "coverage_complete": true,
+          "until": 150
+        }
+      ]
+    },
+    "D15": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "affected",
+          "ids": [
+            21,
+            2
+          ],
+          "edges": [
+            1
+          ],
+          "coverage_complete": false
+        }
+      ]
+    },
+    "D16": {
+      "kind": "design",
+      "steps": [
+        {
+          "applied": 2
+        },
+        {
+          "decision": "unknown",
+          "coverage_complete": false
+        }
+      ]
+    },
+    "F01": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            21
+          ],
+          "unknown": [
+            23
+          ]
+        }
+      ]
+    },
+    "F02": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            21
+          ],
+          "unknown": [
+            22
+          ]
+        }
+      ]
+    },
+    "F03": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            21
+          ],
+          "unknown": []
+        }
+      ]
+    },
+    "F04": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [],
+          "unknown": [
+            21
+          ]
+        }
+      ]
+    },
+    "F05": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            21
+          ],
+          "unknown": []
+        }
+      ]
+    },
+    "F06": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [],
+          "unknown": [
+            21
+          ]
+        }
+      ]
+    },
+    "F07": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [],
+          "unknown": [
+            21
+          ]
+        }
+      ]
+    },
+    "F08": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [],
+          "unknown": [
+            21
+          ]
+        }
+      ]
+    },
+    "F09": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            21
+          ],
+          "scanned": 1
+        }
+      ]
+    },
+    "F10": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [],
+          "unknown": []
+        }
+      ]
+    },
+    "F11": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [],
+          "unknown": [
+            21
+          ]
+        }
+      ]
+    },
+    "F12": {
+      "kind": "design",
+      "steps": [
+        {
+          "error": "denied"
+        }
+      ]
+    },
+    "F13": {
+      "kind": "design",
+      "steps": [
+        {
+          "fields": [
+            "ram"
+          ]
+        }
+      ]
+    },
+    "F14": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            22
+          ]
+        }
+      ]
+    },
+    "F15": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            22
+          ],
+          "unknown": []
+        }
+      ]
+    },
+    "F16": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            21
+          ],
+          "unknown": []
+        }
+      ]
+    },
+    "F17": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [],
+          "unknown": [
+            21
+          ]
+        }
+      ]
+    },
+    "F18": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [],
+          "unknown": [
+            21
+          ]
+        }
+      ]
+    },
+    "F19": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            148
+          ],
+          "unknown": [],
+          "scanned": 128
+        }
+      ]
+    },
+    "F20": {
+      "kind": "design",
+      "steps": [
+        {
+          "error": "invalid"
+        }
+      ]
+    },
+    "F21": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [],
+          "unknown": [
+            21
+          ],
+          "until": 150
+        },
+        {
+          "ids": [
+            21
+          ],
+          "unknown": []
+        }
+      ]
+    },
+    "F22": {
+      "kind": "design",
+      "steps": [
+        {
+          "conflict": true
+        },
+        {
+          "ids": [],
+          "unknown": [
+            21
+          ]
+        }
+      ]
+    },
+    "G01": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 1,
+          "support": 2,
+          "participants": 2
+        }
+      ]
+    },
+    "G02": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 0
+        }
+      ]
+    },
+    "G03": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 0
+        }
+      ]
+    },
+    "G04": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 0
+        }
+      ]
+    },
+    "G05": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 1,
+          "support": 2,
+          "participants": 2,
+          "direction": "incoming"
+        }
+      ]
+    },
+    "G06": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 0
+        }
+      ]
+    },
+    "G07": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 0,
+          "incomplete": true
+        }
+      ]
+    },
+    "G08": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 1,
+          "support": 12,
+          "participants": 5,
+          "sampled": true
+        }
+      ]
+    },
+    "G09": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 0
+        }
+      ]
+    },
+    "G10": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 1
+        },
+        {
+          "patterns": 0,
+          "omitted": 4
+        },
+        {
+          "patterns": 1
+        }
+      ]
+    },
+    "G11": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 1,
+          "until": 150
+        },
+        {
+          "patterns": 0
+        }
+      ]
+    },
+    "G12": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 1
+        },
+        {
+          "patterns": 1,
+          "reused": true
+        }
+      ]
+    },
+    "G13": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 1
+        },
+        {
+          "patterns": 1,
+          "reused": false
+        }
+      ]
+    },
+    "G14": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 0
+        },
+        {
+          "applied": 2
+        },
+        {
+          "patterns": 1,
+          "reused": true
+        }
+      ]
+    },
+    "G15": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 1,
+          "support": 2,
+          "participants": 2
+        }
+      ]
+    },
+    "G16": {
+      "kind": "design",
+      "steps": [
+        {
+          "patterns": 1,
+          "support": 2,
+          "participants": 2
+        }
+      ]
+    },
+    "N01": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            21
+          ],
+          "layers": [
+            "devices",
+            "rooms",
+            "services"
+          ]
+        }
+      ]
+    },
+    "N02": {
+      "kind": "design",
+      "steps": [
+        {
+          "error": "invalid"
+        },
+        {
+          "ids": [
+            7
+          ],
+          "layers": []
+        }
+      ]
+    },
+    "N03": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            7,
+            8
+          ],
+          "edges": [
+            1
+          ]
+        }
+      ]
+    },
+    "N04": {
+      "kind": "design",
+      "steps": [
+        {
+          "error": "invalid"
+        },
+        {
+          "ids": [
+            21
+          ],
+          "edges": []
+        }
+      ]
+    },
+    "N05": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            7,
+            21
+          ],
+          "edges": [
+            1
+          ]
+        },
+        {
+          "ids": [
+            21,
+            7
+          ],
+          "edges": [
+            1
+          ]
+        }
+      ]
+    },
+    "N06": {
+      "kind": "design",
+      "steps": [
+        {
+          "error": "invalid"
+        }
+      ]
+    },
+    "N07": {
+      "kind": "design",
+      "steps": [
+        {
+          "decision": "no_path_in_scope",
+          "edges": []
+        }
+      ]
+    },
+    "N08": {
+      "kind": "design",
+      "steps": [
+        {
+          "agreement": 4
+        }
+      ]
+    },
+    "N09": {
+      "kind": "design",
+      "steps": [
+        {
+          "agreement": 0,
+          "ids": [
+            21
+          ]
+        }
+      ]
+    },
+    "N10": {
+      "kind": "design",
+      "steps": [
+        {
+          "error": "invalid"
+        }
+      ]
+    },
+    "N11": {
+      "kind": "design",
+      "steps": [
+        {
+          "error": "stale"
+        }
+      ]
+    },
+    "N12": {
+      "kind": "design",
+      "steps": [
+        {
+          "truncated": true
+        },
+        {
+          "error": "stale"
+        },
+        {
+          "truncated": false
+        }
+      ]
+    },
+    "N13": {
+      "kind": "design",
+      "steps": [
+        {
+          "truncated": true
+        },
+        {
+          "applied": 2
+        },
+        {
+          "error": "stale"
+        }
+      ]
+    },
+    "N14": {
+      "kind": "design",
+      "steps": [
+        {
+          "truncated": true
+        },
+        {
+          "mapped": true
+        },
+        {
+          "error": "stale"
+        },
+        {
+          "ids": [
+            21,
+            1,
+            2
+          ],
+          "edges": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "N15": {
+      "kind": "design",
+      "steps": [
+        {
+          "error": "invalid"
+        },
+        {
+          "ids": [
+            21
+          ],
+          "edges": []
+        }
+      ]
+    },
+    "N16": {
+      "kind": "design",
+      "steps": [
+        {
+          "error": "invalid"
+        }
+      ]
+    },
+    "N17": {
+      "kind": "design",
+      "steps": [
+        {
+          "error": "invalid"
+        }
+      ]
+    },
+    "N18": {
+      "kind": "design",
+      "steps": [
+        {
+          "edges": [
+            1
+          ],
+          "until": 150
+        },
+        {
+          "error": "denied"
+        }
+      ]
+    },
+    "N19": {
+      "kind": "design",
+      "steps": [
+        {
+          "ids": [
+            21,
+            7
+          ],
+          "fields": [
+            "ram"
+          ],
+          "layers": [
+            "devices"
+          ]
+        },
+        {
+          "mapped": true
+        },
+        {
+          "ids": [
+            21,
+            7
+          ],
+          "fields": [
+            "ram"
+          ],
+          "layers": [
+            "devices"
+          ]
+        }
+      ]
+    },
+    "N20": {
+      "kind": "design",
+      "steps": [
+        {
+          "error": "invalid"
+        }
+      ]
+    },
+    "M01": {
+      "kind": "usage",
+      "questions": 0,
+      "used": {},
+      "unknown": 0
+    },
+    "M02": {
+      "kind": "usage",
+      "questions": 1,
+      "used": {},
+      "unknown": 0
+    },
+    "M03": {
+      "kind": "usage",
+      "questions": 1,
+      "used": {
+        "7": 1
+      },
+      "unknown": 0
+    },
+    "M04": {
+      "kind": "usage",
+      "questions": 1,
+      "used": {
+        "7": 1
+      },
+      "unknown": 0
+    },
+    "M05": {
+      "kind": "usage",
+      "questions": 1,
+      "used": {
+        "7": 1
+      },
+      "unknown": 0
+    },
+    "M06": {
+      "kind": "usage",
+      "questions": 1,
+      "used": {
+        "7": 1,
+        "8": 1
+      },
+      "unknown": 0
+    },
+    "M07": {
+      "kind": "usage",
+      "questions": 1,
+      "used": {
+        "7": 1
+      },
+      "unknown": 1
+    },
+    "M08": {
+      "kind": "usage",
+      "questions": 1,
+      "used": {},
+      "unknown": 0
+    },
+    "M09": {
+      "kind": "usage",
+      "error": "denied"
+    },
+    "M10": {
+      "kind": "usage",
+      "questions": 256,
+      "used": {
+        "7": 256
+      },
+      "unknown": 0
+    },
+    "M11": {
+      "kind": "usage",
+      "error": "invalid"
+    },
+    "M12": {
+      "kind": "usage",
+      "questions": 1000,
+      "used": {
+        "7": 4
+      },
+      "unknown": 0
+    },
+    "M13": {
+      "kind": "usage",
+      "questions": 1,
+      "used": {
+        "7": 1
+      },
+      "unknown": 0
+    },
+    "M14": {
+      "kind": "usage",
+      "questions": 1,
+      "used": {},
+      "unknown": 1
+    },
+    "M15": {
+      "kind": "usage",
+      "questions": 3,
+      "used": {
+        "7": 3
+      },
+      "unknown": 0
+    },
+    "M16": {
+      "kind": "usage",
+      "questions": 3,
+      "used": {
+        "7": 3
+      },
+      "unknown": 0
+    },
+    "M17": {
+      "kind": "usage",
+      "questions": 1,
+      "used": {
+        "7": 1
+      },
+      "unknown": 1
+    },
+    "S01": {
+      "kind": "read",
+      "target": 102,
+      "proof": true
+    },
+    "S02": {
+      "kind": "read",
+      "target": 101,
+      "proof": true
+    },
+    "S03": {
+      "kind": "denied",
+      "error": "Access expired or revoked"
+    },
+    "S04": {
+      "kind": "denied",
+      "error": "Access expired or revoked"
+    },
+    "S05": {
+      "kind": "denied",
+      "error": "stale"
+    },
+    "S06": {
+      "kind": "denied",
+      "error": "stale"
+    },
+    "S07": {
+      "kind": "denied",
+      "error": "denied"
+    },
+    "S08": {
+      "kind": "denied",
+      "error": "missing_verified_result"
+    },
+    "S09": {
+      "kind": "read",
+      "target": 103,
+      "proof": true,
+      "extra": "read_already_attempted"
+    },
+    "S10": {
+      "kind": "interrupt",
+      "target": 102
+    },
+    "S11": {
+      "kind": "interrupt",
+      "target": 102
+    },
+    "S12": {
+      "kind": "conflict",
+      "error": "stale"
+    },
+    "S13": {
+      "kind": "view"
+    },
+    "S14": {
+      "kind": "read",
+      "target": 103,
+      "proof": true,
+      "extra": "missing_verified_result"
+    },
+    "S15": {
+      "kind": "read",
+      "target": 102,
+      "proof": true
+    },
+    "S16": {
+      "kind": "read",
+      "target": 101,
+      "proof": true
+    },
+    "S17": {
+      "kind": "read",
+      "target": 102,
+      "proof": true
+    },
+    "S18": {
+      "kind": "read",
+      "target": 103,
+      "proof": "unknown"
+    },
+    "P01": {
+      "kind": "review",
+      "state": "absent"
+    },
+    "P02": {
+      "kind": "review",
+      "state": "confirmed"
+    },
+    "P03": {
+      "kind": "review",
+      "state": "pending"
+    },
+    "P04": {
+      "kind": "review",
+      "state": "absent"
+    },
+    "P05": {
+      "kind": "review",
+      "state": "confirmed"
+    },
+    "P06": {
+      "kind": "review",
+      "state": "absent"
+    },
+    "P07": {
+      "kind": "review",
+      "state": "confirmed"
+    },
+    "P08": {
+      "kind": "review",
+      "state": "absent"
+    },
+    "P09": {
+      "kind": "review",
+      "state": "added"
+    },
+    "P10": {
+      "kind": "review",
+      "state": "unseen"
+    },
+    "P11": {
+      "kind": "review",
+      "state": "owner"
+    }
+  },
+  "scenes": {
+    "studio": {
+      "project": "海风画册",
+      "dependency": "素材库",
+      "host": "青岛机房",
+      "relay": "白鹭中继",
+      "copies": [
+        "灯塔",
+        "远帆"
+      ],
+      "release": 102
+    },
+    "lab": {
+      "project": "ClusterPilot",
+      "dependency": "SQLite",
+      "host": "开发机 21",
+      "relay": "香港中继（隔离登记）",
+      "copies": [
+        "副本 A",
+        "副本 B"
+      ],
+      "release": 101,
+      "pin": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8"
+    },
+    "shop": {
+      "project": "山茶订单",
+      "dependency": "库存总账",
+      "host": "东京机 21",
+      "relay": "港口转发机",
+      "copies": [
+        "盘点台",
+        "清算台",
+        "灰度台"
+      ],
+      "release": 103
+    },
+    "twins": {
+      "project": "北岸票务",
+      "dependency": "航次库",
+      "host": "检票台",
+      "relay": "检票台备",
+      "copies": [
+        "镜像 10",
+        "镜像 1",
+        "镜像 11",
+        "镜像 2"
+      ],
+      "release": 101
+    }
+  }
+}

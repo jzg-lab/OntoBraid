@@ -1,0 +1,25 @@
+{
+  "task": "trial-6284-wide-A-83",
+  "case": "wide",
+  "group": "A",
+  "model": "gpt-6.1-terra",
+  "prefix": "6284",
+  "turns": [],
+  "status": "HTTP 502",
+  "bytes": 1237,
+  "before": 1,
+  "after": 1,
+  "objects": {},
+  "links": {},
+  "tools": 0,
+  "scans": 0,
+  "elapsed_ms": 737,
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.1-terra",
+    "shape": "deep",
+    "seed": 83,
+    "case": "wide"
+  },
+  "index": 3
+}

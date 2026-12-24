@@ -1,0 +1,34 @@
+{
+  "job": {
+    "case": "services",
+    "method": "free",
+    "model": "qwen2.5-1.5b-local"
+  },
+  "prefix": "3253",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "format",
+  "turns": [
+    {
+      "input_digest": "18ec6dffcbcb2b36334a82d1c8ed8ed52a7a2d688e505627f49ebf2d54b7b4cb",
+      "format": "mixed",
+      "usage": {
+        "completion_tokens": 1800,
+        "prompt_tokens": 587,
+        "total_tokens": 2387,
+        "elapsed_ms": 31883,
+        "served": "qwen2.5-1.5b-local"
+      }
+    }
+  ],
+  "elapsed_ms": 31883,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {},
+    "links": {},
+    "tools": 0,
+    "graph_reads": [],
+    "tables": 0,
+    "scans": 0
+  }
+}

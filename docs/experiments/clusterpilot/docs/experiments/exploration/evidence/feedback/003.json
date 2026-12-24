@@ -1,0 +1,165 @@
+{
+  "job": {
+    "case": "pearl",
+    "method": "collect",
+    "model": "gpt-6.2-sol",
+    "native": true,
+    "version": true,
+    "argument": "named",
+    "wording": 1,
+    "feedback": "explicit"
+  },
+  "prefix": "1827",
+  "question": "青柚做春展的那个站，帮我看看现在发布的是哪个分支、哪个完整提交号。再对一下最近成功的发布单，差在哪里？只读，核实不了就直说。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "c82ff11721f47451006e8f6fcdc6fe8f57e87909a69d508998ebf5eac5f880c3",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 842,
+        "completion_tokens": 34,
+        "total_tokens": 876,
+        "elapsed_ms": 2999,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "春展"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p18271",
+          "当前用途": "春展",
+          "副本": [
+            [
+              "r18271",
+              "发布",
+              "机位1"
+            ],
+            [
+              "r18272",
+              "预览",
+              "机位1"
+            ]
+          ],
+          "verified": {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+          },
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            },
+            {
+              "单号": "H16",
+              "日": 21,
+              "状态": "成功",
+              "branch": "old",
+              "commit": "2222222222222222222222222222222222222222"
+            },
+            {
+              "单号": "D17",
+              "日": 27,
+              "状态": "成功"
+            }
+          ],
+          "record": "D17",
+          "detail": null,
+          "查询范围": {
+            "本次可见发布单列表": "已完整读取",
+            "成功单详情": "已查询，暂无记录"
+          }
+        }
+      ],
+      "tool_ms": 14.654
+    },
+    {
+      "input_digest": "e2f8b22108d7d04638505659c78ac22de82378fef3642ed8524260d02c2c6054",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1234,
+        "completion_tokens": 138,
+        "total_tokens": 1372,
+        "elapsed_ms": 3694,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c",
+            "record": "D17",
+            "result": "未知"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 6709,
+  "host": {
+    "tools": 1,
+    "operations": [
+      {
+        "lookup": "春展"
+      },
+      {
+        "read": "r18271"
+      },
+      {
+        "history": "春展"
+      },
+      {
+        "detail": "D17"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "5155": "r18271",
+      "8698": "r18272"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 5276,
+        "node": "node",
+        "project": 1566,
+        "replica": 5155,
+        "service_key": "slot-5155",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-1827"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "observed": 21,
+      "project": 1566,
+      "replica": 5155,
+      "request": "read-1827",
+      "revision": {
+        "branch": "work-17-5155",
+        "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+      },
+      "service": "slot-5155",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    }
+  }
+}

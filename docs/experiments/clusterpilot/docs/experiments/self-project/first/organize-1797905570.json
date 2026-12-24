@@ -1,0 +1,1362 @@
+{
+  "scope": "learn",
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "od18938b40994-0-1",
+            "type": "project"
+          },
+          {
+            "name": "本机 Mac",
+            "ref": "od18938b40994-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "od18938b40994-0-3",
+            "type": "service"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 3
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "name": "ClusterPilot",
+        "entity": "project"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "od18938b40994-0-1",
+            "type": "project"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "inspect_registry",
+      "args": {
+        "project": "od18938b40994-0-1"
+      },
+      "reply": {
+        "copies": [
+          {
+            "name": "本机工作树",
+            "permitted": false,
+            "release": false,
+            "seen_ref": null
+          }
+        ],
+        "observed": 1797905570,
+        "registry_check": "5cbf1d2c762571de4e78c2a4b2632f1e"
+      },
+      "ms": 2
+    },
+    {
+      "tool": "details",
+      "args": {
+        "object": "od18938b40994-0-1"
+      },
+      "reply": {
+        "fields": {},
+        "links": [],
+        "note": null,
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "od18938b40994-0-1",
+            "type": "project"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "name": "本机 Mac",
+        "entity": "device"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "本机 Mac",
+            "ref": "od18938b40994-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "resolve_name",
+      "args": {
+        "name": "本机资源中枢",
+        "entity": "service"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "本机资源中枢",
+            "ref": "od18938b40994-0-3",
+            "type": "service"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "write_knowledge",
+      "args": {
+        "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+        "changes": [
+          {
+            "op": "entity",
+            "id": "$a",
+            "entity": "device",
+            "name": "管理机 A",
+            "aliases": []
+          },
+          {
+            "op": "entity",
+            "id": "$web",
+            "entity": "service",
+            "name": "线上用户展示与交互页",
+            "aliases": [
+              "cluster.aglearn.ai"
+            ]
+          },
+          {
+            "op": "entity",
+            "id": "$local",
+            "entity": "service",
+            "name": "本机开发版",
+            "aliases": [
+              "双网工作区"
+            ]
+          },
+          {
+            "op": "entity",
+            "id": "$kernel",
+            "entity": "组件",
+            "name": "认知引擎",
+            "aliases": [
+              "Rust 认知内核"
+            ]
+          },
+          {
+            "op": "entity",
+            "id": "$sqlite",
+            "entity": "依赖库",
+            "name": "SQLite",
+            "aliases": [
+              "rusqlite"
+            ]
+          },
+          {
+            "op": "entity",
+            "id": "$bench",
+            "entity": "工具",
+            "name": "测试实验室",
+            "aliases": [
+              "认知题库"
+            ]
+          },
+          {
+            "op": "relate",
+            "from": "od18938b40994-0-1",
+            "predicate": "线上入口",
+            "to": "$web"
+          },
+          {
+            "op": "relate",
+            "from": "$web",
+            "predicate": "由其提供",
+            "to": "$a"
+          },
+          {
+            "op": "relate",
+            "from": "od18938b40994-0-1",
+            "predicate": "本地验证",
+            "to": "$local"
+          },
+          {
+            "op": "relate",
+            "from": "$local",
+            "predicate": "运行于",
+            "to": "od18938b40994-0-2"
+          },
+          {
+            "op": "relate",
+            "from": "$local",
+            "predicate": "通过其读取",
+            "to": "od18938b40994-0-3"
+          },
+          {
+            "op": "relate",
+            "from": "$local",
+            "predicate": "开发者入口",
+            "to": "$bench"
+          },
+          {
+            "op": "relate",
+            "from": "od18938b40994-0-1",
+            "predicate": "包含组件",
+            "to": "$kernel"
+          },
+          {
+            "op": "relate",
+            "from": "$local",
+            "predicate": "使用",
+            "to": "$kernel"
+          },
+          {
+            "op": "relate",
+            "from": "$kernel",
+            "predicate": "持久化使用",
+            "to": "$sqlite"
+          },
+          {
+            "op": "note",
+            "object": "od18938b40994-0-1",
+            "text": "2026 年 12 月 22 日核对，管理机 A 提供的四份网页文件与 eb1232f 构建一致。A 已登记这台 Mac，但远程读取未连通。本机版本可独立读取。"
+          },
+          {
+            "op": "note",
+            "object": "$web",
+            "text": "首页展示模拟地球。进入设备管理可查真实目录。此次只核对静态前端，网关和后端的运行版本尚未核实。"
+          },
+          {
+            "op": "note",
+            "object": "$a",
+            "text": "2026 年 12 月 22 日，A 查询 Mac 返回 unreachable，请求 0ff424c58f4abd7ca5863e2228fb0c8f。Mac 的 B、D 两条连接均未建立。"
+          },
+          {
+            "op": "note",
+            "object": "$local",
+            "text": "此处只登记本机主工作树。独立工作区保留轨迹和认知操作记录。读取 HEAD 不会包含未提交的页面改动。"
+          },
+          {
+            "op": "note",
+            "object": "$kernel",
+            "text": "node-rs/src/cognition/ 维护实体网、抽象网和跨网联系。通过两份日志局部复核变化。"
+          },
+          {
+            "op": "note",
+            "object": "$bench",
+            "text": "开发版单独授权查看题库与历次结果。普通工作区地址不包含实验室权限。"
+          },
+          {
+            "op": "attribute",
+            "object": "$web",
+            "field": "静态文件匹配的源码提交",
+            "value": "eb1232fa45450988a203f0c90acc06d2aa12cd10"
+          },
+          {
+            "op": "attribute",
+            "object": "$web",
+            "field": "核对日期",
+            "value": "2026-12-22"
+          }
+        ]
+      },
+      "reply": {
+        "changes": 23,
+        "references_expired": true,
+        "refs": {
+          "$a": "od18938b40994-1-1",
+          "$bench": "od18938b40994-1-2",
+          "$kernel": "od18938b40994-1-3",
+          "$local": "od18938b40994-1-4",
+          "$sqlite": "od18938b40994-1-5",
+          "$web": "od18938b40994-1-6",
+          "od18938b40994-0-1": "od18938b40994-1-7",
+          "od18938b40994-0-2": "od18938b40994-1-8",
+          "od18938b40994-0-3": "od18938b40994-1-9"
+        },
+        "revision": 2,
+        "written": true
+      },
+      "ms": 5
+    },
+    {
+      "tool": "finish",
+      "args": {
+        "outcome": "complete"
+      },
+      "reply": {
+        "activity": "change",
+        "outcome": "completed",
+        "reviewed": true,
+        "task": "d18938b40994cb9de7a1668275070767"
+      },
+      "ms": 5
+    }
+  ],
+  "detail": {
+    "entry": {
+      "actor": "agent-organize-1797905570",
+      "ended": 1797905570,
+      "last_tool": "write_knowledge",
+      "review": {
+        "corrected": [],
+        "knowledge": {
+          "batches": 1,
+          "concepts": {},
+          "current": 23,
+          "paired": true,
+          "superseded": []
+        },
+        "review": {
+          "at": {
+            "policy": 1,
+            "revision": 2,
+            "subject": "reviewer",
+            "workspace": "f5b59fef6e8e1a76e6c4e7395e04c6e6"
+          },
+          "findings": [
+            {
+              "evidence": "目标端当前登记",
+              "key": {
+                "object": 101
+              },
+              "verdict": "consistent"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "object": 4294967290
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "object": 4294967291
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "object": 4294967292
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "object": 4294967293
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "object": 4294967294
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "object": 4294967295
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "wiki": 1
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "wiki": 4294967290
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "wiki": 4294967292
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "wiki": 4294967293
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "wiki": 4294967294
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "wiki": 4294967295
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "attribute": [
+                  4294967294,
+                  "核对日期"
+                ]
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "attribute": [
+                  4294967294,
+                  "静态文件匹配的源码提交"
+                ]
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": "目标端当前登记",
+              "key": {
+                "link": 202
+              },
+              "verdict": "consistent"
+            },
+            {
+              "evidence": "目标端当前登记",
+              "key": {
+                "link": 203
+              },
+              "verdict": "consistent"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "link": 4294967281
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "link": 4294967282
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "link": 4294967283
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "link": 4294967284
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "link": 4294967285
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "link": 4294967286
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "link": 4294967287
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "link": 4294967288
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "link": 4294967289
+              },
+              "verdict": "missing_evidence"
+            }
+          ]
+        }
+      },
+      "started": 1797905570,
+      "state": "completed",
+      "task": "d18938b40994cb9de7a1668275070767"
+    },
+    "log": {
+      "actions": [
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "lookup": {
+              "objects": [
+                1,
+                21,
+                22
+              ],
+              "purpose": "browse"
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "tool": {
+              "name": "overview",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 3,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "lookup": {
+              "objects": [
+                1
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "tool": {
+              "name": "resolve_name",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "execution": {
+              "executor": 22,
+              "initiator": 22,
+              "inspected": [
+                {
+                  "object": 101
+                },
+                {
+                  "link": 202
+                },
+                {
+                  "link": 203
+                }
+              ],
+              "observed": 1797905570,
+              "relay": null,
+              "request": "5cbf1d2c762571de4e78c2a4b2632f1e"
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "tool": {
+              "name": "inspect_registry",
+              "result": {
+                "copies": [
+                  {
+                    "name": "本机工作树",
+                    "permitted": false,
+                    "release": false,
+                    "seen_ref": null
+                  }
+                ],
+                "observed": 1797905570,
+                "registry_check": "5cbf1d2c762571de4e78c2a4b2632f1e"
+              }
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "lookup": {
+              "objects": [
+                1
+              ],
+              "purpose": "browse"
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "tool": {
+              "name": "details",
+              "result": {
+                "fields": 0,
+                "links": 0,
+                "note": false
+              }
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "lookup": {
+              "objects": [
+                21
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "tool": {
+              "name": "resolve_name",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "lookup": {
+              "objects": [
+                22
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "tool": {
+              "name": "resolve_name",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "keys": [
+                {
+                  "object": 4294967295
+                },
+                {
+                  "object": 4294967294
+                },
+                {
+                  "object": 4294967293
+                },
+                {
+                  "object": 4294967292
+                },
+                {
+                  "object": 4294967291
+                },
+                {
+                  "object": 4294967290
+                },
+                {
+                  "link": 4294967289
+                },
+                {
+                  "link": 4294967288
+                },
+                {
+                  "link": 4294967287
+                },
+                {
+                  "link": 4294967286
+                },
+                {
+                  "link": 4294967285
+                },
+                {
+                  "link": 4294967284
+                },
+                {
+                  "link": 4294967283
+                },
+                {
+                  "link": 4294967282
+                },
+                {
+                  "link": 4294967281
+                },
+                {
+                  "wiki": 1
+                },
+                {
+                  "wiki": 4294967294
+                },
+                {
+                  "wiki": 4294967295
+                },
+                {
+                  "wiki": 4294967293
+                },
+                {
+                  "wiki": 4294967292
+                },
+                {
+                  "wiki": 4294967290
+                },
+                {
+                  "attribute": [
+                    4294967294,
+                    "静态文件匹配的源码提交"
+                  ]
+                },
+                {
+                  "attribute": [
+                    4294967294,
+                    "核对日期"
+                  ]
+                }
+              ]
+            }
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "tool": {
+              "name": "knowledge_commit",
+              "result": {
+                "changes": 23,
+                "concept_basis": {}
+              }
+            }
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "event": {
+            "tool": {
+              "name": "write_knowledge",
+              "result": {
+                "changes": 23,
+                "revision": 2,
+                "written": true
+              }
+            }
+          },
+          "revision": 2
+        }
+      ],
+      "operations": [
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "field": "核对日期",
+                "object": 4294967294,
+                "type": "attribute",
+                "unit": null,
+                "value": "2026-12-22"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "field": "静态文件匹配的源码提交",
+                "object": 4294967294,
+                "type": "attribute",
+                "unit": null,
+                "value": "eb1232fa45450988a203f0c90acc06d2aa12cd10"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "id": 4294967281,
+                "kind": {
+                  "related": "持久化使用"
+                },
+                "source": 4294967292,
+                "target": 4294967291,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "id": 4294967282,
+                "kind": {
+                  "related": "使用"
+                },
+                "source": 4294967293,
+                "target": 4294967292,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "id": 4294967283,
+                "kind": {
+                  "related": "包含组件"
+                },
+                "source": 1,
+                "target": 4294967292,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "id": 4294967284,
+                "kind": {
+                  "related": "开发者入口"
+                },
+                "source": 4294967293,
+                "target": 4294967290,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "id": 4294967285,
+                "kind": {
+                  "related": "通过其读取"
+                },
+                "source": 4294967293,
+                "target": 22,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "id": 4294967286,
+                "kind": {
+                  "related": "运行于"
+                },
+                "source": 4294967293,
+                "target": 21,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "id": 4294967287,
+                "kind": {
+                  "related": "本地验证"
+                },
+                "source": 1,
+                "target": 4294967293,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "id": 4294967288,
+                "kind": {
+                  "related": "由其提供"
+                },
+                "source": 4294967294,
+                "target": 4294967295,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "id": 4294967289,
+                "kind": {
+                  "related": "线上入口"
+                },
+                "source": 1,
+                "target": 4294967294,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "aliases": [
+                  "认知题库"
+                ],
+                "class": {
+                  "entity": "工具"
+                },
+                "id": 4294967290,
+                "name": "测试实验室",
+                "type": "object"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "aliases": [
+                  "rusqlite"
+                ],
+                "class": {
+                  "entity": "依赖库"
+                },
+                "id": 4294967291,
+                "name": "SQLite",
+                "type": "object"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "aliases": [
+                  "Rust 认知内核"
+                ],
+                "class": {
+                  "entity": "组件"
+                },
+                "id": 4294967292,
+                "name": "认知引擎",
+                "type": "object"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "aliases": [
+                  "双网工作区"
+                ],
+                "class": {
+                  "entity": "service"
+                },
+                "id": 4294967293,
+                "name": "本机开发版",
+                "type": "object"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "aliases": [
+                  "cluster.aglearn.ai"
+                ],
+                "class": {
+                  "entity": "service"
+                },
+                "id": 4294967294,
+                "name": "线上用户展示与交互页",
+                "type": "object"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "aliases": [],
+                "class": {
+                  "entity": "device"
+                },
+                "id": 4294967295,
+                "name": "管理机 A",
+                "type": "object"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "object": 1,
+                "text": "2026 年 12 月 22 日核对，管理机 A 提供的四份网页文件与 eb1232f 构建一致。A 已登记这台 Mac，但远程读取未连通。本机版本可独立读取。",
+                "type": "wiki"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "object": 4294967290,
+                "text": "开发版单独授权查看题库与历次结果。普通工作区地址不包含实验室权限。",
+                "type": "wiki"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "object": 4294967292,
+                "text": "node-rs/src/cognition/ 维护实体网、抽象网和跨网联系。通过两份日志局部复核变化。",
+                "type": "wiki"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "object": 4294967293,
+                "text": "此处只登记本机主工作树。独立工作区保留轨迹和认知操作记录。读取 HEAD 不会包含未提交的页面改动。",
+                "type": "wiki"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "object": 4294967294,
+                "text": "首页展示模拟地球。进入设备管理可查真实目录。此次只核对静态前端，网关和后端的运行版本尚未核实。",
+                "type": "wiki"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-organize-1797905570",
+          "at": 1797905570,
+          "delta": {
+            "after": {
+              "evidence": "2026-12-22 本机查阅 node-rs/Cargo.toml、ui/cognition/build.mjs、发布记录，核对 A 的在线目录与四份前端文件摘要。",
+              "fact": {
+                "object": 4294967295,
+                "text": "2026 年 12 月 22 日，A 查询 Mac 返回 unreachable，请求 0ff424c58f4abd7ca5863e2228fb0c8f。Mac 的 B、D 两条连接均未建立。",
+                "type": "wiki"
+              },
+              "observed": 1797905570,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        }
+      ]
+    },
+    "review_note": null,
+    "verified": []
+  }
+}

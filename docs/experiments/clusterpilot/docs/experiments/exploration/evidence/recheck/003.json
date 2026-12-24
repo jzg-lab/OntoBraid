@@ -1,0 +1,249 @@
+{
+  "job": {
+    "case": "ledger",
+    "method": "paths",
+    "model": "gpt-6.2-sol",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "5152",
+  "question": "账目库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "bf2f55035ae06803cff33d8982998285e74efabd2f90a91d3d539f7552d6f933",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 32,
+        "total_tokens": 1035,
+        "elapsed_ms": 3207,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "账目库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n51521",
+                "database",
+                "账目库"
+              ],
+              [
+                "n51522",
+                "project",
+                "原料批次"
+              ],
+              [
+                "n51523",
+                "service",
+                "对账"
+              ],
+              [
+                "n51524",
+                "project",
+                "外卖结算"
+              ]
+            ],
+            "links": [
+              [
+                "e51521",
+                "n51522",
+                "requires",
+                "n51521"
+              ],
+              [
+                "e51522",
+                "n51523",
+                "requires",
+                "n51521"
+              ],
+              [
+                "e51523",
+                "n51524",
+                "requires",
+                "n51523"
+              ]
+            ],
+            "truncated": false
+          },
+          "登记项目路径": [
+            {
+              "project": "原料批次",
+              "via": [
+                "e51521"
+              ]
+            },
+            {
+              "project": "外卖结算",
+              "via": [
+                "e51523",
+                "e51522"
+              ]
+            }
+          ]
+        }
+      ],
+      "tool_ms": 6.719
+    },
+    {
+      "input_digest": "f96591aaf8606e471ccfc7c7502f25e08238d8251b0f1a1402353c74b5cfe7db",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1294,
+        "completion_tokens": 85,
+        "total_tokens": 1379,
+        "elapsed_ms": 3356,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "账目库"
+          },
+          {
+            "change": "账目库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r33",
+              "外卖结算",
+              28,
+              "访问成功"
+            ],
+            [
+              "r41",
+              "原料批次",
+              21,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c91",
+              "外卖结算",
+              28,
+              "完成切走"
+            ],
+            [
+              "c12",
+              "原料批次",
+              24,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.652
+    },
+    {
+      "input_digest": "26cecf62b66501e35a9cac6d3d8bbfab3660b711227c372218858aebc2cfc2fb",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1521,
+        "completion_tokens": 82,
+        "total_tokens": 1603,
+        "elapsed_ms": 4491,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "snapshot": "外卖结算"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "routes": {
+            "外卖结算": null
+          }
+        }
+      ],
+      "tool_ms": 0.539
+    },
+    {
+      "input_digest": "c79a7fd79f64000b864e626dc5fb3988c7cddce08a5e18286bbdfa2603614901",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1589,
+        "completion_tokens": 194,
+        "total_tokens": 1783,
+        "elapsed_ms": 4541,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "原料批次",
+            "proof": [
+              "c12"
+            ],
+            "state": "已迁",
+            "via": [
+              "e51521"
+            ]
+          },
+          {
+            "project": "外卖结算",
+            "proof": [
+              "r33",
+              "c91"
+            ],
+            "state": "未知",
+            "via": [
+              "e51523",
+              "e51522"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 15604,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "107": "n51521",
+      "104": "n51522",
+      "116": "n51523",
+      "108": "n51524"
+    },
+    "links": {
+      "203": "e51521",
+      "208": "e51522",
+      "206": "e51523"
+    },
+    "tools": 4,
+    "graph_reads": [
+      [
+        "search",
+        16
+      ],
+      [
+        "dependencies",
+        3
+      ]
+    ],
+    "tables": 2,
+    "scans": 19,
+    "route_lookups": [
+      "外卖结算"
+    ]
+  }
+}

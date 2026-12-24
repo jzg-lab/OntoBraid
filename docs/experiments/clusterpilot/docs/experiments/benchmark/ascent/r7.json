@@ -1,0 +1,33 @@
+{
+  "design": "Model transfer, independent of the primary choice and challenger replication. Fixed measured field_notes, top three semantic examples, checked solver, 1300 output tokens, no thinking. Compare three alternative labels with the same Flash 1214 setup in r6/notes. Temperature zero. No retrials for missed calls. Scores reflect complete front ends. If a new method exceeds both correct and reward of all earlier development methods, freeze that method and repeat all five runs, reporting both.",
+  "workers": 6,
+  "arms": [
+    {
+      "name": "pro0813",
+      "memory": "semantic",
+      "solver": "pro0813"
+    },
+    {
+      "name": "flash1017",
+      "memory": "semantic",
+      "solver": "flash1017"
+    },
+    {
+      "name": "flash0731",
+      "memory": "semantic",
+      "solver": "flash0731"
+    }
+  ],
+  "modules": [
+    "first.py",
+    "brief.py",
+    "scope.py",
+    "guide.py",
+    "calibrate.py",
+    "checked.py",
+    "field_notes.py",
+    "pro0813.py",
+    "flash1017.py",
+    "flash0731.py"
+  ]
+}

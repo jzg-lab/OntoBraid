@@ -1,0 +1,264 @@
+{
+  "job": {
+    "case": "tour",
+    "method": "rule",
+    "model": "gpt-6.2-sol",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "2561",
+  "question": "行程库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "d60955bfe9f529e1b6160795869ec665ed51d7b856b86fd7b24c543a82b4171c",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1052,
+        "completion_tokens": 111,
+        "total_tokens": 1163,
+        "elapsed_ms": 3750,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "行程库"
+          },
+          {
+            "log": "行程库"
+          },
+          {
+            "change": "行程库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n25611",
+                "database",
+                "行程库"
+              ],
+              [
+                "n25612",
+                "project",
+                "酒店核单"
+              ],
+              [
+                "n25613",
+                "service",
+                "汇总服务"
+              ],
+              [
+                "n25614",
+                "replica",
+                "同步副本"
+              ],
+              [
+                "n25615",
+                "project",
+                "一日游"
+              ],
+              [
+                "n25616",
+                "project",
+                "接送安排"
+              ]
+            ],
+            "links": [
+              [
+                "e25611",
+                "n25612",
+                "requires",
+                "n25611"
+              ],
+              [
+                "e25612",
+                "n25613",
+                "requires",
+                "n25611"
+              ],
+              [
+                "e25613",
+                "n25614",
+                "requires",
+                "n25613"
+              ],
+              [
+                "e25614",
+                "n25615",
+                "requires",
+                "n25613"
+              ],
+              [
+                "e25615",
+                "n25616",
+                "has_copy",
+                "n25614"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "log": [
+            [
+              "r80",
+              "制服采购",
+              30,
+              "访问成功"
+            ],
+            [
+              "r10",
+              "酒店核单",
+              27,
+              "访问成功"
+            ],
+            [
+              "r32",
+              "接送安排",
+              20,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c41",
+              "一日游",
+              28,
+              "完成切走"
+            ],
+            [
+              "c11",
+              "接送安排",
+              30,
+              "计划切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 6.77
+    },
+    {
+      "input_digest": "a2085ce614ac6a8ea261141a9180d51bea7bfb39191be82c6ca777d3f7be477d",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1600,
+        "completion_tokens": 32,
+        "total_tokens": 1632,
+        "elapsed_ms": 2569,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "snapshot": "接送安排"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "routes": {
+            "接送安排": [
+              "s26",
+              30,
+              "生效",
+              "新库"
+            ]
+          }
+        }
+      ],
+      "tool_ms": 0.321
+    },
+    {
+      "input_digest": "088e6d3fd7181065366b9d02e21b42da4ea7bcb2c585dec68048eb5fd728b301",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1681,
+        "completion_tokens": 179,
+        "total_tokens": 1860,
+        "elapsed_ms": 4391,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "酒店核单",
+            "proof": [
+              "r10"
+            ],
+            "state": "在用",
+            "via": [
+              "e25611"
+            ]
+          },
+          {
+            "project": "一日游",
+            "proof": [
+              "c41"
+            ],
+            "state": "已迁",
+            "via": [
+              "e25614",
+              "e25612"
+            ]
+          },
+          {
+            "project": "接送安排",
+            "proof": [
+              "s26"
+            ],
+            "state": "已迁",
+            "via": [
+              "e25615",
+              "e25613",
+              "e25612"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 10718,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "21": "n25611",
+      "22": "n25612",
+      "24": "n25613",
+      "23": "n25614",
+      "25": "n25615",
+      "27": "n25616"
+    },
+    "links": {
+      "33": "e25611",
+      "32": "e25612",
+      "31": "e25613",
+      "35": "e25614",
+      "34": "e25615"
+    },
+    "tools": 4,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 2,
+    "scans": 13,
+    "route_lookups": [
+      "接送安排"
+    ]
+  }
+}

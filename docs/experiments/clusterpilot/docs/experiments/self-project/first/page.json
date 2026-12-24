@@ -1,0 +1,226 @@
+{
+  "entry": {
+    "actor": "agent-page-redacted",
+    "ended": 1797906014,
+    "last_tool": "read_copy",
+    "review": {
+      "corrected": [],
+      "review": {
+        "at": {
+          "policy": 1,
+          "revision": 11,
+          "subject": "reviewer",
+          "workspace": "f5b59fef6e8e1a76e6c4e7395e04c6e6"
+        },
+        "findings": [
+          {
+            "evidence": "目标端当前登记",
+            "key": {
+              "object": 101
+            },
+            "verdict": "consistent"
+          },
+          {
+            "evidence": "目标端当前登记",
+            "key": {
+              "link": 202
+            },
+            "verdict": "consistent"
+          },
+          {
+            "evidence": "目标端当前登记",
+            "key": {
+              "link": 203
+            },
+            "verdict": "consistent"
+          }
+        ]
+      }
+    },
+    "started": 1797906014,
+    "state": "completed",
+    "task": "0adfd51661b1ad57fe2eb5fdee3d5161"
+  },
+  "log": {
+    "actions": [
+      {
+        "actor": "agent-page-redacted",
+        "at": 1797906014,
+        "event": {
+          "lookup": {
+            "objects": [
+              1,
+              21,
+              22,
+              4294967290,
+              4294967291,
+              4294967292,
+              4294967293,
+              4294967294,
+              4294967295
+            ],
+            "purpose": "browse"
+          }
+        },
+        "revision": 11
+      },
+      {
+        "actor": "agent-page-redacted",
+        "at": 1797906014,
+        "event": {
+          "tool": {
+            "name": "overview",
+            "result": {
+              "decision": null,
+              "edges": 0,
+              "nodes": 9,
+              "truncated": false
+            }
+          }
+        },
+        "revision": 11
+      },
+      {
+        "actor": "agent-page-redacted",
+        "at": 1797906014,
+        "event": {
+          "lookup": {
+            "objects": [
+              1,
+              101
+            ],
+            "purpose": {
+              "question": {
+                "partial": false,
+                "uses": []
+              }
+            }
+          }
+        },
+        "revision": 11
+      },
+      {
+        "actor": "agent-page-redacted",
+        "at": 1797906014,
+        "event": {
+          "tool": {
+            "name": "explore",
+            "result": {
+              "links": [
+                {
+                  "from": "o0adfd51661b1-0-1",
+                  "kind": "has_copy",
+                  "ref": "r0adfd51661b1-0-1",
+                  "to": "o0adfd51661b1-0-10"
+                }
+              ],
+              "objects": [
+                {
+                  "name": "ClusterPilot",
+                  "ref": "o0adfd51661b1-0-1",
+                  "type": "project"
+                },
+                {
+                  "name": "本机工作树",
+                  "ref": "o0adfd51661b1-0-10",
+                  "type": "replica"
+                }
+              ],
+              "truncated": false
+            }
+          }
+        },
+        "revision": 11
+      },
+      {
+        "actor": "agent-page-redacted",
+        "at": 1797906014,
+        "event": {
+          "tool": {
+            "name": "dispatch",
+            "result": {
+              "copy": 101,
+              "generation": 1,
+              "mode": "selected",
+              "policy": 1,
+              "request": "f0ef841c20863de574c46efb57a78b9f"
+            }
+          }
+        },
+        "revision": 11
+      },
+      {
+        "actor": "agent-page-redacted",
+        "at": 1797906014,
+        "event": {
+          "execution": {
+            "executor": 21,
+            "initiator": 22,
+            "inspected": [
+              {
+                "object": 101
+              },
+              {
+                "link": 202
+              },
+              {
+                "link": 203
+              }
+            ],
+            "observed": 1797906014,
+            "relay": null,
+            "request": "f0ef841c20863de574c46efb57a78b9f"
+          }
+        },
+        "revision": 11
+      },
+      {
+        "actor": "agent-page-redacted",
+        "at": 1797906014,
+        "event": {
+          "tool": {
+            "name": "read_copy",
+            "result": {
+              "branch": "main",
+              "commit": "10990153566dff2cc8f979dbba13c61088a4a895",
+              "copy": "o0adfd51661b1-0-10",
+              "device": "本机 Mac",
+              "generation": 1,
+              "project": "ClusterPilot",
+              "replica": "本机工作树",
+              "request": "f0ef841c20863de574c46efb57a78b9f",
+              "role": "selected",
+              "sampled": 1797906014,
+              "verified": true
+            }
+          }
+        },
+        "revision": 11
+      }
+    ],
+    "operations": []
+  },
+  "review_note": null,
+  "verified": [
+    {
+      "actor": "agent-page-redacted",
+      "branch": "main",
+      "commit": "10990153566dff2cc8f979dbba13c61088a4a895",
+      "observed": 1797906014,
+      "policy": 1,
+      "registration": {
+        "generation": 1,
+        "host": 21,
+        "node": "local-target",
+        "project": 1,
+        "replica": 101,
+        "service_key": "checkout-101",
+        "until": 9223372036854775807,
+        "version": 1
+      },
+      "request": "f0ef841c20863de574c46efb57a78b9f",
+      "role": "selected",
+      "task": "0adfd51661b1ad57fe2eb5fdee3d5161"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "task": "trial-6243-focused-A-317",
+  "case": "focused",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "6243",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 615,
+        "completion_tokens": 59,
+        "total_tokens": 674,
+        "elapsed_ms": 4512,
+        "served": "gpt-6.2-astra"
+      }
+    }
+  ],
+  "status": "format",
+  "bytes": 1237,
+  "before": 1,
+  "after": 1,
+  "objects": {},
+  "links": {},
+  "tools": 0,
+  "scans": 0,
+  "raw_links": 0,
+  "shown_links": 0,
+  "complete": [],
+  "elapsed_ms": 4521,
+  "formats": [
+    "trailing"
+  ],
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "seed": 317,
+    "shape": "busy",
+    "case": "focused",
+    "json_mode": true,
+    "retry_of": "page-crowd-astra/008.json"
+  },
+  "index": 1
+}

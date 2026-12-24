@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-22",
+  "timezone": "Asia/Shanghai",
+  "site": "https://cluster.aglearn.ai/",
+  "frontend_sha256": {
+    "observed": {
+      "index.html": "374c4924c5bb8d327f5264f670f7118357aa076c31ca0c1937038fb251d6453c",
+      "style.css": "ec5b1c44128612a27aa48f6fad7a9fdac987d8992f4cf190005da454eaf5a587",
+      "static/app.js": "e9dd1ff85ae535e82e116e2534c615c6ca87942e4f81411d5f8328ddbb1a10f9",
+      "static/scene.js": "cabab38aee2c9cd608d9475d7611431b1a14c83280f67895a670053464a747b5"
+    },
+    "eb1232f": {
+      "index.html": "374c4924c5bb8d327f5264f670f7118357aa076c31ca0c1937038fb251d6453c",
+      "style.css": "ec5b1c44128612a27aa48f6fad7a9fdac987d8992f4cf190005da454eaf5a587",
+      "static/app.js": "e9dd1ff85ae535e82e116e2534c615c6ca87942e4f81411d5f8328ddbb1a10f9",
+      "static/scene.js": "cabab38aee2c9cd608d9475d7611431b1a14c83280f67895a670053464a747b5"
+    },
+    "72411ad": {
+      "index.html": "a47665670c409a8d7ba8d69ca35d49f5f6b32df8d8453a6bdb7f122dba8c2798",
+      "style.css": "75da34fbf7d2af94bac05c83e6757b1f22956719af1f2df9081d575f04836637",
+      "static/app.js": "e9b5354bf562f0c4a53bb8b64fc8c2f1ac6b4000a9a23b6168d3ba7d660789c8",
+      "static/scene.js": "5a340f75483de5a60cac0ee6de8aa8b3544590cfcc3f94842dfbf023e05e2f24"
+    }
+  },
+  "registry": {
+    "source": "A",
+    "node": "Mac",
+    "project": "ClusterPilot",
+    "last_success_at": "2026-12-13T20:34:45.189116Z"
+  },
+  "remote_reads": [
+    {
+      "error": "Failed to fetch",
+      "request_id": null
+    },
+    {
+      "node": "Mac",
+      "status": 200,
+      "error": "unreachable",
+      "request_id": "0ff424c58f4abd7ca5863e2228fb0c8f"
+    }
+  ],
+  "mac_connection": {
+    "contact_B": false,
+    "contact_D": false,
+    "relay_seen": false,
+    "other_peers": 0
+  },
+  "local_head": "10990153566dff2cc8f979dbba13c61088a4a895"
+}

@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4028",
+  "task": "entry-4028",
+  "case": "extract",
+  "question": "查库存库的使用项目，算了，取消。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 94,
+        "total_tokens": 100,
+        "elapsed_ms": 103,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "skip": true
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "skip",
+  "bytes": 352,
+  "elapsed_ms": 103,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "extract",
+    "seed": 17,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 28,
+  "local": true
+}

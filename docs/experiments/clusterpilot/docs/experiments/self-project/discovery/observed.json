@@ -1,0 +1,157 @@
+{
+  "baseline": {
+    "A": [
+      "认知引擎",
+      "管理网页"
+    ],
+    "B": [
+      "香港节点服务",
+      "观察端"
+    ],
+    "C": [
+      "东京节点服务"
+    ],
+    "D": [
+      "备用中继"
+    ],
+    "Mac": [
+      "本机开发版",
+      "本机资源中枢"
+    ]
+  },
+  "pending": {
+    "instances": 5,
+    "services": [
+      "东京节点服务",
+      "web",
+      "worker",
+      "Redis"
+    ],
+    "alreadyLinked": [
+      "东京节点服务"
+    ],
+    "registration": [
+      {
+        "id": 42,
+        "key": "[32,\"systemd\",\"node-1\",\"东京节点服务\"]",
+        "name": "东京节点服务"
+      },
+      {
+        "id": 1001,
+        "key": "[32,\"compose\",\"studio-1\",\"web\"]",
+        "name": "web"
+      },
+      {
+        "id": 1002,
+        "key": "[32,\"compose\",\"studio-1\",\"worker\"]",
+        "name": "worker"
+      },
+      {
+        "id": 1003,
+        "key": "[32,\"systemd\",\"cache-1\",\"Redis\"]",
+        "name": "Redis"
+      }
+    ]
+  },
+  "confirmed": {
+    "simulatedAnswer": "客户相册",
+    "via": [
+      "web",
+      "worker"
+    ],
+    "keys": [
+      "[32,\"compose\",\"studio-1\",\"web\"]",
+      "[32,\"compose\",\"studio-1\",\"worker\"]"
+    ],
+    "newWeb": {
+      "id": 1004,
+      "key": "[32,\"compose\",\"studio-2\",\"web\"]",
+      "name": "web"
+    },
+    "firstQuestions": 1,
+    "repeatQuestions": 0,
+    "otherHostOrNewRoleMatches": 0
+  },
+  "independent": {
+    "homeTruncated": false,
+    "homeContainsHost": false,
+    "hostInLayer": "独立主机",
+    "localServiceIds": [
+      2500
+    ],
+    "projects": [
+      "ClusterPilot",
+      "独立项目"
+    ]
+  },
+  "scale": [
+    {
+      "added": 0,
+      "inHome": 1,
+      "truncated": false,
+      "fromDevice": 1,
+      "pages": 1
+    },
+    {
+      "added": 30,
+      "inHome": 31,
+      "truncated": false,
+      "fromDevice": 31,
+      "pages": 1
+    },
+    {
+      "added": 200,
+      "inHome": 201,
+      "truncated": false,
+      "fromDevice": 201,
+      "pages": 2
+    },
+    {
+      "added": 300,
+      "inHome": 233,
+      "truncated": true,
+      "fromDevice": 301,
+      "pages": 3
+    },
+    {
+      "added": 1000,
+      "inHome": 233,
+      "truncated": true,
+      "fromDevice": 1001,
+      "pages": 8
+    }
+  ],
+  "handoff": {
+    "registry": {
+      "duplicateEdits": 0,
+      "partialEdits": 0,
+      "rejected": [
+        "conflicting replay",
+        "source collision",
+        "expired",
+        "business relation from registry",
+        "late sequence"
+      ]
+    },
+    "paired": true,
+    "writes": 3,
+    "findings": [
+      "missing_evidence",
+      "missing_evidence",
+      "missing_evidence"
+    ],
+    "refreshEdits": 0,
+    "newLinksByService": {
+      "studio-1/web": [
+        "客户相册"
+      ],
+      "studio-1/worker": [
+        "客户相册"
+      ],
+      "studio-2/web": [],
+      "cache-1/Redis": [],
+      "node-1/东京节点服务": []
+    },
+    "successorWrites": 0
+  }
+}

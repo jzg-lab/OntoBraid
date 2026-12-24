@@ -1,0 +1,139 @@
+{
+  "label": "stale-editor",
+  "status": "passed",
+  "scope": "maintain",
+  "initial": 5,
+  "after": 5,
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "o13ae80a2c73c-0-6",
+            "kind": "owner",
+            "ref": "r13ae80a2c73c-0-1",
+            "to": "o13ae80a2c73c-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "o13ae80a2c73c-0-1",
+            "type": "project"
+          },
+          {
+            "name": "开发机 21",
+            "ref": "o13ae80a2c73c-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "o13ae80a2c73c-0-3",
+            "type": "service"
+          },
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "o13ae80a2c73c-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "o13ae80a2c73c-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "o13ae80a2c73c-0-6",
+            "type": "group"
+          },
+          {
+            "name": "SQLite",
+            "ref": "o13ae80a2c73c-0-7",
+            "type": "database"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "assign_self",
+      "args": {
+        "device": "o13ae80a2c73c-0-2"
+      },
+      "reply": {
+        "error": "stale",
+        "hint": "本次任务已停止。不可沿用旧引用或自动重发。"
+      },
+      "ms": 3
+    }
+  ],
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-stale-editor",
+        "ended": 1797822806,
+        "last_tool": "overview",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 2,
+              "subject": "reviewer"
+            },
+            "findings": []
+          }
+        },
+        "started": 1797822806,
+        "state": "incomplete",
+        "task": "13ae80a2c73ca2cd36e157d9e25f5394"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-stale-editor",
+            "at": 1797822806,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-stale-editor",
+            "at": 1797822806,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 7,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          }
+        ],
+        "operations": []
+      },
+      "review_note": null,
+      "verified": []
+    }
+  ],
+  "ms": 102
+}

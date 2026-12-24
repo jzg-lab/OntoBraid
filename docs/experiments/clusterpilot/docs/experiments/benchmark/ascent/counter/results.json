@@ -1,0 +1,135 @@
+{
+  "arms": {
+    "notes": {
+      "n": 120,
+      "correct": 65,
+      "queries": 138,
+      "empty": 0,
+      "scope": [
+        {
+          "labels": 9,
+          "identified": 9,
+          "wrong": 0,
+          "unresolved": 0
+        },
+        {
+          "labels": 9,
+          "identified": 0,
+          "wrong": 9,
+          "unresolved": 0
+        }
+      ],
+      "model_calls": 120,
+      "total_tokens": 215392,
+      "missing_usage": 0,
+      "errors": {},
+      "parts": [
+        {
+          "n": 60,
+          "correct": 60,
+          "queries": 69,
+          "empty": 0
+        },
+        {
+          "n": 60,
+          "correct": 5,
+          "queries": 69,
+          "empty": 0
+        }
+      ],
+      "runs": [
+        {
+          "n": 40,
+          "correct": 23,
+          "queries": 46,
+          "empty": 0
+        },
+        {
+          "n": 40,
+          "correct": 21,
+          "queries": 46,
+          "empty": 0
+        },
+        {
+          "n": 40,
+          "correct": 21,
+          "queries": 46,
+          "empty": 0
+        }
+      ]
+    },
+    "anchored": {
+      "n": 120,
+      "correct": 103,
+      "queries": 132,
+      "empty": 6,
+      "scope": [
+        {
+          "labels": 9,
+          "identified": 9,
+          "wrong": 0,
+          "unresolved": 0
+        },
+        {
+          "labels": 9,
+          "identified": 9,
+          "wrong": 0,
+          "unresolved": 0
+        }
+      ],
+      "model_calls": 124,
+      "total_tokens": 235743,
+      "missing_usage": 3,
+      "errors": {
+        "JSONDecodeError": 7,
+        "TimeoutError": 3
+      },
+      "parts": [
+        {
+          "n": 60,
+          "correct": 59,
+          "queries": 68,
+          "empty": 1
+        },
+        {
+          "n": 60,
+          "correct": 44,
+          "queries": 64,
+          "empty": 5
+        }
+      ],
+      "runs": [
+        {
+          "n": 40,
+          "correct": 30,
+          "queries": 41,
+          "empty": 5
+        },
+        {
+          "n": 40,
+          "correct": 39,
+          "queries": 46,
+          "empty": 0
+        },
+        {
+          "n": 40,
+          "correct": 34,
+          "queries": 45,
+          "empty": 1
+        }
+      ]
+    }
+  },
+  "paired": [
+    {
+      "positions": 60,
+      "improved": 0,
+      "regressed": 1
+    },
+    {
+      "positions": 60,
+      "improved": 40,
+      "regressed": 1
+    }
+  ]
+}

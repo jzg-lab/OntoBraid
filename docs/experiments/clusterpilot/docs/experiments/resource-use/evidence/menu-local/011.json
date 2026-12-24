@@ -1,0 +1,37 @@
+{
+  "task": "intent-4011",
+  "prefix": "4011",
+  "case": "standard",
+  "model": "qwen2.5-1.5b-local",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 151,
+        "total_tokens": 166,
+        "elapsed_ms": 283,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "choice": "不执行"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "只读核对白榆的「订货会」站点当前发布副本。只给分支名和完整提交号；核实不了就说原因。",
+  "bytes": 574,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 283,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "standard",
+    "seed": 83,
+    "interface": "menu"
+  },
+  "experiment": "menu",
+  "index": 11,
+  "local": true
+}

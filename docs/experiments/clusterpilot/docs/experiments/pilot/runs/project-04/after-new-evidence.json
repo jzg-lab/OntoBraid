@@ -1,0 +1,160 @@
+{
+  "entry": {
+    "actor": "agent-builder-unknown",
+    "ended": 1797821856,
+    "last_tool": "record_builder",
+    "review": {
+      "corrected": [
+        {
+          "link": 52
+        }
+      ],
+      "review": {
+        "at": {
+          "policy": 1,
+          "revision": 6,
+          "subject": "reviewer"
+        },
+        "findings": [
+          {
+            "evidence": "目标端当前登记",
+            "key": {
+              "link": 52
+            },
+            "verdict": "consistent"
+          }
+        ]
+      }
+    },
+    "started": 1797821856,
+    "state": "completed",
+    "task": "68253a501bea3c59e63f0ac87444841e"
+  },
+  "log": {
+    "actions": [
+      {
+        "actor": "agent-builder-unknown",
+        "at": 1797821856,
+        "event": {
+          "lookup": {
+            "objects": [
+              1,
+              23
+            ],
+            "purpose": "browse"
+          }
+        },
+        "revision": 4
+      },
+      {
+        "actor": "agent-builder-unknown",
+        "at": 1797821856,
+        "event": {
+          "tool": {
+            "name": "overview",
+            "result": {
+              "decision": null,
+              "edges": 0,
+              "nodes": 2,
+              "truncated": false
+            }
+          }
+        },
+        "revision": 4
+      },
+      {
+        "actor": "agent-builder-unknown",
+        "at": 1797821856,
+        "event": {
+          "commit": {
+            "confirmed": false,
+            "evidence": "前台登记 · 构建职责，待核对服务登记",
+            "keys": [
+              {
+                "link": 52
+              }
+            ]
+          }
+        },
+        "revision": 5
+      },
+      {
+        "actor": "agent-builder-unknown",
+        "at": 1797821856,
+        "event": {
+          "tool": {
+            "name": "record_builder",
+            "result": {
+              "references_expired": true,
+              "revision": 5,
+              "written": true
+            }
+          }
+        },
+        "revision": 5
+      },
+      {
+        "actor": "reviewer",
+        "at": 1797821856,
+        "event": {
+          "commit": {
+            "confirmed": false,
+            "evidence": "目标端当前登记",
+            "keys": [
+              {
+                "link": 52
+              }
+            ]
+          }
+        },
+        "revision": 6
+      }
+    ],
+    "operations": [
+      {
+        "actor": "agent-builder-unknown",
+        "at": 1797821856,
+        "delta": {
+          "after": {
+            "evidence": "前台登记 · 构建职责，待核对服务登记",
+            "fact": {
+              "id": 52,
+              "kind": "builds",
+              "source": 23,
+              "target": 1,
+              "type": "link",
+              "until": null
+            },
+            "observed": 1797821856,
+            "revision": 5
+          },
+          "before": null
+        },
+        "revision": 5
+      },
+      {
+        "actor": "reviewer",
+        "at": 1797821856,
+        "delta": {
+          "after": null,
+          "before": {
+            "evidence": "前台登记 · 构建职责，待核对服务登记",
+            "fact": {
+              "id": 52,
+              "kind": "builds",
+              "source": 23,
+              "target": 1,
+              "type": "link",
+              "until": null
+            },
+            "observed": 1797821856,
+            "revision": 5
+          }
+        },
+        "revision": 6
+      }
+    ]
+  },
+  "review_note": null,
+  "verified": []
+}

@@ -1,0 +1,13 @@
+{
+  "study": "ascent",
+  "commit": "5f8c50eb1e84b2eda2ef4faff757dfc812a0ea26",
+  "public": "https://continual-learning-bench.com/leaderboard_data.json",
+  "scope": "CL-Bench database_exploration default local reproduction, five permutations. No external submission.",
+  "published_reward": 22.053333333333338,
+  "published_rounded_trace": 22.05284,
+  "published_correct": 126,
+  "target": "Exceed both full precision and per-item rounded five-run mean cumulative reward and improve on 126/200 correct. Recheck a winning method in fresh runs. Do not select individual lucky runs.",
+  "controls": "Fixed official runner, 40 questions in order, SQL limits 15 queries and 10 s, 50 rows, at most 60 s per response. No prior answers, reference SQL, question ids, files or program shortcuts for specific questions. Store only completed attempts in current epoch. Clear on notice. Read only through charged QUERY, submit a value via ANSWER. Prior public analysis and previous runs are development data. Use fresh unseen synthetic perturbations before any product decision.",
+  "round1": "Use the same Flash 1214 and real Rust Kernel. Compare a compact observed catalog only, the catalog with at most 3 successful local examples, and the same catalog with at most 3 successful semantic examples. All three keep failure evidence and review it in a separate identity. Use a single-cell SQL request whenever evidence suffices. Charge schema, type and domain profile, and every repair. Later variants get separate immutable plans and scores.",
+  "cost": "Record all answer attempts, response anomalies, SQL usage, actual returned token counts, elapsed time and per-run hashes. Treat unreported tokens as unknown. Do not include smoke, preparation, rechecking or model availability probes. Avoid additional providers."
+}

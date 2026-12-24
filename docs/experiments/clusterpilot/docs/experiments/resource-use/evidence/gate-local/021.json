@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4021",
+  "task": "entry-4021",
+  "case": "names",
+  "question": "确认一下谁有权限查库存库的使用方，别调清单。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 111,
+        "total_tokens": 118,
+        "elapsed_ms": 148,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "库存库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 424,
+  "elapsed_ms": 149,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 30,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 21,
+  "local": true
+}

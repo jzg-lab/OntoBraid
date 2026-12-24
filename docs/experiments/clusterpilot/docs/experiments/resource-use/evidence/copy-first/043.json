@@ -1,0 +1,365 @@
+{
+  "task": "copy-8441",
+  "model": "gpt-6.2-astra",
+  "case": "moved",
+  "prefix": "8441",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 602,
+        "completion_tokens": 14,
+        "total_tokens": 616,
+        "elapsed_ms": 3204,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1285,
+      "action": {
+        "members": "c8441"
+      },
+      "reply": {
+        "归类成员": [
+          "p84416"
+        ]
+      },
+      "tool_ms": 1.66
+    },
+    {
+      "usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 14,
+        "total_tokens": 643,
+        "elapsed_ms": 3121,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1331,
+      "action": {
+        "inspect": "p84416"
+      },
+      "reply": {
+        "项目": "p84416",
+        "当前用途": "春展",
+        "副本": [
+          [
+            "r84411",
+            "发布",
+            "机位11"
+          ],
+          [
+            "r84412",
+            "预览",
+            "机位11"
+          ]
+        ]
+      },
+      "tool_ms": 2.91
+    },
+    {
+      "usage": {
+        "prompt_tokens": 686,
+        "completion_tokens": 14,
+        "total_tokens": 700,
+        "elapsed_ms": 2808,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1467,
+      "action": {
+        "inspect": "p84411"
+      },
+      "reply": {
+        "项目": "p84411",
+        "当前用途": "招募",
+        "副本": [
+          [
+            "r84413",
+            "预览",
+            "机位11"
+          ],
+          [
+            "r84414",
+            "发布",
+            "机位11"
+          ]
+        ]
+      },
+      "tool_ms": 2.54
+    },
+    {
+      "usage": {
+        "prompt_tokens": 743,
+        "completion_tokens": 14,
+        "total_tokens": 757,
+        "elapsed_ms": 3493,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1603,
+      "action": {
+        "inspect": "p84412"
+      },
+      "reply": {
+        "项目": "p84412",
+        "当前用途": "订货会",
+        "副本": [
+          [
+            "r84415",
+            "预览",
+            "机位12"
+          ],
+          [
+            "r84416",
+            "发布",
+            "机位12"
+          ]
+        ]
+      },
+      "tool_ms": 2.8
+    },
+    {
+      "usage": {
+        "prompt_tokens": 801,
+        "completion_tokens": 14,
+        "total_tokens": 815,
+        "elapsed_ms": 3432,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1742,
+      "action": {
+        "inspect": "p84413"
+      },
+      "reply": {
+        "项目": "p84413",
+        "当前用途": "周年庆",
+        "副本": [
+          [
+            "r84417",
+            "发布",
+            "机位13"
+          ],
+          [
+            "r84418",
+            "预览",
+            "机位13"
+          ]
+        ]
+      },
+      "tool_ms": 2.73
+    },
+    {
+      "usage": {
+        "prompt_tokens": 858,
+        "completion_tokens": 14,
+        "total_tokens": 872,
+        "elapsed_ms": 5034,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1881,
+      "action": {
+        "inspect": "p84414"
+      },
+      "reply": {
+        "项目": "p84414",
+        "当前用途": "沙龙",
+        "副本": [
+          [
+            "r84419",
+            "预览",
+            "机位14"
+          ],
+          [
+            "r844110",
+            "发布",
+            "机位14"
+          ]
+        ]
+      },
+      "tool_ms": 2.58
+    },
+    {
+      "usage": {
+        "prompt_tokens": 915,
+        "completion_tokens": 14,
+        "total_tokens": 929,
+        "elapsed_ms": 2600,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 2018,
+      "action": {
+        "inspect": "p84415"
+      },
+      "reply": {
+        "项目": "p84415",
+        "当前用途": "公益日",
+        "副本": [
+          [
+            "r844111",
+            "预览",
+            "机位15"
+          ],
+          [
+            "r844112",
+            "发布",
+            "机位15"
+          ]
+        ]
+      },
+      "tool_ms": 3.19
+    },
+    {
+      "usage": {
+        "prompt_tokens": 972,
+        "completion_tokens": 14,
+        "total_tokens": 986,
+        "elapsed_ms": 7861,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 2159,
+      "action": {
+        "read": "r844112"
+      },
+      "reply": {
+        "verified": {
+          "branch": "work-212-1919",
+          "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+        }
+      },
+      "tool_ms": 4.28
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1029,
+        "completion_tokens": 47,
+        "total_tokens": 1076,
+        "elapsed_ms": 4827,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 2268,
+      "action": {
+        "answer": {
+          "branch": "work-212-1919",
+          "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object"
+  ],
+  "bytes": 15754,
+  "delivery_ms": 31576,
+  "entry": {
+    "站点": [
+      [
+        "p84411",
+        "站点-44"
+      ],
+      [
+        "p84412",
+        "站点-87"
+      ],
+      [
+        "p84413",
+        "站点-12"
+      ],
+      [
+        "p84414",
+        "站点-60"
+      ],
+      [
+        "p84415",
+        "站点-45"
+      ],
+      [
+        "p84416",
+        "站点-59"
+      ]
+    ],
+    "可选分类": [
+      "c8441",
+      "帆影·公益日入口"
+    ]
+  },
+  "delivery_turn": 8,
+  "elapsed_ms": 36403,
+  "projects": {
+    "1226": "p84411",
+    "2105": "p84412",
+    "2435": "p84413",
+    "3520": "p84414",
+    "4836": "p84415",
+    "4915": "p84416"
+  },
+  "slots": {
+    "2285": "r84411",
+    "4276": "r84412",
+    "4171": "r84413",
+    "8598": "r84414",
+    "1527": "r84415",
+    "5482": "r84416",
+    "4445": "r84417",
+    "7901": "r84418",
+    "6837": "r84419",
+    "7694": "r844110",
+    "1392": "r844111",
+    "1919": "r844112"
+  },
+  "graph_calls": 21,
+  "scans": 31,
+  "registry_reads": 6,
+  "tools": 8,
+  "ticket": {
+    "registration": {
+      "generation": 1,
+      "host": 2513,
+      "node": "node",
+      "project": 4836,
+      "replica": 1919,
+      "service_key": "slot-1919",
+      "until": 45,
+      "version": 1
+    },
+    "until": 45,
+    "request": "read-8441"
+  },
+  "receipt": {
+    "generation": 1,
+    "host": 2513,
+    "node": "node",
+    "observed": 21,
+    "project": 4836,
+    "replica": 1919,
+    "request": "read-8441",
+    "revision": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    },
+    "service": "slot-1919",
+    "version": 1
+  },
+  "delivery": {
+    "branch": "work-212-1919",
+    "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+  },
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {
+      "982": 1
+    }
+  },
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "seed": 212,
+    "case": "moved"
+  },
+  "index": 43
+}

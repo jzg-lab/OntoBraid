@@ -1,0 +1,550 @@
+{
+  "label": "new-assistant",
+  "status": "passed",
+  "scope": "view",
+  "initial": 5,
+  "after": 5,
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "oa48f72b8f7a0-0-5",
+            "kind": "owner",
+            "ref": "ra48f72b8f7a0-0-1",
+            "to": "oa48f72b8f7a0-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "oa48f72b8f7a0-0-1",
+            "type": "project"
+          },
+          {
+            "name": "开发机 21",
+            "ref": "oa48f72b8f7a0-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "oa48f72b8f7a0-0-3",
+            "type": "service"
+          },
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "oa48f72b8f7a0-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "oa48f72b8f7a0-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "oa48f72b8f7a0-0-6",
+            "type": "group"
+          },
+          {
+            "name": "SQLite",
+            "ref": "oa48f72b8f7a0-0-7",
+            "type": "database"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "owner",
+      "args": {
+        "object": "oa48f72b8f7a0-0-2"
+      },
+      "reply": {
+        "decision": {
+          "owner": "oa48f72b8f7a0-0-5"
+        },
+        "links": [
+          {
+            "from": "oa48f72b8f7a0-0-5",
+            "kind": "owner",
+            "ref": "ra48f72b8f7a0-0-1",
+            "to": "oa48f72b8f7a0-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "开发机 21",
+            "ref": "oa48f72b8f7a0-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "oa48f72b8f7a0-0-5",
+            "type": "person"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "maintained_by",
+      "args": {
+        "owner": "oa48f72b8f7a0-0-6"
+      },
+      "reply": {
+        "links": [],
+        "objects": [],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "explore",
+      "args": {
+        "object": "oa48f72b8f7a0-0-4",
+        "direction": "outgoing"
+      },
+      "reply": {
+        "links": [
+          {
+            "from": "oa48f72b8f7a0-0-4",
+            "kind": "concept_of",
+            "ref": "ra48f72b8f7a0-0-2",
+            "to": "oa48f72b8f7a0-0-8"
+          },
+          {
+            "from": "oa48f72b8f7a0-0-4",
+            "kind": "relay",
+            "ref": "ra48f72b8f7a0-0-3",
+            "to": "oa48f72b8f7a0-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "oa48f72b8f7a0-0-4",
+            "type": "device"
+          },
+          {
+            "name": "设备",
+            "ref": "oa48f72b8f7a0-0-8",
+            "type": "concept"
+          },
+          {
+            "name": "开发机 21",
+            "ref": "oa48f72b8f7a0-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "dependencies",
+      "args": {
+        "object": "oa48f72b8f7a0-0-2",
+        "shared": true
+      },
+      "reply": {
+        "links": [
+          {
+            "from": "oa48f72b8f7a0-0-9",
+            "kind": "hosted_on",
+            "ref": "ra48f72b8f7a0-0-4",
+            "to": "oa48f72b8f7a0-0-2"
+          },
+          {
+            "from": "oa48f72b8f7a0-0-10",
+            "kind": "hosted_on",
+            "ref": "ra48f72b8f7a0-0-5",
+            "to": "oa48f72b8f7a0-0-2"
+          },
+          {
+            "from": "oa48f72b8f7a0-0-11",
+            "kind": "hosted_on",
+            "ref": "ra48f72b8f7a0-0-6",
+            "to": "oa48f72b8f7a0-0-2"
+          },
+          {
+            "from": "oa48f72b8f7a0-0-1",
+            "kind": "has_copy",
+            "ref": "ra48f72b8f7a0-0-7",
+            "to": "oa48f72b8f7a0-0-9"
+          },
+          {
+            "from": "oa48f72b8f7a0-0-1",
+            "kind": "has_copy",
+            "ref": "ra48f72b8f7a0-0-8",
+            "to": "oa48f72b8f7a0-0-10"
+          },
+          {
+            "from": "oa48f72b8f7a0-0-1",
+            "kind": "has_copy",
+            "ref": "ra48f72b8f7a0-0-9",
+            "to": "oa48f72b8f7a0-0-11"
+          }
+        ],
+        "objects": [
+          {
+            "name": "开发机 21",
+            "ref": "oa48f72b8f7a0-0-2",
+            "type": "device"
+          },
+          {
+            "name": "副本 A",
+            "ref": "oa48f72b8f7a0-0-9",
+            "type": "replica"
+          },
+          {
+            "name": "副本 B",
+            "ref": "oa48f72b8f7a0-0-10",
+            "type": "replica"
+          },
+          {
+            "name": "归档副本",
+            "ref": "oa48f72b8f7a0-0-11",
+            "type": "replica"
+          },
+          {
+            "name": "ClusterPilot",
+            "ref": "oa48f72b8f7a0-0-1",
+            "type": "project"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "finish",
+      "args": {
+        "outcome": "complete"
+      },
+      "reply": {
+        "activity": "lookup",
+        "outcome": "completed",
+        "reviewed": true,
+        "task": "a48f72b8f7a0e20109e9c1f8348fe0d2"
+      },
+      "ms": 1
+    }
+  ],
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-new-assistant",
+        "ended": 1797821856,
+        "last_tool": "dependencies",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 9,
+              "subject": "reviewer"
+            },
+            "findings": []
+          }
+        },
+        "started": 1797821856,
+        "state": "completed",
+        "task": "a48f72b8f7a0e20109e9c1f8348fe0d2"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-new-assistant",
+            "at": 1797821856,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-new-assistant",
+            "at": 1797821856,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 7,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-new-assistant",
+            "at": 1797821856,
+            "event": {
+              "lookup": {
+                "objects": [
+                  21,
+                  31
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-new-assistant",
+            "at": 1797821856,
+            "event": {
+              "tool": {
+                "name": "owner",
+                "result": {
+                  "decision": {
+                    "owner": "oa48f72b8f7a0-0-5"
+                  },
+                  "links": [
+                    {
+                      "from": "oa48f72b8f7a0-0-5",
+                      "kind": "owner",
+                      "ref": "ra48f72b8f7a0-0-1",
+                      "to": "oa48f72b8f7a0-0-2"
+                    }
+                  ],
+                  "objects": [
+                    {
+                      "name": "开发机 21",
+                      "ref": "oa48f72b8f7a0-0-2",
+                      "type": "device"
+                    },
+                    {
+                      "name": "本人",
+                      "ref": "oa48f72b8f7a0-0-5",
+                      "type": "person"
+                    }
+                  ],
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-new-assistant",
+            "at": 1797821856,
+            "event": {
+              "lookup": {
+                "objects": [],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-new-assistant",
+            "at": 1797821856,
+            "event": {
+              "tool": {
+                "name": "maintained_by",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 0,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-new-assistant",
+            "at": 1797821856,
+            "event": {
+              "lookup": {
+                "objects": [
+                  23,
+                  42,
+                  21
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-new-assistant",
+            "at": 1797821856,
+            "event": {
+              "tool": {
+                "name": "explore",
+                "result": {
+                  "links": [
+                    {
+                      "from": "oa48f72b8f7a0-0-4",
+                      "kind": "concept_of",
+                      "ref": "ra48f72b8f7a0-0-2",
+                      "to": "oa48f72b8f7a0-0-8"
+                    },
+                    {
+                      "from": "oa48f72b8f7a0-0-4",
+                      "kind": "relay",
+                      "ref": "ra48f72b8f7a0-0-3",
+                      "to": "oa48f72b8f7a0-0-2"
+                    }
+                  ],
+                  "objects": [
+                    {
+                      "name": "香港中继（隔离登记）",
+                      "ref": "oa48f72b8f7a0-0-4",
+                      "type": "device"
+                    },
+                    {
+                      "name": "设备",
+                      "ref": "oa48f72b8f7a0-0-8",
+                      "type": "concept"
+                    },
+                    {
+                      "name": "开发机 21",
+                      "ref": "oa48f72b8f7a0-0-2",
+                      "type": "device"
+                    }
+                  ],
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-new-assistant",
+            "at": 1797821856,
+            "event": {
+              "lookup": {
+                "objects": [
+                  21,
+                  101,
+                  102,
+                  103,
+                  1
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-new-assistant",
+            "at": 1797821856,
+            "event": {
+              "tool": {
+                "name": "dependencies",
+                "result": {
+                  "links": [
+                    {
+                      "from": "oa48f72b8f7a0-0-9",
+                      "kind": "hosted_on",
+                      "ref": "ra48f72b8f7a0-0-4",
+                      "to": "oa48f72b8f7a0-0-2"
+                    },
+                    {
+                      "from": "oa48f72b8f7a0-0-10",
+                      "kind": "hosted_on",
+                      "ref": "ra48f72b8f7a0-0-5",
+                      "to": "oa48f72b8f7a0-0-2"
+                    },
+                    {
+                      "from": "oa48f72b8f7a0-0-11",
+                      "kind": "hosted_on",
+                      "ref": "ra48f72b8f7a0-0-6",
+                      "to": "oa48f72b8f7a0-0-2"
+                    },
+                    {
+                      "from": "oa48f72b8f7a0-0-1",
+                      "kind": "has_copy",
+                      "ref": "ra48f72b8f7a0-0-7",
+                      "to": "oa48f72b8f7a0-0-9"
+                    },
+                    {
+                      "from": "oa48f72b8f7a0-0-1",
+                      "kind": "has_copy",
+                      "ref": "ra48f72b8f7a0-0-8",
+                      "to": "oa48f72b8f7a0-0-10"
+                    },
+                    {
+                      "from": "oa48f72b8f7a0-0-1",
+                      "kind": "has_copy",
+                      "ref": "ra48f72b8f7a0-0-9",
+                      "to": "oa48f72b8f7a0-0-11"
+                    }
+                  ],
+                  "objects": [
+                    {
+                      "name": "开发机 21",
+                      "ref": "oa48f72b8f7a0-0-2",
+                      "type": "device"
+                    },
+                    {
+                      "name": "副本 A",
+                      "ref": "oa48f72b8f7a0-0-9",
+                      "type": "replica"
+                    },
+                    {
+                      "name": "副本 B",
+                      "ref": "oa48f72b8f7a0-0-10",
+                      "type": "replica"
+                    },
+                    {
+                      "name": "归档副本",
+                      "ref": "oa48f72b8f7a0-0-11",
+                      "type": "replica"
+                    },
+                    {
+                      "name": "ClusterPilot",
+                      "ref": "oa48f72b8f7a0-0-1",
+                      "type": "project"
+                    }
+                  ],
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 9
+          }
+        ],
+        "operations": []
+      },
+      "review_note": null,
+      "verified": []
+    }
+  ],
+  "ms": 47
+}

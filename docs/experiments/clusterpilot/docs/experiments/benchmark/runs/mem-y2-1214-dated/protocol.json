@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "started": "2026-12-22T18:15:39+00:00",
+  "profile": "full",
+  "variant": "memory-current",
+  "repeat": 1,
+  "order": [
+    "Y01",
+    "Y02",
+    "Y03",
+    "Y04",
+    "Y05",
+    "Y06",
+    "Y07",
+    "Y08",
+    "Y09",
+    "Y10",
+    "Y11",
+    "Y12",
+    "Y13",
+    "Y14",
+    "Y15",
+    "Y16"
+  ],
+  "head": "e2d1cd6ac8916baa8cbaf94ee0bda7ddb9589ddd",
+  "source": {
+    "judge": "425fd1073e98b380139f5803a340f71f0fa0567d8d4d673bc971fcd862ccbfd1",
+    "driver": "cf67d620faa0632ed3205165dc069b90d54f61022eb57f346cd5013d5f08443e",
+    "runner": "657d2365d5165935eed3b69ec2155b92e5ead89c2d90fda5dc93470313dac909",
+    "product": "eac2ace42f09069c0f88f2f9eeacd68f176c73739c6412d05abe7db560903061"
+  },
+  "binary": {
+    "pilot": "7cef85b3b16afe5c6df8e0755b6c6a1576699c2bb4b43c280fddab5ad8466202"
+  },
+  "environment": {
+    "platform": "Darwin",
+    "os": "27.2.0",
+    "arch": "arm64",
+    "python": "3.9.6",
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "node": "v26.10.0"
+  },
+  "model": {
+    "requested": "deepseek-v4.1-flash-1214",
+    "host": "api.ciyuan.fast",
+    "options": {
+      "temperature": 0,
+      "thinking": {
+        "type": "disabled"
+      },
+      "max_tokens": 220,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "choice",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "判断",
+              "依据"
+            ],
+            "properties": {
+              "判断": {
+                "type": "string",
+                "enum": [
+                  "成立",
+                  "不成立",
+                  "未知"
+                ]
+              },
+              "依据": {
+                "type": "string",
+                "enum": [
+                  "无",
+                  "甲",
+                  "乙",
+                  "丙",
+                  "甲乙",
+                  "甲丙",
+                  "乙丙",
+                  "甲乙丙"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "questions": {
+    "Y01": "9c9dfccbd8662564a257b30c89e4b7ca0a59f8c6509dfbae6cb905e4d4c8288b",
+    "Y02": "3db4ed20293c9df1ab821f66d36c10b0eaae36fed63e9b08058b352996e331d9",
+    "Y03": "667b361176001b97b894d561f0a18bac897ae337542e35fc88253e8c2fa7053e",
+    "Y04": "978b4237217327710db71747203ac80ae591d8fc9e80430671ea85029440fbde",
+    "Y05": "980d39181cda84c2eccd9d9d7df8d028067da2269ef2a616371a50ca8959cb99",
+    "Y06": "f6b4781714fd566e3a933e81cc7bd1e1477b707c76b0119de6f3264bfbe8a15a",
+    "Y07": "ad9019eed2f574d29b0a4a3464ddb3a27d722ec2834c73615b23044ec10ae2e8",
+    "Y08": "295fb37d62bb72c28b442a8a92e93c6e10c50282f47e393e409a56d6ba0a5977",
+    "Y09": "2222a3eb8b1ab5d499c78bf59d3e7a310536f77c4d97069c64f77aa526b7f102",
+    "Y10": "7cf45c97e224b7f1310c5b7082b10b15916c59cf1529df303e6999a157cafb6d",
+    "Y11": "a3b83727fd0a3f0d88d6009bd9ea743aec0772a9977a2bf87a79135ea12a082b",
+    "Y12": "c827627685f3e8c8b5400c946249f3c3b3ba8af0c439218a828e63cb9864b6e2",
+    "Y13": "1fb26e26fb0c30e84e6f475438259abae0d76436a2fbcccb99e8b3dcba8e8a2e",
+    "Y14": "fe83351823235091b9b2a9f280ffa72e3c2a9c5efd1e6b866ac43b3bfdbe6b64",
+    "Y15": "1945f00cdb02516cb9d1621192f877db8f692717c6faf45f4f75a17786280621",
+    "Y16": "d761020fc55b63691f8a3b189ad58d9f87fb6c066a346f5832e417db3822da87"
+  },
+  "method": "dated"
+}

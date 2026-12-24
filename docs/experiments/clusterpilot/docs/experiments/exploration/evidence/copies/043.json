@@ -1,0 +1,208 @@
+{
+  "job": {
+    "case": "show",
+    "method": "paths",
+    "model": "gpt-6.2-astra",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "7018",
+  "question": "展品库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "6abd15ee77687a6fbb724a9721758f2193aa41cc608ff017651378eefaeebd04",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 111,
+        "total_tokens": 1114,
+        "elapsed_ms": 4460,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "展品库"
+          },
+          {
+            "log": "展品库"
+          },
+          {
+            "change": "展品库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n70181",
+                "database",
+                "展品库"
+              ],
+              [
+                "n70182",
+                "service",
+                "汇总服务"
+              ],
+              [
+                "n70183",
+                "project",
+                "导览手册"
+              ],
+              [
+                "n70184",
+                "project",
+                "展位排期"
+              ]
+            ],
+            "links": [
+              [
+                "e70181",
+                "n70182",
+                "requires",
+                "n70181"
+              ],
+              [
+                "e70182",
+                "n70183",
+                "requires",
+                "n70181"
+              ],
+              [
+                "e70183",
+                "n70184",
+                "requires",
+                "n70182"
+              ]
+            ],
+            "truncated": false
+          },
+          "登记项目路径": [
+            {
+              "project": "导览手册",
+              "via": [
+                "e70182"
+              ]
+            },
+            {
+              "project": "展位排期",
+              "via": [
+                "e70183",
+                "e70181"
+              ]
+            }
+          ]
+        },
+        {
+          "log": [
+            [
+              "r10",
+              "导览手册",
+              27,
+              "访问成功"
+            ],
+            [
+              "r32",
+              "新闻转载",
+              20,
+              "访问成功"
+            ],
+            [
+              "r80",
+              "进场核验",
+              30,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c41",
+              "展位排期",
+              28,
+              "完成切走"
+            ],
+            [
+              "c11",
+              "新闻转载",
+              30,
+              "计划切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 1.47
+    },
+    {
+      "input_digest": "ce5f1b713dae059d30743de0265563a161e6406862549880e7f004f8afe427f9",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1530,
+        "completion_tokens": 155,
+        "total_tokens": 1685,
+        "elapsed_ms": 4606,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "导览手册",
+            "proof": [
+              "r10"
+            ],
+            "state": "在用",
+            "via": [
+              "e70182"
+            ]
+          },
+          {
+            "project": "展位排期",
+            "proof": [
+              "c41"
+            ],
+            "state": "已迁",
+            "via": [
+              "e70183",
+              "e70181"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 9068,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n70181",
+      "25": "n70182",
+      "28": "n70183",
+      "22": "n70184"
+    },
+    "links": {
+      "32": "e70181",
+      "35": "e70182",
+      "34": "e70183"
+    },
+    "tools": 3,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        3
+      ]
+    ],
+    "tables": 2,
+    "scans": 11,
+    "route_lookups": []
+  }
+}

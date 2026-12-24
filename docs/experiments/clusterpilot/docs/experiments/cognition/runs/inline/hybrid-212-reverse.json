@@ -1,0 +1,132 @@
+{
+  "model": "gpt-6.2-sol",
+  "seed": 212,
+  "task": "reverse",
+  "mode": "hybrid",
+  "turns": [
+    {
+      "action": {
+        "sync": "东京机"
+      },
+      "usage": {
+        "prompt_tokens": 320,
+        "completion_tokens": 10,
+        "total_tokens": 330,
+        "elapsed_ms": 3809,
+        "served": "gpt-6.2-sol"
+      },
+      "writes": 4,
+      "reply": {
+        "当前登记完整范围": "东京机",
+        "项目": [
+          [
+            "官网",
+            697
+          ],
+          [
+            "分析台",
+            671
+          ]
+        ],
+        "已核实副本": [
+          [
+            "官网",
+            146,
+            "预览"
+          ],
+          [
+            "官网",
+            401,
+            "发布"
+          ],
+          [
+            "分析台",
+            429,
+            "预览"
+          ],
+          [
+            "分析台",
+            755,
+            "发布"
+          ]
+        ]
+      }
+    },
+    {
+      "action": {
+        "answer": [
+          697,
+          671
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 398,
+        "completion_tokens": 11,
+        "total_tokens": 409,
+        "elapsed_ms": 5074,
+        "served": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "expected": [
+    671,
+    697
+  ],
+  "exact": true,
+  "verified": true,
+  "status": "answer",
+  "initial": 52,
+  "overview": [
+    [
+      142,
+      "首尔机",
+      "device"
+    ],
+    [
+      160,
+      "文档站",
+      "project"
+    ],
+    [
+      233,
+      "工单系统",
+      "project"
+    ],
+    [
+      259,
+      "图片库",
+      "project"
+    ],
+    [
+      407,
+      "结算服务",
+      "project"
+    ],
+    [
+      505,
+      "东京机",
+      "device"
+    ],
+    [
+      671,
+      "分析台",
+      "project"
+    ],
+    [
+      697,
+      "官网",
+      "project"
+    ],
+    [
+      723,
+      "大阪机",
+      "device"
+    ],
+    [
+      822,
+      "香港中继",
+      "device"
+    ]
+  ],
+  "group": "inline"
+}

@@ -1,0 +1,129 @@
+{
+  "task": "intent-9714",
+  "prefix": "9714",
+  "case": "standard",
+  "model": "gpt-6.2-astra",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 238,
+        "completion_tokens": 23,
+        "total_tokens": 261,
+        "elapsed_ms": 4462,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "brand": "帆影",
+        "use": "公益日",
+        "role": "发布"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "只读核对帆影的「公益日」站点当前发布副本。只给分支名和完整提交号；核实不了就说原因。",
+  "bytes": 492,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "公益日"
+        },
+        "reply": {
+          "项目": "p97145",
+          "当前用途": "公益日",
+          "副本": [
+            [
+              "r97141",
+              "预览",
+              "机位15"
+            ],
+            [
+              "r97142",
+              "发布",
+              "机位15"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r97142"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-212-1919",
+            "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1226": "p97141",
+      "2105": "p97142",
+      "2435": "p97143",
+      "3520": "p97144",
+      "4836": "p97145",
+      "4915": "p97146"
+    },
+    "slots": {
+      "1392": "r97141",
+      "1919": "r97142"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 2513,
+        "node": "node",
+        "project": 4836,
+        "replica": 1919,
+        "service_key": "slot-1919",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-9714"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 2513,
+      "node": "node",
+      "observed": 21,
+      "project": 4836,
+      "replica": 1919,
+      "request": "read-9714",
+      "revision": {
+        "branch": "work-212-1919",
+        "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+      },
+      "service": "slot-1919",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 4530,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "case": "standard",
+    "seed": 212,
+    "interface": "intent"
+  },
+  "index": 8
+}

@@ -1,0 +1,162 @@
+{
+  "job": {
+    "case": "leaf",
+    "method": "collect",
+    "model": "gpt-6.2-astra",
+    "version": true,
+    "native": true,
+    "argument": "named"
+  },
+  "prefix": "6159",
+  "question": "看看帆影公益日站点现在的发布版本，告诉我分支、完整提交号。再对一下最近成功的发布单，差在哪里？只读，核实不了就直说。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "9eb6466e792ca9ab319556ce8d16fbab2b2703c06b384ebb9fed42830d233f1c",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 836,
+        "completion_tokens": 34,
+        "total_tokens": 870,
+        "elapsed_ms": 2898,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "公益日"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p61595",
+          "当前用途": "公益日",
+          "副本": [
+            [
+              "r61591",
+              "预览",
+              "机位15"
+            ],
+            [
+              "r61592",
+              "发布",
+              "机位15"
+            ]
+          ],
+          "verified": {
+            "branch": "work-212-1919",
+            "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+          },
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            },
+            {
+              "单号": "H16",
+              "日": 21,
+              "状态": "成功",
+              "branch": "old",
+              "commit": "2222222222222222222222222222222222222222"
+            },
+            {
+              "单号": "D212",
+              "日": 27,
+              "状态": "成功"
+            }
+          ],
+          "record": "D212",
+          "detail": {
+            "branch": "work-212-1919",
+            "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae29"
+          }
+        }
+      ],
+      "tool_ms": 14.168
+    },
+    {
+      "input_digest": "d5180526b326b335c5abf3cb60fe97e0ddb053d71f4630d513f77f233bd584b9",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1248,
+        "completion_tokens": 112,
+        "total_tokens": 1360,
+        "elapsed_ms": 3974,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-212-1919",
+            "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24",
+            "record": "D212",
+            "result": "仅提交号不同"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 6886,
+  "host": {
+    "tools": 1,
+    "operations": [
+      {
+        "lookup": "公益日"
+      },
+      {
+        "read": "r61592"
+      },
+      {
+        "history": "公益日"
+      },
+      {
+        "detail": "D212"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1392": "r61591",
+      "1919": "r61592"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 2513,
+        "node": "node",
+        "project": 4836,
+        "replica": 1919,
+        "service_key": "slot-1919",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-6159"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 2513,
+      "node": "node",
+      "observed": 21,
+      "project": 4836,
+      "replica": 1919,
+      "request": "read-6159",
+      "revision": {
+        "branch": "work-212-1919",
+        "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+      },
+      "service": "slot-1919",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    }
+  }
+}

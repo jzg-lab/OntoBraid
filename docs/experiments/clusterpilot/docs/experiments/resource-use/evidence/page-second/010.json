@@ -1,0 +1,294 @@
+{
+  "task": "trial-9946-wide-A-17",
+  "case": "wide",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "9946",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 326,
+        "completion_tokens": 11,
+        "total_tokens": 337,
+        "elapsed_ms": 2964,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n99461",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 2.56
+    },
+    {
+      "usage": {
+        "prompt_tokens": 366,
+        "completion_tokens": 15,
+        "total_tokens": 381,
+        "elapsed_ms": 3665,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "walk": "n99461",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n99461",
+            "database",
+            "归档库"
+          ],
+          [
+            "n99462",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n99463",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "links": [
+          [
+            "e99461",
+            "n99462",
+            "requires",
+            "n99461"
+          ],
+          [
+            "e99462",
+            "n99463",
+            "requires",
+            "n99461"
+          ]
+        ],
+        "truncated": true,
+        "next": "p99461"
+      },
+      "tool_ms": 2.65
+    },
+    {
+      "usage": {
+        "prompt_tokens": 470,
+        "completion_tokens": 11,
+        "total_tokens": 481,
+        "elapsed_ms": 3559,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "more": "p99461"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n99464",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n99465",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [
+          [
+            "e99463",
+            "n99464",
+            "requires",
+            "n99461"
+          ],
+          [
+            "e99464",
+            "n99465",
+            "requires",
+            "n99461"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 2.55
+    },
+    {
+      "usage": {
+        "prompt_tokens": 552,
+        "completion_tokens": 15,
+        "total_tokens": 567,
+        "elapsed_ms": 3451,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "dependencies": "n99461",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n99461",
+            "database",
+            "归档库"
+          ],
+          [
+            "n99462",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n99463",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n99464",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n99465",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n99466",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e99461",
+            "n99462",
+            "requires",
+            "n99461"
+          ],
+          [
+            "e99462",
+            "n99463",
+            "requires",
+            "n99461"
+          ],
+          [
+            "e99463",
+            "n99464",
+            "requires",
+            "n99461"
+          ],
+          [
+            "e99464",
+            "n99465",
+            "requires",
+            "n99461"
+          ],
+          [
+            "e99465",
+            "n99466",
+            "has_copy",
+            "n99464"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 2.8
+    },
+    {
+      "usage": {
+        "prompt_tokens": 731,
+        "completion_tokens": 48,
+        "total_tokens": 779,
+        "elapsed_ms": 3925,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "walk": "n99465",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n99465",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 2.44
+    },
+    {
+      "usage": {
+        "prompt_tokens": 774,
+        "completion_tokens": 177,
+        "total_tokens": 951,
+        "elapsed_ms": 6299,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e99461"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e99462"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e99465",
+              "e99463"
+            ]
+          }
+        ],
+        "unknown": "格式转换服务依赖归档库，但未查到指向该服务的入边，无法确认是否还有项目通过它间接使用归档库。",
+        "note": "春季画册、展厅预览直接依赖归档库；刊物排版持有内审副本，该副本依赖归档库，因此也应一并核对。以上仅依据当前可见登记，未作修改。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 10766,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n99461",
+    "21": "n99462",
+    "22": "n99463",
+    "24": "n99464",
+    "28": "n99465",
+    "25": "n99466"
+  },
+  "links": {
+    "31": "e99461",
+    "32": "e99462",
+    "34": "e99463",
+    "36": "e99464",
+    "33": "e99465"
+  },
+  "tools": 5,
+  "scans": 17,
+  "elapsed_ms": 23885,
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "shape": "small",
+    "seed": 17,
+    "case": "wide"
+  },
+  "index": 10
+}

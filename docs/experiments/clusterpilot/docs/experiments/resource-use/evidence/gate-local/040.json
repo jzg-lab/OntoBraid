@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4040",
+  "task": "entry-4040",
+  "case": "gate",
+  "question": "暂时搁置归档库那份项目名单，等我确定再说。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 110,
+        "total_tokens": 116,
+        "elapsed_ms": 126,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": false
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "skip",
+  "bytes": 431,
+  "elapsed_ms": 126,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 27,
+    "shape": "busy"
+  },
+  "experiment": "entry",
+  "index": 40,
+  "local": true
+}

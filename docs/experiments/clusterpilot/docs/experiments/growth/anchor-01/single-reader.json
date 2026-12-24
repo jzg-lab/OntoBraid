@@ -1,0 +1,159 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "question": "青岚打样机的内部编号是什么？现在能否外借？按已知资料回答，说明依据，不确定的保留未知。",
+  "answer": "缺少资料，无法核实。未读取版本。",
+  "status": "no_evidence",
+  "turns": [],
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "ofd713e9178ba-0-6",
+            "kind": "owner",
+            "ref": "rfd713e9178ba-0-1",
+            "to": "ofd713e9178ba-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "海风画册",
+            "ref": "ofd713e9178ba-0-1",
+            "type": "project"
+          },
+          {
+            "name": "青岛机房",
+            "ref": "ofd713e9178ba-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "ofd713e9178ba-0-3",
+            "type": "service"
+          },
+          {
+            "name": "白鹭中继",
+            "ref": "ofd713e9178ba-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "ofd713e9178ba-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "ofd713e9178ba-0-6",
+            "type": "group"
+          },
+          {
+            "name": "素材库",
+            "ref": "ofd713e9178ba-0-7",
+            "type": "database"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "finish",
+      "args": {
+        "outcome": "incomplete"
+      },
+      "reply": {
+        "activity": "lookup",
+        "outcome": "incomplete",
+        "reviewed": true,
+        "task": "fd713e9178baaf69fea2878181791fda"
+      },
+      "ms": 1
+    }
+  ],
+  "tools": [
+    "overview",
+    "resolve_name",
+    "search",
+    "details",
+    "explore",
+    "dependencies",
+    "dependency_route",
+    "resume",
+    "relation",
+    "owner",
+    "maintained_by",
+    "inspect_registry",
+    "finish"
+  ],
+  "scope": "recall",
+  "elapsed_ms": 18,
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-reader",
+        "ended": 1797895458,
+        "last_tool": "overview",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 4,
+              "subject": "reviewer"
+            },
+            "findings": []
+          }
+        },
+        "started": 1797895458,
+        "state": "incomplete",
+        "task": "fd713e9178baaf69fea2878181791fda"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-reader",
+            "at": 1797895458,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-reader",
+            "at": 1797895458,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 7,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 4
+          }
+        ],
+        "operations": []
+      },
+      "review_note": null,
+      "verified": []
+    }
+  ],
+  "case": "single",
+  "mode": "anchor"
+}

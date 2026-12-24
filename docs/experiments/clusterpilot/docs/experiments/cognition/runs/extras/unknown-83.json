@@ -1,0 +1,226 @@
+{
+  "model": "gpt-6.2-sol",
+  "mode": "unknown",
+  "seed": 83,
+  "task": "audit",
+  "verified": true,
+  "status": "answer",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 455,
+        "completion_tokens": 223,
+        "total_tokens": 678,
+        "elapsed_ms": 5056,
+        "served": "gpt-6.2-sol"
+      },
+      "input": {
+        "journal": {
+          "actions": [
+            {
+              "actor": "catalog",
+              "at": 25,
+              "event": {
+                "commit": {
+                  "confirmed": false,
+                  "evidence": "front-note",
+                  "keys": [
+                    {
+                      "link": 8000
+                    }
+                  ]
+                }
+              },
+              "revision": 2
+            },
+            {
+              "actor": "catalog",
+              "at": 25,
+              "event": {
+                "execution": {
+                  "executor": 608,
+                  "initiator": 190,
+                  "inspected": [
+                    {
+                      "link": 8000
+                    }
+                  ],
+                  "observed": 24,
+                  "relay": 570,
+                  "request": "q2"
+                }
+              },
+              "revision": 2
+            }
+          ],
+          "operations": [
+            {
+              "actor": "catalog",
+              "at": 25,
+              "delta": {
+                "after": {
+                  "evidence": "front-note",
+                  "fact": {
+                    "id": 8000,
+                    "kind": "builds",
+                    "source": 190,
+                    "target": 570,
+                    "type": "link",
+                    "until": null
+                  },
+                  "observed": 25,
+                  "revision": 2
+                },
+                "before": null
+              },
+              "revision": 2
+            }
+          ]
+        },
+        "observations": []
+      },
+      "action": {
+        "decision": "unknown"
+      }
+    }
+  ],
+  "kernel": {
+    "after": {
+      "actions": [
+        {
+          "actor": "catalog",
+          "at": 25,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "front-note",
+              "keys": [
+                {
+                  "link": 8000
+                }
+              ]
+            }
+          },
+          "revision": 2
+        },
+        {
+          "actor": "catalog",
+          "at": 25,
+          "event": {
+            "execution": {
+              "executor": 608,
+              "initiator": 190,
+              "inspected": [
+                {
+                  "link": 8000
+                }
+              ],
+              "observed": 24,
+              "relay": 570,
+              "request": "q2"
+            }
+          },
+          "revision": 2
+        }
+      ],
+      "operations": [
+        {
+          "actor": "catalog",
+          "at": 25,
+          "delta": {
+            "after": {
+              "evidence": "front-note",
+              "fact": {
+                "id": 8000,
+                "kind": "builds",
+                "source": 190,
+                "target": 570,
+                "type": "link",
+                "until": null
+              },
+              "observed": 25,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        }
+      ]
+    },
+    "changed": false,
+    "journal": {
+      "actions": [
+        {
+          "actor": "catalog",
+          "at": 25,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "front-note",
+              "keys": [
+                {
+                  "link": 8000
+                }
+              ]
+            }
+          },
+          "revision": 2
+        },
+        {
+          "actor": "catalog",
+          "at": 25,
+          "event": {
+            "execution": {
+              "executor": 608,
+              "initiator": 190,
+              "inspected": [
+                {
+                  "link": 8000
+                }
+              ],
+              "observed": 24,
+              "relay": 570,
+              "request": "q2"
+            }
+          },
+          "revision": 2
+        }
+      ],
+      "operations": [
+        {
+          "actor": "catalog",
+          "at": 25,
+          "delta": {
+            "after": {
+              "evidence": "front-note",
+              "fact": {
+                "id": 8000,
+                "kind": "builds",
+                "source": 190,
+                "target": 570,
+                "type": "link",
+                "until": null
+              },
+              "observed": 25,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        }
+      ]
+    },
+    "observations": [],
+    "verdict": [
+      {
+        "evidence": null,
+        "key": {
+          "link": 8000
+        },
+        "verdict": "missing_evidence"
+      }
+    ]
+  },
+  "expected": "unknown",
+  "group": "extras"
+}

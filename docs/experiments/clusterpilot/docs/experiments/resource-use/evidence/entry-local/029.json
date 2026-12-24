@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4029",
+  "task": "entry-4029",
+  "case": "extract",
+  "question": "请列出依赖这个库的项目。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 91,
+        "total_tokens": 99,
+        "elapsed_ms": 133,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "依赖库原文"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 340,
+  "elapsed_ms": 133,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "extract",
+    "seed": 18,
+    "shape": "empty"
+  },
+  "experiment": "entry",
+  "index": 29,
+  "local": true
+}

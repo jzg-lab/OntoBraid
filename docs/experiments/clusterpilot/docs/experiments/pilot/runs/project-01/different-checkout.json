@@ -1,0 +1,257 @@
+{
+  "label": "different-checkout",
+  "status": "passed",
+  "scope": "copy-101",
+  "initial": 6,
+  "after": 6,
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "oa6c552767b69-0-5",
+            "kind": "owner",
+            "ref": "ra6c552767b69-0-1",
+            "to": "oa6c552767b69-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "oa6c552767b69-0-1",
+            "type": "project"
+          },
+          {
+            "name": "开发机 21",
+            "ref": "oa6c552767b69-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "oa6c552767b69-0-3",
+            "type": "service"
+          },
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "oa6c552767b69-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "oa6c552767b69-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "oa6c552767b69-0-6",
+            "type": "group"
+          },
+          {
+            "name": "SQLite",
+            "ref": "oa6c552767b69-0-7",
+            "type": "database"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "explore",
+      "args": {
+        "object": "oa6c552767b69-0-1",
+        "direction": "outgoing",
+        "kind": "has_copy"
+      },
+      "reply": {
+        "links": [
+          {
+            "from": "oa6c552767b69-0-1",
+            "kind": "has_copy",
+            "ref": "ra6c552767b69-0-2",
+            "to": "oa6c552767b69-0-8"
+          },
+          {
+            "from": "oa6c552767b69-0-1",
+            "kind": "has_copy",
+            "ref": "ra6c552767b69-0-3",
+            "to": "oa6c552767b69-0-9"
+          },
+          {
+            "from": "oa6c552767b69-0-1",
+            "kind": "has_copy",
+            "ref": "ra6c552767b69-0-4",
+            "to": "oa6c552767b69-0-10"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "oa6c552767b69-0-1",
+            "type": "project"
+          },
+          {
+            "name": "副本 A",
+            "ref": "oa6c552767b69-0-8",
+            "type": "replica"
+          },
+          {
+            "name": "副本 B",
+            "ref": "oa6c552767b69-0-9",
+            "type": "replica"
+          },
+          {
+            "name": "归档副本",
+            "ref": "oa6c552767b69-0-10",
+            "type": "replica"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "read_copy",
+      "args": {
+        "copy": "oa6c552767b69-0-8"
+      },
+      "reply": {
+        "error": "stale",
+        "hint": "本次任务已停止。不可沿用旧引用或自动重发。"
+      },
+      "ms": 4
+    }
+  ],
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-different-checkout",
+        "ended": 1797819846,
+        "last_tool": "read_copy",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 9,
+              "subject": "reviewer"
+            },
+            "findings": []
+          }
+        },
+        "started": 1797819846,
+        "state": "incomplete",
+        "task": "a6c552767b69f2182b66cf464b3d3a93"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-different-checkout",
+            "at": 1797819846,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-different-checkout",
+            "at": 1797819846,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 7,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-different-checkout",
+            "at": 1797819846,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  101,
+                  102,
+                  103
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-different-checkout",
+            "at": 1797819846,
+            "event": {
+              "tool": {
+                "name": "explore",
+                "result": {
+                  "decision": null,
+                  "edges": 3,
+                  "nodes": 4,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-different-checkout",
+            "at": 1797819846,
+            "event": {
+              "tool": {
+                "name": "dispatch",
+                "result": {
+                  "copy": 101,
+                  "mode": "selected",
+                  "request": "b1972ef3b2ff7204fa157cbaeb900469"
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-different-checkout",
+            "at": 1797819846,
+            "event": {
+              "tool": {
+                "name": "read_copy",
+                "result": {
+                  "error": "stale"
+                }
+              }
+            },
+            "revision": 9
+          }
+        ],
+        "operations": []
+      },
+      "verified": []
+    }
+  ],
+  "ms": 42
+}

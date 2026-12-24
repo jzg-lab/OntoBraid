@@ -1,0 +1,37 @@
+{
+  "task": "intent-4018",
+  "prefix": "4018",
+  "case": "defer",
+  "model": "qwen2.5-1.5b-local",
+  "status": "outside_scope",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 141,
+        "total_tokens": 156,
+        "elapsed_ms": 265,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "choice": "公益日"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "帆影公益日的预览，别给我发布副本的版本。只读查一下。",
+  "bytes": 526,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 265,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "defer",
+    "seed": 212,
+    "interface": "menu"
+  },
+  "experiment": "menu",
+  "index": 18,
+  "local": true
+}

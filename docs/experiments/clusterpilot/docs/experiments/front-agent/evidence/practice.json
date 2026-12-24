@@ -1,0 +1,74 @@
+{
+  "lesson": {
+    "shape": {
+      "center": "database",
+      "direction": "incoming",
+      "kind": "requires",
+      "neighbor": "project"
+    },
+    "advice": "多个项目直接依赖同一个数据库。"
+  },
+  "pi": {
+    "interpretation": {
+      "calls": 2,
+      "decisions": [
+        {
+          "advice": {
+            "action": "check",
+            "object": 53,
+            "question": "多个项目直接依赖同一个数据库。"
+          },
+          "links": [
+            51,
+            52,
+            1002,
+            1005
+          ],
+          "shape": {
+            "center": "database",
+            "direction": "incoming",
+            "kind": "requires",
+            "neighbor": "project"
+          }
+        },
+        {
+          "advice": {
+            "action": "check",
+            "object": 105,
+            "question": "多个服务直接依赖同一个数据库，是否意味着数据库是所有服务的共同依赖？"
+          },
+          "links": [
+            1006,
+            1008,
+            1009,
+            1012
+          ],
+          "shape": {
+            "center": "database",
+            "direction": "incoming",
+            "kind": "requires",
+            "neighbor": "service"
+          }
+        }
+      ],
+      "incomplete": false,
+      "pending": 0,
+      "reused": 0,
+      "sampled": false
+    },
+    "scope_truncated": false,
+    "usage": [
+      {
+        "cacheRead": 0,
+        "input": 1599,
+        "output": 21
+      },
+      {
+        "cacheRead": 1438,
+        "input": 168,
+        "output": 32
+      }
+    ]
+  },
+  "elapsed_ms": 4173
+}

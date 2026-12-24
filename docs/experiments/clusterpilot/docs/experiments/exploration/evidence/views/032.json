@@ -1,0 +1,48 @@
+{
+  "job": {
+    "case": "film",
+    "method": "timeline",
+    "model": "qwen2.5-1.5b-local",
+    "guided": true
+  },
+  "prefix": "6948",
+  "question": "准备迁移分镜库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "stopped",
+  "turns": [
+    {
+      "input_digest": "408e1b1b54740030446e581d202e560fc81d727352cdad7a94a5679d41cfa9a8",
+      "format": "object",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 103,
+        "total_tokens": 135,
+        "elapsed_ms": 530,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "ask": [
+          {
+            "bundle": "异地存档"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "outside selected database"
+        }
+      ],
+      "tool_ms": 0.012
+    }
+  ],
+  "elapsed_ms": 530,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {},
+    "links": {},
+    "tools": 1,
+    "graph_reads": [],
+    "tables": 0,
+    "scans": 0
+  }
+}

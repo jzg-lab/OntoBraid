@@ -1,0 +1,279 @@
+{
+  "task": "trial-1348-focused-A-83",
+  "case": "focused",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "1348",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 615,
+        "completion_tokens": 14,
+        "total_tokens": 629,
+        "elapsed_ms": 3088,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n13481",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 1.68
+    },
+    {
+      "usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 18,
+        "total_tokens": 673,
+        "elapsed_ms": 4476,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "dependencies": "n13481",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n13481",
+            "database",
+            "归档库"
+          ],
+          [
+            "n13482",
+            "service",
+            "转存"
+          ],
+          [
+            "n13483",
+            "replica",
+            "校样副本"
+          ],
+          [
+            "n13484",
+            "project",
+            "印花目录"
+          ],
+          [
+            "n13485",
+            "service",
+            "预处理"
+          ],
+          [
+            "n13486",
+            "project",
+            "展会图册"
+          ],
+          [
+            "n13487",
+            "project",
+            "录音索引"
+          ],
+          [
+            "n13488",
+            "service",
+            "版式合成"
+          ],
+          [
+            "n13489",
+            "project",
+            "样张裁切"
+          ],
+          [
+            "n134810",
+            "replica",
+            "夜间副本"
+          ],
+          [
+            "n134811",
+            "project",
+            "海报拼版"
+          ]
+        ],
+        "links": [
+          [
+            "e13481",
+            "n13482",
+            "requires",
+            "n13481"
+          ],
+          [
+            "e13482",
+            "n13483",
+            "requires",
+            "n13481"
+          ],
+          [
+            "e13483",
+            "n13484",
+            "requires",
+            "n13481"
+          ],
+          [
+            "e13484",
+            "n13485",
+            "requires",
+            "n13482"
+          ],
+          [
+            "e13485",
+            "n13486",
+            "has_copy",
+            "n13483"
+          ],
+          [
+            "e13486",
+            "n13487",
+            "requires",
+            "n13485"
+          ],
+          [
+            "e13487",
+            "n13488",
+            "requires",
+            "n13485"
+          ],
+          [
+            "e13488",
+            "n13489",
+            "requires",
+            "n13488"
+          ],
+          [
+            "e13489",
+            "n134810",
+            "requires",
+            "n13488"
+          ],
+          [
+            "e134810",
+            "n134811",
+            "has_copy",
+            "n134810"
+          ]
+        ],
+        "truncated": false,
+        "scope": {
+          "范围": "可见登记中从项目到该资源的路径",
+          "省略非项目路径关系": 57
+        }
+      },
+      "tool_ms": 4.63
+    },
+    {
+      "usage": {
+        "prompt_tokens": 993,
+        "completion_tokens": 246,
+        "total_tokens": 1239,
+        "elapsed_ms": 7897,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "印花目录",
+            "via": [
+              "e13483"
+            ]
+          },
+          {
+            "project": "展会图册",
+            "via": [
+              "e13485",
+              "e13482"
+            ]
+          },
+          {
+            "project": "录音索引",
+            "via": [
+              "e13486",
+              "e13484",
+              "e13481"
+            ]
+          },
+          {
+            "project": "样张裁切",
+            "via": [
+              "e13488",
+              "e13487",
+              "e13484",
+              "e13481"
+            ]
+          },
+          {
+            "project": "海报拼版",
+            "via": [
+              "e134810",
+              "e13489",
+              "e13487",
+              "e13484",
+              "e13481"
+            ]
+          }
+        ],
+        "unknown": "无法确认是否还有未登记或当前不可见的项目使用归档库。",
+        "note": "可见登记中共 5 个项目需核对：印花目录直接依赖归档库；录音索引、样张裁切经服务间接依赖；展会图册、海报拼版分别经校样副本、夜间副本关联。各 via 均按项目到归档库的顺序列出。项目路径结果未截断，另有 57 条非项目路径关系未展开。仅查询，未修改。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 4874,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "164": "n13481",
+    "112": "n13482",
+    "149": "n13483",
+    "159": "n13484",
+    "117": "n13485",
+    "105": "n13486",
+    "107": "n13487",
+    "128": "n13488",
+    "110": "n13489",
+    "125": "n134810",
+    "170": "n134811"
+  },
+  "links": {
+    "214": "e13481",
+    "209": "e13482",
+    "221": "e13483",
+    "253": "e13484",
+    "224": "e13485",
+    "233": "e13486",
+    "260": "e13487",
+    "211": "e13488",
+    "218": "e13489",
+    "270": "e134810"
+  },
+  "tools": 2,
+  "scans": 139,
+  "raw_links": 67,
+  "shown_links": 10,
+  "complete": [
+    "n13481"
+  ],
+  "elapsed_ms": 15477,
+  "formats": [
+    "object",
+    "object",
+    "object"
+  ],
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "seed": 83,
+    "shape": "busy",
+    "case": "focused",
+    "json_mode": true
+  },
+  "index": 5
+}

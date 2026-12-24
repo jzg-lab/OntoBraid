@@ -1,0 +1,38 @@
+{
+  "7": {
+    "attempts": 25,
+    "submissions": 20,
+    "repeated": 10,
+    "reference_correct": true,
+    "reference_table_count": 2,
+    "rust_scalar": {
+      "0_tables": 3,
+      "2_tables": 4,
+      "same_table_set": 4
+    }
+  },
+  "18": {
+    "attempts": 25,
+    "submissions": 23,
+    "repeated": 23,
+    "reference_correct": true,
+    "reference_table_count": 2,
+    "rust_scalar": {
+      "1_tables": 9
+    }
+  },
+  "final_query_scope": {
+    "graph": {
+      "total": 146,
+      "no_table": 6,
+      "no_table_correct": 1,
+      "no_prior_sql_beyond_discovery": 1
+    },
+    "review": {
+      "total": 143,
+      "no_table": 1,
+      "no_table_correct": 1,
+      "no_prior_sql_beyond_discovery": 0
+    }
+  }
+}

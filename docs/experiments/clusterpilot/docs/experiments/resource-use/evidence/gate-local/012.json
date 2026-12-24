@@ -1,0 +1,75 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4012",
+  "task": "entry-4012",
+  "case": "names",
+  "question": "现在只查库存库的项目关联情况，归档库明天再管。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 112,
+        "total_tokens": 119,
+        "elapsed_ms": 164,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "库存库"
+      }
+    }
+  ],
+  "tools": 2,
+  "status": "complete",
+  "bytes": 427,
+  "plan": {
+    "status": "complete",
+    "tools": 2,
+    "scans": 9,
+    "page_sizes": [
+      1
+    ],
+    "result": {
+      "complete_in_scope": true,
+      "answer": [
+        {
+          "project": "门店盘点",
+          "via": [
+            "e40121"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "e40121",
+          "n40122",
+          "requires",
+          "n40121"
+        ]
+      ],
+      "objects": [
+        [
+          "n40121",
+          "database",
+          "库存库"
+        ],
+        [
+          "n40122",
+          "project",
+          "门店盘点"
+        ]
+      ],
+      "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+      "note": "每个项目列一条可见登记路径。"
+    }
+  },
+  "elapsed_ms": 192,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 34,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 12,
+  "local": true
+}

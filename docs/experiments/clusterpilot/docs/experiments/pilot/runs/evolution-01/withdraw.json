@@ -1,0 +1,118 @@
+{
+  "state": "no",
+  "checked": "91490b75fb34b27ff20a088791551e21",
+  "review_error": null,
+  "report": {
+    "entry": {
+      "actor": "registry",
+      "ended": 1797822527,
+      "last_tool": "builder_registry",
+      "review": {
+        "corrected": [
+          {
+            "link": 52
+          }
+        ],
+        "review": {
+          "at": {
+            "policy": 1,
+            "revision": 3,
+            "subject": "reviewer"
+          },
+          "findings": [
+            {
+              "evidence": "目标端当前登记",
+              "key": {
+                "link": 52
+              },
+              "verdict": "consistent"
+            }
+          ]
+        }
+      },
+      "started": 1797822527,
+      "state": "completed",
+      "task": "91490b75fb34b27ff20a088791551e21"
+    },
+    "log": {
+      "actions": [
+        {
+          "actor": "registry",
+          "at": 1797822527,
+          "event": {
+            "execution": {
+              "executor": 22,
+              "initiator": 22,
+              "inspected": [
+                {
+                  "link": 52
+                }
+              ],
+              "observed": 1797822527,
+              "relay": null,
+              "request": "c476f1b894af58d3a5fbe0369763ca79"
+            }
+          },
+          "revision": 2
+        },
+        {
+          "actor": "registry",
+          "at": 1797822527,
+          "event": {
+            "tool": {
+              "name": "builder_registry",
+              "result": {
+                "observed": 1797822527,
+                "registered": false,
+                "registry_check": "c476f1b894af58d3a5fbe0369763ca79"
+              }
+            }
+          },
+          "revision": 2
+        },
+        {
+          "actor": "reviewer",
+          "at": 1797822527,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "目标端当前登记",
+              "keys": [
+                {
+                  "link": 52
+                }
+              ]
+            }
+          },
+          "revision": 3
+        }
+      ],
+      "operations": [
+        {
+          "actor": "reviewer",
+          "at": 1797822527,
+          "delta": {
+            "after": null,
+            "before": {
+              "evidence": "前台登记 · 构建职责，待核对服务登记",
+              "fact": {
+                "id": 52,
+                "kind": "builds",
+                "source": 23,
+                "target": 1,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797822524,
+              "revision": 2
+            }
+          },
+          "revision": 3
+        }
+      ]
+    },
+    "review_note": null,
+    "verified": []
+  },
+  "reads": 0
+}

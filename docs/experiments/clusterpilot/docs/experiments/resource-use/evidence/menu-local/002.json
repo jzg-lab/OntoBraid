@@ -1,0 +1,37 @@
+{
+  "task": "intent-4002",
+  "prefix": "4002",
+  "case": "defer",
+  "model": "qwen2.5-1.5b-local",
+  "status": "outside_scope",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 141,
+        "total_tokens": 159,
+        "elapsed_ms": 306,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "choice": "沙龙,订货会"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "白榆的沙龙和订货会两个站点都查，一起把发布副本的版本给我。",
+  "bytes": 535,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 306,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "defer",
+    "seed": 83,
+    "interface": "menu"
+  },
+  "experiment": "menu",
+  "index": 2,
+  "local": true
+}

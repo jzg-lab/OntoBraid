@@ -1,0 +1,221 @@
+{
+  "job": {
+    "case": "studio",
+    "method": "grouped",
+    "model": "qwen2.5-1.5b-local",
+    "guided": true
+  },
+  "prefix": "9493",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "65f5cedb40f51e6c00f6b20e571e7591dc100cb4b916818d86ce851eb4b4a26e",
+      "format": "object",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 102,
+        "total_tokens": 134,
+        "elapsed_ms": 585,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "ask": [
+          {
+            "bundle": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n94931",
+                "database",
+                "归档库"
+              ],
+              [
+                "n94932",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n94933",
+                "project",
+                "展厅预览"
+              ],
+              [
+                "n94934",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n94935",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n94936",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e94931",
+                "n94932",
+                "requires",
+                "n94931"
+              ],
+              [
+                "e94932",
+                "n94933",
+                "requires",
+                "n94931"
+              ],
+              [
+                "e94933",
+                "n94934",
+                "requires",
+                "n94931"
+              ],
+              [
+                "e94934",
+                "n94935",
+                "requires",
+                "n94931"
+              ],
+              [
+                "e94935",
+                "n94936",
+                "has_copy",
+                "n94934"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ],
+            [
+              "r95",
+              "展厅预览",
+              30,
+              "访问失败"
+            ],
+            [
+              "r33",
+              "展厅预览",
+              22,
+              "访问成功"
+            ]
+          ],
+          "change": [
+            [
+              "c16",
+              "展厅预览",
+              30,
+              "计划切走"
+            ],
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 2.191
+    },
+    {
+      "input_digest": "21c1e1a3ad4d99678773652d62e44c9382c5a42c744eda7bb4a346aebf86b56c",
+      "format": "object",
+      "usage": {
+        "completion_tokens": 103,
+        "prompt_tokens": 482,
+        "total_tokens": 585,
+        "elapsed_ms": 1810,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "展厅预览",
+            "via": [
+              "e94932"
+            ],
+            "state": "未知",
+            "proof": []
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e94935",
+              "e94933"
+            ],
+            "state": "未知",
+            "proof": []
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 2398,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n94931",
+      "21": "n94932",
+      "22": "n94933",
+      "24": "n94934",
+      "28": "n94935",
+      "25": "n94936"
+    },
+    "links": {
+      "31": "e94931",
+      "32": "e94932",
+      "34": "e94933",
+      "36": "e94934",
+      "33": "e94935"
+    },
+    "tools": 1,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 2,
+    "scans": 13
+  }
+}

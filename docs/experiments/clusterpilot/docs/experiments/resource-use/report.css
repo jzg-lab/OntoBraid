@@ -1,0 +1,183 @@
+* { box-sizing: border-box }
+:root {
+  --bg: #f5f6f8;
+  --line: #dee3eb;
+  --muted: #576477;
+  --ink: #16253f;
+  --blue: #284ccc;
+  --tint: #edf2ff;
+  --good: #096654;
+  --bad: #ac4123;
+  color: var(--ink);
+  background: var(--bg);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body, h1, h2, h3, p, ol { margin: 0 }
+button, select { font: inherit; color: inherit; cursor: pointer; background: none; border: 0 }
+button { padding: 0 }
+button:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid #6081fc;
+  outline-offset: 3px;
+}
+a { color: var(--blue); font-size: 13px; text-decoration: none }
+a:hover { text-decoration: underline }
+.wrap { width: min(1152px, 93%); margin: auto }
+header, .study { background: white }
+header { border-bottom: 1px solid var(--line) }
+.brand, .brand nav, .line, .heading, .controls, .topics, .filters, .stepper, .overview, .totals {
+  display: flex;
+  align-items: center;
+}
+.brand { min-height: 60px; gap: 9px }
+.brand svg { color: var(--blue) }
+.brand strong { font-size: 17px; letter-spacing: -.35px }
+.brand span { color: var(--muted); margin-left: 6px; border-left: 1px solid var(--line); padding-left: 15px; font-size: 13px }
+.brand nav { margin-left: auto; gap: 24px }
+.brand a { color: var(--muted) }
+.brand a:hover { color: var(--blue) }
+.heading { justify-content: space-between; margin: 29px 0 15px; gap: 5px 20px; flex-wrap: wrap }
+h1 { font-size: clamp(25px, 3.2vw, 34px); line-height: 1.35; letter-spacing: -.7px }
+h2 { font-size: 17px; font-weight: 650 }
+.heading p, .muted, footer, #position, #metrics { color: var(--muted); font-size: 13px }
+.topics { gap: 32px; border-bottom: 1px solid var(--line) }
+.topics button { border-bottom: 3px solid transparent; color: var(--muted); padding: 9px 3px 11px; font-weight: 600; margin-bottom: -1px }
+.topics button[aria-pressed=true] { color: var(--blue); border-color: currentColor }
+.topics button:hover { color: var(--blue) }
+.overview { gap: 16px; padding: 24px 0; justify-content: space-between }
+.overview h2 { font-size: 21px; margin-bottom: 3px }
+.overview p { color: var(--muted); font-size: 14px; max-width: 42em }
+.totals { flex-shrink: 0 }
+.totals div { text-align: center; padding: 2px 22px; display: grid; gap: 2px; border-left: 1px solid #d5dbe4 }
+.totals b { font-size: 25px; line-height: 1.2; font-weight: 650; letter-spacing: -.4px }
+.totals span { color: var(--muted); font-size: 12px }
+.study { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 3px 12px #14275005 }
+.filters { padding: 20px 26px 0; gap: 12px }
+label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 11px; min-width: 0 }
+select { color: var(--ink); font-size: 14px; font-weight: 550; padding: 0 10px; min-width: 0; height: 37px; border: 1px solid #ccd3df; border-radius: 7px; width: 195px }
+select:hover, .stepper button:hover { border-color: var(--blue); color: var(--blue) }
+label + label { margin-left: 16px }
+#position { margin-left: auto; white-space: nowrap }
+.stepper { gap: 5px }
+.stepper button { font-size: 18px; border: 1px solid var(--line); border-radius: 7px; width: 34px; height: 35px }
+.question { margin: 18px 26px 20px; font-weight: 500; font-size: 16px; line-height: 1.7; border-left: 3px solid #819dff; padding-left: 12px }
+.panes { display: grid; grid-template-columns: 1.08fr 1fr; border-top: 1px solid var(--line) }
+.panes section { padding: 21px 26px 26px; min-width: 0 }
+.line { justify-content: space-between; gap: 5px; min-height: 35px }
+.controls { background: var(--bg); border-radius: 7px; padding: 3px; font-size: 12px; color: var(--muted) }
+.controls button { padding: 5px 11px; border-radius: 5px; line-height: 1.55 }
+.controls button[aria-pressed=true] { color: var(--blue); background: white; box-shadow: 0 1px 4px #18294024; font-weight: 600 }
+.controls button:hover { color: var(--blue) }
+#bars { display: grid; margin: 17px -8px 13px; gap: 4px }
+#bars button {
+  padding: 12px 9px;
+  display: grid;
+  grid-template-columns: 7.6em minmax(35px, 1fr) 4.7em 3.4em;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+#bars button:hover { background: var(--bg) }
+#bars button[aria-pressed=true] { border-color: #ccd9ff; background: var(--tint); color: var(--blue) }
+#bars button[aria-pressed=true] span { font-weight: 650 }
+#bars button[aria-pressed=true] i { background: var(--blue) }
+#bars b { text-align: right; font-weight: 600 }
+#bars small { font-size: 12px; text-align: right; white-space: nowrap }
+.ok { color: var(--good) }
+.fail { color: var(--bad) }
+#bars em { height: 10px; background: #e7ebf2; border-radius: 3px; overflow: hidden }
+#bars i { display: block; height: 100%; background: #8197cc; border-radius: 3px }
+#bars .miss i { background: repeating-linear-gradient(-45deg, #c5745a, #c5745a 3px, #dfa38d 3px, #dfa38d 6px) }
+#bars button.miss[aria-pressed=true] i { background: var(--bad) }
+.muted { line-height: 1.75 }
+.detail { border-left: 1px solid var(--line); background: #fcfdff }
+#metrics { margin: 7px 0 18px }
+#trace { padding: 0; list-style: none; counter-reset: step }
+#trace li {
+  font-size: 14px;
+  display: grid;
+  position: relative;
+  grid-template-columns: 23px 4.5em 1fr;
+  gap: 10px;
+  padding-bottom: 15px;
+  overflow-wrap: anywhere;
+  align-items: start;
+  counter-increment: step;
+}
+#trace li:last-child { padding-bottom: 0 }
+#trace li::before {
+  content: counter(step);
+  color: var(--blue);
+  background: #e7eefd;
+  width: 22px;
+  border-radius: 50%;
+  text-align: center;
+  font: 600 12px/22px ui-monospace, monospace;
+}
+#trace li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: 22px; bottom: 0; width: 1px; background: #d8e1f6 }
+#trace li b { font-weight: 550 }
+#trace li span { color: var(--muted) }
+details { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 13px; font-size: 13px; line-height: 1.75; color: var(--muted) }
+summary { cursor: pointer; color: var(--blue) }
+details p { margin-top: 6px }
+h3 { font-size: 13px; margin-top: 10px }
+aside { border-top: 1px solid var(--line); margin-top: 16px; padding: 5px 0; font-size: 13px }
+aside h3 { font-size: 15px; margin-bottom: 5px }
+#variants { margin: 11px 0; line-height: 2 }
+#variants span { display: inline-block }
+footer { margin: 19px 0 36px; line-height: 1.9 }
+@media (min-width: 991px) and (max-height: 780px) {
+  .brand { min-height: 51px }
+  .heading { margin: 18px 0 7px }
+  h1 { font-size: 29px }
+  .overview { padding: 17px 0 }
+  .filters { padding-top: 15px }
+  .question { margin-block: 14px }
+  .panes section { padding-block: 16px }
+  #bars { margin-block: 11px }
+  #bars button { padding-block: 9px }
+}
+@media (max-width: 990px) {
+  .panes section { padding: 18px }
+  .overview h2 { font-size: 18px }
+  .totals div { padding: 2px 12px }
+  label { display: grid; gap: 5px }
+  .filters { align-items: end }
+  #position { line-height: 35px }
+  #bars button { grid-template-columns: 6.3em minmax(20px, 1fr) 4.1em 3em; gap: 7px }
+}
+@media (max-width: 800px) {
+  .overview { display: block; padding: 19px 0 }
+  .totals { margin-top: 18px }
+  .totals div { flex: 1; padding: 0 3px }
+  .totals div:first-child { border: 0 }
+  .totals b { font-size: 22px }
+  .panes { display: block }
+  .detail { border: 0; border-top: 1px solid var(--line) }
+  .filters { padding: 16px 18px 0 }
+  .question { margin: 16px 18px 17px; font-size: 15px }
+  .brand nav { gap: 15px }
+  select { max-width: 100%; width: 100% }
+  label + label { margin: 0 }
+}
+@media (max-width: 570px) {
+  .brand { min-height: 52px; gap: 6px }
+  .brand span, #position, .stepper { display: none }
+  .brand strong { font-size: 15px }
+  .brand a { font-size: 12px }
+  .heading { margin: 20px 0 8px }
+  .topics { gap: 0; justify-content: space-between; font-size: 14px }
+  .filters { display: grid; grid-template-columns: 1fr 1fr }
+  select { padding: 0 4px; font-size: 13px }
+  .panes section { padding: 16px }
+  #bars button { font-size: 13px; padding: 10px 7px; gap: 5px; grid-template-columns: 6em minmax(15px, 1fr) 4.1em 3em }
+  .controls button { padding: 5px 7px }
+  #trace li { font-size: 13px; gap: 7px; grid-template-columns: 23px 4.2em 1fr }
+  .line { flex-wrap: wrap }
+  .line h2 { font-size: 16px }
+  .totals span { font-size: 11px }
+  footer { font-size: 12px }
+}

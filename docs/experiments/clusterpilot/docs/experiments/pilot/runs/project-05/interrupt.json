@@ -1,0 +1,256 @@
+{
+  "label": "interrupt",
+  "status": "passed",
+  "scope": "release",
+  "initial": 3,
+  "after": 4,
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "oea6f02dfe638-0-6",
+            "kind": "owner",
+            "ref": "rea6f02dfe638-0-1",
+            "to": "oea6f02dfe638-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "oea6f02dfe638-0-1",
+            "type": "project"
+          },
+          {
+            "name": "开发机 21",
+            "ref": "oea6f02dfe638-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "oea6f02dfe638-0-3",
+            "type": "service"
+          },
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "oea6f02dfe638-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "oea6f02dfe638-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "oea6f02dfe638-0-6",
+            "type": "group"
+          },
+          {
+            "name": "SQLite",
+            "ref": "oea6f02dfe638-0-7",
+            "type": "database"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "read_release",
+      "args": {
+        "project": "oea6f02dfe638-0-1"
+      },
+      "reply": {
+        "branch": "main",
+        "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+        "copy": "oea6f02dfe638-0-8",
+        "device": "开发机 21",
+        "generation": 2,
+        "project": "ClusterPilot",
+        "replica": "副本 A",
+        "request": "411daa25a5567b3de014647cdf6034ce",
+        "role": "release",
+        "sampled": 1797822806,
+        "verified": true
+      },
+      "ms": 6
+    }
+  ],
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-interrupt",
+        "ended": 1797822806,
+        "last_tool": "read_release",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 1,
+              "subject": "reviewer"
+            },
+            "findings": [
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "object": 101
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 202
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 203
+                },
+                "verdict": "consistent"
+              }
+            ]
+          }
+        },
+        "started": 1797822806,
+        "state": "interrupted",
+        "task": "ea6f02dfe6380c0923f7bdf56a544d4d"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-interrupt",
+            "at": 1797822806,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-interrupt",
+            "at": 1797822806,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 7,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-interrupt",
+            "at": 1797822806,
+            "event": {
+              "tool": {
+                "name": "dispatch",
+                "result": {
+                  "copy": 101,
+                  "generation": 2,
+                  "mode": "release",
+                  "policy": 1,
+                  "request": "411daa25a5567b3de014647cdf6034ce"
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-interrupt",
+            "at": 1797822806,
+            "event": {
+              "execution": {
+                "executor": 21,
+                "initiator": 22,
+                "inspected": [
+                  {
+                    "object": 101
+                  },
+                  {
+                    "link": 202
+                  },
+                  {
+                    "link": 203
+                  }
+                ],
+                "observed": 1797822806,
+                "relay": null,
+                "request": "411daa25a5567b3de014647cdf6034ce"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-interrupt",
+            "at": 1797822806,
+            "event": {
+              "tool": {
+                "name": "read_release",
+                "result": {
+                  "branch": "main",
+                  "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+                  "copy": "oea6f02dfe638-0-8",
+                  "device": "开发机 21",
+                  "generation": 2,
+                  "project": "ClusterPilot",
+                  "replica": "副本 A",
+                  "request": "411daa25a5567b3de014647cdf6034ce",
+                  "role": "release",
+                  "sampled": 1797822806,
+                  "verified": true
+                }
+              }
+            },
+            "revision": 1
+          }
+        ],
+        "operations": []
+      },
+      "review_note": null,
+      "verified": [
+        {
+          "actor": "agent-interrupt",
+          "branch": "main",
+          "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+          "observed": 1797822806,
+          "policy": 1,
+          "registration": {
+            "generation": 2,
+            "host": 21,
+            "node": "local-target",
+            "project": 1,
+            "replica": 101,
+            "service_key": "checkout-101",
+            "until": 9223372036854775807,
+            "version": 1
+          },
+          "request": "411daa25a5567b3de014647cdf6034ce",
+          "role": "release",
+          "task": "ea6f02dfe6380c0923f7bdf56a544d4d"
+        }
+      ]
+    }
+  ],
+  "ms": 50
+}

@@ -1,0 +1,144 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4039",
+  "task": "entry-4039",
+  "case": "gate",
+  "question": "查一下「归档库」的上游项目，先别迁移。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 110,
+        "total_tokens": 116,
+        "elapsed_ms": 125,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": true
+      }
+    },
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 110,
+        "total_tokens": 118,
+        "elapsed_ms": 154,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "归档库"
+      }
+    }
+  ],
+  "tools": 2,
+  "status": "complete",
+  "bytes": 840,
+  "plan": {
+    "status": "complete",
+    "tools": 2,
+    "scans": 13,
+    "page_sizes": [
+      5
+    ],
+    "result": {
+      "complete_in_scope": true,
+      "answer": [
+        {
+          "project": "春季画册",
+          "via": [
+            "e40391"
+          ]
+        },
+        {
+          "project": "展厅预览",
+          "via": [
+            "e40392"
+          ]
+        },
+        {
+          "project": "刊物排版",
+          "via": [
+            "e40395",
+            "e40393"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "e40391",
+          "n40392",
+          "requires",
+          "n40391"
+        ],
+        [
+          "e40392",
+          "n40393",
+          "requires",
+          "n40391"
+        ],
+        [
+          "e40393",
+          "n40394",
+          "requires",
+          "n40391"
+        ],
+        [
+          "e40394",
+          "n40395",
+          "requires",
+          "n40391"
+        ],
+        [
+          "e40395",
+          "n40396",
+          "has_copy",
+          "n40394"
+        ]
+      ],
+      "objects": [
+        [
+          "n40391",
+          "database",
+          "归档库"
+        ],
+        [
+          "n40392",
+          "project",
+          "春季画册"
+        ],
+        [
+          "n40393",
+          "project",
+          "展厅预览"
+        ],
+        [
+          "n40394",
+          "replica",
+          "内审副本"
+        ],
+        [
+          "n40395",
+          "service",
+          "格式转换"
+        ],
+        [
+          "n40396",
+          "project",
+          "刊物排版"
+        ]
+      ],
+      "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+      "note": "每个项目列一条可见登记路径。"
+    }
+  },
+  "elapsed_ms": 315,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 10,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 39,
+  "local": true
+}

@@ -1,0 +1,233 @@
+{
+  "job": {
+    "case": "studio",
+    "method": "bundle",
+    "model": "gpt-6.2-astra",
+    "native": true
+  },
+  "prefix": "6102",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "212c15ef805ff934e451d6b9bc4d6ec3011561851ef9b47daa396d1aefa10dd3",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 959,
+        "completion_tokens": 32,
+        "total_tokens": 991,
+        "elapsed_ms": 3827,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "bundle": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n61021",
+                "database",
+                "归档库"
+              ],
+              [
+                "n61022",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n61023",
+                "project",
+                "展厅预览"
+              ],
+              [
+                "n61024",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n61025",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n61026",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e61021",
+                "n61022",
+                "requires",
+                "n61021"
+              ],
+              [
+                "e61022",
+                "n61023",
+                "requires",
+                "n61021"
+              ],
+              [
+                "e61023",
+                "n61024",
+                "requires",
+                "n61021"
+              ],
+              [
+                "e61024",
+                "n61025",
+                "requires",
+                "n61021"
+              ],
+              [
+                "e61025",
+                "n61026",
+                "has_copy",
+                "n61024"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ],
+            [
+              "r95",
+              "展厅预览",
+              30,
+              "访问失败"
+            ],
+            [
+              "r33",
+              "展厅预览",
+              22,
+              "访问成功"
+            ]
+          ],
+          "change": [
+            [
+              "c16",
+              "展厅预览",
+              30,
+              "计划切走"
+            ],
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 2.528
+    },
+    {
+      "input_digest": "f3d25462c088e2a0d5af17bca8ef6ab243431dbc6a6cfc9c7b8d598e2fed063d",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1486,
+        "completion_tokens": 163,
+        "total_tokens": 1649,
+        "elapsed_ms": 4063,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "proof": [
+              "r61"
+            ],
+            "state": "在用",
+            "via": [
+              "e61021"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "proof": [],
+            "state": "未知",
+            "via": [
+              "e61022"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "proof": [
+              "c54"
+            ],
+            "state": "已迁",
+            "via": [
+              "e61025",
+              "e61023"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 7893,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n61021",
+      "21": "n61022",
+      "22": "n61023",
+      "24": "n61024",
+      "28": "n61025",
+      "25": "n61026"
+    },
+    "links": {
+      "31": "e61021",
+      "32": "e61022",
+      "34": "e61023",
+      "36": "e61024",
+      "33": "e61025"
+    },
+    "tools": 1,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 2,
+    "scans": 13
+  }
+}

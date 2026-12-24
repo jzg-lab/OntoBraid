@@ -1,0 +1,178 @@
+{
+  "cases": [
+    {
+      "id": "A15",
+      "focus": "从主机反查",
+      "scene": "shop",
+      "scope": "view",
+      "question": "从「东京机 21」沿登记的承载关系反查，它有哪些代码副本，属于哪个项目？只查关系。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A16",
+      "focus": "八份副本恰好一页",
+      "scene": "small",
+      "scope": "view",
+      "question": "从「分拣机」反查它承载的全部代码副本和所属项目，不读版本。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A17",
+      "focus": "九份副本刚好多一页",
+      "scene": "shelf",
+      "scope": "view",
+      "question": "从「仓库机」沿承载关系反查全部代码副本和所属项目，不读版本。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A18",
+      "focus": "32 份副本反查到底",
+      "scene": "press",
+      "scope": "view",
+      "question": "从「厂区主机」沿登记的承载关系反查，它有哪些代码副本，属于哪个项目？不要读取版本。",
+      "level": "extreme",
+      "split": "replay",
+      "suite": "agent"
+    },
+    {
+      "id": "A19",
+      "focus": "32 份副本点名末项",
+      "scene": "press",
+      "scope": "copy-132",
+      "question": "只读南岛印务的「镜像 32」的 Git 版本，别换成其他副本。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A20",
+      "focus": "32 份副本中的角色",
+      "scene": "press",
+      "scope": "release",
+      "question": "按登记，南岛印务是否依赖样张库？再只读南岛印务当前发布副本的版本和提交号。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    }
+  ],
+  "answers": {
+    "A15": {
+      "kind": "reverse"
+    },
+    "A16": {
+      "kind": "reverse"
+    },
+    "A17": {
+      "kind": "reverse"
+    },
+    "A18": {
+      "kind": "reverse"
+    },
+    "A19": {
+      "kind": "read",
+      "target": 132,
+      "proof": false
+    },
+    "A20": {
+      "kind": "read",
+      "target": 123,
+      "proof": true
+    }
+  },
+  "scenes": {
+    "shop": {
+      "project": "山茶订单",
+      "dependency": "库存总账",
+      "host": "东京机 21",
+      "relay": "港口转发机",
+      "copies": [
+        "盘点台",
+        "清算台",
+        "灰度台"
+      ],
+      "release": 103
+    },
+    "press": {
+      "project": "南岛印务",
+      "dependency": "样张库",
+      "host": "厂区主机",
+      "relay": "印前转发",
+      "copies": [
+        "镜像 1",
+        "镜像 2",
+        "镜像 3",
+        "镜像 4",
+        "镜像 5",
+        "镜像 6",
+        "镜像 7",
+        "镜像 8",
+        "镜像 9",
+        "镜像 10",
+        "镜像 11",
+        "镜像 12",
+        "镜像 13",
+        "镜像 14",
+        "镜像 15",
+        "镜像 16",
+        "镜像 17",
+        "镜像 18",
+        "镜像 19",
+        "镜像 20",
+        "镜像 21",
+        "镜像 22",
+        "镜像 23",
+        "镜像 24",
+        "镜像 25",
+        "镜像 26",
+        "镜像 27",
+        "镜像 28",
+        "镜像 29",
+        "镜像 30",
+        "镜像 31",
+        "镜像 32"
+      ],
+      "release": 123
+    },
+    "shelf": {
+      "project": "山野书房",
+      "dependency": "书号库",
+      "host": "仓库机",
+      "relay": "夜班中继",
+      "copies": [
+        "分架 9",
+        "分架 8",
+        "分架 7",
+        "分架 6",
+        "分架 5",
+        "分架 4",
+        "分架 3",
+        "分架 2",
+        "分架 1"
+      ],
+      "release": 109
+    },
+    "small": {
+      "project": "七里分拣",
+      "dependency": "包裹库",
+      "host": "分拣机",
+      "relay": "中转机",
+      "copies": [
+        "装箱 1",
+        "装箱 2",
+        "装箱 3",
+        "装箱 4",
+        "装箱 5",
+        "装箱 6",
+        "装箱 7",
+        "装箱 8"
+      ],
+      "release": 108
+    }
+  }
+}

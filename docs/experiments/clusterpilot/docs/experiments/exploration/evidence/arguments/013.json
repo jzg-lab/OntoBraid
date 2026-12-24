@@ -1,0 +1,77 @@
+{
+  "job": {
+    "case": "lake",
+    "method": "collect",
+    "model": "gpt-6.2-astra",
+    "version": true,
+    "native": true,
+    "argument": "generic"
+  },
+  "prefix": "5659",
+  "question": "白榆这边，想对一下订货会那个站的发布副本，分支和完整提交号都要。再对一下最近成功的发布单，差在哪里？只读，核实不了就直说。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "11f205c497820af524eb96627e753b2ab0ac9e1a38dddaa65213de08a3bd4d44",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 806,
+        "completion_tokens": 32,
+        "total_tokens": 838,
+        "elapsed_ms": 3272,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "订货会"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "conflict"
+        }
+      ],
+      "tool_ms": 0.038
+    },
+    {
+      "input_digest": "fd97ce99925c27b2f98120387aecad8cace5e4172e3391a5267f37daab72abe7",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 865,
+        "completion_tokens": 58,
+        "total_tokens": 923,
+        "elapsed_ms": 5264,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "无",
+            "commit": "无",
+            "record": "无",
+            "result": "conflict"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 8536,
+  "host": {
+    "tools": 1,
+    "operations": [
+      {
+        "lookup": "订货会"
+      }
+    ],
+    "graph_calls": 1,
+    "scans": 6,
+    "registrations": 0,
+    "slots": {},
+    "ticket": null,
+    "receipt": null,
+    "stop": "conflict",
+    "verified": null
+  }
+}

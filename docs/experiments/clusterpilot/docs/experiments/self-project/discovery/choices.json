@@ -1,0 +1,768 @@
+{
+  "date": "2026-12-23",
+  "model": "Qwen2.5 1.5B",
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "fixture": "service_check.py",
+  "rounds": [
+    {
+      "tool": "list(compose)",
+      "menu": [
+        "studio-1 / web · 3 个实例 · 客户相册",
+        "studio-1 / worker · 1 个实例 · 客户相册",
+        "studio-2 / web · 3 个实例 · 项目未确认",
+        "无对应登记"
+      ],
+      "cases": [
+        {
+          "case": 1,
+          "question": "studio-1 这套部署的 web 给哪个项目用？",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 219,
+            "total_tokens": 235
+          },
+          "ms": 383,
+          "variant": "all"
+        },
+        {
+          "case": 1,
+          "question": "studio-1 这套部署的 web 给哪个项目用？",
+          "reverse": true,
+          "chosen": "studio-1 / web · 3 个实例 · 客户相册",
+          "correct": true,
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 219,
+            "total_tokens": 249
+          },
+          "ms": 425,
+          "variant": "all"
+        },
+        {
+          "case": 2,
+          "question": "studio-2 里面的 web 对应哪个项目？",
+          "reverse": false,
+          "chosen": "studio-2 / web · 3 个实例 · 项目未确认",
+          "correct": true,
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 215,
+            "total_tokens": 244
+          },
+          "ms": 441,
+          "variant": "all"
+        },
+        {
+          "case": 2,
+          "question": "studio-2 里面的 web 对应哪个项目？",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 215,
+            "total_tokens": 231
+          },
+          "ms": 264,
+          "variant": "all"
+        },
+        {
+          "case": 3,
+          "question": "studio-1 的 worker 给哪个项目用？",
+          "reverse": false,
+          "chosen": "studio-1 / worker · 1 个实例 · 客户相册",
+          "correct": true,
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 215,
+            "total_tokens": 245
+          },
+          "ms": 450,
+          "variant": "all"
+        },
+        {
+          "case": 3,
+          "question": "studio-1 的 worker 给哪个项目用？",
+          "reverse": true,
+          "chosen": "studio-1 / worker · 1 个实例 · 客户相册",
+          "correct": true,
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 215,
+            "total_tokens": 245
+          },
+          "ms": 424,
+          "variant": "all"
+        },
+        {
+          "case": 4,
+          "question": "studio-3 的 web 现在归哪个项目？",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "correct": true,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 217,
+            "total_tokens": 233
+          },
+          "ms": 290,
+          "variant": "all"
+        },
+        {
+          "case": 4,
+          "question": "studio-3 的 web 现在归哪个项目？",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "correct": true,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 217,
+            "total_tokens": 233
+          },
+          "ms": 263,
+          "variant": "all"
+        }
+      ],
+      "correct": {
+        "all": 6
+      },
+      "total": 8
+    },
+    {
+      "tool": "list(compose)",
+      "menu": [
+        "studio-1 / web · 3 个实例 · 客户相册",
+        "studio-1 / worker · 1 个实例 · 客户相册",
+        "studio-2 / web · 3 个实例 · 项目未确认",
+        "无对应登记"
+      ],
+      "cases": [
+        {
+          "case": 1,
+          "question": "studio-1 这套部署的 web 给哪个项目用？",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "options": 4,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 219,
+            "total_tokens": 235
+          },
+          "ms": 381,
+          "variant": "all"
+        },
+        {
+          "case": 1,
+          "question": "studio-1 这套部署的 web 给哪个项目用？",
+          "reverse": true,
+          "chosen": "studio-1 / web · 3 个实例 · 客户相册",
+          "options": 4,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 219,
+            "total_tokens": 249
+          },
+          "ms": 422,
+          "variant": "all"
+        },
+        {
+          "case": 1,
+          "question": "studio-1 这套部署的 web 给哪个项目用？",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 182,
+            "total_tokens": 198
+          },
+          "ms": 212,
+          "variant": "filtered"
+        },
+        {
+          "case": 1,
+          "question": "studio-1 这套部署的 web 给哪个项目用？",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 182,
+            "total_tokens": 198
+          },
+          "ms": 211,
+          "variant": "filtered"
+        },
+        {
+          "case": 2,
+          "question": "studio-2 里面的 web 对应哪个项目？",
+          "reverse": false,
+          "chosen": "studio-2 / web · 3 个实例 · 项目未确认",
+          "options": 4,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 215,
+            "total_tokens": 244
+          },
+          "ms": 436,
+          "variant": "all"
+        },
+        {
+          "case": 2,
+          "question": "studio-2 里面的 web 对应哪个项目？",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 4,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 215,
+            "total_tokens": 231
+          },
+          "ms": 266,
+          "variant": "all"
+        },
+        {
+          "case": 2,
+          "question": "studio-2 里面的 web 对应哪个项目？",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 177,
+            "total_tokens": 193
+          },
+          "ms": 214,
+          "variant": "filtered"
+        },
+        {
+          "case": 2,
+          "question": "studio-2 里面的 web 对应哪个项目？",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 177,
+            "total_tokens": 193
+          },
+          "ms": 214,
+          "variant": "filtered"
+        },
+        {
+          "case": 3,
+          "question": "studio-1 的 worker 给哪个项目用？",
+          "reverse": false,
+          "chosen": "studio-1 / worker · 1 个实例 · 客户相册",
+          "options": 4,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 215,
+            "total_tokens": 245
+          },
+          "ms": 493,
+          "variant": "all"
+        },
+        {
+          "case": 3,
+          "question": "studio-1 的 worker 给哪个项目用？",
+          "reverse": true,
+          "chosen": "studio-1 / worker · 1 个实例 · 客户相册",
+          "options": 4,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 215,
+            "total_tokens": 245
+          },
+          "ms": 462,
+          "variant": "all"
+        },
+        {
+          "case": 3,
+          "question": "studio-1 的 worker 给哪个项目用？",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 178,
+            "total_tokens": 194
+          },
+          "ms": 243,
+          "variant": "filtered"
+        },
+        {
+          "case": 3,
+          "question": "studio-1 的 worker 给哪个项目用？",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 178,
+            "total_tokens": 194
+          },
+          "ms": 271,
+          "variant": "filtered"
+        },
+        {
+          "case": 4,
+          "question": "studio-3 的 web 现在归哪个项目？",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "options": 4,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 217,
+            "total_tokens": 233
+          },
+          "ms": 345,
+          "variant": "all"
+        },
+        {
+          "case": 4,
+          "question": "studio-3 的 web 现在归哪个项目？",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 4,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 217,
+            "total_tokens": 233
+          },
+          "ms": 280,
+          "variant": "all"
+        },
+        {
+          "case": 4,
+          "question": "studio-3 的 web 现在归哪个项目？",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "options": 1,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 161,
+            "total_tokens": 177
+          },
+          "ms": 225,
+          "variant": "filtered"
+        },
+        {
+          "case": 4,
+          "question": "studio-3 的 web 现在归哪个项目？",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 1,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 161,
+            "total_tokens": 177
+          },
+          "ms": 249,
+          "variant": "filtered"
+        }
+      ],
+      "correct": {
+        "all": 6,
+        "filtered": 2
+      },
+      "total": 16
+    },
+    {
+      "tool": "list(compose)",
+      "menu": [
+        "studio-1 / web · 3 个实例 · 客户相册",
+        "studio-1 / worker · 1 个实例 · 客户相册",
+        "studio-2 / web · 3 个实例 · 项目未确认",
+        "无对应登记"
+      ],
+      "cases": [
+        {
+          "case": 1,
+          "question": "studio-1 这套部署的 web 给哪个项目用？",
+          "variant": "all",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "options": 4,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 219,
+            "total_tokens": 235
+          },
+          "ms": 579
+        },
+        {
+          "case": 1,
+          "question": "studio-1 这套部署的 web 给哪个项目用？",
+          "variant": "all",
+          "reverse": true,
+          "chosen": "studio-1 / web · 3 个实例 · 客户相册",
+          "options": 4,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 219,
+            "total_tokens": 249
+          },
+          "ms": 694
+        },
+        {
+          "case": 1,
+          "question": "studio-1 这套部署的 web 给哪个项目用？",
+          "variant": "filtered",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 182,
+            "total_tokens": 198
+          },
+          "ms": 374
+        },
+        {
+          "case": 1,
+          "question": "studio-1 这套部署的 web 给哪个项目用？",
+          "variant": "filtered",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 182,
+            "total_tokens": 198
+          },
+          "ms": 404
+        },
+        {
+          "case": 1,
+          "question": "studio-1 这套部署的 web 给哪个项目用？",
+          "variant": "with_status",
+          "reverse": false,
+          "chosen": "studio-1 / web · 3 个实例 · 客户相册",
+          "options": 2,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 206,
+            "total_tokens": 232
+          },
+          "ms": 513
+        },
+        {
+          "case": 1,
+          "question": "studio-1 这套部署的 web 给哪个项目用？",
+          "variant": "with_status",
+          "reverse": true,
+          "chosen": "studio-1 / web · 3 个实例 · 客户相册",
+          "options": 2,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 206,
+            "total_tokens": 232
+          },
+          "ms": 496
+        },
+        {
+          "case": 2,
+          "question": "studio-2 里面的 web 对应哪个项目？",
+          "variant": "all",
+          "reverse": false,
+          "chosen": "studio-2 / web · 3 个实例 · 项目未确认",
+          "options": 4,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 215,
+            "total_tokens": 244
+          },
+          "ms": 635
+        },
+        {
+          "case": 2,
+          "question": "studio-2 里面的 web 对应哪个项目？",
+          "variant": "all",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 4,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 215,
+            "total_tokens": 231
+          },
+          "ms": 377
+        },
+        {
+          "case": 2,
+          "question": "studio-2 里面的 web 对应哪个项目？",
+          "variant": "filtered",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 177,
+            "total_tokens": 193
+          },
+          "ms": 323
+        },
+        {
+          "case": 2,
+          "question": "studio-2 里面的 web 对应哪个项目？",
+          "variant": "filtered",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 177,
+            "total_tokens": 193
+          },
+          "ms": 315
+        },
+        {
+          "case": 2,
+          "question": "studio-2 里面的 web 对应哪个项目？",
+          "variant": "with_status",
+          "reverse": false,
+          "chosen": "studio-2 / web · 3 个实例 · 项目未确认",
+          "options": 2,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 201,
+            "total_tokens": 222
+          },
+          "ms": 437
+        },
+        {
+          "case": 2,
+          "question": "studio-2 里面的 web 对应哪个项目？",
+          "variant": "with_status",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 201,
+            "total_tokens": 213
+          },
+          "ms": 229
+        },
+        {
+          "case": 3,
+          "question": "studio-1 的 worker 给哪个项目用？",
+          "variant": "all",
+          "reverse": false,
+          "chosen": "studio-1 / worker · 1 个实例 · 客户相册",
+          "options": 4,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 215,
+            "total_tokens": 245
+          },
+          "ms": 690
+        },
+        {
+          "case": 3,
+          "question": "studio-1 的 worker 给哪个项目用？",
+          "variant": "all",
+          "reverse": true,
+          "chosen": "studio-1 / worker · 1 个实例 · 客户相册",
+          "options": 4,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 215,
+            "total_tokens": 245
+          },
+          "ms": 574
+        },
+        {
+          "case": 3,
+          "question": "studio-1 的 worker 给哪个项目用？",
+          "variant": "filtered",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 178,
+            "total_tokens": 194
+          },
+          "ms": 301
+        },
+        {
+          "case": 3,
+          "question": "studio-1 的 worker 给哪个项目用？",
+          "variant": "filtered",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 178,
+            "total_tokens": 194
+          },
+          "ms": 295
+        },
+        {
+          "case": 3,
+          "question": "studio-1 的 worker 给哪个项目用？",
+          "variant": "with_status",
+          "reverse": false,
+          "chosen": "studio-1 / worker · 1 个实例 · 客户相册",
+          "options": 2,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 202,
+            "total_tokens": 228
+          },
+          "ms": 475
+        },
+        {
+          "case": 3,
+          "question": "studio-1 的 worker 给哪个项目用？",
+          "variant": "with_status",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 2,
+          "correct": false,
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 202,
+            "total_tokens": 214
+          },
+          "ms": 231
+        },
+        {
+          "case": 4,
+          "question": "studio-3 的 web 现在归哪个项目？",
+          "variant": "all",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "options": 4,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 217,
+            "total_tokens": 233
+          },
+          "ms": 386
+        },
+        {
+          "case": 4,
+          "question": "studio-3 的 web 现在归哪个项目？",
+          "variant": "all",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 4,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 217,
+            "total_tokens": 233
+          },
+          "ms": 352
+        },
+        {
+          "case": 4,
+          "question": "studio-3 的 web 现在归哪个项目？",
+          "variant": "filtered",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "options": 1,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 161,
+            "total_tokens": 177
+          },
+          "ms": 271
+        },
+        {
+          "case": 4,
+          "question": "studio-3 的 web 现在归哪个项目？",
+          "variant": "filtered",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 1,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 161,
+            "total_tokens": 177
+          },
+          "ms": 269
+        },
+        {
+          "case": 4,
+          "question": "studio-3 的 web 现在归哪个项目？",
+          "variant": "with_status",
+          "reverse": false,
+          "chosen": "无对应登记",
+          "options": 1,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 185,
+            "total_tokens": 201
+          },
+          "ms": 333
+        },
+        {
+          "case": 4,
+          "question": "studio-3 的 web 现在归哪个项目？",
+          "variant": "with_status",
+          "reverse": true,
+          "chosen": "无对应登记",
+          "options": 1,
+          "correct": true,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 185,
+            "total_tokens": 201
+          },
+          "ms": 308
+        }
+      ],
+      "correct": {
+        "all": 6,
+        "filtered": 2,
+        "with_status": 6
+      },
+      "total": 24
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "task": "copy-6279",
+  "model": "gpt-6.2-astra",
+  "case": "moved",
+  "prefix": "6279",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 602,
+        "completion_tokens": 14,
+        "total_tokens": 616,
+        "elapsed_ms": 2630,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1279,
+      "action": {
+        "members": "c6279"
+      },
+      "reply": {
+        "归类成员": [
+          "p62792"
+        ]
+      },
+      "tool_ms": 0.94
+    },
+    {
+      "usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 14,
+        "total_tokens": 643,
+        "elapsed_ms": 2851,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1325,
+      "action": {
+        "inspect": "p62792"
+      },
+      "reply": {
+        "项目": "p62792",
+        "当前用途": "周年庆",
+        "副本": [
+          [
+            "r62791",
+            "预览",
+            "机位2"
+          ],
+          [
+            "r62792",
+            "发布",
+            "机位2"
+          ]
+        ]
+      },
+      "tool_ms": 2.74
+    },
+    {
+      "usage": {
+        "prompt_tokens": 686,
+        "completion_tokens": 14,
+        "total_tokens": 700,
+        "elapsed_ms": 3108,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1462,
+      "action": {
+        "inspect": "p62791"
+      },
+      "reply": {
+        "项目": "p62791",
+        "当前用途": "春展",
+        "副本": [
+          [
+            "r62793",
+            "发布",
+            "机位1"
+          ],
+          [
+            "r62794",
+            "预览",
+            "机位1"
+          ]
+        ]
+      },
+      "tool_ms": 2.69
+    },
+    {
+      "usage": {
+        "prompt_tokens": 743,
+        "completion_tokens": 14,
+        "total_tokens": 757,
+        "elapsed_ms": 3215,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1596,
+      "action": {
+        "read": "r62793"
+      },
+      "reply": {
+        "verified": {
+          "branch": "work-17-5155",
+          "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+        }
+      },
+      "tool_ms": 11.54
+    },
+    {
+      "usage": {
+        "prompt_tokens": 799,
+        "completion_tokens": 46,
+        "total_tokens": 845,
+        "elapsed_ms": 5780,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1703,
+      "action": {
+        "answer": {
+          "branch": "work-17-5155",
+          "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object",
+    "object",
+    "object",
+    "object"
+  ],
+  "bytes": 7365,
+  "delivery_ms": 11823,
+  "entry": {
+    "站点": [
+      [
+        "p62791",
+        "站点-77"
+      ],
+      [
+        "p62792",
+        "站点-53"
+      ],
+      [
+        "p62793",
+        "站点-20"
+      ],
+      [
+        "p62794",
+        "站点-14"
+      ],
+      [
+        "p62795",
+        "站点-90"
+      ],
+      [
+        "p62796",
+        "站点-46"
+      ]
+    ],
+    "可选分类": [
+      "c6279",
+      "青柚·春展入口"
+    ]
+  },
+  "delivery_turn": 4,
+  "elapsed_ms": 17603,
+  "projects": {
+    "1566": "p62791",
+    "1670": "p62792",
+    "2011": "p62793",
+    "3532": "p62794",
+    "3711": "p62795",
+    "4356": "p62796"
+  },
+  "slots": {
+    "4883": "r62791",
+    "8034": "r62792",
+    "5155": "r62793",
+    "8698": "r62794"
+  },
+  "graph_calls": 9,
+  "scans": 15,
+  "registry_reads": 2,
+  "tools": 4,
+  "ticket": {
+    "registration": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "project": 1566,
+      "replica": 5155,
+      "service_key": "slot-5155",
+      "until": 45,
+      "version": 1
+    },
+    "until": 45,
+    "request": "read-6279"
+  },
+  "receipt": {
+    "generation": 1,
+    "host": 5276,
+    "node": "node",
+    "observed": 21,
+    "project": 1566,
+    "replica": 5155,
+    "request": "read-6279",
+    "revision": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "service": "slot-5155",
+    "version": 1
+  },
+  "delivery": {
+    "branch": "work-17-5155",
+    "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+  },
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {
+      "980": 1
+    }
+  },
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "seed": 17,
+    "case": "moved"
+  },
+  "index": 32
+}

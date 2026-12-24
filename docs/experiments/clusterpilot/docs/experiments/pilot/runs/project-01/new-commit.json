@@ -1,0 +1,266 @@
+{
+  "label": "new-commit",
+  "status": "passed",
+  "scope": "release",
+  "initial": 5,
+  "after": 6,
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "oeb89b157242c-0-5",
+            "kind": "owner",
+            "ref": "reb89b157242c-0-1",
+            "to": "oeb89b157242c-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "oeb89b157242c-0-1",
+            "type": "project"
+          },
+          {
+            "name": "开发机 21",
+            "ref": "oeb89b157242c-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "oeb89b157242c-0-3",
+            "type": "service"
+          },
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "oeb89b157242c-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "oeb89b157242c-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "oeb89b157242c-0-6",
+            "type": "group"
+          },
+          {
+            "name": "SQLite",
+            "ref": "oeb89b157242c-0-7",
+            "type": "database"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "read_release",
+      "args": {
+        "project": "oeb89b157242c-0-1"
+      },
+      "reply": {
+        "branch": "main",
+        "commit": "caa8ae1067ee8167855fcb950a1914023de85870",
+        "copy": "oeb89b157242c-0-8",
+        "device": "开发机 21",
+        "generation": 2,
+        "project": "ClusterPilot",
+        "replica": "副本 A",
+        "request": "cae3fbda3305992f5f135b18d2c803b5",
+        "role": "release",
+        "sampled": 1797819846,
+        "verified": true
+      },
+      "ms": 6
+    },
+    {
+      "tool": "finish",
+      "args": {
+        "outcome": "complete",
+        "request": "cae3fbda3305992f5f135b18d2c803b5"
+      },
+      "reply": {
+        "outcome": "completed",
+        "reviewed": true,
+        "task": "eb89b157242ccf9383d11f8892d863f4"
+      },
+      "ms": 2
+    }
+  ],
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-new-commit",
+        "ended": 1797819846,
+        "last_tool": "read_release",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 9,
+              "subject": "reviewer"
+            },
+            "findings": [
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "object": 101
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 202
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 203
+                },
+                "verdict": "consistent"
+              }
+            ]
+          }
+        },
+        "started": 1797819846,
+        "state": "completed",
+        "task": "eb89b157242ccf9383d11f8892d863f4"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-new-commit",
+            "at": 1797819846,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-new-commit",
+            "at": 1797819846,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 7,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-new-commit",
+            "at": 1797819846,
+            "event": {
+              "tool": {
+                "name": "dispatch",
+                "result": {
+                  "copy": 101,
+                  "mode": "release",
+                  "request": "cae3fbda3305992f5f135b18d2c803b5"
+                }
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-new-commit",
+            "at": 1797819846,
+            "event": {
+              "execution": {
+                "executor": 21,
+                "initiator": 22,
+                "inspected": [
+                  {
+                    "object": 101
+                  },
+                  {
+                    "link": 202
+                  },
+                  {
+                    "link": 203
+                  }
+                ],
+                "observed": 1797819846,
+                "relay": null,
+                "request": "cae3fbda3305992f5f135b18d2c803b5"
+              }
+            },
+            "revision": 9
+          },
+          {
+            "actor": "agent-new-commit",
+            "at": 1797819846,
+            "event": {
+              "tool": {
+                "name": "read_release",
+                "result": {
+                  "branch": "main",
+                  "commit": "caa8ae1067ee8167855fcb950a1914023de85870",
+                  "copy": "oeb89b157242c-0-8",
+                  "device": "开发机 21",
+                  "generation": 2,
+                  "project": "ClusterPilot",
+                  "replica": "副本 A",
+                  "request": "cae3fbda3305992f5f135b18d2c803b5",
+                  "role": "release",
+                  "sampled": 1797819846,
+                  "verified": true
+                }
+              }
+            },
+            "revision": 9
+          }
+        ],
+        "operations": []
+      },
+      "verified": [
+        {
+          "actor": "agent-new-commit",
+          "branch": "main",
+          "commit": "caa8ae1067ee8167855fcb950a1914023de85870",
+          "observed": 1797819846,
+          "policy": 1,
+          "registration": {
+            "generation": 2,
+            "host": 21,
+            "node": "local-target",
+            "project": 1,
+            "replica": 101,
+            "service_key": "checkout-101",
+            "until": 9223372036854775807,
+            "version": 1
+          },
+          "request": "cae3fbda3305992f5f135b18d2c803b5",
+          "role": "release",
+          "task": "eb89b157242ccf9383d11f8892d863f4"
+        }
+      ]
+    }
+  ],
+  "ms": 164
+}

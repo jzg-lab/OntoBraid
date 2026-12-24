@@ -1,0 +1,713 @@
+{
+  "scope": "recall+release",
+  "tools": [
+    "overview",
+    "resolve_name",
+    "search",
+    "details",
+    "explore",
+    "dependencies",
+    "dependency_route",
+    "resume",
+    "relation",
+    "owner",
+    "maintained_by",
+    "inspect_registry",
+    "read_release",
+    "finish"
+  ],
+  "calls": [
+    {
+      "tool": "search",
+      "args": {
+        "term": "复查出口"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "复查出口",
+            "ref": "o3d0464e91f39-0-1",
+            "source": "agent",
+            "type": "concept"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 3
+    },
+    {
+      "tool": "explore",
+      "args": {
+        "object": "o3d0464e91f39-0-1",
+        "direction": "incoming",
+        "kind": "concept_of"
+      },
+      "reply": {
+        "links": [
+          {
+            "from": "o3d0464e91f39-0-2",
+            "kind": "concept_of",
+            "ref": "r3d0464e91f39-0-1",
+            "source": "agent",
+            "to": "o3d0464e91f39-0-1"
+          }
+        ],
+        "objects": [
+          {
+            "name": "复查出口",
+            "ref": "o3d0464e91f39-0-1",
+            "source": "agent",
+            "type": "concept"
+          },
+          {
+            "name": "灯塔",
+            "ref": "o3d0464e91f39-0-2",
+            "type": "replica"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "details",
+      "args": {
+        "object": "o3d0464e91f39-0-2"
+      },
+      "reply": {
+        "fields": {
+          "已核": {
+            "conflict": false,
+            "definitions": [
+              {
+                "definition": {
+                  "format": "flag",
+                  "meaning": "外印许可已核对",
+                  "required": false,
+                  "unit": null
+                },
+                "object": "o3d0464e91f39-0-1",
+                "source": "agent"
+              }
+            ],
+            "recorded": 1797895100,
+            "source": "agent",
+            "unit": null,
+            "unknown": false,
+            "value": true
+          }
+        },
+        "links": [
+          {
+            "from": "o3d0464e91f39-0-2",
+            "kind": "concept_of",
+            "ref": "r3d0464e91f39-0-2",
+            "to": "o3d0464e91f39-0-3"
+          },
+          {
+            "from": "o3d0464e91f39-0-2",
+            "kind": "concept_of",
+            "ref": "r3d0464e91f39-0-1",
+            "source": "agent",
+            "to": "o3d0464e91f39-0-1"
+          }
+        ],
+        "note": null,
+        "objects": [
+          {
+            "name": "灯塔",
+            "ref": "o3d0464e91f39-0-2",
+            "type": "replica"
+          },
+          {
+            "name": "版本库",
+            "ref": "o3d0464e91f39-0-3",
+            "type": "concept"
+          },
+          {
+            "name": "复查出口",
+            "ref": "o3d0464e91f39-0-1",
+            "source": "agent",
+            "type": "concept"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "晨雾"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "晨雾",
+            "ref": "o3d0464e91f39-0-4",
+            "source": "agent",
+            "type": "插画"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "details",
+      "args": {
+        "object": "o3d0464e91f39-0-4"
+      },
+      "reply": {
+        "fields": {
+          "色号": {
+            "conflict": false,
+            "definitions": [],
+            "recorded": 1797895098,
+            "source": "agent",
+            "unit": null,
+            "unknown": false,
+            "value": [
+              3,
+              9
+            ]
+          }
+        },
+        "links": [],
+        "note": null,
+        "objects": [
+          {
+            "name": "晨雾",
+            "ref": "o3d0464e91f39-0-4",
+            "source": "agent",
+            "type": "插画"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "远帆"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "远帆",
+            "ref": "o3d0464e91f39-0-5",
+            "type": "replica"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "details",
+      "args": {
+        "object": "o3d0464e91f39-0-5"
+      },
+      "reply": {
+        "fields": {},
+        "links": [
+          {
+            "from": "o3d0464e91f39-0-5",
+            "kind": "concept_of",
+            "ref": "r3d0464e91f39-0-3",
+            "to": "o3d0464e91f39-0-3"
+          }
+        ],
+        "note": null,
+        "objects": [
+          {
+            "name": "远帆",
+            "ref": "o3d0464e91f39-0-5",
+            "type": "replica"
+          },
+          {
+            "name": "版本库",
+            "ref": "o3d0464e91f39-0-3",
+            "type": "concept"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "海风画册"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "海风画册",
+            "ref": "o3d0464e91f39-0-6",
+            "type": "project"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "read_release",
+      "args": {
+        "project": "o3d0464e91f39-0-6"
+      },
+      "reply": {
+        "branch": "main",
+        "commit": "31362dc83f2a981167def22ea01149416c7eecef",
+        "copy": "o3d0464e91f39-0-5",
+        "device": "青岛机房",
+        "generation": 1,
+        "project": "海风画册",
+        "replica": "远帆",
+        "request": "94c7e47ec06b48719e5c33dd8bf3bb03",
+        "role": "release",
+        "sampled": 1797895100,
+        "verified": true
+      },
+      "ms": 5
+    },
+    {
+      "tool": "finish",
+      "args": {
+        "outcome": "complete",
+        "request": "94c7e47ec06b48719e5c33dd8bf3bb03"
+      },
+      "reply": {
+        "activity": "verified_read",
+        "outcome": "completed",
+        "reviewed": true,
+        "task": "3d0464e91f39eb1e3f5c37348a54bbbe"
+      },
+      "ms": 2
+    }
+  ],
+  "report": {
+    "entry": {
+      "actor": "agent-fresh",
+      "ended": 1797895100,
+      "last_tool": "read_release",
+      "review": {
+        "corrected": [],
+        "review": {
+          "at": {
+            "policy": 1,
+            "revision": 6,
+            "subject": "reviewer"
+          },
+          "findings": [
+            {
+              "evidence": "目标端当前登记",
+              "key": {
+                "object": 102
+              },
+              "verdict": "consistent"
+            },
+            {
+              "evidence": "目标端当前登记",
+              "key": {
+                "link": 204
+              },
+              "verdict": "consistent"
+            },
+            {
+              "evidence": "目标端当前登记",
+              "key": {
+                "link": 205
+              },
+              "verdict": "consistent"
+            }
+          ]
+        }
+      },
+      "started": 1797895100,
+      "state": "completed",
+      "task": "3d0464e91f39eb1e3f5c37348a54bbbe"
+    },
+    "log": {
+      "actions": [
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                4294967294
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "search",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                4294967294,
+                101
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": [
+                    {
+                      "concept": 4294967294,
+                      "via": "members"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "explore",
+              "result": {
+                "links": [
+                  {
+                    "from": "o3d0464e91f39-0-2",
+                    "kind": "concept_of",
+                    "ref": "r3d0464e91f39-0-1",
+                    "source": "agent",
+                    "to": "o3d0464e91f39-0-1"
+                  }
+                ],
+                "objects": [
+                  {
+                    "name": "复查出口",
+                    "ref": "o3d0464e91f39-0-1",
+                    "source": "agent",
+                    "type": "concept"
+                  },
+                  {
+                    "name": "灯塔",
+                    "ref": "o3d0464e91f39-0-2",
+                    "type": "replica"
+                  }
+                ],
+                "truncated": false
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                101,
+                41,
+                4294967294
+              ],
+              "purpose": "browse"
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "details",
+              "result": {
+                "fields": 1,
+                "links": 2,
+                "note": false
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                4294967295
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "search",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                4294967295
+              ],
+              "purpose": "browse"
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "details",
+              "result": {
+                "fields": 1,
+                "links": 0,
+                "note": false
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                102
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "search",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                102,
+                41
+              ],
+              "purpose": "browse"
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "details",
+              "result": {
+                "fields": 0,
+                "links": 1,
+                "note": false
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                1
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "search",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "dispatch",
+              "result": {
+                "copy": 102,
+                "generation": 1,
+                "mode": "release",
+                "policy": 1,
+                "request": "94c7e47ec06b48719e5c33dd8bf3bb03"
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "execution": {
+              "executor": 21,
+              "initiator": 22,
+              "inspected": [
+                {
+                  "object": 102
+                },
+                {
+                  "link": 204
+                },
+                {
+                  "link": 205
+                }
+              ],
+              "observed": 1797895100,
+              "relay": null,
+              "request": "94c7e47ec06b48719e5c33dd8bf3bb03"
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-fresh",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "read_release",
+              "result": {
+                "branch": "main",
+                "commit": "31362dc83f2a981167def22ea01149416c7eecef",
+                "copy": "o3d0464e91f39-0-5",
+                "device": "青岛机房",
+                "generation": 1,
+                "project": "海风画册",
+                "replica": "远帆",
+                "request": "94c7e47ec06b48719e5c33dd8bf3bb03",
+                "role": "release",
+                "sampled": 1797895100,
+                "verified": true
+              }
+            }
+          },
+          "revision": 6
+        }
+      ],
+      "operations": []
+    },
+    "review_note": null,
+    "verified": [
+      {
+        "actor": "agent-fresh",
+        "branch": "main",
+        "commit": "31362dc83f2a981167def22ea01149416c7eecef",
+        "observed": 1797895100,
+        "policy": 1,
+        "registration": {
+          "generation": 1,
+          "host": 21,
+          "node": "local-target",
+          "project": 1,
+          "replica": 102,
+          "service_key": "checkout-102",
+          "until": 9223372036854775807,
+          "version": 1
+        },
+        "request": "94c7e47ec06b48719e5c33dd8bf3bb03",
+        "role": "release",
+        "task": "3d0464e91f39eb1e3f5c37348a54bbbe"
+      }
+    ]
+  }
+}

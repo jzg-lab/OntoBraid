@@ -1,0 +1,135 @@
+{
+  "task": "trial-958-full-B-2",
+  "case": "full",
+  "group": "B",
+  "model": "gpt-6.2-sol",
+  "prefix": "958",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 90,
+        "total_tokens": 702,
+        "elapsed_ms": 3031,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n9581",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 2.33
+    },
+    {
+      "usage": {
+        "prompt_tokens": 680,
+        "completion_tokens": 90,
+        "total_tokens": 770,
+        "elapsed_ms": 10054,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "dependencies": "n9581",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n9581",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9582",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9583",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n9584",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n9585",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n9586",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e9581",
+            "n9582",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9582",
+            "n9583",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9583",
+            "n9584",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9584",
+            "n9585",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9585",
+            "n9586",
+            "has_copy",
+            "n9584"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 1.55
+    }
+  ],
+  "status": "timeout",
+  "bytes": 4805,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n9581",
+    "21": "n9582",
+    "22": "n9583",
+    "24": "n9584",
+    "28": "n9585",
+    "25": "n9586"
+  },
+  "links": {
+    "31": "e9581",
+    "32": "e9582",
+    "34": "e9583",
+    "36": "e9584",
+    "33": "e9585"
+  },
+  "tools": 2,
+  "elapsed_ms": 90313
+}

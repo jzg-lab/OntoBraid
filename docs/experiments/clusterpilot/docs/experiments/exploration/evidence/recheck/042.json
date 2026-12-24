@@ -1,0 +1,166 @@
+{
+  "job": {
+    "case": "stock",
+    "method": "paths",
+    "model": "gpt-6.2-sol",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "6098",
+  "question": "库存库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "33e1ee779c67ef62baff8b946095f901e1135fa0a84c903a52490f5e9c8abf8d",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1001,
+        "completion_tokens": 31,
+        "total_tokens": 1032,
+        "elapsed_ms": 4225,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "库存库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n60981",
+                "database",
+                "库存库"
+              ],
+              [
+                "n60982",
+                "project",
+                "门店盘点"
+              ]
+            ],
+            "links": [
+              [
+                "e60981",
+                "n60982",
+                "requires",
+                "n60981"
+              ]
+            ],
+            "truncated": false
+          },
+          "登记项目路径": [
+            {
+              "project": "门店盘点",
+              "via": [
+                "e60981"
+              ]
+            }
+          ]
+        }
+      ],
+      "tool_ms": 4.661
+    },
+    {
+      "input_digest": "f6f2f8fd65884f84af317a4e076649d9c75423c352adc7f58e3a9a4e081780f1",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1170,
+        "completion_tokens": 105,
+        "total_tokens": 1275,
+        "elapsed_ms": 5544,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "库存库",
+            "project": "门店盘点"
+          },
+          {
+            "change": "库存库",
+            "project": "门店盘点"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r25",
+              "门店盘点",
+              24,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c84",
+              "门店盘点",
+              30,
+              "计划切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.752
+    },
+    {
+      "input_digest": "4665ba2301aad7a8da6c46892361fe0daaf686160933902d5b573f1991bb9f55",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1369,
+        "completion_tokens": 124,
+        "total_tokens": 1493,
+        "elapsed_ms": 4258,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "门店盘点",
+            "proof": [
+              "r25"
+            ],
+            "state": "在用",
+            "via": [
+              "e60981"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 14034,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "27": "n60981",
+      "26": "n60982"
+    },
+    "links": {
+      "35": "e60981"
+    },
+    "tools": 3,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        1
+      ]
+    ],
+    "tables": 2,
+    "scans": 9,
+    "route_lookups": []
+  }
+}

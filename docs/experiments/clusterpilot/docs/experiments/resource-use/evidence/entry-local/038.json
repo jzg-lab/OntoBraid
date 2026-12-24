@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4038",
+  "task": "entry-4038",
+  "case": "names",
+  "question": "请列出依赖这个库的项目。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 104,
+        "total_tokens": 112,
+        "elapsed_ms": 150,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "账目库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 394,
+  "elapsed_ms": 150,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 18,
+    "shape": "empty"
+  },
+  "experiment": "entry",
+  "index": 38,
+  "local": true
+}

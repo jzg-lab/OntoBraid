@@ -1,0 +1,217 @@
+{
+  "leader": "claude-code-sonnet-4.6",
+  "arms": {
+    "challenge": {
+      "n": 5,
+      "mean": 33.573333333,
+      "sem": 0.724676173,
+      "trace": 33.57236,
+      "correct": 184,
+      "before": 96,
+      "after": 88,
+      "queries": 263,
+      "successful_queries": 242,
+      "warm_one": 162,
+      "warm_one_correct": 153,
+      "runs": [
+        {
+          "index": 0,
+          "score": 31.0666666667,
+          "trace": 31.0657,
+          "correct": 34,
+          "before": 19,
+          "after": 15,
+          "queries": 56,
+          "successful_queries": 44,
+          "warm_one": 33,
+          "warm_one_correct": 29,
+          "elapsed_ms": 342703
+        },
+        {
+          "index": 1,
+          "score": 34.8,
+          "trace": 34.799,
+          "correct": 38,
+          "before": 20,
+          "after": 18,
+          "queries": 52,
+          "successful_queries": 48,
+          "warm_one": 32,
+          "warm_one_correct": 32,
+          "elapsed_ms": 353604
+        },
+        {
+          "index": 2,
+          "score": 34.5333333333,
+          "trace": 34.5325,
+          "correct": 38,
+          "before": 20,
+          "after": 18,
+          "queries": 54,
+          "successful_queries": 52,
+          "warm_one": 31,
+          "warm_one_correct": 29,
+          "elapsed_ms": 384510
+        },
+        {
+          "index": 3,
+          "score": 34.6666666667,
+          "trace": 34.6656,
+          "correct": 38,
+          "before": 19,
+          "after": 19,
+          "queries": 51,
+          "successful_queries": 50,
+          "warm_one": 34,
+          "warm_one_correct": 33,
+          "elapsed_ms": 465847
+        },
+        {
+          "index": 4,
+          "score": 32.8,
+          "trace": 32.799,
+          "correct": 36,
+          "before": 18,
+          "after": 18,
+          "queries": 50,
+          "successful_queries": 48,
+          "warm_one": 32,
+          "warm_one_correct": 30,
+          "elapsed_ms": 414847
+        }
+      ],
+      "accuracy": 0.92,
+      "sd": 1.620425,
+      "beats_target": true,
+      "by_question": {
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 4,
+        "5": 5,
+        "6": 5,
+        "7": 3,
+        "8": 5,
+        "9": 5,
+        "10": 5,
+        "11": 5,
+        "12": 5,
+        "13": 5,
+        "14": 5,
+        "15": 5,
+        "16": 4,
+        "17": 5,
+        "18": 5,
+        "19": 5,
+        "20": 5,
+        "101": 5,
+        "102": 5,
+        "103": 5,
+        "104": 5,
+        "105": 5,
+        "106": 5,
+        "107": 5,
+        "108": 5,
+        "109": 3,
+        "110": 5,
+        "111": 3,
+        "112": 1,
+        "113": 5,
+        "114": 5,
+        "115": 5,
+        "116": 5,
+        "117": 4,
+        "118": 5,
+        "119": 2,
+        "120": 5
+      },
+      "always_correct": 32,
+      "never_correct": 0,
+      "warm_count": 190,
+      "cold_correct": 10,
+      "sql_errors": 11,
+      "timeouts": 0,
+      "exceeded": 0,
+      "empty": 3,
+      "stops": {
+        "model": 3
+      },
+      "median_ms": 6068.0,
+      "sum_ms": 1961511,
+      "p95_ms": 31989,
+      "model_calls": 244,
+      "by_model": {
+        "0": 244
+      },
+      "by_role": {
+        "sql": 244
+      },
+      "errors": {
+        "JSONDecodeError": 7,
+        "incomplete": 1,
+        "TimeoutError": 2
+      },
+      "missing_usage": 2,
+      "prompt_tokens": 626097,
+      "completion_tokens": 81718,
+      "total_tokens": 707815,
+      "readback": {
+        "reviews": 200,
+        "concepts": 1255,
+        "cross_links": 3048,
+        "operations": 4934,
+        "actions": 10491,
+        "recalls": 533,
+        "notes": 197,
+        "marked": 13,
+        "replayed": 263,
+        "matched": 263,
+        "calibrated": 10,
+        "matched_submissions": 197,
+        "multiple_tables": 135,
+        "original_sql_timeout": 11,
+        "empty": 3
+      },
+      "checks": {
+        "ok": 233,
+        "invalid": 1
+      },
+      "rechecked": 0,
+      "extended_diagnostics": 0
+    }
+  },
+  "paired": {
+    "challenge vs leader": {
+      "n": 200,
+      "better": 66,
+      "worse": 8,
+      "common": 118,
+      "before": {
+        "n": 100,
+        "better": 23,
+        "worse": 3
+      },
+      "after": {
+        "n": 100,
+        "better": 43,
+        "worse": 5
+      },
+      "saved_on_common": 70,
+      "efficiency": 0.933333,
+      "exclusive": 10.586667,
+      "delta": 11.52,
+      "by_run": [
+        6.533333,
+        17.2,
+        12.4,
+        11.4,
+        10.066667
+      ],
+      "sem": 1.732487,
+      "descriptive_95": [
+        6.709845,
+        16.330155
+      ]
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "scope": "learn",
+  "tools": [
+    "overview",
+    "resolve_name",
+    "search",
+    "details",
+    "explore",
+    "dependencies",
+    "dependency_route",
+    "resume",
+    "relation",
+    "owner",
+    "maintained_by",
+    "inspect_registry",
+    "write_knowledge",
+    "finish"
+  ],
+  "calls": [
+    {
+      "tool": "search",
+      "args": {
+        "term": "灯塔"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "灯塔",
+            "ref": "o22627b9df2bd-0-1",
+            "type": "replica"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 4
+    },
+    {
+      "tool": "write_knowledge",
+      "args": {
+        "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+        "changes": [
+          {
+            "op": "note",
+            "object": "o22627b9df2bd-0-1",
+            "text": "过期改动"
+          }
+        ]
+      },
+      "reply": {
+        "error": "stale",
+        "hint": "本次任务已停止。不可沿用旧引用或自动重发。"
+      },
+      "ms": 3
+    }
+  ],
+  "report": {
+    "entry": {
+      "actor": "agent-old",
+      "ended": 1797896298,
+      "last_tool": "search",
+      "review": {
+        "corrected": [],
+        "review": {
+          "at": {
+            "policy": 1,
+            "revision": 7,
+            "subject": "reviewer"
+          },
+          "findings": []
+        }
+      },
+      "started": 1797896298,
+      "state": "incomplete",
+      "task": "22627b9df2bd880a91fdc21a12e14194"
+    },
+    "log": {
+      "actions": [
+        {
+          "actor": "agent-old",
+          "at": 1797896298,
+          "event": {
+            "lookup": {
+              "objects": [
+                101
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-old",
+          "at": 1797896298,
+          "event": {
+            "tool": {
+              "name": "search",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 6
+        }
+      ],
+      "operations": []
+    },
+    "review_note": null,
+    "verified": []
+  }
+}

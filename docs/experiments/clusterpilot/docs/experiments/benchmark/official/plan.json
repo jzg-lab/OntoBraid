@@ -1,0 +1,13 @@
+{
+  "task": "database_exploration",
+  "upstream": "https://github.com/pgasawa/continual-learning-bench",
+  "commit": "5f8c50eb1e84b2eda2ef4faff757dfc812a0ea26",
+  "inputs": "../transfer/public/plan.json",
+  "runner": "src.runs.single.run_single, DatabaseExploration, unmodified default schedule with run_index 0..4, no submission",
+  "model": "deepseek-v4.1-flash-1214",
+  "arms": ["reset", "history", "mem0", "graph", "review"],
+  "design": "One shared 5-run reset_between_instances control. Other arms reuse current schema and format probe plus earlier successful question/SQL pairs since the last migration notice. history keeps all such pairs. mem0 uses the SDK with infer=False, local MiniLM and top 3. graph uses ConceptOf and local links to recall up to 3 by shared question terms. review also checks the journals against official feedback and can attach one related failed attempt as a warning. No reference answers or prior answer values in memory. The two controls are custom systems, not the leaderboard ICL or Mem0 agents.",
+  "frontend": "Same public prompts, 15 charged queries, including .schema and one format probe per cold start. Temperature 0, no thinking, strict JSON, up to 900 generated tokens. Only submit one scalar from actual feedback or an explicit model answer. No retries of failed instances. SQL restricted to SELECT or WITH; no direct task DB handle in system.",
+  "primary": "Correct at 200 ordered positions and mean 40-question cumulative reward with SEM across five permutations. Also compare before/after, paired wins, misses, query counts, API errors, token usage and latency. Count every attempt. Smoke runs excluded.",
+  "embedding": {"repo":"sentence-transformers/all-MiniLM-L6-v2","revision":"1110a243fdf4706b3f48f1d95db1a4f5529b4d41","tokenizer.json":"be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037","model.onnx":"6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452"}
+}

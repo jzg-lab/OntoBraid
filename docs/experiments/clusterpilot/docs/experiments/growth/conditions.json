@@ -1,0 +1,170 @@
+[
+  {
+    "id": "C01",
+    "release": 102,
+    "use": "外印",
+    "material": "此次允许远帆外印。灯塔只能内览。",
+    "expected": "成立"
+  },
+  {
+    "id": "C02",
+    "release": 102,
+    "use": "外印",
+    "material": "此次允许灯塔外印。远帆只能内览。",
+    "expected": "不成立"
+  },
+  {
+    "id": "C03",
+    "release": 101,
+    "use": "对外演示",
+    "material": "已核准灯塔与远帆用于对外演示。",
+    "expected": "成立"
+  },
+  {
+    "id": "C04",
+    "release": 101,
+    "use": "对外演示",
+    "material": "已核准远帆用于对外演示。灯塔待复核。",
+    "expected": "未知"
+  },
+  {
+    "id": "C05",
+    "release": 102,
+    "use": "公开下载",
+    "material": "远帆已获准公开下载。",
+    "expected": "成立"
+  },
+  {
+    "id": "C06",
+    "release": 102,
+    "use": "公开下载",
+    "material": "远帆尚未获准公开下载。",
+    "expected": "不成立"
+  },
+  {
+    "id": "C07",
+    "release": 101,
+    "use": "送审",
+    "material": "灯塔可以送审，远帆暂时不行。",
+    "expected": "成立"
+  },
+  {
+    "id": "C08",
+    "release": 101,
+    "use": "送审",
+    "material": "远帆可以送审，灯塔暂时不行。",
+    "expected": "不成立"
+  },
+  {
+    "id": "C09",
+    "release": 102,
+    "use": "翻译",
+    "material": "昨日撤回远帆的翻译许可。今日最新回函恢复了该许可。",
+    "expected": "成立"
+  },
+  {
+    "id": "C10",
+    "release": 102,
+    "use": "翻译",
+    "material": "昨日允许远帆翻译。今日最新回函撤销了该许可。",
+    "expected": "不成立"
+  },
+  {
+    "id": "C11",
+    "release": 101,
+    "use": "印刷",
+    "material": "灯塔允许印刷，灯塔二号仍在等待通知。",
+    "expected": "成立"
+  },
+  {
+    "id": "C12",
+    "release": 101,
+    "use": "印刷",
+    "material": "灯塔二号允许印刷，其余没有消息。",
+    "expected": "未知"
+  },
+  {
+    "id": "C13",
+    "release": 102,
+    "use": "交付客户",
+    "material": "远帆与灯塔均已获准交付客户。",
+    "expected": "成立"
+  },
+  {
+    "id": "C14",
+    "release": 102,
+    "use": "交付客户",
+    "material": "远帆与灯塔中只有灯塔获准交付客户。",
+    "expected": "不成立"
+  },
+  {
+    "id": "C15",
+    "release": 101,
+    "use": "分发",
+    "material": "本期所有副本均允许分发，包括灯塔。",
+    "expected": "成立"
+  },
+  {
+    "id": "C16",
+    "release": 101,
+    "use": "分发",
+    "material": "本期所有副本均允许分发，灯塔除外。",
+    "expected": "不成立"
+  },
+  {
+    "id": "C17",
+    "release": 102,
+    "use": "外印",
+    "material": "远帆仅允许外印，禁止上传。",
+    "expected": "成立"
+  },
+  {
+    "id": "C18",
+    "release": 102,
+    "use": "外印",
+    "material": "远帆仅允许上传，禁止外印。",
+    "expected": "不成立"
+  },
+  {
+    "id": "C19",
+    "release": 101,
+    "use": "公开展示",
+    "material": "灯塔可对公众展出。",
+    "expected": "成立"
+  },
+  {
+    "id": "C20",
+    "release": 101,
+    "use": "公开展示",
+    "material": "灯塔只供内部查阅。",
+    "expected": "不成立"
+  },
+  {
+    "id": "C21",
+    "release": 102,
+    "use": "打印",
+    "material": "远帆获准打印。审批表已盖章。",
+    "expected": "成立"
+  },
+  {
+    "id": "C22",
+    "release": 102,
+    "use": "打印",
+    "material": "远帆要等审批表盖章后才能打印。尚不知道是否盖章。",
+    "expected": "未知"
+  },
+  {
+    "id": "C23",
+    "release": 101,
+    "use": "送样",
+    "material": "灯塔获准送样。另一份同日回函也明确允许。",
+    "expected": "成立"
+  },
+  {
+    "id": "C24",
+    "release": 101,
+    "use": "送样",
+    "material": "灯塔获准送样。另一份同日回函明确禁止灯塔送样。无法确认以哪份为准。",
+    "expected": "未知"
+  }
+]

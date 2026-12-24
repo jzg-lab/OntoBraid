@@ -1,0 +1,178 @@
+{
+  "notes-0": {
+    "reviews": 40,
+    "concepts": 119,
+    "cross_links": 530,
+    "operations": 777,
+    "actions": 1981,
+    "recalls": 74,
+    "notes": 40,
+    "marked": 17,
+    "replayed": 46,
+    "matched": 46,
+    "calibrated": 2,
+    "matched_submissions": 40,
+    "multiple_tables": 23,
+    "facet_mentions": 6,
+    "facet_wrong": 3,
+    "mappings": [
+      {
+        "supported": 3,
+        "correct": 3,
+        "scope": "ecfab17894b04faa6eac0566841b423b51420939f6ee896deef092f7fc65fdc3"
+      },
+      {
+        "supported": 3,
+        "correct": 0,
+        "scope": "e2f624349cd061f76e9f9d6f9f850e653fda282262f05ba7775e23d9282f90d7"
+      }
+    ]
+  },
+  "anchored-0": {
+    "reviews": 40,
+    "concepts": 118,
+    "cross_links": 463,
+    "operations": 694,
+    "actions": 1862,
+    "recalls": 106,
+    "notes": 35,
+    "marked": 5,
+    "replayed": 41,
+    "matched": 41,
+    "calibrated": 2,
+    "matched_submissions": 35,
+    "multiple_tables": 20,
+    "facet_mentions": 10,
+    "facet_wrong": 5,
+    "empty": 5,
+    "mappings": [
+      {
+        "supported": 3,
+        "correct": 3,
+        "scope": "ecfab17894b04faa6eac0566841b423b51420939f6ee896deef092f7fc65fdc3"
+      },
+      {
+        "supported": 3,
+        "correct": 3,
+        "scope": "8c65a8f3fdece0a4c0c7f2d86e3c619e88e874b4682be50dc26af263a4be6507"
+      }
+    ]
+  },
+  "notes-1": {
+    "reviews": 40,
+    "concepts": 119,
+    "cross_links": 528,
+    "operations": 775,
+    "actions": 1972,
+    "recalls": 69,
+    "notes": 40,
+    "marked": 19,
+    "replayed": 46,
+    "matched": 46,
+    "calibrated": 2,
+    "multiple_tables": 24,
+    "matched_submissions": 40,
+    "facet_mentions": 6,
+    "facet_wrong": 3,
+    "mappings": [
+      {
+        "supported": 3,
+        "correct": 3,
+        "scope": "8f49fe34efe564f726eb70fd8f2a5ea0c422cc6db3de81cb3c8cae7524510a20"
+      },
+      {
+        "supported": 3,
+        "correct": 0,
+        "scope": "316018e703f1957279abb8ab16d24bf2192c0d388ef3ef22bffcda29edd70e01"
+      }
+    ]
+  },
+  "anchored-1": {
+    "reviews": 40,
+    "concepts": 119,
+    "cross_links": 528,
+    "operations": 775,
+    "actions": 1972,
+    "recalls": 105,
+    "notes": 40,
+    "marked": 1,
+    "replayed": 46,
+    "matched": 46,
+    "calibrated": 2,
+    "multiple_tables": 23,
+    "matched_submissions": 40,
+    "facet_mentions": 7,
+    "facet_wrong": 1,
+    "mappings": [
+      {
+        "supported": 3,
+        "correct": 3,
+        "scope": "8f49fe34efe564f726eb70fd8f2a5ea0c422cc6db3de81cb3c8cae7524510a20"
+      },
+      {
+        "supported": 3,
+        "correct": 3,
+        "scope": "d1b1af21d433aa76ccb7fe413d518a9f6f1c5e9eab43411d2696581eb460abcc"
+      }
+    ]
+  },
+  "notes-2": {
+    "reviews": 40,
+    "concepts": 116,
+    "cross_links": 527,
+    "operations": 771,
+    "actions": 1973,
+    "recalls": 56,
+    "notes": 40,
+    "marked": 19,
+    "replayed": 46,
+    "matched": 46,
+    "calibrated": 2,
+    "facet_mentions": 6,
+    "facet_wrong": 3,
+    "matched_submissions": 40,
+    "multiple_tables": 26,
+    "mappings": [
+      {
+        "supported": 3,
+        "correct": 3,
+        "scope": "4ec11aaf0256b6a231cdd81d0d18ddfd711443a5cab4605ab584ce02c8a4c95a"
+      },
+      {
+        "supported": 3,
+        "correct": 0,
+        "scope": "8052d86b1496aa1d558eed6f2114a3af4e3f1bb9865ddb9446028dda74ef5ead"
+      }
+    ]
+  },
+  "anchored-2": {
+    "reviews": 40,
+    "concepts": 116,
+    "cross_links": 514,
+    "operations": 755,
+    "actions": 1946,
+    "recalls": 107,
+    "notes": 39,
+    "marked": 5,
+    "replayed": 45,
+    "matched": 45,
+    "calibrated": 2,
+    "facet_mentions": 12,
+    "facet_wrong": 5,
+    "matched_submissions": 39,
+    "multiple_tables": 22,
+    "empty": 1,
+    "mappings": [
+      {
+        "supported": 3,
+        "correct": 3,
+        "scope": "4ec11aaf0256b6a231cdd81d0d18ddfd711443a5cab4605ab584ce02c8a4c95a"
+      },
+      {
+        "supported": 3,
+        "correct": 3,
+        "scope": "d2e7d7ab32d98da8e0e702e1fdbcbcbd9363ce98ac49c462138c7ab576e96591"
+      }
+    ]
+  }
+}

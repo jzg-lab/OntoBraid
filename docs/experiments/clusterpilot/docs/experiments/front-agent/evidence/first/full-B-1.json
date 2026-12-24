@@ -1,0 +1,301 @@
+{
+  "task": "trial-337-full-B-1",
+  "case": "full",
+  "group": "B",
+  "model": "gpt-6.2-sol",
+  "prefix": "337",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 56,
+        "total_tokens": 668,
+        "elapsed_ms": 6319,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n3371",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 1.13
+    },
+    {
+      "usage": {
+        "prompt_tokens": 680,
+        "completion_tokens": 105,
+        "total_tokens": 785,
+        "elapsed_ms": 4126,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "dependencies": "n3371",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n3371",
+            "database",
+            "归档库"
+          ],
+          [
+            "n3372",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n3373",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n3374",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n3375",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n3376",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e3371",
+            "n3372",
+            "requires",
+            "n3371"
+          ],
+          [
+            "e3372",
+            "n3373",
+            "requires",
+            "n3371"
+          ],
+          [
+            "e3373",
+            "n3374",
+            "requires",
+            "n3371"
+          ],
+          [
+            "e3374",
+            "n3375",
+            "requires",
+            "n3371"
+          ],
+          [
+            "e3375",
+            "n3376",
+            "has_copy",
+            "n3374"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 2.67
+    },
+    {
+      "usage": {
+        "prompt_tokens": 984,
+        "completion_tokens": 177,
+        "total_tokens": 1161,
+        "elapsed_ms": 4093,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "walk": "n3375",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n3375",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 1.12
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1058,
+        "completion_tokens": 146,
+        "total_tokens": 1204,
+        "elapsed_ms": 4011,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "walk": "n3371",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n3371",
+            "database",
+            "归档库"
+          ],
+          [
+            "n3372",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n3373",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n3374",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n3375",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [
+          [
+            "e3371",
+            "n3372",
+            "requires",
+            "n3371"
+          ],
+          [
+            "e3372",
+            "n3373",
+            "requires",
+            "n3371"
+          ],
+          [
+            "e3373",
+            "n3374",
+            "requires",
+            "n3371"
+          ],
+          [
+            "e3374",
+            "n3375",
+            "requires",
+            "n3371"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 2.71
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1314,
+        "completion_tokens": 90,
+        "total_tokens": 1404,
+        "elapsed_ms": 5052,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "walk": "n3374",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n3374",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n3376",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e3375",
+            "n3376",
+            "has_copy",
+            "n3374"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 1.93
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1440,
+        "completion_tokens": 466,
+        "total_tokens": 1906,
+        "elapsed_ms": 7284,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e3371"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e3372"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e3375",
+              "e3373"
+            ]
+          }
+        ],
+        "unknown": "尚不清楚“内审副本”的同步方式及是否需要随库迁移，也未查明各项目的具体迁移配合事项；“格式转换”依赖归档库，但当前可见登记未显示其上游项目，无法确认是否还涉及其他项目。",
+        "note": "仅查询，未修改。春季画册、展厅预览直接依赖归档库；刊物排版持有“内审副本”，该副本依赖归档库，故一并列为核对对象，但不等同于项目直接依赖归档库。依据限本轮可见登记，查询返回均未截断。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 11986,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n3371",
+    "21": "n3372",
+    "22": "n3373",
+    "24": "n3374",
+    "28": "n3375",
+    "25": "n3376"
+  },
+  "links": {
+    "31": "e3371",
+    "32": "e3372",
+    "34": "e3373",
+    "36": "e3374",
+    "33": "e3375"
+  },
+  "tools": 5,
+  "elapsed_ms": 30906
+}

@@ -1,0 +1,13 @@
+{
+  "failed_run": "official01",
+  "date": "2026-12-23T01:04:48+00:00",
+  "affected": 25,
+  "scored": 0,
+  "usage": null,
+  "launch": "380e225e7ef2a7889b75ab1efce71c8ab3186c4dc5dd76a19128308aed67965f",
+  "reason": "NameError writing first result after import cleanup. No usable round. Fresh reset for all arms.",
+  "corrected_launch": "109f0b64be800fe3345ed212fb85c8eb0d5bf2dded86cab2e1de88ef224438e2",
+  "smoke": "dry03",
+  "simulated_attempts": 200,
+  "smoke_scored": 0
+}

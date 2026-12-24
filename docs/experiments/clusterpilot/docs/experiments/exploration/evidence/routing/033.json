@@ -1,0 +1,206 @@
+{
+  "job": {
+    "case": "ledger",
+    "method": "select",
+    "model": "gpt-6.2-sol",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "5009",
+  "question": "帮我核对一下账目库迁移涉及哪些直接和间接项目，附路径。按登记和近期记录判断现在还用不用。有疑点再看看日终路由，没证据的留未知。只读。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "9d8539c016efd22a0c08ca5d512c50fe2a5b6053ef304677f162fdaa2c04aef5",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1059,
+        "completion_tokens": 32,
+        "total_tokens": 1091,
+        "elapsed_ms": 2676,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "bundle": "账目库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n50091",
+                "database",
+                "账目库"
+              ],
+              [
+                "n50092",
+                "project",
+                "原料批次"
+              ],
+              [
+                "n50093",
+                "service",
+                "对账"
+              ],
+              [
+                "n50094",
+                "project",
+                "外卖结算"
+              ]
+            ],
+            "links": [
+              [
+                "e50091",
+                "n50092",
+                "requires",
+                "n50091"
+              ],
+              [
+                "e50092",
+                "n50093",
+                "requires",
+                "n50091"
+              ],
+              [
+                "e50093",
+                "n50094",
+                "requires",
+                "n50093"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r33",
+              "外卖结算",
+              28,
+              "访问成功"
+            ],
+            [
+              "r41",
+              "原料批次",
+              21,
+              "访问成功"
+            ]
+          ],
+          "change": [
+            [
+              "c91",
+              "外卖结算",
+              28,
+              "完成切走"
+            ],
+            [
+              "c12",
+              "原料批次",
+              24,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 4.658
+    },
+    {
+      "input_digest": "374828f83e7cea6828ae5364a90556109562033f6b6ddda51ee6fba617b65193",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1394,
+        "completion_tokens": 34,
+        "total_tokens": 1428,
+        "elapsed_ms": 3299,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "snapshot": "外卖结算"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "routes": {
+            "外卖结算": null
+          }
+        }
+      ],
+      "tool_ms": 0.245
+    },
+    {
+      "input_digest": "6b534de41970081e700da4021e21d61a70fdc5ebb8329f3889221e798b466139",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1462,
+        "completion_tokens": 192,
+        "total_tokens": 1654,
+        "elapsed_ms": 4192,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "原料批次",
+            "proof": [
+              "c12"
+            ],
+            "state": "已迁",
+            "via": [
+              "e50091"
+            ]
+          },
+          {
+            "project": "外卖结算",
+            "proof": [
+              "r33",
+              "c91"
+            ],
+            "state": "未知",
+            "via": [
+              "e50093",
+              "e50092"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 10173,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "107": "n50091",
+      "104": "n50092",
+      "116": "n50093",
+      "108": "n50094"
+    },
+    "links": {
+      "203": "e50091",
+      "208": "e50092",
+      "206": "e50093"
+    },
+    "tools": 2,
+    "graph_reads": [
+      [
+        "search",
+        16
+      ],
+      [
+        "dependencies",
+        3
+      ]
+    ],
+    "tables": 2,
+    "scans": 19,
+    "route_lookups": [
+      "外卖结算"
+    ]
+  }
+}

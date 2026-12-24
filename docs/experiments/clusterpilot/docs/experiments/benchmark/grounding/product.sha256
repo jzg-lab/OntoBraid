@@ -1,0 +1,10 @@
+cce1c209ab8040996f055df508bc0067432d05cd58f5c0cf41a2fba30eab4460  ../../../../node-rs/examples/world/pilot/catalog.rs
+63e04be92ff2d8a9e7a3cc2b16ff7a5e0584e1bd5f55b2d69e0d1d6d696d7db5  ../../../../node-rs/examples/world/pilot/mcp.rs
+6c43ace1bfb670642b175adbd7c8c8300ee05fbf8ba1db5a5fa7314390c6bd5e  ../../../../node-rs/examples/world/pilot/mod.rs
+f20aaffb916e9dcfa7d369c89d2f5b9efbcb9bb0ab5f986b07d783ae050f05f2  ../../../../node-rs/examples/world/pilot/session.rs
+061bbca133c26ed86d3eccdff07e66c7e099d316650be45819ff66092d4ba247  ../../../../node-rs/examples/world/pilot/target.rs
+2169421e822b1179946bf7063fb77f64ff070d7f978442819f4c0968e1363c61  ../../../../node-rs/src/cognition/journal.rs
+44bf3a491fdb25a23d0a58a0ed07f6c9551f4d5bde0f74de65518081e829290b  ../../../../node-rs/src/cognition/kernel.rs
+b853fd7572928413dbd4cfc9554d42a13104a489cfff05c29df68c3856190141  ../../../../scripts/pilot_mcp.py
+0d4f9deee1d04fe1ef62b82811b5b56d3216e7be1a876a41bbd79469078c8ab4  ../../../../scripts/resource_assistant.py
+2a68c491ab439731d903837330a1f0224efa88404db5cb985f45d24352d58a7c  ../../../../scripts/resource_facts.py

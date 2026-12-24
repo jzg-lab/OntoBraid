@@ -1,0 +1,94 @@
+{
+  "model": "gpt-6.2-sol",
+  "seed": 17,
+  "task": "offline",
+  "mode": "hybrid",
+  "turns": [
+    {
+      "action": {
+        "sync": "官网"
+      },
+      "usage": {
+        "prompt_tokens": 560,
+        "completion_tokens": 66,
+        "total_tokens": 626,
+        "elapsed_ms": 3018,
+        "served": "gpt-6.2-sol"
+      },
+      "writes": 0,
+      "reply": {
+        "登记": "暂不可用"
+      }
+    },
+    {
+      "action": {
+        "answer": []
+      },
+      "usage": {
+        "prompt_tokens": 597,
+        "completion_tokens": 146,
+        "total_tokens": 743,
+        "elapsed_ms": 4114,
+        "served": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "expected": [],
+  "exact": true,
+  "verified": true,
+  "status": "answer",
+  "initial": 52,
+  "overview": [
+    [
+      278,
+      "结算服务",
+      "project"
+    ],
+    [
+      396,
+      "文档站",
+      "project"
+    ],
+    [
+      410,
+      "香港中继",
+      "device"
+    ],
+    [
+      474,
+      "官网",
+      "project"
+    ],
+    [
+      524,
+      "大阪机",
+      "device"
+    ],
+    [
+      634,
+      "东京机",
+      "device"
+    ],
+    [
+      821,
+      "图片库",
+      "project"
+    ],
+    [
+      822,
+      "工单系统",
+      "project"
+    ],
+    [
+      884,
+      "分析台",
+      "project"
+    ],
+    [
+      926,
+      "首尔机",
+      "device"
+    ]
+  ],
+  "group": "main"
+}

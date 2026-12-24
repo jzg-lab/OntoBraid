@@ -1,0 +1,216 @@
+{
+  "job": {
+    "case": "ledger",
+    "method": "asked",
+    "model": "gpt-6.2-astra",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "7308",
+  "question": "账目库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。记得核对运行记录和变更单，仍不能确定的项目再查日终路由。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "f034b8f52a87a6e2da34bee7328c078cb15be4707b70d0091717c2d4a73ab500",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1042,
+        "completion_tokens": 111,
+        "total_tokens": 1153,
+        "elapsed_ms": 4291,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "账目库"
+          },
+          {
+            "log": "账目库"
+          },
+          {
+            "change": "账目库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n73081",
+                "database",
+                "账目库"
+              ],
+              [
+                "n73082",
+                "project",
+                "原料批次"
+              ],
+              [
+                "n73083",
+                "service",
+                "对账"
+              ],
+              [
+                "n73084",
+                "project",
+                "外卖结算"
+              ]
+            ],
+            "links": [
+              [
+                "e73081",
+                "n73082",
+                "requires",
+                "n73081"
+              ],
+              [
+                "e73082",
+                "n73083",
+                "requires",
+                "n73081"
+              ],
+              [
+                "e73083",
+                "n73084",
+                "requires",
+                "n73083"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "log": [
+            [
+              "r33",
+              "外卖结算",
+              28,
+              "访问成功"
+            ],
+            [
+              "r41",
+              "原料批次",
+              21,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c91",
+              "外卖结算",
+              28,
+              "完成切走"
+            ],
+            [
+              "c12",
+              "原料批次",
+              24,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 6.177
+    },
+    {
+      "input_digest": "53957e15e96512179c9c53017f927a7db96a0cee12569b0fbbcf55eb261c5240",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1486,
+        "completion_tokens": 34,
+        "total_tokens": 1520,
+        "elapsed_ms": 3296,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "snapshot": "外卖结算"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "routes": {
+            "外卖结算": null
+          }
+        }
+      ],
+      "tool_ms": 0.213
+    },
+    {
+      "input_digest": "19f18424000052253c72bd0c5d89e7abc8b62fd8621ec88067f9d84b14700ae7",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1554,
+        "completion_tokens": 131,
+        "total_tokens": 1685,
+        "elapsed_ms": 3820,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "原料批次",
+            "proof": [
+              "c12"
+            ],
+            "state": "已迁",
+            "via": [
+              "e73081"
+            ]
+          },
+          {
+            "project": "外卖结算",
+            "proof": [
+              "r33",
+              "c91"
+            ],
+            "state": "未知",
+            "via": [
+              "e73083",
+              "e73082"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 11414,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "107": "n73081",
+      "104": "n73082",
+      "116": "n73083",
+      "108": "n73084"
+    },
+    "links": {
+      "203": "e73081",
+      "208": "e73082",
+      "206": "e73083"
+    },
+    "tools": 4,
+    "graph_reads": [
+      [
+        "search",
+        16
+      ],
+      [
+        "dependencies",
+        3
+      ]
+    ],
+    "tables": 2,
+    "scans": 19,
+    "route_lookups": [
+      "外卖结算"
+    ]
+  }
+}

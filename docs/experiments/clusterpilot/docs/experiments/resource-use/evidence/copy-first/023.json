@@ -1,0 +1,200 @@
+{
+  "task": "copy-3610",
+  "model": "gpt-6.2-astra",
+  "case": "current",
+  "prefix": "3610",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 602,
+        "completion_tokens": 14,
+        "total_tokens": 616,
+        "elapsed_ms": 3822,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1285,
+      "action": {
+        "members": "c3610"
+      },
+      "reply": {
+        "归类成员": [
+          "p36105"
+        ]
+      },
+      "tool_ms": 0.97
+    },
+    {
+      "usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 14,
+        "total_tokens": 643,
+        "elapsed_ms": 5358,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1331,
+      "action": {
+        "inspect": "p36105"
+      },
+      "reply": {
+        "项目": "p36105",
+        "当前用途": "公益日",
+        "副本": [
+          [
+            "r36101",
+            "预览",
+            "机位15"
+          ],
+          [
+            "r36102",
+            "发布",
+            "机位15"
+          ]
+        ]
+      },
+      "tool_ms": 1.22
+    },
+    {
+      "usage": {
+        "prompt_tokens": 686,
+        "completion_tokens": 14,
+        "total_tokens": 700,
+        "elapsed_ms": 3812,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1470,
+      "action": {
+        "read": "r36102"
+      },
+      "reply": {
+        "verified": {
+          "branch": "work-212-1919",
+          "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+        }
+      },
+      "tool_ms": 8.23
+    },
+    {
+      "usage": {
+        "prompt_tokens": 743,
+        "completion_tokens": 47,
+        "total_tokens": 790,
+        "elapsed_ms": 4724,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1578,
+      "action": {
+        "answer": {
+          "branch": "work-212-1919",
+          "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object",
+    "object",
+    "object"
+  ],
+  "bytes": 5664,
+  "delivery_ms": 13003,
+  "entry": {
+    "站点": [
+      [
+        "p36101",
+        "站点-44"
+      ],
+      [
+        "p36102",
+        "站点-87"
+      ],
+      [
+        "p36103",
+        "站点-12"
+      ],
+      [
+        "p36104",
+        "站点-60"
+      ],
+      [
+        "p36105",
+        "站点-45"
+      ],
+      [
+        "p36106",
+        "站点-59"
+      ]
+    ],
+    "可选分类": [
+      "c3610",
+      "帆影·公益日入口"
+    ]
+  },
+  "delivery_turn": 3,
+  "elapsed_ms": 17726,
+  "projects": {
+    "1226": "p36101",
+    "2105": "p36102",
+    "2435": "p36103",
+    "3520": "p36104",
+    "4836": "p36105",
+    "4915": "p36106"
+  },
+  "slots": {
+    "1392": "r36101",
+    "1919": "r36102"
+  },
+  "graph_calls": 6,
+  "scans": 11,
+  "registry_reads": 1,
+  "tools": 3,
+  "ticket": {
+    "registration": {
+      "generation": 1,
+      "host": 2513,
+      "node": "node",
+      "project": 4836,
+      "replica": 1919,
+      "service_key": "slot-1919",
+      "until": 45,
+      "version": 1
+    },
+    "until": 45,
+    "request": "read-3610"
+  },
+  "receipt": {
+    "generation": 1,
+    "host": 2513,
+    "node": "node",
+    "observed": 21,
+    "project": 4836,
+    "replica": 1919,
+    "request": "read-3610",
+    "revision": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    },
+    "service": "slot-1919",
+    "version": 1
+  },
+  "delivery": {
+    "branch": "work-212-1919",
+    "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+  },
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {
+      "982": 1
+    }
+  },
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "seed": 212,
+    "case": "current"
+  },
+  "index": 23
+}

@@ -1,0 +1,104 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4023",
+  "task": "entry-4023",
+  "case": "names",
+  "question": "按当前登记，哪些项目会受账目库调整影响？只列证据，不做操作。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 117,
+        "total_tokens": 125,
+        "elapsed_ms": 170,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "账目库"
+      }
+    }
+  ],
+  "tools": 2,
+  "status": "complete",
+  "bytes": 448,
+  "plan": {
+    "status": "complete",
+    "tools": 2,
+    "scans": 19,
+    "page_sizes": [
+      3
+    ],
+    "result": {
+      "complete_in_scope": true,
+      "answer": [
+        {
+          "project": "原料批次",
+          "via": [
+            "e40232"
+          ]
+        },
+        {
+          "project": "外卖结算",
+          "via": [
+            "e40233",
+            "e40231"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "e40231",
+          "n40232",
+          "requires",
+          "n40231"
+        ],
+        [
+          "e40232",
+          "n40233",
+          "requires",
+          "n40231"
+        ],
+        [
+          "e40233",
+          "n40234",
+          "requires",
+          "n40232"
+        ]
+      ],
+      "objects": [
+        [
+          "n40231",
+          "database",
+          "账目库"
+        ],
+        [
+          "n40232",
+          "service",
+          "对账"
+        ],
+        [
+          "n40233",
+          "project",
+          "原料批次"
+        ],
+        [
+          "n40234",
+          "project",
+          "外卖结算"
+        ]
+      ],
+      "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+      "note": "每个项目列一条可见登记路径。"
+    }
+  },
+  "elapsed_ms": 202,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 39,
+    "shape": "deep"
+  },
+  "experiment": "entry",
+  "index": 23,
+  "local": true
+}

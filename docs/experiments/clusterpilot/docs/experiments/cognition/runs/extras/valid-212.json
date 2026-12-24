@@ -1,0 +1,258 @@
+{
+  "model": "gpt-6.2-sol",
+  "mode": "valid",
+  "seed": 212,
+  "task": "audit",
+  "verified": true,
+  "status": "answer",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 532,
+        "completion_tokens": 51,
+        "total_tokens": 583,
+        "elapsed_ms": 5863,
+        "served": "gpt-6.2-sol"
+      },
+      "input": {
+        "journal": {
+          "actions": [
+            {
+              "actor": "catalog",
+              "at": 25,
+              "event": {
+                "commit": {
+                  "confirmed": false,
+                  "evidence": "front-note",
+                  "keys": [
+                    {
+                      "link": 8000
+                    }
+                  ]
+                }
+              },
+              "revision": 2
+            },
+            {
+              "actor": "catalog",
+              "at": 25,
+              "event": {
+                "execution": {
+                  "executor": 505,
+                  "initiator": 697,
+                  "inspected": [
+                    {
+                      "link": 8000
+                    }
+                  ],
+                  "observed": 24,
+                  "relay": 822,
+                  "request": "q2"
+                }
+              },
+              "revision": 2
+            }
+          ],
+          "operations": [
+            {
+              "actor": "catalog",
+              "at": 25,
+              "delta": {
+                "after": {
+                  "evidence": "front-note",
+                  "fact": {
+                    "id": 8000,
+                    "kind": "builds",
+                    "source": 697,
+                    "target": 822,
+                    "type": "link",
+                    "until": null
+                  },
+                  "observed": 25,
+                  "revision": 2
+                },
+                "before": null
+              },
+              "revision": 2
+            }
+          ]
+        },
+        "observations": [
+          {
+            "observed": 26,
+            "record": {
+              "put": {
+                "id": 8000,
+                "kind": "builds",
+                "source": 697,
+                "target": 822,
+                "type": "link",
+                "until": null
+              }
+            },
+            "source": "registration",
+            "until": 49
+          }
+        ]
+      },
+      "action": {
+        "decision": "keep"
+      }
+    }
+  ],
+  "kernel": {
+    "after": {
+      "actions": [
+        {
+          "actor": "catalog",
+          "at": 25,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "front-note",
+              "keys": [
+                {
+                  "link": 8000
+                }
+              ]
+            }
+          },
+          "revision": 2
+        },
+        {
+          "actor": "catalog",
+          "at": 25,
+          "event": {
+            "execution": {
+              "executor": 505,
+              "initiator": 697,
+              "inspected": [
+                {
+                  "link": 8000
+                }
+              ],
+              "observed": 24,
+              "relay": 822,
+              "request": "q2"
+            }
+          },
+          "revision": 2
+        }
+      ],
+      "operations": [
+        {
+          "actor": "catalog",
+          "at": 25,
+          "delta": {
+            "after": {
+              "evidence": "front-note",
+              "fact": {
+                "id": 8000,
+                "kind": "builds",
+                "source": 697,
+                "target": 822,
+                "type": "link",
+                "until": null
+              },
+              "observed": 25,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        }
+      ]
+    },
+    "changed": false,
+    "journal": {
+      "actions": [
+        {
+          "actor": "catalog",
+          "at": 25,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "front-note",
+              "keys": [
+                {
+                  "link": 8000
+                }
+              ]
+            }
+          },
+          "revision": 2
+        },
+        {
+          "actor": "catalog",
+          "at": 25,
+          "event": {
+            "execution": {
+              "executor": 505,
+              "initiator": 697,
+              "inspected": [
+                {
+                  "link": 8000
+                }
+              ],
+              "observed": 24,
+              "relay": 822,
+              "request": "q2"
+            }
+          },
+          "revision": 2
+        }
+      ],
+      "operations": [
+        {
+          "actor": "catalog",
+          "at": 25,
+          "delta": {
+            "after": {
+              "evidence": "front-note",
+              "fact": {
+                "id": 8000,
+                "kind": "builds",
+                "source": 697,
+                "target": 822,
+                "type": "link",
+                "until": null
+              },
+              "observed": 25,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        }
+      ]
+    },
+    "observations": [
+      {
+        "observed": 26,
+        "record": {
+          "put": {
+            "id": 8000,
+            "kind": "builds",
+            "source": 697,
+            "target": 822,
+            "type": "link",
+            "until": null
+          }
+        },
+        "source": "registration",
+        "until": 49
+      }
+    ],
+    "verdict": [
+      {
+        "evidence": "registration",
+        "key": {
+          "link": 8000
+        },
+        "verdict": "consistent"
+      }
+    ]
+  },
+  "expected": "keep",
+  "group": "extras"
+}

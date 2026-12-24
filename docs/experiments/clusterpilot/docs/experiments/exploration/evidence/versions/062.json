@@ -1,0 +1,187 @@
+{
+  "job": {
+    "case": "rice",
+    "method": "steps",
+    "model": "gpt-6.2-sol",
+    "native": true,
+    "version": true
+  },
+  "prefix": "9657",
+  "question": "只读查一下白榆「订货会」站点的发布版本，给我分支和完整提交号。再对照最近一次成功发布单，看是否一致，哪一项不同。核实不到的别猜。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "d8a10bd30ca9cd5219bf0afd2e276ebdd6cfd1fcbd63ef2857ae42e3cedc472e",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 962,
+        "completion_tokens": 33,
+        "total_tokens": 995,
+        "elapsed_ms": 4415,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "lookup": "订货会"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p96573",
+          "当前用途": "订货会",
+          "副本": [
+            [
+              "r96571",
+              "预览",
+              "机位8"
+            ],
+            [
+              "r96572",
+              "发布",
+              "机位8"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 1.109
+    },
+    {
+      "input_digest": "b6cb34cee9a546d4c76670dbe91f59a6b3a9bd9e32932944716d7678ff88fed2",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1081,
+        "completion_tokens": 33,
+        "total_tokens": 1114,
+        "elapsed_ms": 2438,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "read": "r96572"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "verified": {
+            "branch": "work-83-3100",
+            "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+          }
+        }
+      ],
+      "tool_ms": 4.998
+    },
+    {
+      "input_digest": "071b1bc06ce24b91192d476a71b236be4d274ab50261654e6ee2d63fd838e56d",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1190,
+        "completion_tokens": 32,
+        "total_tokens": 1222,
+        "elapsed_ms": 3204,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "history": "订货会"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            }
+          ]
+        }
+      ],
+      "tool_ms": 0.234
+    },
+    {
+      "input_digest": "efcc80d16fed8490666da5f8602c65d883163e338ffcd7c1b359c4da0f68d71e",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1307,
+        "completion_tokens": 97,
+        "total_tokens": 1404,
+        "elapsed_ms": 3147,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-83-3100",
+            "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179",
+            "record": "无",
+            "result": "未知"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 13210,
+  "host": {
+    "tools": 3,
+    "operations": [
+      {
+        "lookup": "订货会"
+      },
+      {
+        "read": "r96572"
+      },
+      {
+        "history": "订货会"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1800": "r96571",
+      "3100": "r96572"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 1281,
+        "node": "node",
+        "project": 4515,
+        "replica": 3100,
+        "service_key": "slot-3100",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-9657"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 1281,
+      "node": "node",
+      "observed": 21,
+      "project": 4515,
+      "replica": 3100,
+      "request": "read-9657",
+      "revision": {
+        "branch": "work-83-3100",
+        "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+      },
+      "service": "slot-3100",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+    }
+  }
+}

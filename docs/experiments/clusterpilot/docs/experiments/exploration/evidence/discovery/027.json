@@ -1,0 +1,298 @@
+{
+  "job": {
+    "case": "studio",
+    "method": "asked",
+    "model": "gpt-6.2-sol",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "2554",
+  "question": "归档库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。记得核对运行记录和变更单，仍不能确定的项目再查日终路由。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "30590c2276eb57a959bef88ea19dbe612a9011b37652c91011db4f21e758ee73",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1042,
+        "completion_tokens": 32,
+        "total_tokens": 1074,
+        "elapsed_ms": 2551,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n25541",
+                "database",
+                "归档库"
+              ],
+              [
+                "n25542",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n25543",
+                "project",
+                "展厅预览"
+              ],
+              [
+                "n25544",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n25545",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n25546",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e25541",
+                "n25542",
+                "requires",
+                "n25541"
+              ],
+              [
+                "e25542",
+                "n25543",
+                "requires",
+                "n25541"
+              ],
+              [
+                "e25543",
+                "n25544",
+                "requires",
+                "n25541"
+              ],
+              [
+                "e25544",
+                "n25545",
+                "requires",
+                "n25541"
+              ],
+              [
+                "e25545",
+                "n25546",
+                "has_copy",
+                "n25544"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 5.264
+    },
+    {
+      "input_digest": "bd72134c03b3543288b39ab121975ab1205217ed1d3c21e8092f66e26f4d6de3",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1363,
+        "completion_tokens": 85,
+        "total_tokens": 1448,
+        "elapsed_ms": 3055,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "归档库"
+          },
+          {
+            "change": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ],
+            [
+              "r95",
+              "展厅预览",
+              30,
+              "访问失败"
+            ],
+            [
+              "r33",
+              "展厅预览",
+              22,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c16",
+              "展厅预览",
+              30,
+              "计划切走"
+            ],
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.557
+    },
+    {
+      "input_digest": "1158bd4f81300fae66e118fbeca408cdd785ed28ca48b3fd3bedaa32b4da8186",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1688,
+        "completion_tokens": 34,
+        "total_tokens": 1722,
+        "elapsed_ms": 3170,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "snapshot": "展厅预览"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "routes": {
+            "展厅预览": [
+              "s13",
+              30,
+              "生效",
+              "新库"
+            ]
+          }
+        }
+      ],
+      "tool_ms": 0.339
+    },
+    {
+      "input_digest": "02ef28340f733c09c62b45c01a1c8ecf437d197ddaf2636fb95617af74c7886a",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1773,
+        "completion_tokens": 236,
+        "total_tokens": 2009,
+        "elapsed_ms": 5115,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "proof": [
+              "r61"
+            ],
+            "state": "在用",
+            "via": [
+              "e25541"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "proof": [
+              "s13"
+            ],
+            "state": "已迁",
+            "via": [
+              "e25542"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "proof": [
+              "c54"
+            ],
+            "state": "已迁",
+            "via": [
+              "e25545",
+              "e25543"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 13898,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n25541",
+      "21": "n25542",
+      "22": "n25543",
+      "24": "n25544",
+      "28": "n25545",
+      "25": "n25546"
+    },
+    "links": {
+      "31": "e25541",
+      "32": "e25542",
+      "34": "e25543",
+      "36": "e25544",
+      "33": "e25545"
+    },
+    "tools": 4,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 2,
+    "scans": 13,
+    "route_lookups": [
+      "展厅预览"
+    ]
+  }
+}

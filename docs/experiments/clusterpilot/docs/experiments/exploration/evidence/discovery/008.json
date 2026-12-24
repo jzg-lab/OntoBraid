@@ -1,0 +1,224 @@
+{
+  "job": {
+    "case": "restricted",
+    "method": "menu",
+    "model": "gpt-6.2-sol",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "3765",
+  "question": "归档库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "0b338e627e0c33a1b14e921b62d580030762a2a4b6e56c58d83c44c337c757c9",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 32,
+        "total_tokens": 1035,
+        "elapsed_ms": 2940,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n37651",
+                "database",
+                "归档库"
+              ],
+              [
+                "n37652",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n37653",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n37654",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n37655",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e37651",
+                "n37652",
+                "requires",
+                "n37651"
+              ],
+              [
+                "e37652",
+                "n37653",
+                "requires",
+                "n37651"
+              ],
+              [
+                "e37653",
+                "n37654",
+                "requires",
+                "n37651"
+              ],
+              [
+                "e37654",
+                "n37655",
+                "has_copy",
+                "n37653"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 5.12
+    },
+    {
+      "input_digest": "dafa4cd24589bf84ca6c6c277ed7ad9c5ccd133cb95c1f8d6d60b8d86a3143b7",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1278,
+        "completion_tokens": 85,
+        "total_tokens": 1363,
+        "elapsed_ms": 3202,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "归档库"
+          },
+          {
+            "change": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.528
+    },
+    {
+      "input_digest": "63e04b34702a56e5662d626abf68b72d5520b8fbb13c18e9b6ce9188d9d502af",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1530,
+        "completion_tokens": 221,
+        "total_tokens": 1751,
+        "elapsed_ms": 4678,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "proof": [
+              "r61"
+            ],
+            "state": "在用",
+            "via": [
+              "e37651"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "proof": [
+              "c54"
+            ],
+            "state": "已迁",
+            "via": [
+              "e37654",
+              "e37652"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 10826,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n37651",
+      "21": "n37652",
+      "24": "n37653",
+      "28": "n37654",
+      "25": "n37655"
+    },
+    "links": {
+      "31": "e37651",
+      "34": "e37652",
+      "36": "e37653",
+      "33": "e37654"
+    },
+    "tools": 3,
+    "graph_reads": [
+      [
+        "search",
+        7
+      ],
+      [
+        "dependencies",
+        4
+      ]
+    ],
+    "tables": 2,
+    "scans": 11,
+    "route_lookups": []
+  }
+}

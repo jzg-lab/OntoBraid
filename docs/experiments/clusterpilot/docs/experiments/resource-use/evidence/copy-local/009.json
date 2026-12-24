@@ -1,0 +1,93 @@
+{
+  "task": "copy-4009",
+  "model": "qwen2.5-1.5b-local",
+  "case": "current",
+  "prefix": "4009",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 361,
+        "total_tokens": 380,
+        "elapsed_ms": 376,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1285,
+      "action": {
+        "answer": {
+          "branch": "p40095",
+          "commit": "完整提交号"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object"
+  ],
+  "bytes": 1285,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p40091",
+        "站点-95"
+      ],
+      [
+        "p40092",
+        "站点-39"
+      ],
+      [
+        "p40093",
+        "站点-89"
+      ],
+      [
+        "p40094",
+        "站点-47"
+      ],
+      [
+        "p40095",
+        "站点-42"
+      ],
+      [
+        "p40096",
+        "站点-86"
+      ]
+    ],
+    "可选分类": [
+      "c4009",
+      "白榆·订货会入口"
+    ]
+  },
+  "elapsed_ms": 376,
+  "projects": {
+    "1287": "p40091",
+    "2007": "p40092",
+    "4515": "p40093",
+    "4661": "p40094",
+    "4870": "p40095",
+    "5581": "p40096"
+  },
+  "slots": {},
+  "graph_calls": 2,
+  "scans": 6,
+  "registry_reads": 0,
+  "tools": 0,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "seed": 83,
+    "case": "current"
+  },
+  "experiment": "copies",
+  "index": 9,
+  "local": true
+}

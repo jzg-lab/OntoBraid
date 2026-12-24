@@ -1,0 +1,39 @@
+{
+  "task": "intent-4006",
+  "prefix": "4006",
+  "case": "different",
+  "model": "qwen2.5-1.5b-local",
+  "status": "outside_scope",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 128,
+        "total_tokens": 143,
+        "elapsed_ms": 252,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "brand": "帆影",
+        "use": "公益",
+        "role": "发布"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "帮我看一眼，帆影做公益日的那个站，现在发布版本是哪条分支、哪个提交，别去改。",
+  "bytes": 480,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 252,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "different",
+    "seed": 212,
+    "interface": "holdout"
+  },
+  "experiment": "holdout",
+  "index": 6,
+  "local": true
+}

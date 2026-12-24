@@ -1,0 +1,62 @@
+{
+  "initial": {
+    "state": "completed",
+    "calls": 6,
+    "operations": 2,
+    "reads": 0
+  },
+  "organize": {
+    "state": "completed",
+    "calls": 24,
+    "operations": 11,
+    "reads": 0
+  },
+  "successor": {
+    "state": "completed",
+    "calls": 7,
+    "operations": 0,
+    "reads": 1
+  },
+  "view": {
+    "state": "completed",
+    "calls": 4,
+    "operations": 0,
+    "reads": 0
+  },
+  "correct": {
+    "state": "completed",
+    "calls": 9,
+    "operations": 6,
+    "reads": 0
+  },
+  "fresh": {
+    "state": "completed",
+    "calls": 10,
+    "operations": 0,
+    "reads": 1
+  },
+  "revoked": {
+    "state": "incomplete",
+    "calls": 2,
+    "operations": 0,
+    "reads": 0
+  },
+  "interrupted": {
+    "state": "interrupted",
+    "calls": 2,
+    "operations": 1,
+    "reads": 0
+  },
+  "old": {
+    "state": "incomplete",
+    "calls": 2,
+    "operations": 0,
+    "reads": 0
+  },
+  "restart": {
+    "state": "completed",
+    "calls": 5,
+    "operations": 0,
+    "reads": 0
+  }
+}

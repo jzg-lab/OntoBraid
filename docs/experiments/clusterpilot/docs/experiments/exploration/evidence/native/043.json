@@ -1,0 +1,176 @@
+{
+  "job": {
+    "case": "ledger",
+    "method": "bundle",
+    "model": "gpt-6.2-sol",
+    "native": true
+  },
+  "prefix": "8078",
+  "question": "准备迁移账目库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "41320fc5844289df105f8808cb1a3ad199b71f28dfdecf859c8bce20c687695b",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 959,
+        "completion_tokens": 32,
+        "total_tokens": 991,
+        "elapsed_ms": 2605,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "bundle": "账目库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n80781",
+                "database",
+                "账目库"
+              ],
+              [
+                "n80782",
+                "project",
+                "原料批次"
+              ],
+              [
+                "n80783",
+                "service",
+                "对账"
+              ],
+              [
+                "n80784",
+                "project",
+                "外卖结算"
+              ]
+            ],
+            "links": [
+              [
+                "e80781",
+                "n80782",
+                "requires",
+                "n80781"
+              ],
+              [
+                "e80782",
+                "n80783",
+                "requires",
+                "n80781"
+              ],
+              [
+                "e80783",
+                "n80784",
+                "requires",
+                "n80783"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r33",
+              "外卖结算",
+              28,
+              "访问成功"
+            ],
+            [
+              "r41",
+              "原料批次",
+              21,
+              "访问成功"
+            ]
+          ],
+          "change": [
+            [
+              "c91",
+              "外卖结算",
+              28,
+              "完成切走"
+            ],
+            [
+              "c12",
+              "原料批次",
+              24,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 2.252
+    },
+    {
+      "input_digest": "7f345e4345c1fc8d8cadc7d7c1a0fee15ebee7dbb38a2716b01dfe608c1d6864",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1294,
+        "completion_tokens": 228,
+        "total_tokens": 1522,
+        "elapsed_ms": 4953,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "原料批次",
+            "proof": [
+              "c12"
+            ],
+            "state": "已迁",
+            "via": [
+              "e80781"
+            ]
+          },
+          {
+            "project": "外卖结算",
+            "proof": [
+              "r33",
+              "c91"
+            ],
+            "state": "未知",
+            "via": [
+              "e80783",
+              "e80782"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 7561,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "107": "n80781",
+      "104": "n80782",
+      "116": "n80783",
+      "108": "n80784"
+    },
+    "links": {
+      "203": "e80781",
+      "208": "e80782",
+      "206": "e80783"
+    },
+    "tools": 1,
+    "graph_reads": [
+      [
+        "search",
+        16
+      ],
+      [
+        "dependencies",
+        3
+      ]
+    ],
+    "tables": 2,
+    "scans": 19
+  }
+}

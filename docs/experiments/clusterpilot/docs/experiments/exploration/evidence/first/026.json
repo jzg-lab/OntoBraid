@@ -1,0 +1,203 @@
+{
+  "job": {
+    "case": "ledger",
+    "method": "batch",
+    "model": "gpt-6.2-astra"
+  },
+  "prefix": "3571",
+  "question": "准备迁移账目库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "2f762e53a1c61b91bdc1d5e9cab3174a8744679d9e47729fde5730de18fdf428",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 946,
+        "completion_tokens": 18,
+        "total_tokens": 964,
+        "elapsed_ms": 2716,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "账目库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n35711",
+                "database",
+                "账目库"
+              ],
+              [
+                "n35712",
+                "project",
+                "原料批次"
+              ],
+              [
+                "n35713",
+                "service",
+                "对账"
+              ],
+              [
+                "n35714",
+                "project",
+                "外卖结算"
+              ]
+            ],
+            "links": [
+              [
+                "e35711",
+                "n35712",
+                "requires",
+                "n35711"
+              ],
+              [
+                "e35712",
+                "n35713",
+                "requires",
+                "n35711"
+              ],
+              [
+                "e35713",
+                "n35714",
+                "requires",
+                "n35713"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 2.28
+    },
+    {
+      "input_digest": "c3615eac6a952fb01838f7bd997cde4e7d609c059bc821eececcd99d821e902a",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1073,
+        "completion_tokens": 24,
+        "total_tokens": 1097,
+        "elapsed_ms": 3030,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "账目库"
+          },
+          {
+            "change": "账目库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r33",
+              "外卖结算",
+              28,
+              "访问成功"
+            ],
+            [
+              "r41",
+              "原料批次",
+              21,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c91",
+              "外卖结算",
+              28,
+              "完成切走"
+            ],
+            [
+              "c12",
+              "原料批次",
+              24,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.291
+    },
+    {
+      "input_digest": "ff44256b2ee270ec4ed26a194a4c94c381285b938abf438ba108781b961b1404",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1167,
+        "completion_tokens": 72,
+        "total_tokens": 1239,
+        "elapsed_ms": 5381,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "原料批次",
+            "via": [
+              "e35711"
+            ],
+            "state": "已迁",
+            "proof": [
+              "c12"
+            ]
+          },
+          {
+            "project": "外卖结算",
+            "via": [
+              "e35713",
+              "e35712"
+            ],
+            "state": "未知",
+            "proof": [
+              "r33",
+              "c91"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 11130,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "107": "n35711",
+      "104": "n35712",
+      "116": "n35713",
+      "108": "n35714"
+    },
+    "links": {
+      "203": "e35711",
+      "208": "e35712",
+      "206": "e35713"
+    },
+    "tools": 3,
+    "graph_reads": [
+      [
+        "search",
+        16
+      ],
+      [
+        "dependencies",
+        3
+      ]
+    ],
+    "tables": 2,
+    "scans": 19
+  }
+}

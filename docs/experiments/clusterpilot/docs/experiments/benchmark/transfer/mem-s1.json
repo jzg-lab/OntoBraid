@@ -1,0 +1,48 @@
+{
+  "start": "2026-12-22T17:48:37+00:00",
+  "models": {
+    "1214": "deepseek-v4.1-flash-1214",
+    "1017": "deepseek-v4.1-flash-1017",
+    "pro": "deepseek-v4-pro-0813",
+    "0731": "deepseek-v4-flash-0731"
+  },
+  "arms": {
+    "full": "standard",
+    "dated": "memory-current",
+    "brief": "memory-current"
+  },
+  "config": {
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 220,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "source": {
+    "judge": "425fd1073e98b380139f5803a340f71f0fa0567d8d4d673bc971fcd862ccbfd1",
+    "driver": "cf67d620faa0632ed3205165dc069b90d54f61022eb57f346cd5013d5f08443e",
+    "runner": "d6392531e243a1d420debcfd8f739965118794d9da909b5f6ed60813a28c1f64",
+    "product": "eac2ace42f09069c0f88f2f9eeacd68f176c73739c6412d05abe7db560903061"
+  },
+  "repeat": 1,
+  "bank": "fb4f79eef9f5c275d56acaff26aeea809b596a78dfe2c86a2769e4aeb45e24cb",
+  "runs": [
+    "mem-s1-1214-full",
+    "mem-s1-1214-dated",
+    "mem-s1-1214-brief",
+    "mem-s1-1017-full",
+    "mem-s1-1017-dated",
+    "mem-s1-1017-brief",
+    "mem-s1-pro-full",
+    "mem-s1-pro-dated",
+    "mem-s1-pro-brief",
+    "mem-s1-0731-full",
+    "mem-s1-0731-dated",
+    "mem-s1-0731-brief"
+  ],
+  "workers": 10,
+  "design": "dd2ecb49472a1ff07a57a99204c904ffab4d74c6d2b4b34bf6f2fc1431687c9e"
+}

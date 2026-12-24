@@ -1,0 +1,83 @@
+{
+  "job": {
+    "case": "chain",
+    "method": "split",
+    "model": "qwen2.5-1.5b-local"
+  },
+  "prefix": "8686",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "b8f285e0526ce93ed59f106033f7860e49d61ef642031a2819011768dc5e0159",
+      "format": "object",
+      "usage": {
+        "completion_tokens": 131,
+        "prompt_tokens": 480,
+        "total_tokens": 611,
+        "elapsed_ms": 2313,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "归档库",
+            "via": [
+              "归档库",
+              "归档库"
+            ],
+            "state": "在用或已迁或未知",
+            "proof": [
+              "记录号"
+            ]
+          },
+          {
+            "project": "项目A",
+            "via": [
+              "归档库",
+              "项目A"
+            ],
+            "state": "在用或已迁或未知",
+            "proof": [
+              "记录号"
+            ]
+          },
+          {
+            "project": "项目B",
+            "via": [
+              "归档库",
+              "项目B"
+            ],
+            "state": "在用或已迁或未知",
+            "proof": [
+              "记录号"
+            ]
+          },
+          {
+            "project": "项目C",
+            "via": [
+              "归档库",
+              "项目C"
+            ],
+            "state": "在用或已迁或未知",
+            "proof": [
+              "记录号"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 2313,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {},
+    "links": {},
+    "tools": 0,
+    "graph_reads": [],
+    "tables": 0,
+    "scans": 0
+  }
+}

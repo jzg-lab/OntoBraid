@@ -1,0 +1,232 @@
+{
+  "job": {
+    "case": "studio",
+    "method": "bundle",
+    "model": "gpt-6.2-sol"
+  },
+  "prefix": "9546",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "5035aebd41a99bc7f1170d7e746c863bd3c144122dd8dbfc4121d1e3dbdcadf4",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1425,
+        "completion_tokens": 30,
+        "total_tokens": 1455,
+        "elapsed_ms": 2448,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "bundle": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n95461",
+                "database",
+                "归档库"
+              ],
+              [
+                "n95462",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n95463",
+                "project",
+                "展厅预览"
+              ],
+              [
+                "n95464",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n95465",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n95466",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e95461",
+                "n95462",
+                "requires",
+                "n95461"
+              ],
+              [
+                "e95462",
+                "n95463",
+                "requires",
+                "n95461"
+              ],
+              [
+                "e95463",
+                "n95464",
+                "requires",
+                "n95461"
+              ],
+              [
+                "e95464",
+                "n95465",
+                "requires",
+                "n95461"
+              ],
+              [
+                "e95465",
+                "n95466",
+                "has_copy",
+                "n95464"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ],
+            [
+              "r95",
+              "展厅预览",
+              30,
+              "访问失败"
+            ],
+            [
+              "r33",
+              "展厅预览",
+              22,
+              "访问成功"
+            ]
+          ],
+          "change": [
+            [
+              "c16",
+              "展厅预览",
+              30,
+              "计划切走"
+            ],
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 7.607
+    },
+    {
+      "input_digest": "82695cc14ae35473f6dd5714a9b2f9124c362621fe9e00c058c4a06e0843b98a",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1942,
+        "completion_tokens": 253,
+        "total_tokens": 2195,
+        "elapsed_ms": 4220,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e95461"
+            ],
+            "state": "在用",
+            "proof": [
+              "r61"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e95462"
+            ],
+            "state": "未知",
+            "proof": []
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e95465",
+              "e95463"
+            ],
+            "state": "已迁",
+            "proof": [
+              "c54"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 6676,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n95461",
+      "21": "n95462",
+      "22": "n95463",
+      "24": "n95464",
+      "28": "n95465",
+      "25": "n95466"
+    },
+    "links": {
+      "31": "e95461",
+      "32": "e95462",
+      "34": "e95463",
+      "36": "e95464",
+      "33": "e95465"
+    },
+    "tools": 1,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 2,
+    "scans": 13
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "checked": "f416b71016760718deee73a01f1b143a",
+  "after": {
+    "entry": {
+      "actor": "agent-relay-editor",
+      "ended": 1797821963,
+      "last_tool": "record_builder",
+      "review": {
+        "corrected": [
+          {
+            "link": 52
+          }
+        ],
+        "review": {
+          "at": {
+            "policy": 1,
+            "revision": 4,
+            "subject": "reviewer"
+          },
+          "findings": [
+            {
+              "evidence": "目标端当前登记",
+              "key": {
+                "link": 52
+              },
+              "verdict": "consistent"
+            }
+          ]
+        }
+      },
+      "started": 1797821963,
+      "state": "completed",
+      "task": "f416b71016760718deee73a01f1b143a"
+    },
+    "log": {
+      "actions": [
+        {
+          "actor": "agent-relay-editor",
+          "at": 1797821963,
+          "event": {
+            "lookup": {
+              "objects": [
+                1,
+                23
+              ],
+              "purpose": "browse"
+            }
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-relay-editor",
+          "at": 1797821963,
+          "event": {
+            "tool": {
+              "name": "overview",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 2,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-relay-editor",
+          "at": 1797821963,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "前台登记 · 构建职责，待核对服务登记",
+              "keys": [
+                {
+                  "link": 52
+                }
+              ]
+            }
+          },
+          "revision": 3
+        },
+        {
+          "actor": "agent-relay-editor",
+          "at": 1797821963,
+          "event": {
+            "tool": {
+              "name": "record_builder",
+              "result": {
+                "references_expired": true,
+                "revision": 3,
+                "written": true
+              }
+            }
+          },
+          "revision": 3
+        },
+        {
+          "actor": "reviewer",
+          "at": 1797821964,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "目标端当前登记",
+              "keys": [
+                {
+                  "link": 52
+                }
+              ]
+            }
+          },
+          "revision": 4
+        }
+      ],
+      "operations": [
+        {
+          "actor": "agent-relay-editor",
+          "at": 1797821963,
+          "delta": {
+            "after": {
+              "evidence": "前台登记 · 构建职责，待核对服务登记",
+              "fact": {
+                "id": 52,
+                "kind": "builds",
+                "source": 23,
+                "target": 1,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797821963,
+              "revision": 3
+            },
+            "before": null
+          },
+          "revision": 3
+        },
+        {
+          "actor": "reviewer",
+          "at": 1797821964,
+          "delta": {
+            "after": null,
+            "before": {
+              "evidence": "前台登记 · 构建职责，待核对服务登记",
+              "fact": {
+                "id": 52,
+                "kind": "builds",
+                "source": 23,
+                "target": 1,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797821963,
+              "revision": 3
+            }
+          },
+          "revision": 4
+        }
+      ]
+    },
+    "review_note": null,
+    "verified": []
+  }
+}

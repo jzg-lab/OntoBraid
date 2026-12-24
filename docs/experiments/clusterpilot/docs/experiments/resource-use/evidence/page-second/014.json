@@ -1,0 +1,298 @@
+{
+  "task": "trial-9510-wide-A-17",
+  "case": "wide",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "9510",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 326,
+        "completion_tokens": 11,
+        "total_tokens": 337,
+        "elapsed_ms": 2890,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n95101",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 1.35
+    },
+    {
+      "usage": {
+        "prompt_tokens": 366,
+        "completion_tokens": 15,
+        "total_tokens": 381,
+        "elapsed_ms": 3197,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "dependencies": "n95101",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n95101",
+            "database",
+            "归档库"
+          ],
+          [
+            "n95102",
+            "service",
+            "转存"
+          ],
+          [
+            "n95103",
+            "service",
+            "封面预取"
+          ],
+          [
+            "n95104",
+            "project",
+            "印花目录"
+          ],
+          [
+            "n95105",
+            "replica",
+            "校样副本"
+          ],
+          [
+            "n95106",
+            "service",
+            "预处理"
+          ],
+          [
+            "n95107",
+            "project",
+            "展会图册"
+          ],
+          [
+            "n95108",
+            "project",
+            "录音索引"
+          ],
+          [
+            "n95109",
+            "service",
+            "版式合成"
+          ]
+        ],
+        "links": [
+          [
+            "e95101",
+            "n95102",
+            "requires",
+            "n95101"
+          ],
+          [
+            "e95102",
+            "n95103",
+            "requires",
+            "n95101"
+          ],
+          [
+            "e95103",
+            "n95104",
+            "requires",
+            "n95101"
+          ],
+          [
+            "e95104",
+            "n95105",
+            "requires",
+            "n95101"
+          ],
+          [
+            "e95105",
+            "n95106",
+            "requires",
+            "n95102"
+          ],
+          [
+            "e95106",
+            "n95107",
+            "has_copy",
+            "n95105"
+          ],
+          [
+            "e95107",
+            "n95108",
+            "requires",
+            "n95106"
+          ],
+          [
+            "e95108",
+            "n95109",
+            "requires",
+            "n95106"
+          ]
+        ],
+        "truncated": true,
+        "next": "p95101"
+      },
+      "tool_ms": 2.75
+    },
+    {
+      "usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 11,
+        "total_tokens": 640,
+        "elapsed_ms": 8202,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "more": "p95101"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n951010",
+            "replica",
+            "夜间副本"
+          ],
+          [
+            "n951011",
+            "project",
+            "样张裁切"
+          ],
+          [
+            "n951012",
+            "project",
+            "海报拼版"
+          ]
+        ],
+        "links": [
+          [
+            "e95109",
+            "n951010",
+            "requires",
+            "n95109"
+          ],
+          [
+            "e951010",
+            "n951011",
+            "requires",
+            "n95109"
+          ],
+          [
+            "e951011",
+            "n951012",
+            "has_copy",
+            "n951010"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 1.29
+    },
+    {
+      "usage": {
+        "prompt_tokens": 741,
+        "completion_tokens": 281,
+        "total_tokens": 1022,
+        "elapsed_ms": 12182,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "印花目录",
+            "via": [
+              "e95103"
+            ]
+          },
+          {
+            "project": "展会图册",
+            "via": [
+              "e95106",
+              "e95104"
+            ]
+          },
+          {
+            "project": "录音索引",
+            "via": [
+              "e95107",
+              "e95105",
+              "e95101"
+            ]
+          },
+          {
+            "project": "样张裁切",
+            "via": [
+              "e951010",
+              "e95108",
+              "e95105",
+              "e95101"
+            ]
+          },
+          {
+            "project": "海报拼版",
+            "via": [
+              "e951011",
+              "e95109",
+              "e95108",
+              "e95105",
+              "e95101"
+            ]
+          }
+        ],
+        "unknown": "登记显示服务“封面预取”依赖归档库，但未显示哪个项目使用该服务；无法确认是否还有未登记或不可见的项目。",
+        "note": "建议一起核对以上 5 个项目。印花目录直接依赖归档库；录音索引、样张裁切经服务间接依赖；展会图册、海报拼版通过各自的副本关联。via 按项目到归档库的顺序列出完整关系引用。当前可见登记已查完，未作修改。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 6987,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "114": "n95101",
+    "105": "n95102",
+    "108": "n95103",
+    "113": "n95104",
+    "116": "n95105",
+    "106": "n95106",
+    "103": "n95107",
+    "109": "n95108",
+    "112": "n95109",
+    "102": "n951010",
+    "107": "n951011",
+    "101": "n951012"
+  },
+  "links": {
+    "209": "e95101",
+    "212": "e95102",
+    "203": "e95103",
+    "214": "e95104",
+    "201": "e95105",
+    "204": "e95106",
+    "211": "e95107",
+    "210": "e95108",
+    "213": "e95109",
+    "208": "e951010",
+    "205": "e951011"
+  },
+  "tools": 3,
+  "scans": 27,
+  "elapsed_ms": 26483,
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "shape": "deep",
+    "seed": 17,
+    "case": "wide"
+  },
+  "index": 14
+}

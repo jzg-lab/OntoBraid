@@ -1,0 +1,127 @@
+{
+  "task": "intent-5511",
+  "prefix": "5511",
+  "case": "different",
+  "model": "gpt-6.2-sol",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 271,
+        "completion_tokens": 13,
+        "total_tokens": 284,
+        "elapsed_ms": 2620,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "choice": "周年庆"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "我在岚山的周年庆站点，想对一下当前正式发布的分支名和完整提交，先别发布新版本。",
+  "bytes": 565,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "周年庆"
+        },
+        "reply": {
+          "项目": "p55116",
+          "当前用途": "周年庆",
+          "副本": [
+            [
+              "r55111",
+              "发布",
+              "机位16"
+            ],
+            [
+              "r55112",
+              "预览",
+              "机位16"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r55111"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1052": "p55111",
+      "1376": "p55112",
+      "1627": "p55113",
+      "2015": "p55114",
+      "3051": "p55115",
+      "5088": "p55116"
+    },
+    "slots": {
+      "1363": "r55111",
+      "1828": "r55112"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 8492,
+        "node": "node",
+        "project": 5088,
+        "replica": 1363,
+        "service_key": "slot-1363",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-5511"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 8492,
+      "node": "node",
+      "observed": 21,
+      "project": 5088,
+      "replica": 1363,
+      "request": "read-5511",
+      "revision": {
+        "branch": "work-317-1363",
+        "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+      },
+      "service": "slot-1363",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 2718,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "case": "different",
+    "seed": 317,
+    "interface": "menu"
+  },
+  "index": 1
+}

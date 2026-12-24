@@ -1,0 +1,77 @@
+{
+  "job": {
+    "case": "oak",
+    "method": "collect",
+    "model": "gpt-6.2-astra",
+    "version": true,
+    "native": true,
+    "argument": "generic"
+  },
+  "prefix": "7738",
+  "question": "青柚做春展的那个站，帮我看看现在发布的是哪个分支、哪个完整提交号。再对一下最近成功的发布单，差在哪里？只读，核实不了就直说。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "c82ff11721f47451006e8f6fcdc6fe8f57e87909a69d508998ebf5eac5f880c3",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 801,
+        "completion_tokens": 30,
+        "total_tokens": 831,
+        "elapsed_ms": 3966,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "春展"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "offline"
+        }
+      ],
+      "tool_ms": 0.029
+    },
+    {
+      "input_digest": "a0ed2ede6d99b379381f5766cd5c69fe75519de36d761719feecefe1516fcffa",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 857,
+        "completion_tokens": 56,
+        "total_tokens": 913,
+        "elapsed_ms": 3921,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "无",
+            "commit": "无",
+            "record": "无",
+            "result": "offline"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 7887,
+  "host": {
+    "tools": 1,
+    "operations": [
+      {
+        "lookup": "春展"
+      }
+    ],
+    "graph_calls": 1,
+    "scans": 6,
+    "registrations": 0,
+    "slots": {},
+    "ticket": null,
+    "receipt": null,
+    "stop": "offline",
+    "verified": null
+  }
+}

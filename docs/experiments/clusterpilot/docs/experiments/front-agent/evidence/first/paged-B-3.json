@@ -1,0 +1,317 @@
+{
+  "task": "trial-363-paged-B-3",
+  "case": "paged",
+  "group": "B",
+  "model": "gpt-6.2-sol",
+  "prefix": "363",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 71,
+        "total_tokens": 683,
+        "elapsed_ms": 3449,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n3631",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 2.51
+    },
+    {
+      "usage": {
+        "prompt_tokens": 680,
+        "completion_tokens": 102,
+        "total_tokens": 782,
+        "elapsed_ms": 3491,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "dependencies": "n3631",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n3631",
+            "database",
+            "归档库"
+          ],
+          [
+            "n3632",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n3633",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "links": [
+          [
+            "e3631",
+            "n3632",
+            "requires",
+            "n3631"
+          ],
+          [
+            "e3632",
+            "n3633",
+            "requires",
+            "n3631"
+          ]
+        ],
+        "truncated": true
+      },
+      "tool_ms": 3.08
+    },
+    {
+      "usage": {
+        "prompt_tokens": 846,
+        "completion_tokens": 87,
+        "total_tokens": 933,
+        "elapsed_ms": 6125,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "walk": "n3631",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n3631",
+            "database",
+            "归档库"
+          ],
+          [
+            "n3632",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n3633",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "links": [
+          [
+            "e3631",
+            "n3632",
+            "requires",
+            "n3631"
+          ],
+          [
+            "e3632",
+            "n3633",
+            "requires",
+            "n3631"
+          ]
+        ],
+        "truncated": true,
+        "next": "p3631"
+      },
+      "tool_ms": 2.28
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1023,
+        "completion_tokens": 19,
+        "total_tokens": 1042,
+        "elapsed_ms": 2502,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "more": "p3631"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n3634",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n3635",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [
+          [
+            "e3633",
+            "n3634",
+            "requires",
+            "n3631"
+          ],
+          [
+            "e3634",
+            "n3635",
+            "requires",
+            "n3631"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 3.38
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1163,
+        "completion_tokens": 114,
+        "total_tokens": 1277,
+        "elapsed_ms": 7310,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "dependencies": "n3634",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n3634",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n3636",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e3635",
+            "n3636",
+            "has_copy",
+            "n3634"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 3.3
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1289,
+        "completion_tokens": 54,
+        "total_tokens": 1343,
+        "elapsed_ms": 5895,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "dependencies": "n3635",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n3635",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 3.19
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1362,
+        "completion_tokens": 370,
+        "total_tokens": 1732,
+        "elapsed_ms": 6071,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "walk": "n3635",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n3635",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 3.23
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1435,
+        "completion_tokens": 175,
+        "total_tokens": 1610,
+        "elapsed_ms": 6997,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "walk": "n3634",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n3634",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n3636",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e3635",
+            "n3636",
+            "has_copy",
+            "n3634"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 3.11
+    }
+  ],
+  "status": "timeout",
+  "bytes": 19113,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n3631",
+    "21": "n3632",
+    "22": "n3633",
+    "24": "n3634",
+    "28": "n3635",
+    "25": "n3636"
+  },
+  "links": {
+    "31": "e3631",
+    "32": "e3632",
+    "34": "e3633",
+    "36": "e3634",
+    "33": "e3635"
+  },
+  "tools": 8,
+  "elapsed_ms": 107073
+}

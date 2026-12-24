@@ -1,0 +1,308 @@
+{
+  "task": "trial-4020-paged-A-212",
+  "case": "paged",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "4020",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 615,
+        "completion_tokens": 14,
+        "total_tokens": 629,
+        "elapsed_ms": 2974,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n40201",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 2.48
+    },
+    {
+      "usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 18,
+        "total_tokens": 673,
+        "elapsed_ms": 5404,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "dependencies": "n40201",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n40201",
+            "database",
+            "归档库"
+          ],
+          [
+            "n40202",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n40203",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "links": [
+          [
+            "e40201",
+            "n40202",
+            "requires",
+            "n40201"
+          ],
+          [
+            "e40202",
+            "n40203",
+            "requires",
+            "n40201"
+          ]
+        ],
+        "truncated": true
+      },
+      "tool_ms": 2.34
+    },
+    {
+      "usage": {
+        "prompt_tokens": 753,
+        "completion_tokens": 18,
+        "total_tokens": 771,
+        "elapsed_ms": 3778,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "walk": "n40201",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n40201",
+            "database",
+            "归档库"
+          ],
+          [
+            "n40202",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n40203",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "links": [
+          [
+            "e40201",
+            "n40202",
+            "requires",
+            "n40201"
+          ],
+          [
+            "e40202",
+            "n40203",
+            "requires",
+            "n40201"
+          ]
+        ],
+        "truncated": true,
+        "next": "p40201"
+      },
+      "tool_ms": 3.42
+    },
+    {
+      "usage": {
+        "prompt_tokens": 857,
+        "completion_tokens": 14,
+        "total_tokens": 871,
+        "elapsed_ms": 3151,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "more": "p40201"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n40204",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n40205",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [
+          [
+            "e40203",
+            "n40204",
+            "requires",
+            "n40201"
+          ],
+          [
+            "e40204",
+            "n40205",
+            "requires",
+            "n40201"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 2.88
+    },
+    {
+      "usage": {
+        "prompt_tokens": 939,
+        "completion_tokens": 18,
+        "total_tokens": 957,
+        "elapsed_ms": 3197,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "walk": "n40204",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n40204",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n40206",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e40205",
+            "n40206",
+            "has_copy",
+            "n40204"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 2.63
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1013,
+        "completion_tokens": 18,
+        "total_tokens": 1031,
+        "elapsed_ms": 4037,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "walk": "n40205",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n40205",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 1.04
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1056,
+        "completion_tokens": 153,
+        "total_tokens": 1209,
+        "elapsed_ms": 6402,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e40201"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e40202"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e40205",
+              "e40203"
+            ]
+          }
+        ],
+        "unknown": "“格式转换”服务也依赖归档库，但未查到指向该服务的可见关系，无法确认是否还有项目通过它受影响。",
+        "note": "春季画册、展厅预览直接依赖归档库；刊物排版持有“内审副本”，该副本依赖归档库，应一并核对。结论仅限当前可见登记，未作修改。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 12822,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n40201",
+    "21": "n40202",
+    "22": "n40203",
+    "24": "n40204",
+    "28": "n40205",
+    "25": "n40206"
+  },
+  "links": {
+    "31": "e40201",
+    "32": "e40202",
+    "34": "e40203",
+    "36": "e40204",
+    "33": "e40205"
+  },
+  "tools": 6,
+  "scans": 15,
+  "elapsed_ms": 28974,
+  "formats": [
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object"
+  ],
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "shape": "small",
+    "seed": 212,
+    "case": "paged",
+    "json_mode": true
+  },
+  "index": 15
+}

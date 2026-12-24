@@ -1,0 +1,37 @@
+{
+  "task": "intent-4015",
+  "prefix": "4015",
+  "case": "preview",
+  "model": "qwen2.5-1.5b-local",
+  "status": "outside_scope",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 143,
+        "total_tokens": 158,
+        "elapsed_ms": 276,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "choice": "公益日"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "这次只想看帆影的公益日站点的预览分支与提交号，不要查发布副本。",
+  "bytes": 541,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 277,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "preview",
+    "seed": 212,
+    "interface": "menu"
+  },
+  "experiment": "menu",
+  "index": 15,
+  "local": true
+}

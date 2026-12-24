@@ -1,0 +1,160 @@
+{
+  "job": {
+    "case": "sage",
+    "method": "collect",
+    "model": "gpt-6.2-astra",
+    "version": true,
+    "native": true,
+    "argument": "generic"
+  },
+  "prefix": "5227",
+  "question": "看看帆影公益日站点现在的发布版本，告诉我分支、完整提交号。再对一下最近成功的发布单，差在哪里？只读，核实不了就直说。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "9eb6466e792ca9ab319556ce8d16fbab2b2703c06b384ebb9fed42830d233f1c",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 796,
+        "completion_tokens": 39,
+        "total_tokens": 835,
+        "elapsed_ms": 4507,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "帆影公益日站点"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "outside_request"
+        }
+      ],
+      "tool_ms": 0.01
+    },
+    {
+      "input_digest": "bb1f03703bcda2f7712ad7b0aa3fe8d88fceb05bc0cc37c4f1729f50269d038e",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 862,
+        "completion_tokens": 34,
+        "total_tokens": 896,
+        "elapsed_ms": 2849,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "公益日站点"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "outside_request"
+        }
+      ],
+      "tool_ms": 0.007
+    },
+    {
+      "input_digest": "e60da039d40ebf6b96ea4ffe79571f10f3ec1c4a66db7fee2800790d71f56163",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 923,
+        "completion_tokens": 31,
+        "total_tokens": 954,
+        "elapsed_ms": 3142,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "公益日"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p52275",
+          "当前用途": "公益日",
+          "副本": [
+            [
+              "r52271",
+              "预览",
+              "机位15"
+            ],
+            [
+              "r52272",
+              "发布",
+              "机位15"
+            ]
+          ],
+          "error": "denied"
+        }
+      ],
+      "tool_ms": 13.677
+    },
+    {
+      "input_digest": "87eac35af9dafd67027ab7e41246c84f854873b1f4e29fac9f3b3db7f82ba38a",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1047,
+        "completion_tokens": 58,
+        "total_tokens": 1105,
+        "elapsed_ms": 3000,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "无",
+            "commit": "无",
+            "record": "无",
+            "result": "denied"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 13513,
+  "host": {
+    "tools": 3,
+    "operations": [
+      {
+        "lookup": "公益日"
+      },
+      {
+        "read": "r52272"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1392": "r52271",
+      "1919": "r52272"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 2513,
+        "node": "node",
+        "project": 4836,
+        "replica": 1919,
+        "service_key": "slot-1919",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-5227"
+    },
+    "receipt": {
+      "error": "denied"
+    },
+    "stop": "denied",
+    "verified": null
+  }
+}

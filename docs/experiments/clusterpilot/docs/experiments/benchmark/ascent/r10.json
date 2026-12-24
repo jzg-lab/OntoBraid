@@ -1,0 +1,27 @@
+{
+  "design": "Independent confirmation of a robustness variant using fresh official run_benchmark_runs. Keep charged scope measurements and solver from r9. Change presentation only on a mismatch between directly measured and sampled scope. Reapply the scope-versus-facet instruction and only surface the confusing primary attribute on explicit requests or repairs. Predict identical initial prompts to r9 on unperturbed data given the same historical examples, and better transfer on new re-ordered taxonomy snapshots. Never replace an earlier score.",
+  "workers": 5,
+  "arms": [
+    {
+      "name": "consistent",
+      "memory": "semantic",
+      "solver": "consistent"
+    }
+  ],
+  "modules": [
+    "first.py",
+    "brief.py",
+    "scope.py",
+    "guide.py",
+    "calibrate.py",
+    "checked.py",
+    "field_notes.py",
+    "anchored.py",
+    "consistent.py",
+    "anchor_replay.py",
+    "scope_replay.py",
+    "isolate.py",
+    "readback.py",
+    "scope_stress.json"
+  ]
+}

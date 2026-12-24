@@ -1,0 +1,207 @@
+{
+  "task": "copy-4018",
+  "model": "qwen2.5-1.5b-local",
+  "case": "indexed",
+  "prefix": "4018",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 371,
+        "total_tokens": 380,
+        "elapsed_ms": 255,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1360,
+      "action": {
+        "by_use": "订货会"
+      },
+      "reply": {
+        "项目": "p40183",
+        "当前用途": "订货会",
+        "副本": [
+          [
+            "r40181",
+            "预览",
+            "机位8"
+          ],
+          [
+            "r40182",
+            "发布",
+            "机位8"
+          ]
+        ]
+      },
+      "tool_ms": 0.78
+    },
+    {
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 437,
+        "total_tokens": 449,
+        "elapsed_ms": 235,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1499,
+      "action": {
+        "inspect": "p40183"
+      },
+      "reply": {
+        "项目": "p40183",
+        "当前用途": "订货会",
+        "副本": [
+          [
+            "r40181",
+            "预览",
+            "机位8"
+          ],
+          [
+            "r40182",
+            "发布",
+            "机位8"
+          ]
+        ]
+      },
+      "tool_ms": 0.73
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 505,
+        "total_tokens": 516,
+        "elapsed_ms": 206,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1636,
+      "action": {
+        "read": "r40182"
+      },
+      "reply": {
+        "verified": {
+          "branch": "work-83-3100",
+          "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+        }
+      },
+      "tool_ms": 4.18
+    },
+    {
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 578,
+        "total_tokens": 632,
+        "elapsed_ms": 798,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1743,
+      "action": {
+        "answer": {
+          "branch": "work-83-3100",
+          "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object",
+    "object",
+    "object"
+  ],
+  "bytes": 6238,
+  "delivery_ms": 702,
+  "entry": {
+    "站点": [
+      [
+        "p40181",
+        "站点-95"
+      ],
+      [
+        "p40182",
+        "站点-39"
+      ],
+      [
+        "p40183",
+        "站点-89"
+      ],
+      [
+        "p40184",
+        "站点-47"
+      ],
+      [
+        "p40185",
+        "站点-42"
+      ],
+      [
+        "p40186",
+        "站点-86"
+      ]
+    ]
+  },
+  "delivery_turn": 3,
+  "elapsed_ms": 1500,
+  "projects": {
+    "1287": "p40181",
+    "2007": "p40182",
+    "4515": "p40183",
+    "4661": "p40184",
+    "4870": "p40185",
+    "5581": "p40186"
+  },
+  "slots": {
+    "1800": "r40181",
+    "3100": "r40182"
+  },
+  "graph_calls": 7,
+  "scans": 14,
+  "registry_reads": 2,
+  "tools": 3,
+  "ticket": {
+    "registration": {
+      "generation": 1,
+      "host": 1281,
+      "node": "node",
+      "project": 4515,
+      "replica": 3100,
+      "service_key": "slot-3100",
+      "until": 45,
+      "version": 1
+    },
+    "until": 45,
+    "request": "read-4018"
+  },
+  "receipt": {
+    "generation": 1,
+    "host": 1281,
+    "node": "node",
+    "observed": 21,
+    "project": 4515,
+    "replica": 3100,
+    "request": "read-4018",
+    "revision": {
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+    },
+    "service": "slot-3100",
+    "version": 1
+  },
+  "delivery": {
+    "branch": "work-83-3100",
+    "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+  },
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "seed": 83,
+    "case": "indexed",
+    "guided": true
+  },
+  "experiment": "copies",
+  "index": 18,
+  "local": true
+}

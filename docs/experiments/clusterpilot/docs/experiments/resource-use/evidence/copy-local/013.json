@@ -1,0 +1,89 @@
+{
+  "task": "copy-4013",
+  "model": "qwen2.5-1.5b-local",
+  "case": "indexed",
+  "prefix": "4013",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 370,
+        "total_tokens": 389,
+        "elapsed_ms": 378,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1360,
+      "action": {
+        "answer": {
+          "branch": "p40131",
+          "commit": "完整提交号"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object"
+  ],
+  "bytes": 1360,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p40131",
+        "站点-44"
+      ],
+      [
+        "p40132",
+        "站点-87"
+      ],
+      [
+        "p40133",
+        "站点-12"
+      ],
+      [
+        "p40134",
+        "站点-60"
+      ],
+      [
+        "p40135",
+        "站点-45"
+      ],
+      [
+        "p40136",
+        "站点-59"
+      ]
+    ]
+  },
+  "elapsed_ms": 378,
+  "projects": {
+    "1226": "p40131",
+    "2105": "p40132",
+    "2435": "p40133",
+    "3520": "p40134",
+    "4836": "p40135",
+    "4915": "p40136"
+  },
+  "slots": {},
+  "graph_calls": 1,
+  "scans": 6,
+  "registry_reads": 0,
+  "tools": 0,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "seed": 212,
+    "case": "indexed"
+  },
+  "experiment": "copies",
+  "index": 13,
+  "local": true
+}

@@ -1,0 +1,18 @@
+{
+  "full": {
+    "lookups": 140,
+    "questions": 27,
+    "revision": 1,
+    "unknown": [
+      "trial-112-full-A-2"
+    ],
+    "used": {}
+  },
+  "limited": {
+    "lookups": 38,
+    "questions": 10,
+    "revision": 1,
+    "unknown": [],
+    "used": {}
+  }
+}

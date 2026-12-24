@@ -1,0 +1,25 @@
+{
+  "task": "trial-7314-native-A-212",
+  "case": "native",
+  "group": "A",
+  "model": "gpt-6.1-terra",
+  "prefix": "7314",
+  "turns": [],
+  "status": "HTTP 503",
+  "bytes": 1237,
+  "before": 1,
+  "after": 1,
+  "objects": {},
+  "links": {},
+  "tools": 0,
+  "scans": 0,
+  "elapsed_ms": 7509,
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.1-terra",
+    "shape": "small",
+    "seed": 212,
+    "case": "native"
+  },
+  "index": 26
+}

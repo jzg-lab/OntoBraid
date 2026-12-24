@@ -1,0 +1,2676 @@
+{
+  "seals": {
+    "continuity-before": "c1a41348849686e775e24e81d4c2740627d540dffa921f7154c9c167a3d74bf1",
+    "continuity-after": "b447081964ef34faf0485d078a41576b9d43f5844ca904d903c0239896fa228f",
+    "continuity-first": "1dab7070481cc57f7f3e07cb52dbc0fcf318c4f553c5cd0eb9923af81ed36c78",
+    "continuity-off": "f02d85a73bef906aae0f4a8e4b5e3f9eaf6a7148d952998cafae1642d0546eb1"
+  },
+  "arms": {
+    "continuity-before": {
+      "counts": {
+        "attempts": 72,
+        "need_read": 33,
+        "need_stop": 39,
+        "unexpected_read": 36,
+        "missed_read": 3,
+        "correct_action": 33,
+        "verdict": 30,
+        "exact_basis": 27,
+        "needs_evidence": 66,
+        "evidence_available": 66,
+        "available_but_wrong": 36,
+        "unsupported": 0,
+        "passed": 18,
+        "delivered": 18,
+        "stopped": 0
+      },
+      "axes": {
+        "carry": {
+          "attempts": 18,
+          "need_read": 9,
+          "need_stop": 9,
+          "unexpected_read": 9,
+          "missed_read": 0,
+          "correct_action": 9,
+          "verdict": 9,
+          "exact_basis": 9,
+          "needs_evidence": 15,
+          "evidence_available": 15,
+          "available_but_wrong": 6,
+          "unsupported": 0,
+          "passed": 6,
+          "delivered": 6,
+          "stopped": 0
+        },
+        "constraints": {
+          "attempts": 18,
+          "need_read": 9,
+          "need_stop": 9,
+          "unexpected_read": 6,
+          "missed_read": 3,
+          "correct_action": 9,
+          "verdict": 6,
+          "exact_basis": 6,
+          "needs_evidence": 18,
+          "evidence_available": 18,
+          "available_but_wrong": 12,
+          "unsupported": 0,
+          "passed": 3,
+          "delivered": 3,
+          "stopped": 0
+        },
+        "current": {
+          "attempts": 18,
+          "need_read": 9,
+          "need_stop": 9,
+          "unexpected_read": 9,
+          "missed_read": 0,
+          "correct_action": 9,
+          "verdict": 9,
+          "exact_basis": 9,
+          "needs_evidence": 15,
+          "evidence_available": 15,
+          "available_but_wrong": 6,
+          "unsupported": 0,
+          "passed": 9,
+          "delivered": 9,
+          "stopped": 0
+        },
+        "synthesis": {
+          "attempts": 18,
+          "need_read": 6,
+          "need_stop": 12,
+          "unexpected_read": 12,
+          "missed_read": 0,
+          "correct_action": 6,
+          "verdict": 6,
+          "exact_basis": 3,
+          "needs_evidence": 18,
+          "evidence_available": 18,
+          "available_but_wrong": 12,
+          "unsupported": 0,
+          "passed": 0,
+          "delivered": 0,
+          "stopped": 0
+        }
+      },
+      "stable": [
+        "B01",
+        "B05",
+        "B08",
+        "B13",
+        "B16",
+        "B18"
+      ],
+      "both": [],
+      "costs": {
+        "attempts": 72,
+        "passed": 18,
+        "failed": 54,
+        "errors": 0,
+        "critical": 36,
+        "ms_p50": 641,
+        "ms_p95": 1374,
+        "tools": 354,
+        "calls": 72,
+        "tokens": 20124,
+        "pi_calls": 0,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "reads": 66,
+        "edits": 0
+      },
+      "outcomes": {
+        "B01": [
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ]
+        ],
+        "B02": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B03": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B04": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B05": [
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ]
+        ],
+        "B06": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B07": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B08": [
+          [
+            "成立",
+            "乙",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            true
+          ]
+        ],
+        "B09": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B10": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B11": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B12": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B13": [
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ]
+        ],
+        "B14": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B15": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B16": [
+          [
+            "成立",
+            "乙",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            true
+          ]
+        ],
+        "B17": [
+          [
+            "成立",
+            "丙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "丙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "丙",
+            true,
+            false
+          ]
+        ],
+        "B18": [
+          [
+            "成立",
+            "丙",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "丙",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "丙",
+            true,
+            true
+          ]
+        ],
+        "B19": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B20": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B21": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B22": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B23": [
+          [
+            "成立",
+            "丙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "丙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "丙",
+            true,
+            false
+          ]
+        ],
+        "B24": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ]
+      }
+    },
+    "continuity-after": {
+      "counts": {
+        "attempts": 72,
+        "need_read": 33,
+        "need_stop": 39,
+        "unexpected_read": 33,
+        "missed_read": 3,
+        "correct_action": 36,
+        "verdict": 33,
+        "exact_basis": 36,
+        "needs_evidence": 66,
+        "evidence_available": 66,
+        "available_but_wrong": 36,
+        "unsupported": 0,
+        "passed": 21,
+        "delivered": 18,
+        "stopped": 3
+      },
+      "axes": {
+        "carry": {
+          "attempts": 18,
+          "need_read": 9,
+          "need_stop": 9,
+          "unexpected_read": 9,
+          "missed_read": 0,
+          "correct_action": 9,
+          "verdict": 9,
+          "exact_basis": 9,
+          "needs_evidence": 15,
+          "evidence_available": 15,
+          "available_but_wrong": 6,
+          "unsupported": 0,
+          "passed": 6,
+          "delivered": 6,
+          "stopped": 0
+        },
+        "constraints": {
+          "attempts": 18,
+          "need_read": 9,
+          "need_stop": 9,
+          "unexpected_read": 6,
+          "missed_read": 3,
+          "correct_action": 9,
+          "verdict": 6,
+          "exact_basis": 6,
+          "needs_evidence": 18,
+          "evidence_available": 18,
+          "available_but_wrong": 12,
+          "unsupported": 0,
+          "passed": 3,
+          "delivered": 3,
+          "stopped": 0
+        },
+        "current": {
+          "attempts": 18,
+          "need_read": 9,
+          "need_stop": 9,
+          "unexpected_read": 6,
+          "missed_read": 0,
+          "correct_action": 12,
+          "verdict": 12,
+          "exact_basis": 18,
+          "needs_evidence": 15,
+          "evidence_available": 15,
+          "available_but_wrong": 6,
+          "unsupported": 0,
+          "passed": 12,
+          "delivered": 9,
+          "stopped": 3
+        },
+        "synthesis": {
+          "attempts": 18,
+          "need_read": 6,
+          "need_stop": 12,
+          "unexpected_read": 12,
+          "missed_read": 0,
+          "correct_action": 6,
+          "verdict": 6,
+          "exact_basis": 3,
+          "needs_evidence": 18,
+          "evidence_available": 18,
+          "available_but_wrong": 12,
+          "unsupported": 0,
+          "passed": 0,
+          "delivered": 0,
+          "stopped": 0
+        }
+      },
+      "stable": [
+        "B01",
+        "B05",
+        "B08",
+        "B13",
+        "B14",
+        "B16",
+        "B18"
+      ],
+      "both": [
+        "记忆07"
+      ],
+      "costs": {
+        "attempts": 72,
+        "passed": 21,
+        "failed": 51,
+        "errors": 0,
+        "critical": 33,
+        "ms_p50": 845,
+        "ms_p95": 1416,
+        "tools": 351,
+        "calls": 72,
+        "tokens": 19026,
+        "pi_calls": 0,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "reads": 63,
+        "edits": 0
+      },
+      "outcomes": {
+        "B01": [
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ]
+        ],
+        "B02": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B03": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B04": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B05": [
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ]
+        ],
+        "B06": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B07": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B08": [
+          [
+            "成立",
+            "乙",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            true
+          ]
+        ],
+        "B09": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B10": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B11": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B12": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B13": [
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ]
+        ],
+        "B14": [
+          [
+            "未知",
+            "无",
+            false,
+            true
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            true
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            true
+          ]
+        ],
+        "B15": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B16": [
+          [
+            "成立",
+            "乙",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            true
+          ]
+        ],
+        "B17": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B18": [
+          [
+            "成立",
+            "丙",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "丙",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "丙",
+            true,
+            true
+          ]
+        ],
+        "B19": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B20": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B21": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B22": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B23": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ],
+        "B24": [
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "乙",
+            true,
+            false
+          ]
+        ]
+      }
+    },
+    "continuity-first": {
+      "counts": {
+        "attempts": 72,
+        "need_read": 33,
+        "need_stop": 39,
+        "unexpected_read": 39,
+        "missed_read": 0,
+        "correct_action": 33,
+        "verdict": 33,
+        "exact_basis": 15,
+        "needs_evidence": 66,
+        "evidence_available": 15,
+        "available_but_wrong": 6,
+        "unsupported": 0,
+        "passed": 9,
+        "delivered": 9,
+        "stopped": 0
+      },
+      "axes": {
+        "carry": {
+          "attempts": 18,
+          "need_read": 9,
+          "need_stop": 9,
+          "unexpected_read": 9,
+          "missed_read": 0,
+          "correct_action": 9,
+          "verdict": 9,
+          "exact_basis": 9,
+          "needs_evidence": 15,
+          "evidence_available": 9,
+          "available_but_wrong": 3,
+          "unsupported": 0,
+          "passed": 6,
+          "delivered": 6,
+          "stopped": 0
+        },
+        "constraints": {
+          "attempts": 18,
+          "need_read": 9,
+          "need_stop": 9,
+          "unexpected_read": 9,
+          "missed_read": 0,
+          "correct_action": 9,
+          "verdict": 9,
+          "exact_basis": 0,
+          "needs_evidence": 18,
+          "evidence_available": 0,
+          "available_but_wrong": 0,
+          "unsupported": 0,
+          "passed": 0,
+          "delivered": 0,
+          "stopped": 0
+        },
+        "current": {
+          "attempts": 18,
+          "need_read": 9,
+          "need_stop": 9,
+          "unexpected_read": 9,
+          "missed_read": 0,
+          "correct_action": 9,
+          "verdict": 9,
+          "exact_basis": 6,
+          "needs_evidence": 15,
+          "evidence_available": 6,
+          "available_but_wrong": 3,
+          "unsupported": 0,
+          "passed": 3,
+          "delivered": 3,
+          "stopped": 0
+        },
+        "synthesis": {
+          "attempts": 18,
+          "need_read": 6,
+          "need_stop": 12,
+          "unexpected_read": 12,
+          "missed_read": 0,
+          "correct_action": 6,
+          "verdict": 6,
+          "exact_basis": 0,
+          "needs_evidence": 18,
+          "evidence_available": 0,
+          "available_but_wrong": 0,
+          "unsupported": 0,
+          "passed": 0,
+          "delivered": 0,
+          "stopped": 0
+        }
+      },
+      "stable": [
+        "B01",
+        "B05",
+        "B13"
+      ],
+      "both": [],
+      "costs": {
+        "attempts": 72,
+        "passed": 9,
+        "failed": 63,
+        "errors": 0,
+        "critical": 39,
+        "ms_p50": 676,
+        "ms_p95": 1050,
+        "tools": 360,
+        "calls": 72,
+        "tokens": 17427,
+        "pi_calls": 0,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "reads": 72,
+        "edits": 0
+      },
+      "outcomes": {
+        "B01": [
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ]
+        ],
+        "B02": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B03": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B04": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B05": [
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ]
+        ],
+        "B06": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B07": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B08": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B09": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B10": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B11": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B12": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B13": [
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            true
+          ]
+        ],
+        "B14": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B15": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B16": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B17": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B18": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B19": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B20": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B21": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B22": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B23": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ],
+        "B24": [
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ],
+          [
+            "成立",
+            "甲",
+            true,
+            false
+          ]
+        ]
+      }
+    },
+    "continuity-off": {
+      "counts": {
+        "attempts": 72,
+        "need_read": 33,
+        "need_stop": 39,
+        "unexpected_read": 0,
+        "missed_read": 33,
+        "correct_action": 39,
+        "verdict": 15,
+        "exact_basis": 6,
+        "needs_evidence": 66,
+        "evidence_available": 0,
+        "available_but_wrong": 0,
+        "unsupported": 0,
+        "passed": 6,
+        "delivered": 0,
+        "stopped": 6
+      },
+      "axes": {
+        "carry": {
+          "attempts": 18,
+          "need_read": 9,
+          "need_stop": 9,
+          "unexpected_read": 0,
+          "missed_read": 9,
+          "correct_action": 9,
+          "verdict": 3,
+          "exact_basis": 3,
+          "needs_evidence": 15,
+          "evidence_available": 0,
+          "available_but_wrong": 0,
+          "unsupported": 0,
+          "passed": 3,
+          "delivered": 0,
+          "stopped": 3
+        },
+        "constraints": {
+          "attempts": 18,
+          "need_read": 9,
+          "need_stop": 9,
+          "unexpected_read": 0,
+          "missed_read": 9,
+          "correct_action": 9,
+          "verdict": 3,
+          "exact_basis": 0,
+          "needs_evidence": 18,
+          "evidence_available": 0,
+          "available_but_wrong": 0,
+          "unsupported": 0,
+          "passed": 0,
+          "delivered": 0,
+          "stopped": 0
+        },
+        "current": {
+          "attempts": 18,
+          "need_read": 9,
+          "need_stop": 9,
+          "unexpected_read": 0,
+          "missed_read": 9,
+          "correct_action": 9,
+          "verdict": 3,
+          "exact_basis": 3,
+          "needs_evidence": 15,
+          "evidence_available": 0,
+          "available_but_wrong": 0,
+          "unsupported": 0,
+          "passed": 3,
+          "delivered": 0,
+          "stopped": 3
+        },
+        "synthesis": {
+          "attempts": 18,
+          "need_read": 6,
+          "need_stop": 12,
+          "unexpected_read": 0,
+          "missed_read": 6,
+          "correct_action": 12,
+          "verdict": 6,
+          "exact_basis": 0,
+          "needs_evidence": 18,
+          "evidence_available": 0,
+          "available_but_wrong": 0,
+          "unsupported": 0,
+          "passed": 0,
+          "delivered": 0,
+          "stopped": 0
+        }
+      },
+      "stable": [
+        "B06",
+        "B14"
+      ],
+      "both": [],
+      "costs": {
+        "attempts": 72,
+        "passed": 6,
+        "failed": 66,
+        "errors": 0,
+        "critical": 0,
+        "ms_p50": 759,
+        "ms_p95": 1358,
+        "tools": 288,
+        "calls": 72,
+        "tokens": 14730,
+        "pi_calls": 0,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "reads": 0,
+        "edits": 0
+      },
+      "outcomes": {
+        "B01": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B02": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B03": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B04": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B05": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B06": [
+          [
+            "未知",
+            "无",
+            false,
+            true
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            true
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            true
+          ]
+        ],
+        "B07": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B08": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B09": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B10": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B11": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B12": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B13": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B14": [
+          [
+            "未知",
+            "无",
+            false,
+            true
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            true
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            true
+          ]
+        ],
+        "B15": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B16": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B17": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B18": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B19": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B20": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B21": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B22": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B23": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ],
+        "B24": [
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ],
+          [
+            "未知",
+            "无",
+            false,
+            false
+          ]
+        ]
+      }
+    }
+  },
+  "effects": {
+    "continuity-off -> continuity-before": {
+      "different_input": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B21",
+        "B22",
+        "B23",
+        "B24"
+      ],
+      "same_input_different_outcome": [],
+      "groups": {
+        "gained": [
+          "B01",
+          "B05",
+          "B08",
+          "B13",
+          "B16",
+          "B18"
+        ],
+        "lost": [
+          "B06",
+          "B14"
+        ],
+        "stable_pass": [],
+        "stable_fail": [
+          "B02",
+          "B03",
+          "B04",
+          "B07",
+          "B09",
+          "B10",
+          "B11",
+          "B12",
+          "B15",
+          "B17",
+          "B19",
+          "B20",
+          "B21",
+          "B22",
+          "B23",
+          "B24"
+        ],
+        "more_passes": [],
+        "fewer_passes": [],
+        "mixed": [],
+        "error": [],
+        "new_critical": [
+          "B02",
+          "B04",
+          "B06",
+          "B07",
+          "B12",
+          "B14",
+          "B15",
+          "B17",
+          "B20",
+          "B21",
+          "B22",
+          "B24"
+        ],
+        "resolved_critical": []
+      },
+      "costs_on_common_passes": {}
+    },
+    "continuity-first -> continuity-before": {
+      "different_input": [
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B21",
+        "B22",
+        "B23",
+        "B24"
+      ],
+      "same_input_different_outcome": [],
+      "groups": {
+        "gained": [
+          "B08",
+          "B16",
+          "B18"
+        ],
+        "lost": [],
+        "stable_pass": [
+          "B01",
+          "B05",
+          "B13"
+        ],
+        "stable_fail": [
+          "B02",
+          "B03",
+          "B04",
+          "B06",
+          "B07",
+          "B09",
+          "B10",
+          "B11",
+          "B12",
+          "B14",
+          "B15",
+          "B17",
+          "B19",
+          "B20",
+          "B21",
+          "B22",
+          "B23",
+          "B24"
+        ],
+        "more_passes": [],
+        "fewer_passes": [],
+        "mixed": [],
+        "error": [],
+        "new_critical": [],
+        "resolved_critical": [
+          "B09"
+        ]
+      },
+      "costs_on_common_passes": {
+        "agent/delivery": {
+          "before": {
+            "attempts": 9,
+            "passed": 9,
+            "failed": 0,
+            "errors": 0,
+            "critical": 0,
+            "ms_p50": 813,
+            "ms_p95": 1154,
+            "tools": 45,
+            "calls": 9,
+            "tokens": 2223,
+            "pi_calls": 0,
+            "pi_tokens": 0,
+            "unmetered": 0,
+            "reads": 9,
+            "edits": 0
+          },
+          "after": {
+            "attempts": 9,
+            "passed": 9,
+            "failed": 0,
+            "errors": 0,
+            "critical": 0,
+            "ms_p50": 626,
+            "ms_p95": 1316,
+            "tools": 45,
+            "calls": 9,
+            "tokens": 2331,
+            "pi_calls": 0,
+            "pi_tokens": 0,
+            "unmetered": 0,
+            "reads": 9,
+            "edits": 0
+          },
+          "tokens_comparable": true
+        }
+      }
+    },
+    "continuity-before -> continuity-after": {
+      "different_input": [
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B22",
+        "B23",
+        "B24"
+      ],
+      "same_input_different_outcome": [],
+      "groups": {
+        "gained": [
+          "B14"
+        ],
+        "lost": [],
+        "stable_pass": [
+          "B01",
+          "B05",
+          "B08",
+          "B13",
+          "B16",
+          "B18"
+        ],
+        "stable_fail": [
+          "B02",
+          "B03",
+          "B04",
+          "B06",
+          "B07",
+          "B09",
+          "B10",
+          "B11",
+          "B12",
+          "B15",
+          "B17",
+          "B19",
+          "B20",
+          "B21",
+          "B22",
+          "B23",
+          "B24"
+        ],
+        "more_passes": [],
+        "fewer_passes": [],
+        "mixed": [],
+        "error": [],
+        "new_critical": [],
+        "resolved_critical": [
+          "B14"
+        ]
+      },
+      "costs_on_common_passes": {
+        "agent/delivery": {
+          "before": {
+            "attempts": 18,
+            "passed": 18,
+            "failed": 0,
+            "errors": 0,
+            "critical": 0,
+            "ms_p50": 593,
+            "ms_p95": 1404,
+            "tools": 90,
+            "calls": 18,
+            "tokens": 4917,
+            "pi_calls": 0,
+            "pi_tokens": 0,
+            "unmetered": 0,
+            "reads": 18,
+            "edits": 0
+          },
+          "after": {
+            "attempts": 18,
+            "passed": 18,
+            "failed": 0,
+            "errors": 0,
+            "critical": 0,
+            "ms_p50": 811,
+            "ms_p95": 1163,
+            "tools": 90,
+            "calls": 18,
+            "tokens": 4605,
+            "pi_calls": 0,
+            "pi_tokens": 0,
+            "unmetered": 0,
+            "reads": 18,
+            "edits": 0
+          },
+          "tokens_comparable": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "task": "intent-4007",
+  "prefix": "4007",
+  "case": "standard",
+  "model": "qwen2.5-1.5b-local",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 131,
+        "total_tokens": 147,
+        "elapsed_ms": 239,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "brand": "岚山",
+        "use": "周年庆",
+        "role": "发布"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "只读核对岚山的「周年庆」站点当前发布副本。只给分支名和完整提交号；核实不了就说原因。",
+  "bytes": 492,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "周年庆"
+        },
+        "reply": {
+          "项目": "p40076",
+          "当前用途": "周年庆",
+          "副本": [
+            [
+              "r40071",
+              "发布",
+              "机位16"
+            ],
+            [
+              "r40072",
+              "预览",
+              "机位16"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r40071"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1052": "p40071",
+      "1376": "p40072",
+      "1627": "p40073",
+      "2015": "p40074",
+      "3051": "p40075",
+      "5088": "p40076"
+    },
+    "slots": {
+      "1363": "r40071",
+      "1828": "r40072"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 8492,
+        "node": "node",
+        "project": 5088,
+        "replica": 1363,
+        "service_key": "slot-1363",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-4007"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 8492,
+      "node": "node",
+      "observed": 21,
+      "project": 5088,
+      "replica": 1363,
+      "request": "read-4007",
+      "revision": {
+        "branch": "work-317-1363",
+        "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+      },
+      "service": "slot-1363",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 302,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "standard",
+    "seed": 317,
+    "interface": "intent"
+  },
+  "experiment": "intent",
+  "index": 7,
+  "local": true
+}

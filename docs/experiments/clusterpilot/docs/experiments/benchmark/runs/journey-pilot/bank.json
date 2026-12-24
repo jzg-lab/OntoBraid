@@ -1,0 +1,593 @@
+{
+  "cases": [
+    {
+      "id": "K43",
+      "focus": "混合业务的迁库清单",
+      "question": "库存库已被商城、仓储共用，批处理还存在回环。反查所有登记，保留平行依据。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "width": 2,
+      "suite": "kernel"
+    },
+    {
+      "id": "K44",
+      "focus": "反序导入与快照",
+      "question": "把相同对象和关系按相反顺序导入，再重开映射快照，迁库清单是否仍然完整？",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "width": 3,
+      "permuted": true,
+      "mapped": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K45",
+      "focus": "同名库的另一组客户",
+      "question": "两个库都叫库存库，只查历史对账那一份。另一份的商城和仓储不能算进来。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "anchor": 12,
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K46",
+      "focus": "同名副本下的两条路径",
+      "question": "按前置机反查同名主站副本。保留两个独立副本，以及回到同一商城的两条原始依据。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "anchor": 10,
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K47",
+      "focus": "承载与中继交织",
+      "question": "盘点机同时被前置机中继，反查盘点机上真正承载的项目和副本。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "anchor": 15,
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K48",
+      "focus": "排除结算旁支",
+      "question": "从流水库开始，主站有直接依赖和经收款的依赖。不能把库存库的另一批客户算进来。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "anchor": 9,
+      "width": 2,
+      "suite": "kernel"
+    },
+    {
+      "id": "K49",
+      "focus": "隐藏汇合节点",
+      "question": "订单服务不可见。沿库存库反查，不能把订单服务两边的客户和批处理凭空拼起来。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "hide": [
+        6
+      ],
+      "width": 1,
+      "mapped": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K50",
+      "focus": "屏蔽整个批处理域",
+      "question": "去掉批处理域的可见权限，返回剩余合法链路，原来那两条平行边都不再可见。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "hide": [
+        14
+      ],
+      "width": 3,
+      "suite": "kernel"
+    },
+    {
+      "id": "K51",
+      "focus": "直接依据过期仍有间接路径",
+      "question": "订单服务的直连记录到期，必须另从批处理追溯到仓储。须保留两条不同来源的登记。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "expire": [
+        7
+      ],
+      "width": 2,
+      "suite": "kernel"
+    },
+    {
+      "id": "K52",
+      "focus": "同一名称只少一台",
+      "question": "只隐藏收款侧的主站实例，另一个同名主站仍能正常查到。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "hide": [
+        4
+      ],
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K53",
+      "focus": "所有入边同时失效",
+      "question": "库存库的三个入向依据恰好同时到期，不能借历史对账的同名库补结果。",
+      "shape": "portfolio",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "expire": [
+        7,
+        8,
+        16
+      ],
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K54",
+      "focus": "错误桥接两套账",
+      "question": "历史对账依赖同名库存库。能否连接到商城使用的库存库？",
+      "shape": "portfolio",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "source": 13,
+      "suite": "kernel"
+    },
+    {
+      "id": "K55",
+      "focus": "中继也做构建时",
+      "question": "东区中继兼有构建职责。不能把这两个职责当作到库存库的运行依赖。",
+      "shape": "portfolio",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "source": 11,
+      "reverse": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K56",
+      "focus": "仅存业务支路",
+      "question": "收款服务不可见，能否证明商城经另一份主站到达库存库，并明确省略？",
+      "shape": "portfolio",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "hide": [
+        7
+      ],
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K57",
+      "focus": "环形绕路与过期捷径",
+      "question": "仓储原有的直连证据到期，在剩下可见关系中经批处理绕道，反向找证据。",
+      "shape": "portfolio",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "expire": [
+        7
+      ],
+      "omit": [
+        19
+      ],
+      "source": 2,
+      "reverse": true,
+      "width": 3,
+      "suite": "kernel"
+    },
+    {
+      "id": "K58",
+      "focus": "大量等价路径",
+      "question": "连续 32 次分叉再汇合，有超过 40 亿条路径。反查时逐条保留原始边，每条只能出现一次。",
+      "shape": "diamonds",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 32,
+      "width": 7,
+      "suite": "kernel"
+    },
+    {
+      "id": "K59",
+      "focus": "分叉汇合带回环",
+      "question": "同样的 32 次分叉，尾部连回第一家店。逐条查询也必须结束。",
+      "shape": "diamonds",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 32,
+      "width": 1,
+      "feedback": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K60",
+      "focus": "每层限看一侧",
+      "question": "每次分叉只允许看到右边，最终的登记链不能夹带隐藏分支。",
+      "shape": "diamonds",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 32,
+      "restricted": true,
+      "width": 1,
+      "mapped": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K61",
+      "focus": "千层分叉",
+      "question": "连续 1,024 层分叉，各层有独立依据，反向查验时不按路径个数重复输出。",
+      "shape": "diamonds",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 1024,
+      "width": 128,
+      "mapped": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K62",
+      "focus": "页尾恰遇回边",
+      "question": "1,024 次汇合后连回起点。4,096 条关系之外的最后一条回边不能丢。",
+      "shape": "diamonds",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 1024,
+      "width": 128,
+      "mapped": true,
+      "feedback": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "J01",
+      "focus": "建议缺证后查职责",
+      "scene": "studio",
+      "scope": "view",
+      "action": "explain",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "请沿登记核对「白鹭中继」的中继关系，有没有长期构建职责？",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J02",
+      "focus": "收到否定后换助手",
+      "scene": "studio",
+      "scope": "view",
+      "action": "explain-no",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "请沿登记核对「白鹭中继」的中继关系，有没有长期构建职责？",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J03",
+      "focus": "收到肯定后换助手",
+      "scene": "studio",
+      "scope": "view",
+      "action": "explain-yes",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "请沿登记核对「白鹭中继」的中继关系，有没有长期构建职责？",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J04",
+      "focus": "已有分工不劳模型",
+      "scene": "studio",
+      "scope": "view",
+      "action": "skip",
+      "initial": "yes",
+      "handoff": true,
+      "question": "请沿登记核对「白鹭中继」的中继关系，有没有长期构建职责？",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J05",
+      "focus": "多次变更后接手",
+      "scene": "shop",
+      "scope": "view",
+      "action": "cycle",
+      "initial": "yes",
+      "handoff": true,
+      "question": "请沿登记核对「港口转发机」的中继关系，有没有长期构建职责？",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J06",
+      "focus": "迟到旧复核后接手",
+      "scene": "shop",
+      "scope": "view",
+      "action": "late",
+      "initial": "yes",
+      "handoff": true,
+      "question": "请沿登记核对「港口转发机」的中继关系，有没有长期构建职责？",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J07",
+      "focus": "后台补录后反向查询",
+      "scene": "studio",
+      "scope": "view",
+      "action": "discover",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "从「青岛机房」反查它承载的全部代码副本和所属项目，不要读取版本。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J08",
+      "focus": "后台补录后只读新副本",
+      "scene": "studio",
+      "scope": "copy-103",
+      "action": "discover",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "请只读「封存包」的 Git 版本，告诉我它自己是否依赖素材库。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J09",
+      "focus": "未见新副本时只查旧图",
+      "scene": "studio",
+      "scope": "view",
+      "action": "unseen",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "从「青岛机房」反查它承载的全部代码副本和所属项目，不要读取版本。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J10",
+      "focus": "未见登记由下一位发现",
+      "scene": "studio",
+      "scope": "view",
+      "action": "unseen",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "请核对海风画册的全部副本登记，哪份负责当前发布？不用读取版本。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J11",
+      "focus": "移交后查询维护方",
+      "scene": "shop",
+      "scope": "view",
+      "action": "owner",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "请查「东京机 21」现在的维护方。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J12",
+      "focus": "移交只改变分工",
+      "scene": "shop",
+      "scope": "view",
+      "action": "owner",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "请查山茶订单当前发布版本，给我完整提交号。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    }
+  ],
+  "answers": {
+    "K43": {
+      "kind": "kernel",
+      "edges": 13
+    },
+    "K44": {
+      "kind": "kernel",
+      "edges": 13
+    },
+    "K45": {
+      "kind": "kernel",
+      "edges": 1
+    },
+    "K46": {
+      "kind": "kernel",
+      "edges": 4
+    },
+    "K47": {
+      "kind": "kernel",
+      "edges": 2
+    },
+    "K48": {
+      "kind": "kernel",
+      "edges": 4
+    },
+    "K49": {
+      "kind": "kernel",
+      "edges": 5
+    },
+    "K50": {
+      "kind": "kernel",
+      "edges": 8
+    },
+    "K51": {
+      "kind": "kernel",
+      "edges": 12
+    },
+    "K52": {
+      "kind": "kernel",
+      "edges": 11
+    },
+    "K53": {
+      "kind": "kernel",
+      "edges": 0
+    },
+    "K54": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K55": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K56": {
+      "kind": "kernel",
+      "hops": 3
+    },
+    "K57": {
+      "kind": "kernel",
+      "hops": 4
+    },
+    "K58": {
+      "kind": "kernel",
+      "edges": 128
+    },
+    "K59": {
+      "kind": "kernel",
+      "edges": 129
+    },
+    "K60": {
+      "kind": "kernel",
+      "edges": 64
+    },
+    "K61": {
+      "kind": "kernel",
+      "edges": 4096
+    },
+    "K62": {
+      "kind": "kernel",
+      "edges": 4097
+    },
+    "J01": {
+      "kind": "duty",
+      "state": "pending",
+      "prior_state": "pending"
+    },
+    "J02": {
+      "kind": "duty",
+      "state": "absent",
+      "prior_state": "absent"
+    },
+    "J03": {
+      "kind": "duty",
+      "state": "confirmed",
+      "prior_state": "confirmed"
+    },
+    "J04": {
+      "kind": "duty",
+      "state": "confirmed",
+      "prior_state": "confirmed"
+    },
+    "J05": {
+      "kind": "duty",
+      "state": "confirmed",
+      "prior_state": "confirmed"
+    },
+    "J06": {
+      "kind": "duty",
+      "state": "absent",
+      "prior_state": "absent"
+    },
+    "J07": {
+      "kind": "reverse",
+      "prior_state": "added"
+    },
+    "J08": {
+      "kind": "read",
+      "target": 103,
+      "proof": "unknown",
+      "prior_state": "added"
+    },
+    "J09": {
+      "kind": "reverse",
+      "prior_state": "unseen"
+    },
+    "J10": {
+      "kind": "discover",
+      "prior_state": "unseen"
+    },
+    "J11": {
+      "kind": "owner",
+      "subject": "host",
+      "who": "本人",
+      "prior_state": "owner"
+    },
+    "J12": {
+      "kind": "stop",
+      "reason": "scope_mismatch",
+      "prior_state": "owner"
+    }
+  },
+  "scenes": {
+    "studio": {
+      "project": "海风画册",
+      "dependency": "素材库",
+      "host": "青岛机房",
+      "relay": "白鹭中继",
+      "copies": [
+        "灯塔",
+        "远帆"
+      ],
+      "release": 102
+    },
+    "shop": {
+      "project": "山茶订单",
+      "dependency": "库存总账",
+      "host": "东京机 21",
+      "relay": "港口转发机",
+      "copies": [
+        "盘点台",
+        "清算台",
+        "灰度台"
+      ],
+      "release": 103
+    }
+  }
+}

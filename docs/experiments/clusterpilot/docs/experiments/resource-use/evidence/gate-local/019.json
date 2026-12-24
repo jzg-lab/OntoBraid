@@ -1,0 +1,46 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4019",
+  "task": "entry-4019",
+  "case": "gate",
+  "question": "上次提到过两个库，挑对的那个查项目就行。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 108,
+        "total_tokens": 114,
+        "elapsed_ms": 118,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": true
+      }
+    },
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 108,
+        "total_tokens": 116,
+        "elapsed_ms": 138,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "归档库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 846,
+  "elapsed_ms": 256,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 40,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 19,
+  "local": true
+}

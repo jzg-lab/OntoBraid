@@ -1,0 +1,207 @@
+{
+  "model": "gpt-6.2-sol",
+  "seed": 17,
+  "task": "offline",
+  "mode": "full",
+  "turns": [
+    {
+      "action": {
+        "sync": "官网"
+      },
+      "usage": {
+        "prompt_tokens": 559,
+        "completion_tokens": 55,
+        "total_tokens": 614,
+        "elapsed_ms": 16273,
+        "served": "gpt-6.2-sol"
+      },
+      "writes": 0,
+      "reply": {
+        "登记": "暂不可用"
+      }
+    },
+    {
+      "action": {
+        "near": [
+          474
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 597,
+        "completion_tokens": 76,
+        "total_tokens": 673,
+        "elapsed_ms": 3473,
+        "served": "gpt-6.2-sol"
+      },
+      "reply": {
+        "474": {
+          "关系": [
+            [
+              474,
+              "has_copy",
+              653,
+              "副本653"
+            ],
+            [
+              474,
+              "has_copy",
+              777,
+              "副本777"
+            ],
+            [
+              474,
+              "relay",
+              410,
+              "香港中继"
+            ]
+          ],
+          "用途": {
+            "777": "发布",
+            "653": "预览"
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "near": [
+          653,
+          777
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 712,
+        "completion_tokens": 252,
+        "total_tokens": 964,
+        "elapsed_ms": 5862,
+        "served": "gpt-6.2-sol"
+      },
+      "reply": {
+        "653": {
+          "关系": [
+            [
+              474,
+              "has_copy",
+              653,
+              "官网"
+            ],
+            [
+              653,
+              "hosted_on",
+              634,
+              "东京机"
+            ]
+          ],
+          "用途": {
+            "653": "预览"
+          }
+        },
+        "777": {
+          "关系": [
+            [
+              474,
+              "has_copy",
+              777,
+              "官网"
+            ],
+            [
+              777,
+              "hosted_on",
+              634,
+              "东京机"
+            ]
+          ],
+          "用途": {
+            "777": "发布"
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "sync": "东京机"
+      },
+      "usage": {
+        "prompt_tokens": 860,
+        "completion_tokens": 87,
+        "total_tokens": 947,
+        "elapsed_ms": 5380,
+        "served": "gpt-6.2-sol"
+      },
+      "writes": 0,
+      "reply": {
+        "登记": "暂不可用"
+      }
+    },
+    {
+      "action": {
+        "answer": []
+      },
+      "usage": {
+        "prompt_tokens": 899,
+        "completion_tokens": 223,
+        "total_tokens": 1122,
+        "elapsed_ms": 8493,
+        "served": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "expected": [],
+  "exact": true,
+  "verified": true,
+  "status": "answer",
+  "initial": 64,
+  "overview": [
+    [
+      278,
+      "结算服务",
+      "project"
+    ],
+    [
+      396,
+      "文档站",
+      "project"
+    ],
+    [
+      410,
+      "香港中继",
+      "device"
+    ],
+    [
+      474,
+      "官网",
+      "project"
+    ],
+    [
+      524,
+      "大阪机",
+      "device"
+    ],
+    [
+      634,
+      "东京机",
+      "device"
+    ],
+    [
+      821,
+      "图片库",
+      "project"
+    ],
+    [
+      822,
+      "工单系统",
+      "project"
+    ],
+    [
+      884,
+      "分析台",
+      "project"
+    ],
+    [
+      926,
+      "首尔机",
+      "device"
+    ]
+  ],
+  "group": "main"
+}

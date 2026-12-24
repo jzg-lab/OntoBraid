@@ -1,0 +1,11 @@
+=== RUN   TestBrowserLogin
+Mac sign-in and creation of a discoverable key passed
+TimeoutError: locator.waitFor: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator('#identity h1').filter({ hasText: '香港 B' }) to be visible
+
+    browser_test.go:131: exit status 1
+--- FAIL: TestBrowserLogin (13.02s)
+FAIL
+FAIL	clusterpilot/web	14.672s
+FAIL

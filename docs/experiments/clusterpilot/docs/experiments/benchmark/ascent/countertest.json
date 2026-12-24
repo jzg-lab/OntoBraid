@@ -1,0 +1,9 @@
+{
+  "aim": "Post-development transfer test on new generated data. Keep the two policies unchanged. Compare the field-notes challenger to directly measuring primary labels on both normal and re-ordered hierarchies. Not a leaderboard score.",
+  "baseline": "rchallenge.json",
+  "updated": "r9.json",
+  "workers": 5,
+  "seeds": 3,
+  "design": "Every seed gives a new pair of generated snapshots and independent Python truth. Both methods get identical inputs. At each replacement an extra deep taxonomy descendant happens to share a different business unit's name. It is inserted before the root. Add it for alternating units of business, always at least two of the three. Never change root, current item membership, any subcategory requested by a task, or any task text. Classify decisions separately from successful answer delivery. Use the same model, query charges and question feedback. Stage differences also include schema and unit changes; compare methods within stage only.",
+  "comparison": "Report all 120 positions per method, including missing output, issues on normal and ambiguous snapshots, token usage, tool calls, replay and pairing. Do not select or tune on these cases. Evaluate label decisions against the external generator after all runs. Graph resets remain triggered by an explicit announcement. No additional study of silent migrations here."
+}

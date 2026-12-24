@@ -1,0 +1,203 @@
+{
+  "task": "trial-4262-wide-A-212",
+  "case": "wide",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "4262",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 326,
+        "completion_tokens": 11,
+        "total_tokens": 337,
+        "elapsed_ms": 4018,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n42621",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 2.53
+    },
+    {
+      "usage": {
+        "prompt_tokens": 366,
+        "completion_tokens": 15,
+        "total_tokens": 381,
+        "elapsed_ms": 2845,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "dependencies": "n42621",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n42621",
+            "database",
+            "归档库"
+          ],
+          [
+            "n42622",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n42623",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n42624",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n42625",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n42626",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e42621",
+            "n42622",
+            "requires",
+            "n42621"
+          ],
+          [
+            "e42622",
+            "n42623",
+            "requires",
+            "n42621"
+          ],
+          [
+            "e42623",
+            "n42624",
+            "requires",
+            "n42621"
+          ],
+          [
+            "e42624",
+            "n42625",
+            "requires",
+            "n42621"
+          ],
+          [
+            "e42625",
+            "n42626",
+            "has_copy",
+            "n42624"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 2.98
+    },
+    {
+      "usage": {
+        "prompt_tokens": 545,
+        "completion_tokens": 41,
+        "total_tokens": 586,
+        "elapsed_ms": 3819,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "walk": "n42625",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n42625",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 0.76
+    },
+    {
+      "usage": {
+        "prompt_tokens": 588,
+        "completion_tokens": 187,
+        "total_tokens": 775,
+        "elapsed_ms": 6765,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e42621"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e42622"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e42625",
+              "e42623"
+            ]
+          }
+        ],
+        "unknown": "未查清是否有项目通过“格式转换”使用归档库：可见登记中没有指向该服务的关系，不能据此断定实际没有使用方。",
+        "note": "春季画册、展厅预览均直接依赖归档库。刊物排版持有内审副本，该副本依赖归档库，因此应一并核对，但不是已登记的直接依赖。格式转换也直接依赖归档库（e42624），其类型为服务，不列入项目清单。仅核对了当前可见登记，未作修改。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 6342,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n42621",
+    "21": "n42622",
+    "22": "n42623",
+    "24": "n42624",
+    "28": "n42625",
+    "25": "n42626"
+  },
+  "links": {
+    "31": "e42621",
+    "32": "e42622",
+    "34": "e42623",
+    "36": "e42624",
+    "33": "e42625"
+  },
+  "tools": 3,
+  "scans": 13,
+  "elapsed_ms": 17460,
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "shape": "small",
+    "seed": 212,
+    "case": "wide"
+  },
+  "index": 3
+}

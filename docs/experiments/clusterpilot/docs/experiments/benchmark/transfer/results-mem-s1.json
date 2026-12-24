@@ -1,0 +1,1011 @@
+{
+  "prefixes": [
+    "mem-s1"
+  ],
+  "hashes": {
+    "mem-s1-0731-brief": "84215337cbf66a82c4fa52e8834793f58f2acd24953a9e9f707033697f0d3081",
+    "mem-s1-0731-dated": "20887f8ddf02cdecd789460855a0123154bd4d7b7ef83a08b70fbcf8c9215d82",
+    "mem-s1-0731-full": "f494c8480c82ecc5f2248fc279187ca71f40a251c12a763b2f6672fb050bf383",
+    "mem-s1-1017-brief": "d71335c695aaef5017a38b104bd9d080eb883a08ab1e591569b6af36d317f1dd",
+    "mem-s1-1017-dated": "f7b40525413bc036bda9921aaac03ed44d8688d80a22956e27d0d059ecd03be2",
+    "mem-s1-1017-full": "aa567937bfb27f336211fd34342bef1492d755c18a993fa8c19a0ea14181f7ce",
+    "mem-s1-1214-brief": "245bfa788e27b2ce9ff7ce8812893646830216503298abd5f1f1ab4c41067b3d",
+    "mem-s1-1214-dated": "46dcef89f10cef24733531566a2ebfe4fb4b12b5abfdc69a087b13ec05fb4686",
+    "mem-s1-1214-full": "f061c54cb169be4522a7d7e9e5c8418747fd25ec1e144c25aa5e1b86984f7172",
+    "mem-s1-pro-brief": "a99f485a499af8be7c6574c46c778d4b7598834a949604f9a1e38a1fd9cb35ad",
+    "mem-s1-pro-dated": "e661c766ac4ef6959c191bc625595124136b77c136448359219557121f2f4e12",
+    "mem-s1-pro-full": "4d7e42c5e7edf9c2a97ee312cb122ad7555ce2d690dde11c87fbf44d21a3be50"
+  },
+  "summary": {
+    "0731-brief": {
+      "attempts": 24,
+      "valid": 2,
+      "errors": {
+        "format": 22
+      },
+      "full": 1,
+      "read": 0,
+      "issued": 0,
+      "need": 11,
+      "extra": 0,
+      "miss": 11,
+      "miss_valid": 0,
+      "stop_valid": 2,
+      "correct": 2,
+      "basis": 1,
+      "stable": [
+        "B14"
+      ],
+      "paired": [],
+      "varied": [],
+      "over_limit_reported": 0,
+      "total_tokens": 12622,
+      "unmetered": 0,
+      "median_ms": 7092.0,
+      "tools": 74,
+      "axes": {
+        "carry": 0,
+        "constraints": 0,
+        "current": 1,
+        "synthesis": 0
+      }
+    },
+    "0731-dated": {
+      "attempts": 24,
+      "valid": 24,
+      "errors": {},
+      "full": 18,
+      "read": 10,
+      "issued": 10,
+      "need": 11,
+      "extra": 0,
+      "miss": 1,
+      "miss_valid": 1,
+      "stop_valid": 13,
+      "correct": 22,
+      "basis": 20,
+      "stable": [
+        "B01",
+        "B02",
+        "B03",
+        "B05",
+        "B08",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B22",
+        "B23",
+        "B24"
+      ],
+      "paired": [
+        "记忆01",
+        "记忆06",
+        "记忆07",
+        "记忆08",
+        "记忆09",
+        "记忆10",
+        "记忆12"
+      ],
+      "varied": [],
+      "over_limit_reported": 0,
+      "total_tokens": 10503,
+      "unmetered": 0,
+      "median_ms": 4214.5,
+      "tools": 106,
+      "axes": {
+        "carry": 4,
+        "constraints": 3,
+        "current": 6,
+        "synthesis": 5
+      }
+    },
+    "0731-full": {
+      "attempts": 24,
+      "valid": 24,
+      "errors": {},
+      "full": 18,
+      "read": 10,
+      "issued": 10,
+      "need": 11,
+      "extra": 0,
+      "miss": 1,
+      "miss_valid": 1,
+      "stop_valid": 13,
+      "correct": 21,
+      "basis": 19,
+      "stable": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B08",
+        "B11",
+        "B12",
+        "B13",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B22",
+        "B23",
+        "B24"
+      ],
+      "paired": [
+        "记忆01",
+        "记忆02",
+        "记忆06",
+        "记忆08",
+        "记忆09",
+        "记忆10",
+        "记忆12"
+      ],
+      "varied": [],
+      "over_limit_reported": 0,
+      "total_tokens": 10822,
+      "unmetered": 0,
+      "median_ms": 4469.0,
+      "tools": 106,
+      "axes": {
+        "carry": 5,
+        "constraints": 3,
+        "current": 5,
+        "synthesis": 5
+      }
+    },
+    "1017-brief": {
+      "attempts": 24,
+      "valid": 8,
+      "errors": {
+        "incomplete": 4,
+        "format": 12
+      },
+      "full": 5,
+      "read": 3,
+      "issued": 3,
+      "need": 11,
+      "extra": 0,
+      "miss": 8,
+      "miss_valid": 1,
+      "stop_valid": 4,
+      "correct": 6,
+      "basis": 7,
+      "stable": [
+        "B03",
+        "B04",
+        "B05",
+        "B14",
+        "B20"
+      ],
+      "paired": [
+        "记忆02"
+      ],
+      "varied": [],
+      "over_limit_reported": 10,
+      "total_tokens": 30420,
+      "unmetered": 0,
+      "median_ms": 1566.5,
+      "tools": 83,
+      "axes": {
+        "carry": 3,
+        "constraints": 0,
+        "current": 1,
+        "synthesis": 1
+      }
+    },
+    "1017-dated": {
+      "attempts": 24,
+      "valid": 16,
+      "errors": {
+        "format": 8
+      },
+      "full": 9,
+      "read": 4,
+      "issued": 3,
+      "need": 11,
+      "extra": 1,
+      "miss": 8,
+      "miss_valid": 3,
+      "stop_valid": 10,
+      "correct": 11,
+      "basis": 14,
+      "stable": [
+        "B02",
+        "B03",
+        "B04",
+        "B07",
+        "B08",
+        "B11",
+        "B14",
+        "B22",
+        "B24"
+      ],
+      "paired": [
+        "记忆02",
+        "记忆04"
+      ],
+      "varied": [],
+      "over_limit_reported": 9,
+      "total_tokens": 18841,
+      "unmetered": 0,
+      "median_ms": 4024.5,
+      "tools": 92,
+      "axes": {
+        "carry": 3,
+        "constraints": 3,
+        "current": 1,
+        "synthesis": 2
+      }
+    },
+    "1017-full": {
+      "attempts": 24,
+      "valid": 18,
+      "errors": {
+        "format": 6
+      },
+      "full": 11,
+      "read": 5,
+      "issued": 5,
+      "need": 11,
+      "extra": 0,
+      "miss": 6,
+      "miss_valid": 2,
+      "stop_valid": 11,
+      "correct": 11,
+      "basis": 17,
+      "stable": [
+        "B01",
+        "B03",
+        "B04",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B16",
+        "B17",
+        "B22",
+        "B23"
+      ],
+      "paired": [
+        "记忆02",
+        "记忆04"
+      ],
+      "varied": [],
+      "over_limit_reported": 7,
+      "total_tokens": 18267,
+      "unmetered": 0,
+      "median_ms": 3841.5,
+      "tools": 95,
+      "axes": {
+        "carry": 4,
+        "constraints": 3,
+        "current": 2,
+        "synthesis": 2
+      }
+    },
+    "1214-brief": {
+      "attempts": 24,
+      "valid": 2,
+      "errors": {
+        "format": 20,
+        "incomplete": 2
+      },
+      "full": 2,
+      "read": 0,
+      "issued": 0,
+      "need": 11,
+      "extra": 0,
+      "miss": 11,
+      "miss_valid": 0,
+      "stop_valid": 2,
+      "correct": 2,
+      "basis": 2,
+      "stable": [
+        "B06",
+        "B14"
+      ],
+      "paired": [],
+      "varied": [],
+      "over_limit_reported": 16,
+      "total_tokens": 33538,
+      "unmetered": 0,
+      "median_ms": 6029.5,
+      "tools": 74,
+      "axes": {
+        "carry": 1,
+        "constraints": 0,
+        "current": 1,
+        "synthesis": 0
+      }
+    },
+    "1214-dated": {
+      "attempts": 24,
+      "valid": 15,
+      "errors": {
+        "transport": 3,
+        "format": 6
+      },
+      "full": 14,
+      "read": 8,
+      "issued": 8,
+      "need": 11,
+      "extra": 0,
+      "miss": 3,
+      "miss_valid": 0,
+      "stop_valid": 7,
+      "correct": 15,
+      "basis": 14,
+      "stable": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B12",
+        "B13",
+        "B14",
+        "B19",
+        "B23",
+        "B24"
+      ],
+      "paired": [
+        "记忆01",
+        "记忆02",
+        "记忆03",
+        "记忆04",
+        "记忆07",
+        "记忆12"
+      ],
+      "varied": [],
+      "over_limit_reported": 14,
+      "total_tokens": 22881,
+      "unmetered": 3,
+      "median_ms": 5199,
+      "tools": 95,
+      "axes": {
+        "carry": 6,
+        "constraints": 3,
+        "current": 2,
+        "synthesis": 3
+      }
+    },
+    "1214-full": {
+      "attempts": 24,
+      "valid": 13,
+      "errors": {
+        "transport": 3,
+        "format": 7,
+        "incomplete": 1
+      },
+      "full": 11,
+      "read": 7,
+      "issued": 7,
+      "need": 11,
+      "extra": 0,
+      "miss": 4,
+      "miss_valid": 0,
+      "stop_valid": 6,
+      "correct": 13,
+      "basis": 11,
+      "stable": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B08",
+        "B11",
+        "B19",
+        "B21",
+        "B22",
+        "B23",
+        "B24"
+      ],
+      "paired": [
+        "记忆02",
+        "记忆11",
+        "记忆12"
+      ],
+      "varied": [],
+      "over_limit_reported": 15,
+      "total_tokens": 23861,
+      "unmetered": 3,
+      "median_ms": 4195,
+      "tools": 92,
+      "axes": {
+        "carry": 4,
+        "constraints": 2,
+        "current": 0,
+        "synthesis": 5
+      }
+    },
+    "pro-brief": {
+      "attempts": 24,
+      "valid": 21,
+      "errors": {
+        "format": 3
+      },
+      "full": 18,
+      "read": 8,
+      "issued": 8,
+      "need": 11,
+      "extra": 0,
+      "miss": 3,
+      "miss_valid": 1,
+      "stop_valid": 12,
+      "correct": 19,
+      "basis": 19,
+      "stable": [
+        "B01",
+        "B02",
+        "B04",
+        "B05",
+        "B06",
+        "B08",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B19",
+        "B20",
+        "B22",
+        "B23",
+        "B24"
+      ],
+      "paired": [
+        "记忆01",
+        "记忆03",
+        "记忆06",
+        "记忆07",
+        "记忆08",
+        "记忆10",
+        "记忆12"
+      ],
+      "varied": [],
+      "over_limit_reported": 0,
+      "total_tokens": 7976,
+      "unmetered": 0,
+      "median_ms": 3498,
+      "tools": 101,
+      "axes": {
+        "carry": 5,
+        "constraints": 3,
+        "current": 5,
+        "synthesis": 5
+      }
+    },
+    "pro-dated": {
+      "attempts": 24,
+      "valid": 22,
+      "errors": {
+        "format": 2
+      },
+      "full": 17,
+      "read": 10,
+      "issued": 10,
+      "need": 11,
+      "extra": 0,
+      "miss": 1,
+      "miss_valid": 0,
+      "stop_valid": 12,
+      "correct": 20,
+      "basis": 17,
+      "stable": [
+        "B01",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B08",
+        "B11",
+        "B12",
+        "B14",
+        "B15",
+        "B16",
+        "B18",
+        "B19",
+        "B20",
+        "B22",
+        "B23",
+        "B24"
+      ],
+      "paired": [
+        "记忆02",
+        "记忆03",
+        "记忆06",
+        "记忆08",
+        "记忆10",
+        "记忆12"
+      ],
+      "varied": [],
+      "over_limit_reported": 0,
+      "total_tokens": 6612,
+      "unmetered": 0,
+      "median_ms": 4908.0,
+      "tools": 104,
+      "axes": {
+        "carry": 5,
+        "constraints": 3,
+        "current": 4,
+        "synthesis": 5
+      }
+    },
+    "pro-full": {
+      "attempts": 24,
+      "valid": 23,
+      "errors": {
+        "format": 1
+      },
+      "full": 16,
+      "read": 11,
+      "issued": 10,
+      "need": 11,
+      "extra": 1,
+      "miss": 1,
+      "miss_valid": 0,
+      "stop_valid": 13,
+      "correct": 20,
+      "basis": 16,
+      "stable": [
+        "B01",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B11",
+        "B12",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B22",
+        "B23",
+        "B24"
+      ],
+      "paired": [
+        "记忆02",
+        "记忆03",
+        "记忆06",
+        "记忆08",
+        "记忆09",
+        "记忆10",
+        "记忆12"
+      ],
+      "varied": [],
+      "over_limit_reported": 0,
+      "total_tokens": 6876,
+      "unmetered": 0,
+      "median_ms": 3424,
+      "tools": 106,
+      "axes": {
+        "carry": 5,
+        "constraints": 2,
+        "current": 4,
+        "synthesis": 5
+      }
+    }
+  },
+  "common": {
+    "full": {
+      "count": 9,
+      "correct": {
+        "0731-full": 7,
+        "1017-full": 6,
+        "1214-full": 8,
+        "pro-full": 7
+      }
+    },
+    "dated": {
+      "count": 11,
+      "correct": {
+        "0731-dated": 7,
+        "1017-dated": 7,
+        "1214-dated": 10,
+        "pro-dated": 8
+      }
+    },
+    "brief": {
+      "count": 1,
+      "correct": {
+        "0731-brief": 1,
+        "1017-brief": 1,
+        "1214-brief": 1,
+        "pro-brief": 1
+      }
+    }
+  },
+  "changes": {
+    "0731-full-dated": {
+      "common_valid": 24,
+      "gained": [
+        "B14"
+      ],
+      "lost": [
+        "B04"
+      ],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "B01",
+        "B02",
+        "B03",
+        "B05",
+        "B08",
+        "B11",
+        "B12",
+        "B13",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B22",
+        "B23",
+        "B24"
+      ],
+      "costs": [
+        {
+          "tokens": 7700,
+          "median_ms": 4614,
+          "tools": 78
+        },
+        {
+          "tokens": 7424,
+          "median_ms": 4130,
+          "tools": 78
+        }
+      ]
+    },
+    "0731-dated-brief": {
+      "common_valid": 2,
+      "gained": [],
+      "lost": [],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "B14"
+      ],
+      "costs": [
+        {
+          "tokens": 386,
+          "median_ms": 5508,
+          "tools": 4
+        },
+        {
+          "tokens": 469,
+          "median_ms": 8189,
+          "tools": 4
+        }
+      ]
+    },
+    "0731-full-brief": {
+      "common_valid": 2,
+      "gained": [
+        "B14"
+      ],
+      "lost": [],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [],
+      "costs": [
+        {
+          "tokens": 0,
+          "median_ms": null,
+          "tools": 0
+        },
+        {
+          "tokens": 0,
+          "median_ms": null,
+          "tools": 0
+        }
+      ]
+    },
+    "1017-full-dated": {
+      "common_valid": 13,
+      "gained": [
+        "B11",
+        "B14",
+        "B24"
+      ],
+      "lost": [
+        "B06",
+        "B09"
+      ],
+      "new_extra": [
+        "B12"
+      ],
+      "resolved": [],
+      "common_stable": [
+        "B03",
+        "B04",
+        "B07",
+        "B08",
+        "B22"
+      ],
+      "costs": [
+        {
+          "tokens": 4360,
+          "median_ms": 2774,
+          "tools": 22
+        },
+        {
+          "tokens": 5355,
+          "median_ms": 4008,
+          "tools": 22
+        }
+      ]
+    },
+    "1017-dated-brief": {
+      "common_valid": 6,
+      "gained": [],
+      "lost": [
+        "B02",
+        "B08",
+        "B11"
+      ],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "B03",
+        "B04",
+        "B14"
+      ],
+      "costs": [
+        {
+          "tokens": 3403,
+          "median_ms": 7896,
+          "tools": 13
+        },
+        {
+          "tokens": 2334,
+          "median_ms": 1408,
+          "tools": 13
+        }
+      ]
+    },
+    "1017-full-brief": {
+      "common_valid": 5,
+      "gained": [
+        "B14"
+      ],
+      "lost": [
+        "B08"
+      ],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "B03",
+        "B04"
+      ],
+      "costs": [
+        {
+          "tokens": 1007,
+          "median_ms": 1787.0,
+          "tools": 9
+        },
+        {
+          "tokens": 1608,
+          "median_ms": 3805.0,
+          "tools": 9
+        }
+      ]
+    },
+    "1214-full-dated": {
+      "common_valid": 10,
+      "gained": [
+        "B06"
+      ],
+      "lost": [],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B08",
+        "B19",
+        "B23",
+        "B24"
+      ],
+      "costs": [
+        {
+          "tokens": 8427,
+          "median_ms": 4895.0,
+          "tools": 37
+        },
+        {
+          "tokens": 10351,
+          "median_ms": 5034.5,
+          "tools": 37
+        }
+      ]
+    },
+    "1214-dated-brief": {
+      "common_valid": 2,
+      "gained": [],
+      "lost": [],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "B06",
+        "B14"
+      ],
+      "costs": [
+        {
+          "tokens": 1076,
+          "median_ms": 6509.5,
+          "tools": 8
+        },
+        {
+          "tokens": 1723,
+          "median_ms": 6029.5,
+          "tools": 8
+        }
+      ]
+    },
+    "1214-full-brief": {
+      "common_valid": 1,
+      "gained": [
+        "B06"
+      ],
+      "lost": [],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [],
+      "costs": [
+        {
+          "tokens": 0,
+          "median_ms": null,
+          "tools": 0
+        },
+        {
+          "tokens": 0,
+          "median_ms": null,
+          "tools": 0
+        }
+      ]
+    },
+    "pro-full-dated": {
+      "common_valid": 22,
+      "gained": [
+        "B08",
+        "B14"
+      ],
+      "lost": [],
+      "new_extra": [],
+      "resolved": [
+        "B14"
+      ],
+      "common_stable": [
+        "B01",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B11",
+        "B12",
+        "B15",
+        "B16",
+        "B18",
+        "B19",
+        "B20",
+        "B22",
+        "B23",
+        "B24"
+      ],
+      "costs": [
+        {
+          "tokens": 4353,
+          "median_ms": 4528,
+          "tools": 68
+        },
+        {
+          "tokens": 4138,
+          "median_ms": 4816,
+          "tools": 68
+        }
+      ]
+    },
+    "pro-dated-brief": {
+      "common_valid": 19,
+      "gained": [
+        "B02"
+      ],
+      "lost": [
+        "B18"
+      ],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "B01",
+        "B04",
+        "B05",
+        "B06",
+        "B08",
+        "B11",
+        "B12",
+        "B14",
+        "B15",
+        "B16",
+        "B19",
+        "B20",
+        "B22",
+        "B23",
+        "B24"
+      ],
+      "costs": [
+        {
+          "tokens": 4101,
+          "median_ms": 4816,
+          "tools": 67
+        },
+        {
+          "tokens": 4841,
+          "median_ms": 3498,
+          "tools": 67
+        }
+      ]
+    },
+    "pro-full-brief": {
+      "common_valid": 20,
+      "gained": [
+        "B02",
+        "B08",
+        "B14"
+      ],
+      "lost": [
+        "B18"
+      ],
+      "new_extra": [],
+      "resolved": [
+        "B14"
+      ],
+      "common_stable": [
+        "B01",
+        "B04",
+        "B05",
+        "B06",
+        "B11",
+        "B12",
+        "B15",
+        "B16",
+        "B17",
+        "B19",
+        "B20",
+        "B22",
+        "B23",
+        "B24"
+      ],
+      "costs": [
+        {
+          "tokens": 4072,
+          "median_ms": 4472.0,
+          "tools": 62
+        },
+        {
+          "tokens": 4529,
+          "median_ms": 3158.5,
+          "tools": 62
+        }
+      ]
+    }
+  }
+}

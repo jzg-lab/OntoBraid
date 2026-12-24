@@ -1,0 +1,28 @@
+[
+  {
+    "run": "semantic-0",
+    "n": 21,
+    "sql": "67da1c1fb72a0a39da3cd3c6cb24130079dc23c2fdf797b85c1c0223a44432a2",
+    "result": "05a1edb05d2a0249afc858a136796b9bdc3c3d3e9add7cb7b159c0e43dbe15bb",
+    "submitted": "b8f058e870ae8fcfbe6fb5ea451ec055f9974d77fcbfe716f9e37cc208c184d3",
+    "correct": true,
+    "diagnostic_seconds": 90,
+    "elapsed_ms": [
+      10003,
+      18220
+    ]
+  },
+  {
+    "run": "semantic-2",
+    "n": 23,
+    "sql": "e99753d094bf9089fa7ffa1f1bd251fadcbcceb935cd98a3e66306648cf1ac2f",
+    "result": "f9ea3b7a9ab1295929c172997417d80fd2f8f83c7822a4c09f1b7986f1f7f4b3",
+    "submitted": "ee64158f7ea8c2cf9453a02c7a66d101172e74678d48b9adb6362005f47fb540",
+    "correct": false,
+    "diagnostic_seconds": 90,
+    "elapsed_ms": [
+      10001,
+      10067
+    ]
+  }
+]

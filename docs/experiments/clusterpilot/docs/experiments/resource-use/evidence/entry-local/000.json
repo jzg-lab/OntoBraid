@@ -1,0 +1,75 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4000",
+  "task": "entry-4000",
+  "case": "names",
+  "question": "归档库先放一边，帮我只看库存库涉及的项目。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 111,
+        "total_tokens": 118,
+        "elapsed_ms": 229,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "库存库"
+      }
+    }
+  ],
+  "tools": 2,
+  "status": "complete",
+  "bytes": 421,
+  "plan": {
+    "status": "complete",
+    "tools": 2,
+    "scans": 9,
+    "page_sizes": [
+      1
+    ],
+    "result": {
+      "complete_in_scope": true,
+      "answer": [
+        {
+          "project": "门店盘点",
+          "via": [
+            "e40001"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "e40001",
+          "n40002",
+          "requires",
+          "n40001"
+        ]
+      ],
+      "objects": [
+        [
+          "n40001",
+          "database",
+          "库存库"
+        ],
+        [
+          "n40002",
+          "project",
+          "门店盘点"
+        ]
+      ],
+      "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+      "note": "每个项目列一条可见登记路径。"
+    }
+  },
+  "elapsed_ms": 289,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 7,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 0,
+  "local": true
+}

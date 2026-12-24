@@ -1,0 +1,195 @@
+{
+  "job": {
+    "case": "restricted",
+    "method": "menu",
+    "model": "gpt-6.2-astra",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "5401",
+  "question": "归档库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "0b338e627e0c33a1b14e921b62d580030762a2a4b6e56c58d83c44c337c757c9",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 111,
+        "total_tokens": 1114,
+        "elapsed_ms": 3763,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "归档库"
+          },
+          {
+            "log": "归档库"
+          },
+          {
+            "change": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n54011",
+                "database",
+                "归档库"
+              ],
+              [
+                "n54012",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n54013",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n54014",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n54015",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e54011",
+                "n54012",
+                "requires",
+                "n54011"
+              ],
+              [
+                "e54012",
+                "n54013",
+                "requires",
+                "n54011"
+              ],
+              [
+                "e54013",
+                "n54014",
+                "requires",
+                "n54011"
+              ],
+              [
+                "e54014",
+                "n54015",
+                "has_copy",
+                "n54013"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 6.539
+    },
+    {
+      "input_digest": "8779fbe68a87da9ff45ef398f8bdbff6cbfd650d69fa5f4b8005ecb756d87efa",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1520,
+        "completion_tokens": 187,
+        "total_tokens": 1707,
+        "elapsed_ms": 4127,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "proof": [
+              "r61"
+            ],
+            "state": "在用",
+            "via": [
+              "e54011"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 7897,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n54011",
+      "21": "n54012",
+      "24": "n54013",
+      "28": "n54014",
+      "25": "n54015"
+    },
+    "links": {
+      "31": "e54011",
+      "34": "e54012",
+      "36": "e54013",
+      "33": "e54014"
+    },
+    "tools": 3,
+    "graph_reads": [
+      [
+        "search",
+        7
+      ],
+      [
+        "dependencies",
+        4
+      ]
+    ],
+    "tables": 2,
+    "scans": 11,
+    "route_lookups": []
+  }
+}

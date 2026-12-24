@@ -1,0 +1,10 @@
+{
+  "tag": "baseline-v1",
+  "reason": "核对路径省略后仍保留的终点以及单一来源分页数量。补充分工接手的诊断分类，原件、题目和场景不变。",
+  "created": "2026-12-21T18:22:45+00:00",
+  "original": "5494598496c9030e5bf07094251f51e3b03690e3a5be83bc35623d96f65c512e",
+  "judge": "e18a43792d0c20de10b4a055e43fe4b290b145c3f19bc3a3cb5f83ec3f10ba0a",
+  "seal": "fd1c926ba8a16c1102f9f78b5eaed64a19f4be0981cf76a1ef174fa9febd684b",
+  "changed": [],
+  "results": "e31ea3a1c9b3d55ca43d4ad3a8d41769fa34aa2de3e615aff79c4c173bbe7388"
+}

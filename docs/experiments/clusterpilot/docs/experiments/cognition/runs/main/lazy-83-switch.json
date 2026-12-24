@@ -1,0 +1,48 @@
+{
+  "model": "gpt-6.2-sol",
+  "seed": 83,
+  "task": "switch",
+  "mode": "lazy",
+  "turns": [
+    {
+      "action": {},
+      "usage": {
+        "prompt_tokens": 474,
+        "completion_tokens": 332,
+        "total_tokens": 806,
+        "elapsed_ms": 10189,
+        "served": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "expected": [
+    293
+  ],
+  "exact": false,
+  "verified": false,
+  "status": "format",
+  "initial": 4,
+  "overview": [
+    [
+      570,
+      "香港中继",
+      "device"
+    ],
+    [
+      608,
+      "东京机",
+      "device"
+    ],
+    [
+      964,
+      "大阪机",
+      "device"
+    ],
+    [
+      977,
+      "首尔机",
+      "device"
+    ]
+  ],
+  "group": "main"
+}

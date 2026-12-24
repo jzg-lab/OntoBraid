@@ -1,0 +1,201 @@
+{
+  "job": {
+    "case": "wave",
+    "method": "steps",
+    "model": "gpt-6.2-astra",
+    "native": true,
+    "version": true
+  },
+  "prefix": "4782",
+  "question": "只读查一下岚山「周年庆」站点的发布版本，给我分支和完整提交号。再对照最近一次成功发布单，看是否一致，哪一项不同。核实不到的别猜。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "0ac055d73be829a12899b8b1cdff99acae4c594263387e85e9157720c636beb7",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 960,
+        "completion_tokens": 31,
+        "total_tokens": 991,
+        "elapsed_ms": 5078,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "lookup": "周年庆"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p47826",
+          "当前用途": "周年庆",
+          "副本": [
+            [
+              "r47821",
+              "发布",
+              "机位16"
+            ],
+            [
+              "r47822",
+              "预览",
+              "机位16"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 1.082
+    },
+    {
+      "input_digest": "910bf17290f80e1e0543e1c0b99503d8e94fff8b91e8449c495b7d25bf2b0069",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1076,
+        "completion_tokens": 32,
+        "total_tokens": 1108,
+        "elapsed_ms": 2916,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "read": "r47821"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "verified": {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+          }
+        }
+      ],
+      "tool_ms": 4.956
+    },
+    {
+      "input_digest": "2844bbf0abd1fbb7aea34f6a30a4ded2d043465d5234a68b24fc09b8f882e6f2",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1193,
+        "completion_tokens": 31,
+        "total_tokens": 1224,
+        "elapsed_ms": 3151,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "history": "周年庆"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            },
+            {
+              "单号": "H16",
+              "日": 21,
+              "状态": "成功",
+              "branch": "old",
+              "commit": "2222222222222222222222222222222222222222"
+            },
+            {
+              "单号": "D317",
+              "日": 27,
+              "状态": "成功",
+              "branch": "work-317-1828",
+              "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf090"
+            }
+          ]
+        }
+      ],
+      "tool_ms": 0.964
+    },
+    {
+      "input_digest": "f1876ca4017ae3eab9fd21fc4cc7043a7d20695d72309bf787903244c161bc6c",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1455,
+        "completion_tokens": 109,
+        "total_tokens": 1564,
+        "elapsed_ms": 3165,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093",
+            "record": "D317",
+            "result": "均不同"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 14317,
+  "host": {
+    "tools": 3,
+    "operations": [
+      {
+        "lookup": "周年庆"
+      },
+      {
+        "read": "r47821"
+      },
+      {
+        "history": "周年庆"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1363": "r47821",
+      "1828": "r47822"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 8492,
+        "node": "node",
+        "project": 5088,
+        "replica": 1363,
+        "service_key": "slot-1363",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-4782"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 8492,
+      "node": "node",
+      "observed": 21,
+      "project": 5088,
+      "replica": 1363,
+      "request": "read-4782",
+      "revision": {
+        "branch": "work-317-1363",
+        "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+      },
+      "service": "slot-1363",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    }
+  }
+}

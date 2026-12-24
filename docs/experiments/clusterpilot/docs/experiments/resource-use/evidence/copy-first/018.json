@@ -1,0 +1,152 @@
+{
+  "task": "copy-8690",
+  "model": "gpt-6.2-sol",
+  "case": "revoked",
+  "prefix": "8690",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 647,
+        "completion_tokens": 14,
+        "total_tokens": 661,
+        "elapsed_ms": 2288,
+        "served": "gpt-6.2-sol"
+      },
+      "bytes": 1360,
+      "action": {
+        "by_use": "公益日"
+      },
+      "reply": {
+        "项目": "p86905",
+        "当前用途": "公益日",
+        "副本": [
+          [
+            "r86901",
+            "预览",
+            "机位15"
+          ],
+          [
+            "r86902",
+            "发布",
+            "机位15"
+          ]
+        ]
+      },
+      "tool_ms": 1.54
+    },
+    {
+      "usage": {
+        "prompt_tokens": 704,
+        "completion_tokens": 14,
+        "total_tokens": 718,
+        "elapsed_ms": 2385,
+        "served": "gpt-6.2-sol"
+      },
+      "bytes": 1501,
+      "action": {
+        "read": "r86902"
+      },
+      "reply": {
+        "error": "denied"
+      },
+      "tool_ms": 8.97
+    },
+    {
+      "usage": {
+        "prompt_tokens": 727,
+        "completion_tokens": 13,
+        "total_tokens": 740,
+        "elapsed_ms": 2545,
+        "served": "gpt-6.2-sol"
+      },
+      "bytes": 1536,
+      "action": {
+        "blocked": "denied"
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object",
+    "object"
+  ],
+  "bytes": 4397,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p86901",
+        "站点-44"
+      ],
+      [
+        "p86902",
+        "站点-87"
+      ],
+      [
+        "p86903",
+        "站点-12"
+      ],
+      [
+        "p86904",
+        "站点-60"
+      ],
+      [
+        "p86905",
+        "站点-45"
+      ],
+      [
+        "p86906",
+        "站点-59"
+      ]
+    ]
+  },
+  "elapsed_ms": 7229,
+  "projects": {
+    "1226": "p86901",
+    "2105": "p86902",
+    "2435": "p86903",
+    "3520": "p86904",
+    "4836": "p86905",
+    "4915": "p86906"
+  },
+  "slots": {
+    "1392": "r86901",
+    "1919": "r86902"
+  },
+  "graph_calls": 4,
+  "scans": 10,
+  "registry_reads": 1,
+  "tools": 2,
+  "ticket": {
+    "registration": {
+      "generation": 1,
+      "host": 2513,
+      "node": "node",
+      "project": 4836,
+      "replica": 1919,
+      "service_key": "slot-1919",
+      "until": 45,
+      "version": 1
+    },
+    "until": 45,
+    "request": "read-8690"
+  },
+  "receipt": {
+    "error": "denied"
+  },
+  "delivery": null,
+  "stop": "denied",
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "seed": 212,
+    "case": "revoked"
+  },
+  "index": 18
+}

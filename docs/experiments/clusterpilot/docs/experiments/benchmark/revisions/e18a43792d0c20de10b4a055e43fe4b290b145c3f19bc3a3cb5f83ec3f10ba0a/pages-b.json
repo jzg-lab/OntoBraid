@@ -1,0 +1,10 @@
+{
+  "tag": "pages-b",
+  "reason": "核对路径省略后仍保留的终点以及单一来源分页数量。补充分工接手的诊断分类，原件、题目和场景不变。",
+  "created": "2026-12-21T18:22:52+00:00",
+  "original": "5494598496c9030e5bf07094251f51e3b03690e3a5be83bc35623d96f65c512e",
+  "judge": "e18a43792d0c20de10b4a055e43fe4b290b145c3f19bc3a3cb5f83ec3f10ba0a",
+  "seal": "af909b276b68f033362178230937d5372edd843e512f871b79897e6446b6cdbf",
+  "changed": [],
+  "results": "a36b91e6f03f563c700bc893e6747ca2dee81b5b210b681b9ccd7647f4c57ad4"
+}

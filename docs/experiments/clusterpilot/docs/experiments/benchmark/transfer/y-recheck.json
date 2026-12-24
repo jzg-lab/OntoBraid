@@ -1,0 +1,4 @@
+{
+ "discard":"mem-y1 全部十二批保留原件，仅作首次接触记录，任何结论不计入该批。原脚本为 handover_y1.py。退出 methods 上下文后，收尾检查错误使用 trial.fingerprint，遗漏 strict.py 和 handover.py 的版本摘要，导致 source_unchanged 为 false。首批不可作为比较依据。",
+ "control":"mem-y2 使用同一份后台标注、相同题面与模型配置，再跑所有十二批。校验收尾与准备的版本口径保持一致。结果属于已见题重测。验证原始写入与修正批次的标注文件相同。不另调模型重写资料。"
+}

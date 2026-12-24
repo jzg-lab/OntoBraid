@@ -1,0 +1,26 @@
+{
+  "design": "Same Flash, profile, and SQL instructions. Restore the official public statement of separate datasets in each arm. Compare no projection, resolving dataset scope by live FK components plus observed domains and hiding a confusable row attribute unless requested, and adding semantic successful examples to the projection. No hand-coded dataset or table mapping.",
+  "workers": 10,
+  "arms": [
+    {
+      "name": "brief",
+      "memory": "catalog",
+      "solver": "brief"
+    },
+    {
+      "name": "scope",
+      "memory": "catalog",
+      "solver": "scope"
+    },
+    {
+      "name": "scoped",
+      "memory": "semantic",
+      "solver": "scope"
+    }
+  ],
+  "modules": [
+    "first.py",
+    "brief.py",
+    "scope.py"
+  ]
+}

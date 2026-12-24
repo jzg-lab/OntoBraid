@@ -1,0 +1,131 @@
+{
+  "job": {
+    "case": "stock",
+    "method": "free",
+    "model": "gpt-6.2-sol"
+  },
+  "prefix": "2362",
+  "question": "准备迁移库存库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "47d6b37a0147e2e06e4d9d33d85ed8f0f4adb1365eff19539234beaad1e56bca",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 6310,
+        "completion_tokens": 74,
+        "total_tokens": 6384,
+        "elapsed_ms": 3886,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "bundle": "库存库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n23621",
+                "database",
+                "库存库"
+              ],
+              [
+                "n23622",
+                "project",
+                "门店盘点"
+              ]
+            ],
+            "links": [
+              [
+                "e23621",
+                "n23622",
+                "requires",
+                "n23621"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r25",
+              "门店盘点",
+              24,
+              "访问成功"
+            ],
+            [
+              "r73",
+              "春季画册",
+              30,
+              "演练"
+            ]
+          ],
+          "change": [
+            [
+              "c84",
+              "门店盘点",
+              30,
+              "计划切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 1.985
+    },
+    {
+      "input_digest": "666072c0cc9845ac9bcefe67d962ead14cd93dc5146b22947ed70000817cf142",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 6452,
+        "completion_tokens": 98,
+        "total_tokens": 6550,
+        "elapsed_ms": 4723,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "门店盘点",
+            "via": [
+              "e23621"
+            ],
+            "state": "在用",
+            "proof": [
+              "r25"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 8611,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "27": "n23621",
+      "26": "n23622"
+    },
+    "links": {
+      "35": "e23621"
+    },
+    "tools": 1,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        1
+      ]
+    ],
+    "tables": 2,
+    "scans": 9
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4059",
+  "task": "entry-4059",
+  "case": "names",
+  "question": "归档库、账目库都要查，把两份项目名单放一起比较下。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 116,
+        "total_tokens": 130,
+        "elapsed_ms": 255,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "账目库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 433,
+  "elapsed_ms": 255,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 32,
+    "shape": "deep"
+  },
+  "experiment": "entry",
+  "index": 59,
+  "local": true
+}

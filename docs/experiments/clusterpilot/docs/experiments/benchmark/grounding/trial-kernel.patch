@@ -1,0 +1,362 @@
+diff --git a/node-rs/examples/world/pilot/catalog.rs b/node-rs/examples/world/pilot/catalog.rs
+index b2cde8e..459baf6 100644
+--- a/node-rs/examples/world/pilot/catalog.rs
++++ b/node-rs/examples/world/pilot/catalog.rs
+@@ -57,9 +57,15 @@ pub struct Catalog {
+     pub host: String,
+     pub relay: Option<String>,
+     pub relay_builds: Option<bool>,
++    /// Absent in workspaces created before ordered builder observations.
++    #[serde(default = "first_version")]
++    pub builder_version: i64,
++    #[serde(default)]
++    pub builder_changed_at: Option<i64>,
+     pub slots: Vec<Slot>,
+     pub release: Option<Id>,
+ }
++fn first_version() -> i64 { 1 }
+ impl Catalog {
+     pub fn slot(&self, id: Id) -> Outcome<&Slot> {
+         self.slots
+@@ -334,6 +340,8 @@ pub fn init(dir: &Path, input: Manifest) -> Result<(), Box<dyn std::error::Error
+         host: input.host,
+         relay: Some(input.relay),
+         relay_builds: input.relay_builds,
++        builder_version: first_version(),
++        builder_changed_at: Some(now()),
+         slots: vec![],
+         release: None,
+     };
+@@ -376,6 +384,8 @@ pub fn local(dir: &Path, path: &Path) -> Result<(), Box<dyn std::error::Error>>
+         dependency: None,
+         relay: None,
+         relay_builds: None,
++        builder_version: first_version(),
++        builder_changed_at: None,
+         slots: vec![],
+         release: None,
+     };
+@@ -617,7 +627,13 @@ pub fn change(dir: &Path, change: Change) -> Outcome<Catalog> {
+                 }
+             }
+         }
+-        Change::Builder(state) => c.relay_builds = state,
++        Change::Builder(state) => {
++            if c.relay_builds != state {
++                c.builder_version = c.builder_version.checked_add(1).ok_or(Fault::Conflict)?;
++                c.builder_changed_at = Some(now());
++                c.relay_builds = state;
++            }
++        }
+     }
+     tx.execute(
+         "UPDATE registry SET body=? WHERE id=1",
+diff --git a/node-rs/examples/world/pilot/mcp.rs b/node-rs/examples/world/pilot/mcp.rs
+index c4221b7..3824bf1 100644
+--- a/node-rs/examples/world/pilot/mcp.rs
++++ b/node-rs/examples/world/pilot/mcp.rs
+@@ -117,6 +117,7 @@ fn menu(scope: &Scope, local: bool) -> Vec<Value> {
+                     json!({"type":"string","enum":["has_copy","hosted_on","relay","builds","requires","owner","concept_of","member","default_owner"]})
+                 }
+                 "shared" | "reverse" | "lookup_only" => json!({"type":"boolean","default":false}),
++                "topic" => json!({"type":"string","enum":["owner","builder"]}),
+                 "outcome" => json!({"type":"string","enum":["complete","incomplete"]}),
+                 "reason" => {
+                     json!({"type":"string","enum":STOP_REASONS,"description":"仅 incomplete 可选。前台停止原因，不作为事实。"})
+@@ -177,6 +178,10 @@ fn menu(scope: &Scope, local: bool) -> Vec<Value> {
+     add("resume", &["cursor"], "传入 next。");
+     add("relation", &["link"], "");
+     if *scope != Scope::Builder {
++        if !local {
++            add("verify_fact",&["device","project","topic"],
++                "核实当前职责。owner 查承载机维护人，builder 查中继对该项目的构建登记。返回来源、版本及观测时间（Unix 秒）。null 未知。条件涉及当前职责时先查，勿用旧记录代替。");
++        }
+         add("owner", &["object"], "");
+         add("maintained_by", &["owner"], "");
+         add(
+diff --git a/node-rs/examples/world/pilot/session.rs b/node-rs/examples/world/pilot/session.rs
+index 4544310..aca04cd 100644
+--- a/node-rs/examples/world/pilot/session.rs
++++ b/node-rs/examples/world/pilot/session.rs
+@@ -133,6 +133,11 @@ pub enum Tool {
+     InspectRegistry {
+         project: String,
+     },
++    VerifyFact {
++        device: String,
++        project: String,
++        topic: Topic,
++    },
+     ReadRelease {
+         project: String,
+         dependency: Option<String>,
+@@ -156,6 +161,12 @@ pub enum Tool {
+         lookup_only: bool,
+     },
+ }
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "snake_case")]
++pub enum Topic {
++    Owner,
++    Builder,
++}
+ #[derive(Debug, Deserialize, PartialEq)]
+ #[serde(rename_all = "snake_case")]
+ pub enum Finish {
+@@ -187,6 +198,8 @@ pub struct Session {
+     /// A role checked for a knowledge-dependent decision must still refer
+     /// to the same target when the host dispatches the read.
+     pub checked_release: Option<Id>,
++    pub checked_builder: Option<i64>,
++    pub fact_checks: BTreeMap<Id, String>,
+     pub attempted: bool,
+     pub closed: bool,
+     pub changed: bool,
+@@ -226,6 +239,8 @@ impl Session {
+             seen,
+             sample: None,
+             checked_release: None,
++            checked_builder: None,
++            fact_checks: Default::default(),
+             attempted: false,
+             closed: false,
+             changed: false,
+@@ -486,6 +501,43 @@ impl Session {
+         }
+         Ok(json!({"registry_check":request,"copies":copies,"observed":observed}))
+     }
++    /// Resolve the key using references from this task. A missing graph edge
++    /// never implies a negative registry observation.
++    fn verify_fact(&mut self, k: &mut Kernel, project: &str, device: &str, topic: Topic) -> Outcome<Value> {
++        if self.seen.local() || self.grant.scope == Scope::Builder {
++            return Err(Fault::Denied);
++        }
++        self.expect(project, PROJECT)?;
++        let (key, source, version, changed_at, subject, value) = match topic {
++            Topic::Builder => {
++                self.expect(device, RELAY)?;
++                let current = catalog(&db(&self.dir)?)?;
++                self.checked_builder = Some(current.builder_version);
++                (BUILDER, "builder_registry", current.builder_version, current.builder_changed_at,
++                 current.relay.ok_or(Fault::Denied)?, json!(current.relay_builds))
++            }
++            Topic::Owner => {
++                self.expect(device, HOST)?;
++                let result = k.query(&self.context(), Query::Owner { object: self.reference(device)? })?;
++                let value = match result.decision {
++                    Some(Decision::Owner(OWNER)) => json!("本人"),
++                    Some(Decision::Owner(TEAM)) => json!("运维团队"),
++                    _ => Value::Null,
++                };
++                (MAINTAINER,"graph_owner",self.stamp.revision,None,self.seen.host.clone(),value)
++            }
++        };
++        let observed = now();
++        let request = nonce().map_err(|_| Fault::Invalid("request"))?;
++        k.receipt(&self.context(), Receipt {
++            request: request.clone(), initiator: ORIGIN, relay: None, executor: ORIGIN,
++            observed, inspected: vec![Key::Link(key)],
++        })?;
++        self.fact_checks.insert(key,request.clone());
++        Ok(json!({"fact_check":request,"project":self.seen.project,"subject":subject,
++            "source":source,"version":version,"observed":observed,"changed_at":changed_at,
++            "value":value,"known":!value.is_null()}))
++    }
+     fn change(&mut self, k: &mut Kernel, fact: Fact, evidence: &str) -> Outcome<Value> {
+         if self.changed {
+             return Err(Fault::Invalid("edit_already_applied"));
+@@ -634,6 +686,7 @@ impl Session {
+                 self.expect(&project, PROJECT)?;
+                 return self.inspect(k);
+             }
++            VerifyFact { device,project,topic } => return self.verify_fact(k,&project,&device,topic),
+             ReadRelease {
+                 project,
+                 dependency,
+@@ -906,10 +959,10 @@ pub fn review(k: &mut Kernel, dir: &Path, id: &str) -> Outcome<TaskReview> {
+                             (Some("owner_page" | "owner_grant"), Some(v))
+                                 if v == u64::from(OWNER) =>
+                             {
+-                                Some((OWNER, action.at))
++                                Some((OWNER, action.at, action.revision))
+                             }
+                             (Some("owner_page"), Some(v)) if v == u64::from(TEAM) => {
+-                                Some((TEAM, action.at))
++                                Some((TEAM, action.at, action.revision))
+                             }
+                             _ => None,
+                         }
+@@ -917,7 +970,7 @@ pub fn review(k: &mut Kernel, dir: &Path, id: &str) -> Outcome<TaskReview> {
+                     _ => None,
+                 });
+                 // An old instruction is historical evidence, never a new command.
+-                if let Some((owner, issued)) = authorized {
++                if let Some((owner, issued, revision)) = authorized {
+                     let fact = Fact::link(MAINTAINER, owner, Kind::Owner, HOST);
+                     let obs = Observation {
+                         record: Edit::Put(fact),
+@@ -925,7 +978,7 @@ pub fn review(k: &mut Kernel, dir: &Path, id: &str) -> Outcome<TaskReview> {
+                         observed: issued,
+                         until: i64::MAX,
+                     };
+-                    match k.observe(&obs, time) {
++                    match k.observe_versioned(&obs, time, revision + 1) {
+                         Ok(_) | Err(Fault::Conflict) => (),
+                         Err(e) => return Err(e),
+                     }
+@@ -955,6 +1008,7 @@ pub fn review(k: &mut Kernel, dir: &Path, id: &str) -> Outcome<TaskReview> {
+             _ => None,
+         };
+         if let Some(record) = record {
++            let is_builder = finding.key == Key::Link(BUILDER);
+             fresh.insert(finding.key);
+             let obs = Observation {
+                 record,
+@@ -962,7 +1016,12 @@ pub fn review(k: &mut Kernel, dir: &Path, id: &str) -> Outcome<TaskReview> {
+                 observed: time,
+                 until: time + 60,
+             };
+-            match k.observe(&obs, time) {
++            let recorded = if is_builder {
++                k.observe_versioned(&obs,time,current.builder_version)
++            } else {
++                k.observe(&obs,time)
++            };
++            match recorded {
+                 Ok(_) | Err(Fault::Conflict) => (),
+                 Err(e) => return Err(e),
+             }
+diff --git a/node-rs/examples/world/pilot/target.rs b/node-rs/examples/world/pilot/target.rs
+index 277a6c6..8256dc0 100644
+--- a/node-rs/examples/world/pilot/target.rs
++++ b/node-rs/examples/world/pilot/target.rs
+@@ -17,6 +17,7 @@ struct Ticket {
+     policy: i64,
+     expected: Registration,
+     fixed: Option<Id>,
++    builder_version: Option<i64>,
+     until: i64,
+ }
+ 
+@@ -92,6 +93,9 @@ fn serve(dir: &Path, ticket: Ticket) -> Outcome<Sample> {
+         return Err(Fault::Denied);
+     }
+     let c = catalog(&tx)?;
++    if ticket.builder_version.is_some_and(|v| v != c.builder_version) {
++        return Err(Fault::Stale);
++    }
+     let slot = c.target(ticket.fixed)?;
+     let id = slot.registration.replica;
+     let r = &slot.registration;
+@@ -210,6 +214,9 @@ impl Session {
+         }
+         let db = db(&self.dir)?;
+         let current = catalog(&db)?;
++        if self.checked_builder.is_some_and(|v| v != current.builder_version) {
++            return Err(Fault::Stale);
++        }
+         let slot = current.target(fixed)?;
+         let r = &slot.registration;
+         if self
+@@ -248,6 +255,7 @@ impl Session {
+             policy: grant.version,
+             expected: r.clone(),
+             fixed,
++            builder_version: self.checked_builder,
+             request: request.clone(),
+             until: selected.until.min(grant.until),
+         };
+@@ -256,7 +264,8 @@ impl Session {
+             &self.context(),
+             "dispatch",
+             json!({"request":request,"copy":r.replica,"mode":role(fixed),
+-                "policy":grant.version,"generation":r.generation}),
++                "policy":grant.version,"generation":r.generation,
++                "fact_checks":self.fact_checks.values().collect::<Vec<_>>()}),
+         )?;
+         self.attempted = true;
+         let sample = send(&self.dir, &ticket)?;
+@@ -339,6 +348,7 @@ mod tests {
+             policy: g.version,
+             expected,
+             fixed: None,
++            builder_version: None,
+             until: g.until,
+         };
+         (tmp, dir, ticket)
+diff --git a/node-rs/src/cognition/journal.rs b/node-rs/src/cognition/journal.rs
+index 37f6603..8f2d516 100644
+--- a/node-rs/src/cognition/journal.rs
++++ b/node-rs/src/cognition/journal.rs
+@@ -223,6 +223,24 @@ impl Kernel {
+     /// Host registry feed. A repeated arrival or an older sample does not
+     /// supersede a newer observation. A tie with different facts is a conflict.
+     pub fn observe(&mut self, observation: &Observation, now: i64) -> Outcome<bool> {
++        self.record_observation(observation, now, None)
++    }
++
++    /// Only the authoritative writer of this key can assign its sequence.
++    /// It orders changes within a second. Wall time still controls expiry.
++    pub fn observe_versioned(
++        &mut self,
++        observation: &Observation,
++        now: i64,
++        sequence: i64,
++    ) -> Outcome<bool> {
++        if sequence < 1 {
++            return Err(Fault::Invalid("sequence"));
++        }
++        self.record_observation(observation, now, Some(sequence))
++    }
++
++    fn record_observation(&mut self, observation: &Observation, now: i64, sequence: Option<i64>) -> Outcome<bool> {
+         if observation.observed > now
+             || observation.observed >= observation.until
+             || !label(&observation.source)
+@@ -231,12 +249,43 @@ impl Kernel {
+         }
+         let db = self.store.db.transaction()?;
+         let k = observation.record.key().encode();
+-        let body = encode(observation)?;
++        // Store the ordering metadata alongside the fact. Older databases and
++        // unversioned sources remain readable and retain the original tie rule.
++        let mut body = serde_json::to_value(observation)?;
++        let mut newer = false;
++        if let Some(next) = sequence {
++            body["sequence"] = next.into();
++            let previous: Option<String> = db.query_row(
++                "SELECT body FROM cognition_observation WHERE k=?", [&k], |r| r.get(0)
++            ).optional()?;
++            if let Some(raw) = previous {
++                let old: Observation = decode(&raw)?;
++                let stored: serde_json::Value = decode(&raw)?;
++                if old.source == observation.source {
++                    if let Some(last) = stored["sequence"].as_i64() {
++                        if next < last {
++                            return Ok(false);
++                        }
++                        if next == last && old.record != observation.record {
++                            db.execute("INSERT OR REPLACE INTO cognition_dispute VALUES(?,?,?)",
++                                params![k, observation.observed, encode(&body)?])?;
++                            db.commit()?;
++                            return Err(Fault::Conflict);
++                        }
++                        newer = next > last;
++                    } else {
++                        newer = old.record == observation.record;
++                    }
++                }
++            }
++        }
++        let body = encode(&body)?;
+         let changed = db.execute(
+             "INSERT INTO cognition_observation VALUES(?,?,?)
+               ON CONFLICT(k) DO UPDATE SET observed=excluded.observed,body=excluded.body
+-              WHERE excluded.observed>cognition_observation.observed",
+-            params![k, observation.observed, body],
++              WHERE excluded.observed>cognition_observation.observed
++                 OR (excluded.observed=cognition_observation.observed AND ?4)",
++            params![k, observation.observed, body, newer],
+         )?;
+         if changed == 0 {
+             let old = observation_for(&db, &observation.record.key())?.ok_or(Fault::Conflict)?;

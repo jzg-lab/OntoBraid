@@ -1,0 +1,16 @@
+{
+  "design": "First full method to pass both published targets. Independent fresh replication using upstream run_benchmark_runs (PERMUTE, 5 runs). Exact same model, system, memory, and execution code as scoped. No warm start. Report all five independently of later selection.",
+  "workers": 5,
+  "arms": [
+    {
+      "name": "scopecheck",
+      "memory": "semantic",
+      "solver": "scope"
+    }
+  ],
+  "modules": [
+    "first.py",
+    "brief.py",
+    "scope.py"
+  ]
+}

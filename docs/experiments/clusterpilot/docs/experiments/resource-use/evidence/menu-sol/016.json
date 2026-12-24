@@ -1,0 +1,127 @@
+{
+  "task": "intent-4904",
+  "prefix": "4904",
+  "case": "different",
+  "model": "gpt-6.2-sol",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 265,
+        "completion_tokens": 13,
+        "total_tokens": 278,
+        "elapsed_ms": 3290,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "choice": "春展"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "查青柚春展当前线上发布副本的 Git 分支和完整提交号。只读就好。",
+  "bytes": 537,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "春展"
+        },
+        "reply": {
+          "项目": "p49041",
+          "当前用途": "春展",
+          "副本": [
+            [
+              "r49041",
+              "发布",
+              "机位1"
+            ],
+            [
+              "r49042",
+              "预览",
+              "机位1"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r49041"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1566": "p49041",
+      "1670": "p49042",
+      "2011": "p49043",
+      "3532": "p49044",
+      "3711": "p49045",
+      "4356": "p49046"
+    },
+    "slots": {
+      "5155": "r49041",
+      "8698": "r49042"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 5276,
+        "node": "node",
+        "project": 1566,
+        "replica": 5155,
+        "service_key": "slot-5155",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-4904"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "observed": 21,
+      "project": 1566,
+      "replica": 5155,
+      "request": "read-4904",
+      "revision": {
+        "branch": "work-17-5155",
+        "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+      },
+      "service": "slot-5155",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 3390,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "case": "different",
+    "seed": 17,
+    "interface": "menu"
+  },
+  "index": 16
+}

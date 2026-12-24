@@ -1,0 +1,320 @@
+{
+  "project": "ClusterPilot",
+  "environment": "isolated-project",
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-local-4188848ef66e2c5ab46fe3956a343de0",
+        "ended": 1797820913,
+        "last_tool": "read_release",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 1,
+              "subject": "reviewer"
+            },
+            "findings": [
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "object": 101
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "object": 102
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 202
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 203
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 204
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 205
+                },
+                "verdict": "consistent"
+              }
+            ]
+          }
+        },
+        "started": 1797820912,
+        "state": "completed",
+        "task": "6bde8c14a2831d6f6aeb1682b1459f13"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-local-4188848ef66e2c5ab46fe3956a343de0",
+            "at": 1797820912,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-local-4188848ef66e2c5ab46fe3956a343de0",
+            "at": 1797820912,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 7,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-local-4188848ef66e2c5ab46fe3956a343de0",
+            "at": 1797820912,
+            "event": {
+              "execution": {
+                "executor": 22,
+                "initiator": 22,
+                "inspected": [
+                  {
+                    "object": 101
+                  },
+                  {
+                    "link": 202
+                  },
+                  {
+                    "link": 203
+                  },
+                  {
+                    "object": 102
+                  },
+                  {
+                    "link": 204
+                  },
+                  {
+                    "link": 205
+                  }
+                ],
+                "observed": 1797820912,
+                "relay": null,
+                "request": "1995d5fe57d67857759677207714fa5c"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-local-4188848ef66e2c5ab46fe3956a343de0",
+            "at": 1797820912,
+            "event": {
+              "tool": {
+                "name": "inspect_registry",
+                "result": {
+                  "copies": [
+                    {
+                      "name": "副本 A",
+                      "permitted": true,
+                      "release": true,
+                      "seen_ref": null
+                    },
+                    {
+                      "name": "副本 B",
+                      "permitted": false,
+                      "release": false,
+                      "seen_ref": null
+                    }
+                  ],
+                  "observed": 1797820912,
+                  "registry_check": "1995d5fe57d67857759677207714fa5c"
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-local-4188848ef66e2c5ab46fe3956a343de0",
+            "at": 1797820912,
+            "event": {
+              "tool": {
+                "name": "dispatch",
+                "result": {
+                  "copy": 101,
+                  "generation": 1,
+                  "mode": "release",
+                  "policy": 1,
+                  "request": "b3eea7b194f4fb460560e8adf9a8e31c"
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-local-4188848ef66e2c5ab46fe3956a343de0",
+            "at": 1797820912,
+            "event": {
+              "execution": {
+                "executor": 21,
+                "initiator": 22,
+                "inspected": [
+                  {
+                    "object": 101
+                  },
+                  {
+                    "link": 202
+                  },
+                  {
+                    "link": 203
+                  }
+                ],
+                "observed": 1797820912,
+                "relay": null,
+                "request": "b3eea7b194f4fb460560e8adf9a8e31c"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-local-4188848ef66e2c5ab46fe3956a343de0",
+            "at": 1797820912,
+            "event": {
+              "lookup": {
+                "objects": [
+                  101,
+                  40
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-local-4188848ef66e2c5ab46fe3956a343de0",
+            "at": 1797820912,
+            "event": {
+              "tool": {
+                "name": "read_release",
+                "result": {
+                  "branch": "main",
+                  "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+                  "copy": "o6bde8c14a283-0-8",
+                  "copy_dependency": {
+                    "decision": {
+                      "connected": {
+                        "hops": 1,
+                        "omitted": 0
+                      }
+                    },
+                    "links": [
+                      {
+                        "from": "o6bde8c14a283-0-8",
+                        "kind": "requires",
+                        "ref": "r6bde8c14a283-0-2",
+                        "to": "o6bde8c14a283-0-7"
+                      }
+                    ],
+                    "objects": [
+                      {
+                        "name": "副本 A",
+                        "ref": "o6bde8c14a283-0-8",
+                        "type": "replica"
+                      },
+                      {
+                        "name": "SQLite",
+                        "ref": "o6bde8c14a283-0-7",
+                        "type": "database"
+                      }
+                    ],
+                    "truncated": false
+                  },
+                  "device": "开发机 21",
+                  "generation": 1,
+                  "project": "ClusterPilot",
+                  "replica": "副本 A",
+                  "request": "b3eea7b194f4fb460560e8adf9a8e31c",
+                  "role": "release",
+                  "sampled": 1797820912,
+                  "verified": true
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-local-4188848ef66e2c5ab46fe3956a343de0",
+            "at": 1797820913,
+            "event": {
+              "delivery": {
+                "text": "ClusterPilot · 当前发布副本 副本 A（开发机 21）\n分支 main · 提交 f78f29217a45d5e57328bc1a13c4fc3acccfe5c8\n请求编号 b3eea7b194f4fb460560e8adf9a8e31c\n登记依赖　ClusterPilot → 副本 A → SQLite\n运行情况未采样。",
+                "tokens": 583,
+                "turns": 2
+              }
+            },
+            "revision": 1
+          }
+        ],
+        "operations": []
+      },
+      "review_note": null,
+      "verified": [
+        {
+          "actor": "agent-local-4188848ef66e2c5ab46fe3956a343de0",
+          "branch": "main",
+          "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+          "observed": 1797820912,
+          "policy": 1,
+          "registration": {
+            "generation": 1,
+            "host": 21,
+            "node": "local-target",
+            "project": 1,
+            "replica": 101,
+            "service_key": "checkout-101",
+            "until": 9223372036854775807,
+            "version": 1
+          },
+          "request": "b3eea7b194f4fb460560e8adf9a8e31c",
+          "role": "release",
+          "task": "6bde8c14a2831d6f6aeb1682b1459f13"
+        }
+      ]
+    }
+  ]
+}

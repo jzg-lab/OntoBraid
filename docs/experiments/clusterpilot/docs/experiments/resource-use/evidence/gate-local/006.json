@@ -1,0 +1,46 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4006",
+  "task": "entry-4006",
+  "case": "gate",
+  "question": "把归档库和账目库各自的上游项目都列给我。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 110,
+        "total_tokens": 116,
+        "elapsed_ms": 135,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": true
+      }
+    },
+    {
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 111,
+        "total_tokens": 125,
+        "elapsed_ms": 269,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "账目库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 846,
+  "elapsed_ms": 404,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 15,
+    "shape": "busy"
+  },
+  "experiment": "entry",
+  "index": 6,
+  "local": true
+}

@@ -1,0 +1,37 @@
+{
+  "task": "intent-4000",
+  "prefix": "4000",
+  "case": "spoken",
+  "model": "qwen2.5-1.5b-local",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 130,
+        "total_tokens": 136,
+        "elapsed_ms": 205,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "skip": true
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "帮我看看白榆这边的订货会站点，现在发布的是哪个分支、哪个提交？别碰预览，也别改。",
+  "bytes": 486,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 205,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "spoken",
+    "seed": 83,
+    "interface": "intent"
+  },
+  "experiment": "intent",
+  "index": 0,
+  "local": true
+}

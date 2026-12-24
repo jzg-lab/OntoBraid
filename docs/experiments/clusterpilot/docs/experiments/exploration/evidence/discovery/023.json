@@ -1,0 +1,269 @@
+{
+  "job": {
+    "case": "studio",
+    "method": "asked",
+    "model": "gpt-6.2-astra",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "3889",
+  "question": "归档库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。记得核对运行记录和变更单，仍不能确定的项目再查日终路由。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "30590c2276eb57a959bef88ea19dbe612a9011b37652c91011db4f21e758ee73",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1042,
+        "completion_tokens": 111,
+        "total_tokens": 1153,
+        "elapsed_ms": 3371,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "归档库"
+          },
+          {
+            "log": "归档库"
+          },
+          {
+            "change": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n38891",
+                "database",
+                "归档库"
+              ],
+              [
+                "n38892",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n38893",
+                "project",
+                "展厅预览"
+              ],
+              [
+                "n38894",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n38895",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n38896",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e38891",
+                "n38892",
+                "requires",
+                "n38891"
+              ],
+              [
+                "e38892",
+                "n38893",
+                "requires",
+                "n38891"
+              ],
+              [
+                "e38893",
+                "n38894",
+                "requires",
+                "n38891"
+              ],
+              [
+                "e38894",
+                "n38895",
+                "requires",
+                "n38891"
+              ],
+              [
+                "e38895",
+                "n38896",
+                "has_copy",
+                "n38894"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ],
+            [
+              "r95",
+              "展厅预览",
+              30,
+              "访问失败"
+            ],
+            [
+              "r33",
+              "展厅预览",
+              22,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c16",
+              "展厅预览",
+              30,
+              "计划切走"
+            ],
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 6.397
+    },
+    {
+      "input_digest": "4d3aa19b443f4f257adf3cb7dba8a3f95fb3421deca5558182aa8a9e24b58b85",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1678,
+        "completion_tokens": 34,
+        "total_tokens": 1712,
+        "elapsed_ms": 3037,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "snapshot": "展厅预览"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "routes": {
+            "展厅预览": [
+              "s13",
+              30,
+              "生效",
+              "新库"
+            ]
+          }
+        }
+      ],
+      "tool_ms": 0.499
+    },
+    {
+      "input_digest": "59c816b72983653eb6e2f7de8f14bf47139e515425991052218c70091cf10d44",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1763,
+        "completion_tokens": 146,
+        "total_tokens": 1909,
+        "elapsed_ms": 5449,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "proof": [
+              "r61"
+            ],
+            "state": "在用",
+            "via": [
+              "e38891"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "proof": [
+              "s13"
+            ],
+            "state": "已迁",
+            "via": [
+              "e38892"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 11865,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n38891",
+      "21": "n38892",
+      "22": "n38893",
+      "24": "n38894",
+      "28": "n38895",
+      "25": "n38896"
+    },
+    "links": {
+      "31": "e38891",
+      "32": "e38892",
+      "34": "e38893",
+      "36": "e38894",
+      "33": "e38895"
+    },
+    "tools": 4,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 2,
+    "scans": 13,
+    "route_lookups": [
+      "展厅预览"
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4046",
+  "task": "entry-4046",
+  "case": "gate",
+  "question": "哪几个项目离不开库存库？给我看登记里的依据。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 108,
+        "total_tokens": 114,
+        "elapsed_ms": 122,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": true
+      }
+    },
+    {
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 108,
+        "total_tokens": 115,
+        "elapsed_ms": 134,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "库存库"
+      }
+    }
+  ],
+  "tools": 2,
+  "status": "complete",
+  "bytes": 858,
+  "plan": {
+    "status": "complete",
+    "tools": 2,
+    "scans": 9,
+    "page_sizes": [
+      1
+    ],
+    "result": {
+      "complete_in_scope": true,
+      "answer": [
+        {
+          "project": "门店盘点",
+          "via": [
+            "e40461"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "e40461",
+          "n40462",
+          "requires",
+          "n40461"
+        ]
+      ],
+      "objects": [
+        [
+          "n40461",
+          "database",
+          "库存库"
+        ],
+        [
+          "n40462",
+          "project",
+          "门店盘点"
+        ]
+      ],
+      "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+      "note": "每个项目列一条可见登记路径。"
+    }
+  },
+  "elapsed_ms": 285,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 23,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 46,
+  "local": true
+}

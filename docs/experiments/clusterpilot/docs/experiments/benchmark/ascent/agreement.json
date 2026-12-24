@@ -1,0 +1,462 @@
+{
+  "design": "Retrospective. Exact nonempty value digests only. Different histories. No new run or vote.",
+  "primary": "challenge",
+  "concentration": {
+    "correct_per_question": {
+      "ahead": 23,
+      "tied": 14,
+      "behind": 3
+    },
+    "reward_per_question": {
+      "ahead": 28,
+      "tied": 7,
+      "behind": 5
+    },
+    "full_delta": 11.52,
+    "min_delta_without_one": 10.586667,
+    "max_delta_without_one": 12.0,
+    "min_correct_delta_without_one": 53
+  },
+  "paired": {
+    "notes": {
+      "positions": 200,
+      "primary_missing": 3,
+      "primary_wrong": 13,
+      "equal": 178,
+      "equal_wrong": 4,
+      "different": 15,
+      "different_primary_wrong": 9,
+      "different_all_correct": 0,
+      "incomplete": 7,
+      "equal_wrong_ids": {
+        "119": 3,
+        "7": 1
+      },
+      "details": {
+        "different": {
+          "positions": 15,
+          "primary_correct": 6,
+          "all_correct": 0,
+          "none_correct": 2
+        },
+        "incomplete": {
+          "positions": 7,
+          "primary_correct": 4,
+          "all_correct": 0,
+          "none_correct": 0
+        },
+        "same_value_different_sql": {
+          "positions": 145,
+          "primary_correct": 141,
+          "all_correct": 141,
+          "none_correct": 4
+        },
+        "same_value_same_sql": {
+          "positions": 33,
+          "primary_correct": 33,
+          "all_correct": 33,
+          "none_correct": 0
+        }
+      }
+    },
+    "flash1017": {
+      "positions": 200,
+      "primary_missing": 3,
+      "primary_wrong": 13,
+      "equal": 174,
+      "equal_wrong": 3,
+      "different": 22,
+      "different_primary_wrong": 10,
+      "different_all_correct": 0,
+      "incomplete": 4,
+      "equal_wrong_ids": {
+        "112": 1,
+        "119": 2
+      },
+      "details": {
+        "different": {
+          "positions": 22,
+          "primary_correct": 12,
+          "all_correct": 0,
+          "none_correct": 1
+        },
+        "incomplete": {
+          "positions": 4,
+          "primary_correct": 1,
+          "all_correct": 0,
+          "none_correct": 2
+        },
+        "same_value_different_sql": {
+          "positions": 141,
+          "primary_correct": 139,
+          "all_correct": 139,
+          "none_correct": 2
+        },
+        "same_value_same_sql": {
+          "positions": 33,
+          "primary_correct": 32,
+          "all_correct": 32,
+          "none_correct": 1
+        }
+      }
+    },
+    "pro0813": {
+      "positions": 200,
+      "primary_missing": 3,
+      "primary_wrong": 13,
+      "equal": 162,
+      "equal_wrong": 1,
+      "different": 33,
+      "different_primary_wrong": 12,
+      "different_all_correct": 0,
+      "incomplete": 5,
+      "equal_wrong_ids": {
+        "111": 1
+      },
+      "details": {
+        "different": {
+          "positions": 33,
+          "primary_correct": 21,
+          "all_correct": 0,
+          "none_correct": 1
+        },
+        "incomplete": {
+          "positions": 5,
+          "primary_correct": 2,
+          "all_correct": 0,
+          "none_correct": 0
+        },
+        "same_value_different_sql": {
+          "positions": 131,
+          "primary_correct": 130,
+          "all_correct": 130,
+          "none_correct": 1
+        },
+        "same_value_same_sql": {
+          "positions": 31,
+          "primary_correct": 31,
+          "all_correct": 31,
+          "none_correct": 0
+        }
+      }
+    },
+    "flash0731": {
+      "positions": 200,
+      "primary_missing": 3,
+      "primary_wrong": 13,
+      "equal": 157,
+      "equal_wrong": 2,
+      "different": 23,
+      "different_primary_wrong": 8,
+      "different_all_correct": 0,
+      "incomplete": 20,
+      "equal_wrong_ids": {
+        "109": 1,
+        "119": 1
+      },
+      "details": {
+        "different": {
+          "positions": 23,
+          "primary_correct": 15,
+          "all_correct": 0,
+          "none_correct": 2
+        },
+        "incomplete": {
+          "positions": 20,
+          "primary_correct": 14,
+          "all_correct": 0,
+          "none_correct": 4
+        },
+        "same_value_different_sql": {
+          "positions": 127,
+          "primary_correct": 125,
+          "all_correct": 125,
+          "none_correct": 2
+        },
+        "same_value_same_sql": {
+          "positions": 30,
+          "primary_correct": 30,
+          "all_correct": 30,
+          "none_correct": 0
+        }
+      }
+    },
+    "all_four_models": {
+      "positions": 200,
+      "primary_missing": 3,
+      "primary_wrong": 13,
+      "equal": 136,
+      "equal_wrong": 0,
+      "different": 41,
+      "different_primary_wrong": 10,
+      "different_all_correct": 0,
+      "incomplete": 23,
+      "equal_wrong_ids": {},
+      "details": {
+        "different": {
+          "positions": 41,
+          "primary_correct": 31,
+          "all_correct": 0,
+          "none_correct": 0
+        },
+        "incomplete": {
+          "positions": 23,
+          "primary_correct": 17,
+          "all_correct": 0,
+          "none_correct": 0
+        },
+        "same_value_different_sql": {
+          "positions": 130,
+          "primary_correct": 130,
+          "all_correct": 130,
+          "none_correct": 0
+        },
+        "same_value_same_sql": {
+          "positions": 6,
+          "primary_correct": 6,
+          "all_correct": 6,
+          "none_correct": 0
+        }
+      }
+    }
+  },
+  "synthetic": {
+    "shifted": {
+      "primary": "selected",
+      "other": "wide",
+      "parts": [
+        {
+          "positions": 60,
+          "primary_missing": 0,
+          "primary_wrong": 0,
+          "equal": 55,
+          "equal_wrong": 0,
+          "different": 4,
+          "different_primary_wrong": 0,
+          "different_all_correct": 0,
+          "incomplete": 1,
+          "equal_wrong_ids": {},
+          "details": {
+            "different": {
+              "positions": 4,
+              "primary_correct": 4,
+              "all_correct": 0,
+              "none_correct": 0
+            },
+            "incomplete": {
+              "positions": 1,
+              "primary_correct": 1,
+              "all_correct": 0,
+              "none_correct": 0
+            },
+            "same_value_different_sql": {
+              "positions": 34,
+              "primary_correct": 34,
+              "all_correct": 34,
+              "none_correct": 0
+            },
+            "same_value_same_sql": {
+              "positions": 21,
+              "primary_correct": 21,
+              "all_correct": 21,
+              "none_correct": 0
+            }
+          }
+        },
+        {
+          "positions": 60,
+          "primary_missing": 1,
+          "primary_wrong": 0,
+          "equal": 50,
+          "equal_wrong": 0,
+          "different": 8,
+          "different_primary_wrong": 0,
+          "different_all_correct": 0,
+          "incomplete": 2,
+          "equal_wrong_ids": {},
+          "details": {
+            "different": {
+              "positions": 8,
+              "primary_correct": 8,
+              "all_correct": 0,
+              "none_correct": 0
+            },
+            "incomplete": {
+              "positions": 2,
+              "primary_correct": 1,
+              "all_correct": 0,
+              "none_correct": 0
+            },
+            "same_value_different_sql": {
+              "positions": 38,
+              "primary_correct": 38,
+              "all_correct": 38,
+              "none_correct": 0
+            },
+            "same_value_same_sql": {
+              "positions": 12,
+              "primary_correct": 12,
+              "all_correct": 12,
+              "none_correct": 0
+            }
+          }
+        }
+      ]
+    },
+    "counter": {
+      "primary": "notes",
+      "other": "anchored",
+      "parts": [
+        {
+          "positions": 60,
+          "primary_missing": 0,
+          "primary_wrong": 0,
+          "equal": 59,
+          "equal_wrong": 0,
+          "different": 0,
+          "different_primary_wrong": 0,
+          "different_all_correct": 0,
+          "incomplete": 1,
+          "equal_wrong_ids": {},
+          "details": {
+            "incomplete": {
+              "positions": 1,
+              "primary_correct": 1,
+              "all_correct": 0,
+              "none_correct": 0
+            },
+            "same_value_different_sql": {
+              "positions": 30,
+              "primary_correct": 30,
+              "all_correct": 30,
+              "none_correct": 0
+            },
+            "same_value_same_sql": {
+              "positions": 29,
+              "primary_correct": 29,
+              "all_correct": 29,
+              "none_correct": 0
+            }
+          }
+        },
+        {
+          "positions": 60,
+          "primary_missing": 0,
+          "primary_wrong": 55,
+          "equal": 4,
+          "equal_wrong": 0,
+          "different": 51,
+          "different_primary_wrong": 50,
+          "different_all_correct": 0,
+          "incomplete": 5,
+          "equal_wrong_ids": {},
+          "details": {
+            "different": {
+              "positions": 51,
+              "primary_correct": 1,
+              "all_correct": 0,
+              "none_correct": 10
+            },
+            "incomplete": {
+              "positions": 5,
+              "primary_correct": 0,
+              "all_correct": 0,
+              "none_correct": 5
+            },
+            "same_value_different_sql": {
+              "positions": 2,
+              "primary_correct": 2,
+              "all_correct": 2,
+              "none_correct": 0
+            },
+            "same_value_same_sql": {
+              "positions": 2,
+              "primary_correct": 2,
+              "all_correct": 2,
+              "none_correct": 0
+            }
+          }
+        }
+      ]
+    },
+    "retest": {
+      "primary": "anchored",
+      "other": "consistent",
+      "parts": [
+        {
+          "positions": 60,
+          "primary_missing": 0,
+          "primary_wrong": 0,
+          "equal": 59,
+          "equal_wrong": 0,
+          "different": 0,
+          "different_primary_wrong": 0,
+          "different_all_correct": 0,
+          "incomplete": 1,
+          "equal_wrong_ids": {},
+          "details": {
+            "incomplete": {
+              "positions": 1,
+              "primary_correct": 1,
+              "all_correct": 0,
+              "none_correct": 0
+            },
+            "same_value_different_sql": {
+              "positions": 33,
+              "primary_correct": 33,
+              "all_correct": 33,
+              "none_correct": 0
+            },
+            "same_value_same_sql": {
+              "positions": 26,
+              "primary_correct": 26,
+              "all_correct": 26,
+              "none_correct": 0
+            }
+          }
+        },
+        {
+          "positions": 60,
+          "primary_missing": 0,
+          "primary_wrong": 7,
+          "equal": 52,
+          "equal_wrong": 2,
+          "different": 7,
+          "different_primary_wrong": 5,
+          "different_all_correct": 0,
+          "incomplete": 1,
+          "equal_wrong_ids": {
+            "1020": 1,
+            "1025": 1
+          },
+          "details": {
+            "different": {
+              "positions": 7,
+              "primary_correct": 2,
+              "all_correct": 0,
+              "none_correct": 0
+            },
+            "incomplete": {
+              "positions": 1,
+              "primary_correct": 1,
+              "all_correct": 0,
+              "none_correct": 0
+            },
+            "same_value_different_sql": {
+              "positions": 28,
+              "primary_correct": 26,
+              "all_correct": 26,
+              "none_correct": 2
+            },
+            "same_value_same_sql": {
+              "positions": 24,
+              "primary_correct": 24,
+              "all_correct": 24,
+              "none_correct": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

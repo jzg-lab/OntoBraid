@@ -1,0 +1,127 @@
+{
+  "task": "intent-5349",
+  "prefix": "5349",
+  "case": "spoken",
+  "model": "gpt-6.2-astra",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 271,
+        "completion_tokens": 13,
+        "total_tokens": 284,
+        "elapsed_ms": 3283,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "choice": "春展"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "帮我看看青柚这边的春展站点，现在发布的是哪个分支、哪个提交？别碰预览，也别改。",
+  "bytes": 565,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "春展"
+        },
+        "reply": {
+          "项目": "p53491",
+          "当前用途": "春展",
+          "副本": [
+            [
+              "r53491",
+              "发布",
+              "机位1"
+            ],
+            [
+              "r53492",
+              "预览",
+              "机位1"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r53491"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1566": "p53491",
+      "1670": "p53492",
+      "2011": "p53493",
+      "3532": "p53494",
+      "3711": "p53495",
+      "4356": "p53496"
+    },
+    "slots": {
+      "5155": "r53491",
+      "8698": "r53492"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 5276,
+        "node": "node",
+        "project": 1566,
+        "replica": 5155,
+        "service_key": "slot-5155",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-5349"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "observed": 21,
+      "project": 1566,
+      "replica": 5155,
+      "request": "read-5349",
+      "revision": {
+        "branch": "work-17-5155",
+        "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+      },
+      "service": "slot-5155",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 3379,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "case": "spoken",
+    "seed": 17,
+    "interface": "menu"
+  },
+  "index": 4
+}

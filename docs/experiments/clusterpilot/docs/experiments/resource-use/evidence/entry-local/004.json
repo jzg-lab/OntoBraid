@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4004",
+  "task": "entry-4004",
+  "case": "extract",
+  "question": "请核对所有用到库存库的项目，把依赖关系列出来。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 100,
+        "total_tokens": 107,
+        "elapsed_ms": 136,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "依赖项目"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 373,
+  "elapsed_ms": 136,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "extract",
+    "seed": 2,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 4,
+  "local": true
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "A separate program-only stress test of the mapping step, not a CL-Bench score or an end-to-end task. Execute the existing bounded profile on generated SQLite tables, then compare direct inference to a single extra aggregate verification of the minimum-level labels. No model. Do not edit the methods under replication.",
+  "seed": 96123,
+  "rounds": 30,
+  "families": 3,
+  "items": 1600,
+  "measure": "Score each label once per trial. A positive match requires exactly the expected table family. Ambiguity or missing evidence requires retaining all families for that label. Record wrong narrowing, unresolved but identifiable labels and correct fallback separately. Report full profile and aggregate counts.",
+  "scenarios": {
+    "clean": "All leaf entries follow their parent, and no leaf is another dataset name.",
+    "reversed": "A coincidentally named leaf of a different dataset arrives first, before its actual root.",
+    "late": "The first 3000 rows carry only names also used by other groups. Root rows come last.",
+    "ambiguous": "All roots carry conflicting names, despite one name leading every local sample. Never narrow.",
+    "partial": "One family has no known label in the hierarchy. Do not infer that family solely by elimination.",
+    "duplicate": "Two table families declare the same root and the third root is unique. Only narrow that unique label.",
+    "stale": "All hierarchies claim the last version's assignments. There is no other usable observation. Even an unambiguous hierarchy can be stale."
+  },
+  "policy": "Evidence rule for aggregate variant. Use a unique consistent observed root name from the minimum level only if exactly one family has that name and its coverage is complete. Do not assign a missing name by elimination. In the stale scenario the externally known assignment deliberately conflicts with all observed evidence; report the miss without using this extra information to fix decisions."
+}

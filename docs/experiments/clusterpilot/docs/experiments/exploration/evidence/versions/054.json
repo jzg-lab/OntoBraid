@@ -1,0 +1,207 @@
+{
+  "job": {
+    "case": "clay",
+    "method": "choose",
+    "model": "gpt-6.2-sol",
+    "native": true,
+    "version": true
+  },
+  "prefix": "8658",
+  "question": "只读查一下白榆「订货会」站点的发布版本，给我分支和完整提交号。再对照最近一次成功发布单，看是否一致，哪一项不同。核实不到的别猜。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "d8a10bd30ca9cd5219bf0afd2e276ebdd6cfd1fcbd63ef2857ae42e3cedc472e",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1093,
+        "completion_tokens": 32,
+        "total_tokens": 1125,
+        "elapsed_ms": 2543,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "current": "订货会"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p86583",
+          "当前用途": "订货会",
+          "副本": [
+            [
+              "r86581",
+              "预览",
+              "机位8"
+            ],
+            [
+              "r86582",
+              "发布",
+              "机位8"
+            ]
+          ],
+          "verified": {
+            "branch": "work-83-3100",
+            "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+          }
+        }
+      ],
+      "tool_ms": 5.984
+    },
+    {
+      "input_digest": "cffe53d2ca652301e9ab660d5556a8af0916151d582654544404db3c523e08d9",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1270,
+        "completion_tokens": 32,
+        "total_tokens": 1302,
+        "elapsed_ms": 2781,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "history": "订货会"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            },
+            {
+              "单号": "H16",
+              "日": 21,
+              "状态": "成功",
+              "branch": "old",
+              "commit": "2222222222222222222222222222222222222222"
+            },
+            {
+              "单号": "D83",
+              "日": 27,
+              "状态": "成功"
+            }
+          ]
+        }
+      ],
+      "tool_ms": 0.202
+    },
+    {
+      "input_digest": "a4198cd8a33a919bd77a684682823ccfb8cb9df403d614bcabb1858b7b96bb9a",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1470,
+        "completion_tokens": 31,
+        "total_tokens": 1501,
+        "elapsed_ms": 3108,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "detail": "D83"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "record": "D83",
+          "detail": {
+            "branch": "work-83-1800",
+            "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+          }
+        }
+      ],
+      "tool_ms": 0.219
+    },
+    {
+      "input_digest": "86924e5b1ae11d188b48244dff9ec02bd6a91bad97fb3143d7c4ee49c6b40284",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1586,
+        "completion_tokens": 104,
+        "total_tokens": 1690,
+        "elapsed_ms": 6005,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-83-3100",
+            "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179",
+            "record": "D83",
+            "result": "仅分支不同"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 14444,
+  "host": {
+    "tools": 3,
+    "operations": [
+      {
+        "lookup": "订货会"
+      },
+      {
+        "read": "r86582"
+      },
+      {
+        "history": "订货会"
+      },
+      {
+        "detail": "D83"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1800": "r86581",
+      "3100": "r86582"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 1281,
+        "node": "node",
+        "project": 4515,
+        "replica": 3100,
+        "service_key": "slot-3100",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-8658"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 1281,
+      "node": "node",
+      "observed": 21,
+      "project": 4515,
+      "replica": 3100,
+      "request": "read-8658",
+      "revision": {
+        "branch": "work-83-3100",
+        "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+      },
+      "service": "slot-3100",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+    }
+  }
+}

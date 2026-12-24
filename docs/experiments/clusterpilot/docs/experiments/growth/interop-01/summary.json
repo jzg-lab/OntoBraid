@@ -1,0 +1,22 @@
+{
+  "author": {
+    "state": "completed",
+    "changes": 7,
+    "reads": 0
+  },
+  "before": {
+    "state": "incomplete",
+    "changes": 0,
+    "reads": 0
+  },
+  "editor": {
+    "state": "completed",
+    "changes": 4,
+    "reads": 0
+  },
+  "after": {
+    "state": "completed",
+    "changes": 0,
+    "reads": 1
+  }
+}

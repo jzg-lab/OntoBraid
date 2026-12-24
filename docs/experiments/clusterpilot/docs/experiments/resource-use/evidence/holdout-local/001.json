@@ -1,0 +1,39 @@
+{
+  "task": "intent-4001",
+  "prefix": "4001",
+  "case": "different",
+  "model": "qwen2.5-1.5b-local",
+  "status": "outside_scope",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 123,
+        "total_tokens": 141,
+        "elapsed_ms": 267,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "brand": "青柚春展",
+        "use": "线上发布",
+        "role": "发布"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "查青柚春展当前线上发布副本的 Git 分支和完整提交号。只读就好。",
+  "bytes": 455,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 267,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "different",
+    "seed": 17,
+    "interface": "holdout"
+  },
+  "experiment": "holdout",
+  "index": 1,
+  "local": true
+}

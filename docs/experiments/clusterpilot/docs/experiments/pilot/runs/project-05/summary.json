@@ -1,0 +1,133 @@
+{
+  "cases": [
+    {
+      "label": "first",
+      "status": "passed",
+      "initial": 0,
+      "after": 1,
+      "ms": 100
+    },
+    {
+      "label": "switch-role",
+      "status": "passed",
+      "initial": 1,
+      "after": 2,
+      "ms": 87
+    },
+    {
+      "label": "only-this-copy",
+      "status": "passed",
+      "initial": 2,
+      "after": 3,
+      "ms": 78
+    },
+    {
+      "label": "view-only",
+      "status": "passed",
+      "initial": 3,
+      "after": 3,
+      "ms": 46
+    },
+    {
+      "label": "no-proof",
+      "status": "passed",
+      "initial": 3,
+      "after": 3,
+      "ms": 45
+    },
+    {
+      "label": "revoked",
+      "status": "passed",
+      "initial": 3,
+      "after": 3,
+      "ms": 46
+    },
+    {
+      "label": "expired",
+      "status": "passed",
+      "initial": 3,
+      "after": 3,
+      "ms": 2150
+    },
+    {
+      "label": "new-device",
+      "status": "passed",
+      "initial": 3,
+      "after": 3,
+      "ms": 58
+    },
+    {
+      "label": "interrupt",
+      "status": "passed",
+      "initial": 3,
+      "after": 4,
+      "ms": 50
+    },
+    {
+      "label": "transfer",
+      "status": "passed",
+      "initial": 5,
+      "after": 5,
+      "ms": 56
+    },
+    {
+      "label": "stale-editor",
+      "status": "passed",
+      "initial": 5,
+      "after": 5,
+      "ms": 102
+    },
+    {
+      "label": "builder-wrong",
+      "status": "passed",
+      "initial": 5,
+      "after": 5,
+      "ms": 64
+    },
+    {
+      "label": "builder-unknown",
+      "status": "passed",
+      "initial": 5,
+      "after": 5,
+      "ms": 52
+    },
+    {
+      "label": "registry-change",
+      "status": "passed",
+      "initial": 5,
+      "after": 5,
+      "ms": 237
+    },
+    {
+      "label": "new-assistant",
+      "status": "passed",
+      "initial": 5,
+      "after": 5,
+      "ms": 50
+    },
+    {
+      "label": "new-copy",
+      "status": "passed",
+      "initial": 5,
+      "after": 6,
+      "ms": 79
+    },
+    {
+      "label": "new-commit",
+      "status": "passed",
+      "initial": 6,
+      "after": 7,
+      "ms": 167
+    },
+    {
+      "label": "different-checkout",
+      "status": "passed",
+      "initial": 7,
+      "after": 7,
+      "ms": 47
+    }
+  ],
+  "actual_reads": 7,
+  "base": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+  "mode": "program"
+}

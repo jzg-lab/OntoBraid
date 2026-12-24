@@ -1,0 +1,4 @@
+# Archived evidence hashes cover the exact bytes, even on autocrlf checkouts.
+docs/experiments/** -text linguist-vendored
+# A unified diff must keep the single space that represents an empty context line.
+*.patch whitespace=-blank-at-eol

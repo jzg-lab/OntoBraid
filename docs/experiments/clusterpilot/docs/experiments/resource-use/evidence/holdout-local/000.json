@@ -1,0 +1,39 @@
+{
+  "task": "intent-4000",
+  "prefix": "4000",
+  "case": "defer",
+  "model": "qwen2.5-1.5b-local",
+  "status": "outside_scope",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 124,
+        "total_tokens": 140,
+        "elapsed_ms": 278,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "brand": "岚山",
+        "use": "周年庆",
+        "role": "发布"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "如果我想查岚山周年庆站点的发布版本，需要什么权限？只是问问，不要读取。",
+  "bytes": 471,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 278,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "defer",
+    "seed": 317,
+    "interface": "holdout"
+  },
+  "experiment": "holdout",
+  "index": 0,
+  "local": true
+}

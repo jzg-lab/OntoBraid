@@ -1,0 +1,122 @@
+{
+  "existing-reader": {
+    "status": "no_finish",
+    "finished_and_answered": false,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 1,
+    "model_calls": 1,
+    "ms": 2713,
+    "tokens": 2439
+  },
+  "existing-writer": {
+    "status": "no_finish",
+    "finished_and_answered": false,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 2,
+    "model_calls": 2,
+    "ms": 8628,
+    "tokens": 8831
+  },
+  "multi-action": {
+    "status": "no_finish",
+    "finished_and_answered": false,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 1,
+    "model_calls": 1,
+    "ms": 3176,
+    "tokens": 2665
+  },
+  "multi-reader": {
+    "status": "no_finish",
+    "finished_and_answered": false,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 1,
+    "model_calls": 1,
+    "ms": 4080,
+    "tokens": 2540
+  },
+  "multi-writer": {
+    "status": "length",
+    "finished_and_answered": false,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 1,
+    "model_calls": 1,
+    "ms": 10780,
+    "tokens": 4597
+  },
+  "single-reader": {
+    "status": "no_finish",
+    "finished_and_answered": false,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 1,
+    "model_calls": 1,
+    "ms": 2604,
+    "tokens": 2414
+  },
+  "single-writer": {
+    "status": "length",
+    "finished_and_answered": false,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 1,
+    "model_calls": 1,
+    "ms": 10852,
+    "tokens": 4564
+  },
+  "swapped-action": {
+    "status": "no_finish",
+    "finished_and_answered": false,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 1,
+    "model_calls": 1,
+    "ms": 3172,
+    "tokens": 2685
+  },
+  "swapped-reader": {
+    "status": "no_finish",
+    "finished_and_answered": false,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 1,
+    "model_calls": 1,
+    "ms": 2660,
+    "tokens": 2446
+  },
+  "swapped-writer": {
+    "status": "length",
+    "finished_and_answered": false,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 1,
+    "model_calls": 1,
+    "ms": 10786,
+    "tokens": 4607
+  }
+}

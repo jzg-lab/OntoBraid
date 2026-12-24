@@ -1,0 +1,47 @@
+{
+  "job": {
+    "case": "studio",
+    "method": "batch",
+    "model": "qwen2.5-1.5b-local"
+  },
+  "prefix": "5592",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "5f52116f6f3fb542e5100e7f86722c3427319edd12f8dd3f03221e2096f4f475",
+      "format": "object",
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 484,
+        "total_tokens": 515,
+        "elapsed_ms": 507,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": [],
+            "via": [
+              "graph"
+            ],
+            "state": "未知",
+            "proof": []
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 507,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {},
+    "links": {},
+    "tools": 0,
+    "graph_reads": [],
+    "tables": 0,
+    "scans": 0
+  }
+}

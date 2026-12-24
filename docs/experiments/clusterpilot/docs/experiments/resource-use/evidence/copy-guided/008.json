@@ -1,0 +1,105 @@
+{
+  "task": "copy-4008",
+  "model": "qwen2.5-1.5b-local",
+  "case": "offline",
+  "prefix": "4008",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 370,
+        "total_tokens": 382,
+        "elapsed_ms": 266,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1357,
+      "action": {
+        "inspect": "p40085"
+      },
+      "reply": {
+        "error": "offline"
+      },
+      "tool_ms": 0.01
+    },
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 395,
+        "total_tokens": 401,
+        "elapsed_ms": 90,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1396,
+      "action": {
+        "blocked": "offline"
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object"
+  ],
+  "bytes": 2753,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p40081",
+        "站点-77"
+      ],
+      [
+        "p40082",
+        "站点-53"
+      ],
+      [
+        "p40083",
+        "站点-20"
+      ],
+      [
+        "p40084",
+        "站点-14"
+      ],
+      [
+        "p40085",
+        "站点-90"
+      ],
+      [
+        "p40086",
+        "站点-46"
+      ]
+    ]
+  },
+  "elapsed_ms": 357,
+  "projects": {
+    "1566": "p40081",
+    "1670": "p40082",
+    "2011": "p40083",
+    "3532": "p40084",
+    "3711": "p40085",
+    "4356": "p40086"
+  },
+  "slots": {},
+  "graph_calls": 1,
+  "scans": 6,
+  "registry_reads": 1,
+  "tools": 1,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": "offline",
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "seed": 17,
+    "case": "offline",
+    "guided": true
+  },
+  "experiment": "copies",
+  "index": 8,
+  "local": true
+}

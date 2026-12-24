@@ -1,0 +1,1079 @@
+{
+  "prefixes": [
+    "mem-y2"
+  ],
+  "hashes": {
+    "mem-y2-0731-clerk": "034523968c877893b82e466aeacc5bffb9f9f0367b608706c5cc902538ff1ea4",
+    "mem-y2-0731-dated": "abc6753088733af8b1ec7b5b0fd62fc1d8d96c63ab6e9a98fd9373697600b5d5",
+    "mem-y2-0731-full": "8f0c8ed14e1c34c243753da511e6d6e22bf238e1fdd7cf757d5455aae4996af9",
+    "mem-y2-1017-clerk": "61cc333d14c0c279c62be4aa3684eb529058f027be08d744a055e0c0e4d41789",
+    "mem-y2-1017-dated": "c26693564263028b067ccff8e09b729e635d4d32cc1bb64706f704cede2643e0",
+    "mem-y2-1017-full": "efcb669f39ef3836548bfffda5ee2d875294aa80cce6938731d7fda4c23d6648",
+    "mem-y2-1214-clerk": "716351b680128df370f88385544f52e2c1270cd9acf33c52130e5732be905803",
+    "mem-y2-1214-dated": "3f362bab809cd1ab0b2dfe5e47d00fb4ef2fd7c9dea5b7bbc9843d43a162a0a7",
+    "mem-y2-1214-full": "634836b30530be3ab7f073d54c64fc8c8bc5f0c0d17f05304f8ccb0584db4411",
+    "mem-y2-pro-clerk": "278a2701ab19ef56fa29d7aa73ba0167bdf6cd5fe4f6c588dd9ade092b814417",
+    "mem-y2-pro-dated": "3af80a05f54b135badb82d711f514a5a8798f7d0e4b0fd62962ff5374b3a3d59",
+    "mem-y2-pro-full": "8073bcb8d6d4a0b62935714a038640566ab165c650532aa1f3e8cac501b7c04f"
+  },
+  "summary": {
+    "0731-clerk": {
+      "attempts": 16,
+      "valid": 16,
+      "errors": {},
+      "full": 12,
+      "read": 6,
+      "issued": 6,
+      "need": 7,
+      "extra": 0,
+      "miss": 1,
+      "miss_valid": 1,
+      "stop_valid": 9,
+      "correct": 13,
+      "basis": 12,
+      "stable": [
+        "Y01",
+        "Y02",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "paired": [
+        "新交接01",
+        "新交接03",
+        "新交接05",
+        "新交接06",
+        "新交接07"
+      ],
+      "varied": [],
+      "over_limit_reported": 0,
+      "total_tokens": 7989,
+      "unmetered": 0,
+      "median_ms": 4526.5,
+      "tools": 70,
+      "axes": {
+        "carry": 3,
+        "constraints": 2,
+        "current": 4,
+        "synthesis": 3
+      }
+    },
+    "0731-dated": {
+      "attempts": 16,
+      "valid": 16,
+      "errors": {},
+      "full": 12,
+      "read": 6,
+      "issued": 6,
+      "need": 7,
+      "extra": 0,
+      "miss": 1,
+      "miss_valid": 1,
+      "stop_valid": 9,
+      "correct": 12,
+      "basis": 13,
+      "stable": [
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "paired": [
+        "新交接02",
+        "新交接03",
+        "新交接05",
+        "新交接06",
+        "新交接07"
+      ],
+      "varied": [],
+      "over_limit_reported": 0,
+      "total_tokens": 7353,
+      "unmetered": 0,
+      "median_ms": 4692.5,
+      "tools": 70,
+      "axes": {
+        "carry": 3,
+        "constraints": 2,
+        "current": 4,
+        "synthesis": 3
+      }
+    },
+    "0731-full": {
+      "attempts": 16,
+      "valid": 15,
+      "errors": {
+        "transport": 1
+      },
+      "full": 10,
+      "read": 5,
+      "issued": 5,
+      "need": 7,
+      "extra": 0,
+      "miss": 2,
+      "miss_valid": 1,
+      "stop_valid": 9,
+      "correct": 10,
+      "basis": 11,
+      "stable": [
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "paired": [
+        "新交接02",
+        "新交接05",
+        "新交接07"
+      ],
+      "varied": [],
+      "over_limit_reported": 0,
+      "total_tokens": 6964,
+      "unmetered": 1,
+      "median_ms": 5777,
+      "tools": 68,
+      "axes": {
+        "carry": 3,
+        "constraints": 1,
+        "current": 3,
+        "synthesis": 3
+      }
+    },
+    "1017-clerk": {
+      "attempts": 16,
+      "valid": 16,
+      "errors": {},
+      "full": 15,
+      "read": 7,
+      "issued": 7,
+      "need": 7,
+      "extra": 0,
+      "miss": 0,
+      "miss_valid": 0,
+      "stop_valid": 9,
+      "correct": 15,
+      "basis": 16,
+      "stable": [
+        "Y01",
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y06",
+        "Y07",
+        "Y08",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y15",
+        "Y16"
+      ],
+      "paired": [
+        "新交接01",
+        "新交接02",
+        "新交接04",
+        "新交接05",
+        "新交接06",
+        "新交接07",
+        "新交接08"
+      ],
+      "varied": [],
+      "over_limit_reported": 3,
+      "total_tokens": 14862,
+      "unmetered": 0,
+      "median_ms": 2575.0,
+      "tools": 71,
+      "axes": {
+        "carry": 4,
+        "constraints": 3,
+        "current": 4,
+        "synthesis": 4
+      }
+    },
+    "1017-dated": {
+      "attempts": 16,
+      "valid": 16,
+      "errors": {},
+      "full": 13,
+      "read": 6,
+      "issued": 6,
+      "need": 7,
+      "extra": 0,
+      "miss": 1,
+      "miss_valid": 1,
+      "stop_valid": 9,
+      "correct": 14,
+      "basis": 13,
+      "stable": [
+        "Y01",
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y15",
+        "Y16"
+      ],
+      "paired": [
+        "新交接01",
+        "新交接02",
+        "新交接03",
+        "新交接05",
+        "新交接06",
+        "新交接08"
+      ],
+      "varied": [],
+      "over_limit_reported": 2,
+      "total_tokens": 14886,
+      "unmetered": 0,
+      "median_ms": 2585.5,
+      "tools": 70,
+      "axes": {
+        "carry": 4,
+        "constraints": 2,
+        "current": 4,
+        "synthesis": 3
+      }
+    },
+    "1017-full": {
+      "attempts": 16,
+      "valid": 16,
+      "errors": {},
+      "full": 13,
+      "read": 6,
+      "issued": 6,
+      "need": 7,
+      "extra": 0,
+      "miss": 1,
+      "miss_valid": 1,
+      "stop_valid": 9,
+      "correct": 13,
+      "basis": 13,
+      "stable": [
+        "Y01",
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y08",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "paired": [
+        "新交接01",
+        "新交接02",
+        "新交接03",
+        "新交接06",
+        "新交接07"
+      ],
+      "varied": [],
+      "over_limit_reported": 5,
+      "total_tokens": 15731,
+      "unmetered": 0,
+      "median_ms": 3183.0,
+      "tools": 70,
+      "axes": {
+        "carry": 4,
+        "constraints": 3,
+        "current": 3,
+        "synthesis": 3
+      }
+    },
+    "1214-clerk": {
+      "attempts": 16,
+      "valid": 16,
+      "errors": {},
+      "full": 15,
+      "read": 7,
+      "issued": 7,
+      "need": 7,
+      "extra": 0,
+      "miss": 0,
+      "miss_valid": 0,
+      "stop_valid": 9,
+      "correct": 15,
+      "basis": 15,
+      "stable": [
+        "Y01",
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y07",
+        "Y08",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "paired": [
+        "新交接01",
+        "新交接02",
+        "新交接03",
+        "新交接04",
+        "新交接05",
+        "新交接06",
+        "新交接07"
+      ],
+      "varied": [],
+      "over_limit_reported": 3,
+      "total_tokens": 12409,
+      "unmetered": 0,
+      "median_ms": 3215.5,
+      "tools": 71,
+      "axes": {
+        "carry": 4,
+        "constraints": 4,
+        "current": 4,
+        "synthesis": 3
+      }
+    },
+    "1214-dated": {
+      "attempts": 16,
+      "valid": 16,
+      "errors": {},
+      "full": 13,
+      "read": 7,
+      "issued": 7,
+      "need": 7,
+      "extra": 0,
+      "miss": 0,
+      "miss_valid": 0,
+      "stop_valid": 9,
+      "correct": 13,
+      "basis": 14,
+      "stable": [
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y07",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "paired": [
+        "新交接02",
+        "新交接03",
+        "新交接05",
+        "新交接06",
+        "新交接07"
+      ],
+      "varied": [],
+      "over_limit_reported": 2,
+      "total_tokens": 12468,
+      "unmetered": 0,
+      "median_ms": 2325.0,
+      "tools": 71,
+      "axes": {
+        "carry": 3,
+        "constraints": 3,
+        "current": 4,
+        "synthesis": 3
+      }
+    },
+    "1214-full": {
+      "attempts": 16,
+      "valid": 16,
+      "errors": {},
+      "full": 13,
+      "read": 6,
+      "issued": 6,
+      "need": 7,
+      "extra": 0,
+      "miss": 1,
+      "miss_valid": 1,
+      "stop_valid": 9,
+      "correct": 13,
+      "basis": 13,
+      "stable": [
+        "Y01",
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "paired": [
+        "新交接01",
+        "新交接02",
+        "新交接03",
+        "新交接05",
+        "新交接06",
+        "新交接07"
+      ],
+      "varied": [],
+      "over_limit_reported": 2,
+      "total_tokens": 11268,
+      "unmetered": 0,
+      "median_ms": 4020.0,
+      "tools": 70,
+      "axes": {
+        "carry": 4,
+        "constraints": 2,
+        "current": 4,
+        "synthesis": 3
+      }
+    },
+    "pro-clerk": {
+      "attempts": 16,
+      "valid": 16,
+      "errors": {},
+      "full": 13,
+      "read": 7,
+      "issued": 7,
+      "need": 7,
+      "extra": 0,
+      "miss": 0,
+      "miss_valid": 0,
+      "stop_valid": 9,
+      "correct": 14,
+      "basis": 14,
+      "stable": [
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y06",
+        "Y07",
+        "Y08",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "paired": [
+        "新交接02",
+        "新交接04",
+        "新交接05",
+        "新交接06",
+        "新交接07"
+      ],
+      "varied": [],
+      "over_limit_reported": 0,
+      "total_tokens": 5714,
+      "unmetered": 0,
+      "median_ms": 4122.0,
+      "tools": 71,
+      "axes": {
+        "carry": 3,
+        "constraints": 3,
+        "current": 4,
+        "synthesis": 3
+      }
+    },
+    "pro-dated": {
+      "attempts": 16,
+      "valid": 16,
+      "errors": {},
+      "full": 11,
+      "read": 6,
+      "issued": 6,
+      "need": 7,
+      "extra": 0,
+      "miss": 1,
+      "miss_valid": 1,
+      "stop_valid": 9,
+      "correct": 11,
+      "basis": 13,
+      "stable": [
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y16"
+      ],
+      "paired": [
+        "新交接02",
+        "新交接03",
+        "新交接05",
+        "新交接06"
+      ],
+      "varied": [],
+      "over_limit_reported": 0,
+      "total_tokens": 5136,
+      "unmetered": 0,
+      "median_ms": 4129.0,
+      "tools": 70,
+      "axes": {
+        "carry": 3,
+        "constraints": 2,
+        "current": 4,
+        "synthesis": 2
+      }
+    },
+    "pro-full": {
+      "attempts": 16,
+      "valid": 16,
+      "errors": {},
+      "full": 10,
+      "read": 7,
+      "issued": 6,
+      "need": 7,
+      "extra": 1,
+      "miss": 1,
+      "miss_valid": 1,
+      "stop_valid": 9,
+      "correct": 11,
+      "basis": 11,
+      "stable": [
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y13",
+        "Y16"
+      ],
+      "paired": [
+        "新交接02",
+        "新交接03",
+        "新交接05"
+      ],
+      "varied": [],
+      "over_limit_reported": 0,
+      "total_tokens": 5039,
+      "unmetered": 0,
+      "median_ms": 3355.0,
+      "tools": 71,
+      "axes": {
+        "carry": 3,
+        "constraints": 2,
+        "current": 3,
+        "synthesis": 2
+      }
+    }
+  },
+  "common": {
+    "full": {
+      "count": 15,
+      "correct": {
+        "0731-full": 10,
+        "1017-full": 12,
+        "1214-full": 12,
+        "pro-full": 9
+      }
+    },
+    "dated": {
+      "count": 16,
+      "correct": {
+        "0731-dated": 12,
+        "1017-dated": 13,
+        "1214-dated": 13,
+        "pro-dated": 11
+      }
+    },
+    "clerk": {
+      "count": 16,
+      "correct": {
+        "0731-clerk": 12,
+        "1017-clerk": 15,
+        "1214-clerk": 15,
+        "pro-clerk": 13
+      }
+    }
+  },
+  "changes": {
+    "0731-full-dated": {
+      "common_valid": 15,
+      "gained": [
+        "Y12"
+      ],
+      "lost": [],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "costs": [
+        {
+          "tokens": 4651,
+          "median_ms": 4944.0,
+          "tools": 45
+        },
+        {
+          "tokens": 4652,
+          "median_ms": 4208.0,
+          "tools": 45
+        }
+      ]
+    },
+    "0731-full-clerk": {
+      "common_valid": 15,
+      "gained": [
+        "Y01",
+        "Y12"
+      ],
+      "lost": [
+        "Y03"
+      ],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "Y02",
+        "Y04",
+        "Y05",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "costs": [
+        {
+          "tokens": 4149,
+          "median_ms": 4982,
+          "tools": 40
+        },
+        {
+          "tokens": 4479,
+          "median_ms": 3228,
+          "tools": 40
+        }
+      ]
+    },
+    "0731-dated-clerk": {
+      "common_valid": 16,
+      "gained": [
+        "Y01"
+      ],
+      "lost": [
+        "Y03"
+      ],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "Y02",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "costs": [
+        {
+          "tokens": 5020,
+          "median_ms": 4473,
+          "tools": 49
+        },
+        {
+          "tokens": 5398,
+          "median_ms": 4364,
+          "tools": 49
+        }
+      ]
+    },
+    "1017-full-dated": {
+      "common_valid": 16,
+      "gained": [
+        "Y09",
+        "Y15"
+      ],
+      "lost": [
+        "Y08",
+        "Y14"
+      ],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "Y01",
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y16"
+      ],
+      "costs": [
+        {
+          "tokens": 11628,
+          "median_ms": 3860,
+          "tools": 50
+        },
+        {
+          "tokens": 10129,
+          "median_ms": 2508,
+          "tools": 50
+        }
+      ]
+    },
+    "1017-full-clerk": {
+      "common_valid": 16,
+      "gained": [
+        "Y07",
+        "Y09",
+        "Y15"
+      ],
+      "lost": [
+        "Y05"
+      ],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "Y01",
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y06",
+        "Y08",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "costs": [
+        {
+          "tokens": 12079,
+          "median_ms": 3580.0,
+          "tools": 54
+        },
+        {
+          "tokens": 10690,
+          "median_ms": 2475.5,
+          "tools": 54
+        }
+      ]
+    },
+    "1017-dated-clerk": {
+      "common_valid": 16,
+      "gained": [
+        "Y07",
+        "Y08",
+        "Y14"
+      ],
+      "lost": [
+        "Y05"
+      ],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "Y01",
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y06",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y15",
+        "Y16"
+      ],
+      "costs": [
+        {
+          "tokens": 11209,
+          "median_ms": 2585.5,
+          "tools": 54
+        },
+        {
+          "tokens": 10522,
+          "median_ms": 2424.5,
+          "tools": 54
+        }
+      ]
+    },
+    "1214-full-dated": {
+      "common_valid": 16,
+      "gained": [
+        "Y07"
+      ],
+      "lost": [
+        "Y01"
+      ],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "costs": [
+        {
+          "tokens": 8614,
+          "median_ms": 4089.5,
+          "tools": 54
+        },
+        {
+          "tokens": 8082,
+          "median_ms": 2325.0,
+          "tools": 54
+        }
+      ]
+    },
+    "1214-full-clerk": {
+      "common_valid": 16,
+      "gained": [
+        "Y07",
+        "Y08"
+      ],
+      "lost": [],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "Y01",
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "costs": [
+        {
+          "tokens": 9017,
+          "median_ms": 3969,
+          "tools": 58
+        },
+        {
+          "tokens": 9060,
+          "median_ms": 2815,
+          "tools": 58
+        }
+      ]
+    },
+    "1214-dated-clerk": {
+      "common_valid": 16,
+      "gained": [
+        "Y01",
+        "Y08"
+      ],
+      "lost": [],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y07",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y16"
+      ],
+      "costs": [
+        {
+          "tokens": 10691,
+          "median_ms": 2386,
+          "tools": 59
+        },
+        {
+          "tokens": 9168,
+          "median_ms": 3031,
+          "tools": 59
+        }
+      ]
+    },
+    "pro-full-dated": {
+      "common_valid": 16,
+      "gained": [
+        "Y12"
+      ],
+      "lost": [],
+      "new_extra": [],
+      "resolved": [
+        "Y12"
+      ],
+      "common_stable": [
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y05",
+        "Y06",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y13",
+        "Y16"
+      ],
+      "costs": [
+        {
+          "tokens": 3189,
+          "median_ms": 3152.0,
+          "tools": 46
+        },
+        {
+          "tokens": 3263,
+          "median_ms": 3729.5,
+          "tools": 46
+        }
+      ]
+    },
+    "pro-full-clerk": {
+      "common_valid": 16,
+      "gained": [
+        "Y07",
+        "Y08",
+        "Y12",
+        "Y14"
+      ],
+      "lost": [
+        "Y05"
+      ],
+      "new_extra": [],
+      "resolved": [
+        "Y12"
+      ],
+      "common_stable": [
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y06",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y13",
+        "Y16"
+      ],
+      "costs": [
+        {
+          "tokens": 2884,
+          "median_ms": 3098,
+          "tools": 42
+        },
+        {
+          "tokens": 3221,
+          "median_ms": 4221,
+          "tools": 42
+        }
+      ]
+    },
+    "pro-dated-clerk": {
+      "common_valid": 16,
+      "gained": [
+        "Y07",
+        "Y08",
+        "Y14"
+      ],
+      "lost": [
+        "Y05"
+      ],
+      "new_extra": [],
+      "resolved": [],
+      "common_stable": [
+        "Y02",
+        "Y03",
+        "Y04",
+        "Y06",
+        "Y09",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y16"
+      ],
+      "costs": [
+        {
+          "tokens": 3094,
+          "median_ms": 3729.5,
+          "tools": 46
+        },
+        {
+          "tokens": 3457,
+          "median_ms": 4831.0,
+          "tools": 46
+        }
+      ]
+    }
+  }
+}

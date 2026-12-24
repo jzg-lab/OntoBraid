@@ -1,0 +1,24 @@
+{
+  "design": "Robustness check after the synthetic scope failures. Freeze the challenger policy, use one additional aggregate in the same third charged query. Require more than two thirds of the actual item population supporting one scope. Prefer per-key hierarchy roots to primary row labels. No elimination. Omit unsupported projections. The threshold is a lab hypothesis, not an authorization rule. Test 5 fresh upstream runs, compare with both prior field_notes runs, including their request hashes. No substitution into the prespecified primary or challenger replication.",
+  "workers": 5,
+  "arms": [
+    {
+      "name": "anchored",
+      "memory": "semantic",
+      "solver": "anchored"
+    }
+  ],
+  "modules": [
+    "first.py",
+    "brief.py",
+    "scope.py",
+    "guide.py",
+    "calibrate.py",
+    "checked.py",
+    "field_notes.py",
+    "anchored.py",
+    "anchor_replay.py",
+    "readback.py",
+    "scope_stress.json"
+  ]
+}

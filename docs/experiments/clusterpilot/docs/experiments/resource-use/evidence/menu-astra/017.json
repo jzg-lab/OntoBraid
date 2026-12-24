@@ -1,0 +1,36 @@
+{
+  "task": "intent-6544",
+  "prefix": "6544",
+  "case": "ambiguous",
+  "model": "gpt-6.2-astra",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 264,
+        "completion_tokens": 13,
+        "total_tokens": 277,
+        "elapsed_ms": 3096,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "choice": "不执行"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "白榆的订货会和沙龙两个站点，帮我查其中一个现在发布的版本。",
+  "bytes": 535,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 3096,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "case": "ambiguous",
+    "seed": 83,
+    "interface": "menu"
+  },
+  "index": 17
+}

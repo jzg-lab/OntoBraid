@@ -1,0 +1,12 @@
+c9c7ac93aff10ec56d92895adb3b88c2757668cca81203e843f49feba5cc864e  ../../../../node-rs/examples/world/pilot/catalog.rs
+089dc27bc7cd423b70c3462776b326885d4b2e1f535e38cca04d26f73f82ee60  ../../../../node-rs/examples/world/pilot/guidance.rs
+4ed6e1128689320bf51a7b65ceecb84a6815417655fdf02becead3bd778b5fcd  ../../../../node-rs/examples/world/pilot/mcp.rs
+15f71cd6bd07e50021395745e5e2057b67823656e5fd65b3ac1d6f110d4ecb3f  ../../../../node-rs/examples/world/pilot/mod.rs
+0e6aa6224965376d8cd9ab529473c1171efb2c63abb8991463cf1d56a6f7ca4c  ../../../../node-rs/examples/world/pilot/session.rs
+162d4d00e5060d349f8766705020a8cba7c1834247e2dac02c6d6b92ee8d37d0  ../../../../node-rs/examples/world/pilot/target.rs
+e5c2a2f6e56607f72ed2785cffdf2ea61a153883740a8cd2edf8c69692a2658d  ../../../../node-rs/src/cognition/experience.rs
+85fd732da0d9691dbae3cd444eb669362e243fe6e3107ef72533a492c47904ea  ../../../../node-rs/src/cognition/journal.rs
+43cd3f75301c9aa9cb3fc62becdcd9b1fac00275e6160e29cde1e9fd33db2828  ../../../../node-rs/src/cognition/kernel.rs
+b853fd7572928413dbd4cfc9554d42a13104a489cfff05c29df68c3856190141  ../../../../scripts/pilot_mcp.py
+8aa22107e580e501f634b1d4ad52358e97c06d47c8ec280c2d9ca9d0ebc6a0d5  ../../../../scripts/resource_assistant.py
+2a68c491ab439731d903837330a1f0224efa88404db5cb985f45d24352d58a7c  ../../../../scripts/resource_facts.py

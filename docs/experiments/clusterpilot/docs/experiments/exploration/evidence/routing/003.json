@@ -1,0 +1,197 @@
+{
+  "job": {
+    "case": "restricted",
+    "method": "targeted",
+    "model": "gpt-6.2-sol",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "8767",
+  "question": "帮我核对一下归档库迁移涉及哪些直接和间接项目，附路径。按登记和近期记录判断现在还用不用。有疑点再看看日终路由，没证据的留未知。只读。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "16608fa233d673577de6b9d7075820ea4437028d2005899ed209c0cf7fc7482d",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1166,
+        "completion_tokens": 39,
+        "total_tokens": 1205,
+        "elapsed_ms": 4618,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "check_gaps": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n87671",
+                "database",
+                "归档库"
+              ],
+              [
+                "n87672",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n87673",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n87674",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n87675",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e87671",
+                "n87672",
+                "requires",
+                "n87671"
+              ],
+              [
+                "e87672",
+                "n87673",
+                "requires",
+                "n87671"
+              ],
+              [
+                "e87673",
+                "n87674",
+                "requires",
+                "n87671"
+              ],
+              [
+                "e87674",
+                "n87675",
+                "has_copy",
+                "n87673"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ]
+          ],
+          "change": [
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ],
+          "routes": {}
+        }
+      ],
+      "tool_ms": 5.513
+    },
+    {
+      "input_digest": "d90ff4695be9c527d3c84e767edef477449b9b2a4a9a08e975b43444870c1bb6",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1591,
+        "completion_tokens": 211,
+        "total_tokens": 1802,
+        "elapsed_ms": 4433,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "proof": [
+              "r61"
+            ],
+            "state": "在用",
+            "via": [
+              "e87671"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "proof": [
+              "c54"
+            ],
+            "state": "已迁",
+            "via": [
+              "e87674",
+              "e87672"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 9057,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n87671",
+      "21": "n87672",
+      "24": "n87673",
+      "28": "n87674",
+      "25": "n87675"
+    },
+    "links": {
+      "31": "e87671",
+      "34": "e87672",
+      "36": "e87673",
+      "33": "e87674"
+    },
+    "tools": 1,
+    "graph_reads": [
+      [
+        "search",
+        7
+      ],
+      [
+        "dependencies",
+        4
+      ]
+    ],
+    "tables": 2,
+    "scans": 11,
+    "route_lookups": []
+  }
+}

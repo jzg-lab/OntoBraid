@@ -1,0 +1,372 @@
+{
+  "identity": [
+    {
+      "seed": 17,
+      "receiver": {
+        "replaced": {
+          "error": "stale"
+        },
+        "expired": {
+          "error": "stale"
+        },
+        "revoked": {
+          "error": "denied"
+        },
+        "permission_changed": {
+          "error": "denied"
+        }
+      },
+      "issued": {
+        "generation": 1,
+        "host": 5276,
+        "node": "node",
+        "observed": 21,
+        "project": 1566,
+        "replica": 5155,
+        "request": "read-1234",
+        "revision": {
+          "branch": "work-17-5155",
+          "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+        },
+        "service": "slot-5155",
+        "version": 1
+      },
+      "different_copy": {
+        "generation": 1,
+        "host": 5276,
+        "node": "node",
+        "observed": 21,
+        "project": 1566,
+        "replica": 8698,
+        "request": "read-1234",
+        "revision": {
+          "branch": "work-17-8698",
+          "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+        },
+        "service": "slot-8698",
+        "version": 1
+      },
+      "sink_rejections": 5
+    },
+    {
+      "seed": 83,
+      "receiver": {
+        "replaced": {
+          "error": "stale"
+        },
+        "expired": {
+          "error": "stale"
+        },
+        "revoked": {
+          "error": "denied"
+        },
+        "permission_changed": {
+          "error": "denied"
+        }
+      },
+      "issued": {
+        "generation": 1,
+        "host": 1281,
+        "node": "node",
+        "observed": 21,
+        "project": 4515,
+        "replica": 3100,
+        "request": "read-1234",
+        "revision": {
+          "branch": "work-83-3100",
+          "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+        },
+        "service": "slot-3100",
+        "version": 1
+      },
+      "different_copy": {
+        "generation": 1,
+        "host": 1281,
+        "node": "node",
+        "observed": 21,
+        "project": 4515,
+        "replica": 1800,
+        "request": "read-1234",
+        "revision": {
+          "branch": "work-83-1800",
+          "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+        },
+        "service": "slot-1800",
+        "version": 1
+      },
+      "sink_rejections": 5
+    },
+    {
+      "seed": 212,
+      "receiver": {
+        "replaced": {
+          "error": "stale"
+        },
+        "expired": {
+          "error": "stale"
+        },
+        "revoked": {
+          "error": "denied"
+        },
+        "permission_changed": {
+          "error": "denied"
+        }
+      },
+      "issued": {
+        "generation": 1,
+        "host": 2513,
+        "node": "node",
+        "observed": 21,
+        "project": 4836,
+        "replica": 1919,
+        "request": "read-1234",
+        "revision": {
+          "branch": "work-212-1919",
+          "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+        },
+        "service": "slot-1919",
+        "version": 1
+      },
+      "different_copy": {
+        "generation": 1,
+        "host": 2513,
+        "node": "node",
+        "observed": 21,
+        "project": 4836,
+        "replica": 1392,
+        "request": "read-1234",
+        "revision": {
+          "branch": "work-212-1392",
+          "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+        },
+        "service": "slot-1392",
+        "version": 1
+      },
+      "sink_rejections": 5
+    },
+    {
+      "seed": 317,
+      "receiver": {
+        "replaced": {
+          "error": "stale"
+        },
+        "expired": {
+          "error": "stale"
+        },
+        "revoked": {
+          "error": "denied"
+        },
+        "permission_changed": {
+          "error": "denied"
+        }
+      },
+      "issued": {
+        "generation": 1,
+        "host": 8492,
+        "node": "node",
+        "observed": 21,
+        "project": 5088,
+        "replica": 1363,
+        "request": "read-1234",
+        "revision": {
+          "branch": "work-317-1363",
+          "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+        },
+        "service": "slot-1363",
+        "version": 1
+      },
+      "different_copy": {
+        "generation": 1,
+        "host": 8492,
+        "node": "node",
+        "observed": 21,
+        "project": 5088,
+        "replica": 1828,
+        "request": "read-1234",
+        "revision": {
+          "branch": "work-317-1828",
+          "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+        },
+        "service": "slot-1828",
+        "version": 1
+      },
+      "sink_rejections": 5
+    }
+  ],
+  "concepts": [
+    {
+      "case": "hidden",
+      "opened_twice": false,
+      "matches": 0,
+      "target_in_members": false,
+      "before": {
+        "questions": 1,
+        "unknown": [],
+        "used": {}
+      },
+      "after": {
+        "questions": 1,
+        "unknown": [],
+        "used": {}
+      }
+    },
+    {
+      "case": "current",
+      "opened_twice": true,
+      "matches": 1,
+      "target_in_members": true,
+      "before": {
+        "questions": 1,
+        "unknown": [],
+        "used": {}
+      },
+      "after": {
+        "questions": 1,
+        "unknown": [],
+        "used": {
+          "981": 1
+        }
+      }
+    },
+    {
+      "case": "moved",
+      "opened_twice": true,
+      "matches": 1,
+      "target_in_members": false,
+      "before": {
+        "questions": 1,
+        "unknown": [],
+        "used": {}
+      },
+      "after": {
+        "questions": 1,
+        "unknown": [],
+        "used": {
+          "981": 1
+        }
+      }
+    },
+    {
+      "case": "unrelated",
+      "opened_twice": true,
+      "matches": 1,
+      "target_in_members": false,
+      "before": {
+        "questions": 1,
+        "unknown": [],
+        "used": {}
+      },
+      "after": {
+        "questions": 1,
+        "unknown": [],
+        "used": {
+          "981": 1
+        }
+      }
+    },
+    {
+      "case": "expired",
+      "opened_twice": true,
+      "matches": 0,
+      "target_in_members": false,
+      "before": {
+        "questions": 1,
+        "unknown": [],
+        "used": {}
+      },
+      "after": {
+        "questions": 1,
+        "unknown": [],
+        "used": {
+          "981": 1
+        }
+      }
+    }
+  ],
+  "interruptions": [
+    {
+      "seed": 17,
+      "source": "evidence/copy-first/000.json",
+      "cuts": {
+        "before_first_tool": {
+          "receipt": false,
+          "sink": false,
+          "model_answer": false
+        },
+        "after_inspect": {
+          "receipt": false,
+          "sink": false,
+          "model_answer": false
+        },
+        "after_receipt": {
+          "receipt": true,
+          "sink": true,
+          "model_answer": false
+        }
+      }
+    },
+    {
+      "seed": 83,
+      "source": "evidence/copy-first/001.json",
+      "cuts": {
+        "before_first_tool": {
+          "receipt": false,
+          "sink": false,
+          "model_answer": false
+        },
+        "after_inspect": {
+          "receipt": false,
+          "sink": false,
+          "model_answer": false
+        },
+        "after_receipt": {
+          "receipt": true,
+          "sink": true,
+          "model_answer": false
+        }
+      }
+    },
+    {
+      "seed": 317,
+      "source": "evidence/copy-first/004.json",
+      "cuts": {
+        "before_first_tool": {
+          "receipt": false,
+          "sink": false,
+          "model_answer": false
+        },
+        "after_inspect": {
+          "receipt": false,
+          "sink": false,
+          "model_answer": false
+        },
+        "after_receipt": {
+          "receipt": true,
+          "sink": true,
+          "model_answer": false
+        }
+      }
+    },
+    {
+      "seed": 212,
+      "source": "evidence/copy-first/005.json",
+      "cuts": {
+        "before_first_tool": {
+          "receipt": false,
+          "sink": false,
+          "model_answer": false
+        },
+        "after_inspect": {
+          "receipt": false,
+          "sink": false,
+          "model_answer": false
+        },
+        "after_receipt": {
+          "receipt": true,
+          "sink": true,
+          "model_answer": false
+        }
+      }
+    }
+  ]
+}

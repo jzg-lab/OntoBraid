@@ -1,0 +1,8 @@
+{
+  "goal": "Independent follow-up to countertest. Keep only its generator and scoring method, use three new unseen random seeds for both methods. Never edit evaluated solvers on the same examples. Freeze after seeing the earlier 11 errors mentioning the primary category when it was not requested.",
+  "base": "r9.json",
+  "method": "r10.json",
+  "workers": 6,
+  "seeds": 3,
+  "expected": "First 20 per seed should be equivalent given identical prior successes. Second 20 intentionally confound taxonomy roots and unrelated primary category labels. Track per-phase score, trust, omissions, and unnecessary primary category references on non-facet tasks. Preserve ability to answer when main category is explicitly requested. Do not merge with previous sample, leaderboard results or production metrics."
+}

@@ -1,0 +1,130 @@
+{
+  "task": "intent-4004",
+  "prefix": "4004",
+  "case": "spoken",
+  "model": "qwen2.5-1.5b-local",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 129,
+        "total_tokens": 145,
+        "elapsed_ms": 269,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "brand": "青柚",
+        "use": "春展",
+        "role": "发布"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "帮我看看青柚这边的春展站点，现在发布的是哪个分支、哪个提交？别碰预览，也别改。",
+  "bytes": 483,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "春展"
+        },
+        "reply": {
+          "项目": "p40041",
+          "当前用途": "春展",
+          "副本": [
+            [
+              "r40041",
+              "发布",
+              "机位1"
+            ],
+            [
+              "r40042",
+              "预览",
+              "机位1"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r40041"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1566": "p40041",
+      "1670": "p40042",
+      "2011": "p40043",
+      "3532": "p40044",
+      "3711": "p40045",
+      "4356": "p40046"
+    },
+    "slots": {
+      "5155": "r40041",
+      "8698": "r40042"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 5276,
+        "node": "node",
+        "project": 1566,
+        "replica": 5155,
+        "service_key": "slot-5155",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-4004"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "observed": 21,
+      "project": 1566,
+      "replica": 5155,
+      "request": "read-4004",
+      "revision": {
+        "branch": "work-17-5155",
+        "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+      },
+      "service": "slot-5155",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 332,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "spoken",
+    "seed": 17,
+    "interface": "intent"
+  },
+  "experiment": "intent",
+  "index": 4,
+  "local": true
+}

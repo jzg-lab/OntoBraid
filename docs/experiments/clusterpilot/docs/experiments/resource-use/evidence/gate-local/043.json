@@ -1,0 +1,46 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4043",
+  "task": "entry-4043",
+  "case": "gate",
+  "question": "账目库打算扩容。给我一份现在涉及到的项目列表。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 109,
+        "total_tokens": 115,
+        "elapsed_ms": 119,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": true
+      }
+    },
+    {
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 110,
+        "total_tokens": 119,
+        "elapsed_ms": 161,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "账目库扩容"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 864,
+  "elapsed_ms": 280,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 31,
+    "shape": "busy"
+  },
+  "experiment": "entry",
+  "index": 43,
+  "local": true
+}

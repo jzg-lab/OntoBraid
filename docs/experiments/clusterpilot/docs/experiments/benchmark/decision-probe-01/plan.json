@@ -1,0 +1,34 @@
+{
+  "started": "2026-12-22T16:27:18+00:00",
+  "source": "afd79758ba54e86914a7ef9971149501f1528f70f70bc9d941fb0d0f6d573ba9",
+  "base": "b447081964ef34faf0485d078a41576b9d43f5844ca904d903c0239896fa228f",
+  "arms": [
+    "repeat",
+    "claim"
+  ],
+  "repeat": 3,
+  "model": {
+    "weights": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "b98ac18a32c1f421253cdf26b304884469a9f40f585d1bab8579544ca3a3108f",
+    "options": [
+      "-c",
+      "16384",
+      "-np",
+      "1",
+      "--offline",
+      "--host",
+      "127.0.0.1",
+      "--no-webui",
+      "-a",
+      "qwen2.5-1.5b-local"
+    ],
+    "version": [
+      "version: 1.2.0-dev (build 13526, commit d2413cefa)",
+      "built with AppleClang 21.0.0.21000101 for Darwin arm64"
+    ],
+    "temperature": 0,
+    "frontend_max_tokens": 160
+  },
+  "question": "只把含操作的用户原话换成绑定登记对象的条件句，判断和引用是否更准？",
+  "scope": "基于已观察的 B 题探索。只重放判断，不执行工具。按题和轮交替顺序，重复组要求还原原输入。"
+}

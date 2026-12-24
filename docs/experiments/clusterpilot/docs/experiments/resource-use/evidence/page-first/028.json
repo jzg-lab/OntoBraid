@@ -1,0 +1,298 @@
+{
+  "task": "trial-8675-wide-A-17",
+  "case": "wide",
+  "group": "A",
+  "model": "gpt-6.2-sol",
+  "prefix": "8675",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 326,
+        "completion_tokens": 11,
+        "total_tokens": 337,
+        "elapsed_ms": 10480,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n86751",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 1.24
+    },
+    {
+      "usage": {
+        "prompt_tokens": 366,
+        "completion_tokens": 15,
+        "total_tokens": 381,
+        "elapsed_ms": 2275,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "dependencies": "n86751",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n86751",
+            "database",
+            "归档库"
+          ],
+          [
+            "n86752",
+            "service",
+            "转存"
+          ],
+          [
+            "n86753",
+            "service",
+            "封面预取"
+          ],
+          [
+            "n86754",
+            "project",
+            "印花目录"
+          ],
+          [
+            "n86755",
+            "replica",
+            "校样副本"
+          ],
+          [
+            "n86756",
+            "service",
+            "预处理"
+          ],
+          [
+            "n86757",
+            "project",
+            "展会图册"
+          ],
+          [
+            "n86758",
+            "project",
+            "录音索引"
+          ],
+          [
+            "n86759",
+            "service",
+            "版式合成"
+          ]
+        ],
+        "links": [
+          [
+            "e86751",
+            "n86752",
+            "requires",
+            "n86751"
+          ],
+          [
+            "e86752",
+            "n86753",
+            "requires",
+            "n86751"
+          ],
+          [
+            "e86753",
+            "n86754",
+            "requires",
+            "n86751"
+          ],
+          [
+            "e86754",
+            "n86755",
+            "requires",
+            "n86751"
+          ],
+          [
+            "e86755",
+            "n86756",
+            "requires",
+            "n86752"
+          ],
+          [
+            "e86756",
+            "n86757",
+            "has_copy",
+            "n86755"
+          ],
+          [
+            "e86757",
+            "n86758",
+            "requires",
+            "n86756"
+          ],
+          [
+            "e86758",
+            "n86759",
+            "requires",
+            "n86756"
+          ]
+        ],
+        "truncated": true,
+        "next": "p86751"
+      },
+      "tool_ms": 1.76
+    },
+    {
+      "usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 11,
+        "total_tokens": 640,
+        "elapsed_ms": 2219,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "more": "p86751"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n867510",
+            "replica",
+            "夜间副本"
+          ],
+          [
+            "n867511",
+            "project",
+            "样张裁切"
+          ],
+          [
+            "n867512",
+            "project",
+            "海报拼版"
+          ]
+        ],
+        "links": [
+          [
+            "e86759",
+            "n867510",
+            "requires",
+            "n86759"
+          ],
+          [
+            "e867510",
+            "n867511",
+            "requires",
+            "n86759"
+          ],
+          [
+            "e867511",
+            "n867512",
+            "has_copy",
+            "n867510"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 1.26
+    },
+    {
+      "usage": {
+        "prompt_tokens": 741,
+        "completion_tokens": 377,
+        "total_tokens": 1118,
+        "elapsed_ms": 16225,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "印花目录",
+            "via": [
+              "e86753"
+            ]
+          },
+          {
+            "project": "展会图册",
+            "via": [
+              "e86756",
+              "e86754"
+            ]
+          },
+          {
+            "project": "录音索引",
+            "via": [
+              "e86757",
+              "e86755",
+              "e86751"
+            ]
+          },
+          {
+            "project": "样张裁切",
+            "via": [
+              "e867510",
+              "e86758",
+              "e86755",
+              "e86751"
+            ]
+          },
+          {
+            "project": "海报拼版",
+            "via": [
+              "e867511",
+              "e86759",
+              "e86758",
+              "e86755",
+              "e86751"
+            ]
+          }
+        ],
+        "unknown": "尚未核实登记关系与实际运行是否一致、是否有未登记或当前不可见的使用方，以及校样副本和夜间副本的同步状态与迁移后可用性。",
+        "note": "已查完归档库共享依赖查询的全部返回页。当前可见登记中有 5 个项目需一并核对：印花目录直接依赖归档库，录音索引和样张裁切经服务间接依赖，展会图册和海报拼版经副本关联。via 按从项目到归档库的顺序列出关系引用。本次仅查询，未修改。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 6987,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "114": "n86751",
+    "105": "n86752",
+    "108": "n86753",
+    "113": "n86754",
+    "116": "n86755",
+    "106": "n86756",
+    "103": "n86757",
+    "109": "n86758",
+    "112": "n86759",
+    "102": "n867510",
+    "107": "n867511",
+    "101": "n867512"
+  },
+  "links": {
+    "209": "e86751",
+    "212": "e86752",
+    "203": "e86753",
+    "214": "e86754",
+    "201": "e86755",
+    "204": "e86756",
+    "211": "e86757",
+    "210": "e86758",
+    "213": "e86759",
+    "208": "e867510",
+    "205": "e867511"
+  },
+  "tools": 3,
+  "scans": 27,
+  "elapsed_ms": 31209,
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "shape": "deep",
+    "seed": 17,
+    "case": "wide"
+  },
+  "index": 28
+}

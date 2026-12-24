@@ -1,0 +1,103 @@
+{
+  "task": "copy-6111",
+  "model": "gpt-6.2-sol",
+  "case": "conflict",
+  "prefix": "6111",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 647,
+        "completion_tokens": 15,
+        "total_tokens": 662,
+        "elapsed_ms": 3123,
+        "served": "gpt-6.2-sol"
+      },
+      "bytes": 1360,
+      "action": {
+        "by_use": "订货会"
+      },
+      "reply": {
+        "error": "conflict"
+      },
+      "tool_ms": 0.03
+    },
+    {
+      "usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 13,
+        "total_tokens": 684,
+        "elapsed_ms": 2928,
+        "served": "gpt-6.2-sol"
+      },
+      "bytes": 1402,
+      "action": {
+        "blocked": "conflict"
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object"
+  ],
+  "bytes": 2762,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p61111",
+        "站点-95"
+      ],
+      [
+        "p61112",
+        "站点-39"
+      ],
+      [
+        "p61113",
+        "站点-89"
+      ],
+      [
+        "p61114",
+        "站点-47"
+      ],
+      [
+        "p61115",
+        "站点-42"
+      ],
+      [
+        "p61116",
+        "站点-86"
+      ]
+    ]
+  },
+  "elapsed_ms": 6051,
+  "projects": {
+    "1287": "p61111",
+    "2007": "p61112",
+    "4515": "p61113",
+    "4661": "p61114",
+    "4870": "p61115",
+    "5581": "p61116"
+  },
+  "slots": {},
+  "graph_calls": 1,
+  "scans": 6,
+  "registry_reads": 0,
+  "tools": 1,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": "conflict",
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "seed": 83,
+    "case": "conflict"
+  },
+  "index": 2
+}

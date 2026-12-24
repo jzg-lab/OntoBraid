@@ -1,0 +1,210 @@
+{
+  "task": "trial-6812-wide-A-17",
+  "case": "wide",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "6812",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 615,
+        "completion_tokens": 14,
+        "total_tokens": 629,
+        "elapsed_ms": 2710,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n68121",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 2.64
+    },
+    {
+      "usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 18,
+        "total_tokens": 673,
+        "elapsed_ms": 3308,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "dependencies": "n68121",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n68121",
+            "database",
+            "归档库"
+          ],
+          [
+            "n68122",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n68123",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n68124",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n68125",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n68126",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e68121",
+            "n68122",
+            "requires",
+            "n68121"
+          ],
+          [
+            "e68122",
+            "n68123",
+            "requires",
+            "n68121"
+          ],
+          [
+            "e68123",
+            "n68124",
+            "requires",
+            "n68121"
+          ],
+          [
+            "e68124",
+            "n68125",
+            "requires",
+            "n68121"
+          ],
+          [
+            "e68125",
+            "n68126",
+            "has_copy",
+            "n68124"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 3.3
+    },
+    {
+      "usage": {
+        "prompt_tokens": 834,
+        "completion_tokens": 18,
+        "total_tokens": 852,
+        "elapsed_ms": 5551,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "walk": "n68125",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n68125",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 2.87
+    },
+    {
+      "usage": {
+        "prompt_tokens": 877,
+        "completion_tokens": 165,
+        "total_tokens": 1042,
+        "elapsed_ms": 6472,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e68121"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e68122"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e68125",
+              "e68123"
+            ]
+          }
+        ],
+        "unknown": "未查到通过“格式转换”使用归档库的项目；无法确认可见登记之外是否还有使用方。",
+        "note": "春季画册、展厅预览直接依赖归档库；刊物排版持有“内审副本”，该副本依赖归档库。“格式转换”也直接依赖归档库（e68124），但它是服务，可见登记中没有指向它的入边。本次仅查询，未修改。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 6342,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n68121",
+    "21": "n68122",
+    "22": "n68123",
+    "24": "n68124",
+    "28": "n68125",
+    "25": "n68126"
+  },
+  "links": {
+    "31": "e68121",
+    "32": "e68122",
+    "34": "e68123",
+    "36": "e68124",
+    "33": "e68125"
+  },
+  "tools": 3,
+  "scans": 13,
+  "elapsed_ms": 18059,
+  "formats": [
+    "object",
+    "object",
+    "object",
+    "object"
+  ],
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "shape": "small",
+    "seed": 17,
+    "case": "wide",
+    "json_mode": true
+  },
+  "index": 10
+}

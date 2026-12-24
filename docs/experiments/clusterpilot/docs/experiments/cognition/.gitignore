@@ -1,0 +1,6 @@
+__pycache__/
+target/
+.env*
+*.sqlite*
+scratch/
+.ruff_cache/

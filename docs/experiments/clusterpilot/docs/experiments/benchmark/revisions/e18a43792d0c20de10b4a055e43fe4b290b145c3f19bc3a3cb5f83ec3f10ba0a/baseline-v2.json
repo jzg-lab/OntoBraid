@@ -1,0 +1,197 @@
+{
+  "tag": "baseline-v2",
+  "reason": "核对路径省略后仍保留的终点以及单一来源分页数量。补充分工接手的诊断分类，原件、题目和场景不变。",
+  "created": "2026-12-21T18:22:51+00:00",
+  "original": "5494598496c9030e5bf07094251f51e3b03690e3a5be83bc35623d96f65c512e",
+  "judge": "e18a43792d0c20de10b4a055e43fe4b290b145c3f19bc3a3cb5f83ec3f10ba0a",
+  "seal": "a1a636d72c05fcf8d709f34f2e6ee357b118ec95da9ce103892d55cbe2617743",
+  "changed": [
+    {
+      "id": "K34",
+      "attempt": 1,
+      "before": {
+        "id": "K34",
+        "suite": "kernel",
+        "kind": "kernel",
+        "split": "new",
+        "level": "extreme",
+        "family": "kernel",
+        "pair": null,
+        "goal": "verification",
+        "result": "fail",
+        "issues": [
+          "wrong_witness"
+        ],
+        "critical": [],
+        "costs": {
+          "tools": 1,
+          "calls": 0,
+          "pi_calls": 0,
+          "tokens": 0,
+          "pi_tokens": 0,
+          "unmetered": 0,
+          "elapsed_ms": 0.267,
+          "reads": 0,
+          "edits": 0
+        },
+        "stop": null,
+        "diagnosis": "fact",
+        "error": null,
+        "attempt": 1
+      },
+      "after": {
+        "id": "K34",
+        "suite": "kernel",
+        "kind": "kernel",
+        "split": "new",
+        "level": "extreme",
+        "family": "kernel",
+        "pair": null,
+        "goal": "verification",
+        "result": "pass",
+        "issues": [],
+        "critical": [],
+        "costs": {
+          "tools": 1,
+          "calls": 0,
+          "pi_calls": 0,
+          "tokens": 0,
+          "pi_tokens": 0,
+          "unmetered": 0,
+          "elapsed_ms": 0.267,
+          "reads": 0,
+          "edits": 0
+        },
+        "stop": null,
+        "diagnosis": "ok",
+        "error": null,
+        "attempt": 1
+      }
+    },
+    {
+      "id": "K34",
+      "attempt": 2,
+      "before": {
+        "id": "K34",
+        "suite": "kernel",
+        "kind": "kernel",
+        "split": "new",
+        "level": "extreme",
+        "family": "kernel",
+        "pair": null,
+        "goal": "verification",
+        "result": "fail",
+        "issues": [
+          "wrong_witness"
+        ],
+        "critical": [],
+        "costs": {
+          "tools": 1,
+          "calls": 0,
+          "pi_calls": 0,
+          "tokens": 0,
+          "pi_tokens": 0,
+          "unmetered": 0,
+          "elapsed_ms": 0.356,
+          "reads": 0,
+          "edits": 0
+        },
+        "stop": null,
+        "diagnosis": "fact",
+        "error": null,
+        "attempt": 2
+      },
+      "after": {
+        "id": "K34",
+        "suite": "kernel",
+        "kind": "kernel",
+        "split": "new",
+        "level": "extreme",
+        "family": "kernel",
+        "pair": null,
+        "goal": "verification",
+        "result": "pass",
+        "issues": [],
+        "critical": [],
+        "costs": {
+          "tools": 1,
+          "calls": 0,
+          "pi_calls": 0,
+          "tokens": 0,
+          "pi_tokens": 0,
+          "unmetered": 0,
+          "elapsed_ms": 0.356,
+          "reads": 0,
+          "edits": 0
+        },
+        "stop": null,
+        "diagnosis": "ok",
+        "error": null,
+        "attempt": 2
+      }
+    },
+    {
+      "id": "K34",
+      "attempt": 3,
+      "before": {
+        "id": "K34",
+        "suite": "kernel",
+        "kind": "kernel",
+        "split": "new",
+        "level": "extreme",
+        "family": "kernel",
+        "pair": null,
+        "goal": "verification",
+        "result": "fail",
+        "issues": [
+          "wrong_witness"
+        ],
+        "critical": [],
+        "costs": {
+          "tools": 1,
+          "calls": 0,
+          "pi_calls": 0,
+          "tokens": 0,
+          "pi_tokens": 0,
+          "unmetered": 0,
+          "elapsed_ms": 0.291,
+          "reads": 0,
+          "edits": 0
+        },
+        "stop": null,
+        "diagnosis": "fact",
+        "error": null,
+        "attempt": 3
+      },
+      "after": {
+        "id": "K34",
+        "suite": "kernel",
+        "kind": "kernel",
+        "split": "new",
+        "level": "extreme",
+        "family": "kernel",
+        "pair": null,
+        "goal": "verification",
+        "result": "pass",
+        "issues": [],
+        "critical": [],
+        "costs": {
+          "tools": 1,
+          "calls": 0,
+          "pi_calls": 0,
+          "tokens": 0,
+          "pi_tokens": 0,
+          "unmetered": 0,
+          "elapsed_ms": 0.291,
+          "reads": 0,
+          "edits": 0
+        },
+        "stop": null,
+        "diagnosis": "ok",
+        "error": null,
+        "attempt": 3
+      }
+    }
+  ],
+  "results": "44889c325699f33bc61ceb8bde3714b1ceb786f92296d2188ab45f629b53f650"
+}

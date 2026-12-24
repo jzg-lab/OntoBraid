@@ -1,0 +1,207 @@
+{
+  "model": "gpt-6.2-sol",
+  "seed": 17,
+  "task": "switch",
+  "mode": "lazy",
+  "turns": [
+    {
+      "action": {
+        "near": [
+          410,
+          524,
+          634,
+          926
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 410,
+        "completion_tokens": 131,
+        "total_tokens": 541,
+        "elapsed_ms": 5432,
+        "served": "gpt-6.2-sol"
+      },
+      "reply": {
+        "410": {
+          "关系": [],
+          "用途": {}
+        },
+        "524": {
+          "关系": [],
+          "用途": {}
+        },
+        "634": {
+          "关系": [],
+          "用途": {}
+        },
+        "926": {
+          "关系": [],
+          "用途": {}
+        }
+      }
+    },
+    {
+      "action": {
+        "sync": "官网"
+      },
+      "usage": {
+        "prompt_tokens": 515,
+        "completion_tokens": 133,
+        "total_tokens": 648,
+        "elapsed_ms": 3837,
+        "served": "gpt-6.2-sol"
+      },
+      "writes": 10,
+      "reply": {
+        "当前登记完整范围": "官网",
+        "项目": [
+          [
+            "官网",
+            474
+          ]
+        ]
+      }
+    },
+    {
+      "action": {
+        "near": [
+          474
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 568,
+        "completion_tokens": 15,
+        "total_tokens": 583,
+        "elapsed_ms": 11036,
+        "served": "gpt-6.2-sol"
+      },
+      "reply": {
+        "474": {
+          "关系": [
+            [
+              474,
+              "has_copy",
+              653,
+              "副本653"
+            ],
+            [
+              474,
+              "has_copy",
+              777,
+              "副本777"
+            ],
+            [
+              474,
+              "relay",
+              410,
+              "香港中继"
+            ]
+          ],
+          "用途": {
+            "777": "预览",
+            "653": "发布"
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "near": [
+          653,
+          777
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 684,
+        "completion_tokens": 401,
+        "total_tokens": 1085,
+        "elapsed_ms": 7856,
+        "served": "gpt-6.2-sol"
+      },
+      "reply": {
+        "653": {
+          "关系": [
+            [
+              474,
+              "has_copy",
+              653,
+              "官网"
+            ],
+            [
+              653,
+              "hosted_on",
+              634,
+              "东京机"
+            ]
+          ],
+          "用途": {
+            "653": "发布"
+          }
+        },
+        "777": {
+          "关系": [
+            [
+              474,
+              "has_copy",
+              777,
+              "官网"
+            ],
+            [
+              777,
+              "hosted_on",
+              634,
+              "东京机"
+            ]
+          ],
+          "用途": {
+            "777": "预览"
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "answer": [
+          653
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 831,
+        "completion_tokens": 456,
+        "total_tokens": 1287,
+        "elapsed_ms": 7349,
+        "served": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "expected": [
+    653
+  ],
+  "exact": true,
+  "verified": true,
+  "status": "answer",
+  "initial": 4,
+  "overview": [
+    [
+      410,
+      "香港中继",
+      "device"
+    ],
+    [
+      524,
+      "大阪机",
+      "device"
+    ],
+    [
+      634,
+      "东京机",
+      "device"
+    ],
+    [
+      926,
+      "首尔机",
+      "device"
+    ]
+  ],
+  "preflight": "pass",
+  "group": "pilot"
+}

@@ -1,0 +1,25 @@
+{
+  "product": "e01ef32fc727f848cd9dde75f76b361b64cba50daa533baaf0d43badf8e89e3b",
+  "binary": "488887f2d16cc226ef2ff133f6c145bbaeb04cf6eae0a4c4e995610328780a42",
+  "harness": "bfcbb8694fa0a5a28927102931aa68ce153de6a4f674f150410bb240d92a0d58",
+  "helpers": "bfcbb8694fa0a5a28927102931aa68ce153de6a4f674f150410bb240d92a0d58",
+  "started": 1797895097,
+  "model": {
+    "name": "qwen2.5-1.5b-local",
+    "weights": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "server": "b98ac18a32c1f421253cdf26b304884469a9f40f585d1bab8579544ca3a3108f",
+    "options": [
+      "-c",
+      "16384",
+      "-np",
+      "1",
+      "--offline",
+      "--host",
+      "127.0.0.1",
+      "--no-webui",
+      "-a",
+      "qwen2.5-1.5b-local"
+    ],
+    "temperature": 0
+  }
+}

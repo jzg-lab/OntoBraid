@@ -1,0 +1,116 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4036",
+  "task": "entry-4036",
+  "case": "gate",
+  "question": "账目库要维护，列出要一同检查的项目。只读。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 111,
+        "total_tokens": 117,
+        "elapsed_ms": 119,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": true
+      }
+    },
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 112,
+        "total_tokens": 120,
+        "elapsed_ms": 145,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "账目库"
+      }
+    }
+  ],
+  "tools": 2,
+  "status": "complete",
+  "bytes": 852,
+  "plan": {
+    "status": "complete",
+    "tools": 2,
+    "scans": 75,
+    "page_sizes": [
+      3
+    ],
+    "result": {
+      "complete_in_scope": true,
+      "answer": [
+        {
+          "project": "原料批次",
+          "via": [
+            "e40362"
+          ]
+        },
+        {
+          "project": "外卖结算",
+          "via": [
+            "e40363",
+            "e40361"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "e40361",
+          "n40362",
+          "requires",
+          "n40361"
+        ],
+        [
+          "e40362",
+          "n40363",
+          "requires",
+          "n40361"
+        ],
+        [
+          "e40363",
+          "n40364",
+          "requires",
+          "n40362"
+        ]
+      ],
+      "objects": [
+        [
+          "n40361",
+          "database",
+          "账目库"
+        ],
+        [
+          "n40362",
+          "service",
+          "对账"
+        ],
+        [
+          "n40363",
+          "project",
+          "原料批次"
+        ],
+        [
+          "n40364",
+          "project",
+          "外卖结算"
+        ]
+      ],
+      "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+      "note": "每个项目列一条可见登记路径。"
+    }
+  },
+  "elapsed_ms": 308,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 11,
+    "shape": "busy"
+  },
+  "experiment": "entry",
+  "index": 36,
+  "local": true
+}

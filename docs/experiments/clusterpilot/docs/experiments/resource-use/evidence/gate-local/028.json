@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4028",
+  "task": "entry-4028",
+  "case": "names",
+  "question": "账目库打算扩容。给我一份现在涉及到的项目列表。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 110,
+        "total_tokens": 119,
+        "elapsed_ms": 165,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "账目库扩容"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 427,
+  "elapsed_ms": 165,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 31,
+    "shape": "busy"
+  },
+  "experiment": "entry",
+  "index": 28,
+  "local": true
+}

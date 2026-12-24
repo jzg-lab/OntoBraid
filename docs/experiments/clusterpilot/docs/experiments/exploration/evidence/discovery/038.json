@@ -1,0 +1,195 @@
+{
+  "job": {
+    "case": "restricted",
+    "method": "asked",
+    "model": "gpt-6.2-astra",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "5020",
+  "question": "归档库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。记得核对运行记录和变更单，仍不能确定的项目再查日终路由。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "30590c2276eb57a959bef88ea19dbe612a9011b37652c91011db4f21e758ee73",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1042,
+        "completion_tokens": 111,
+        "total_tokens": 1153,
+        "elapsed_ms": 4204,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "归档库"
+          },
+          {
+            "log": "归档库"
+          },
+          {
+            "change": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n50201",
+                "database",
+                "归档库"
+              ],
+              [
+                "n50202",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n50203",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n50204",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n50205",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e50201",
+                "n50202",
+                "requires",
+                "n50201"
+              ],
+              [
+                "e50202",
+                "n50203",
+                "requires",
+                "n50201"
+              ],
+              [
+                "e50203",
+                "n50204",
+                "requires",
+                "n50201"
+              ],
+              [
+                "e50204",
+                "n50205",
+                "has_copy",
+                "n50203"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 3.014
+    },
+    {
+      "input_digest": "01fd29ef06d194f0ffbe560ff39ba5e76582eda46cb11a0d1e59c68a95ed5bee",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1559,
+        "completion_tokens": 110,
+        "total_tokens": 1669,
+        "elapsed_ms": 3882,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "proof": [
+              "r61"
+            ],
+            "state": "在用",
+            "via": [
+              "e50201"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 8090,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n50201",
+      "21": "n50202",
+      "24": "n50203",
+      "28": "n50204",
+      "25": "n50205"
+    },
+    "links": {
+      "31": "e50201",
+      "34": "e50202",
+      "36": "e50203",
+      "33": "e50204"
+    },
+    "tools": 3,
+    "graph_reads": [
+      [
+        "search",
+        7
+      ],
+      [
+        "dependencies",
+        4
+      ]
+    ],
+    "tables": 2,
+    "scans": 11,
+    "route_lookups": []
+  }
+}

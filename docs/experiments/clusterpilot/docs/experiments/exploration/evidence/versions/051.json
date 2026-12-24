@@ -1,0 +1,164 @@
+{
+  "job": {
+    "case": "rice",
+    "method": "choose",
+    "model": "gpt-6.2-sol",
+    "native": true,
+    "version": true
+  },
+  "prefix": "6442",
+  "question": "只读查一下白榆「订货会」站点的发布版本，给我分支和完整提交号。再对照最近一次成功发布单，看是否一致，哪一项不同。核实不到的别猜。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "d8a10bd30ca9cd5219bf0afd2e276ebdd6cfd1fcbd63ef2857ae42e3cedc472e",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1093,
+        "completion_tokens": 32,
+        "total_tokens": 1125,
+        "elapsed_ms": 2755,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "current": "订货会"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p64423",
+          "当前用途": "订货会",
+          "副本": [
+            [
+              "r64421",
+              "预览",
+              "机位8"
+            ],
+            [
+              "r64422",
+              "发布",
+              "机位8"
+            ]
+          ],
+          "verified": {
+            "branch": "work-83-3100",
+            "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+          }
+        }
+      ],
+      "tool_ms": 5.923
+    },
+    {
+      "input_digest": "663f72885913dd93d1f6732f9f2470f30ff387c36e4dae0c88ce4cc166125038",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1270,
+        "completion_tokens": 32,
+        "total_tokens": 1302,
+        "elapsed_ms": 2559,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "history": "订货会"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            }
+          ]
+        }
+      ],
+      "tool_ms": 0.199
+    },
+    {
+      "input_digest": "0aebc1e848ad4aa67da12d6997feb9c61d6ea8694414bca2a5311af0e63e71e1",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1387,
+        "completion_tokens": 97,
+        "total_tokens": 1484,
+        "elapsed_ms": 2917,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-83-3100",
+            "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179",
+            "record": "无",
+            "result": "未知"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 8238,
+  "host": {
+    "tools": 2,
+    "operations": [
+      {
+        "lookup": "订货会"
+      },
+      {
+        "read": "r64422"
+      },
+      {
+        "history": "订货会"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1800": "r64421",
+      "3100": "r64422"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 1281,
+        "node": "node",
+        "project": 4515,
+        "replica": 3100,
+        "service_key": "slot-3100",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-6442"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 1281,
+      "node": "node",
+      "observed": 21,
+      "project": 4515,
+      "replica": 3100,
+      "request": "read-6442",
+      "revision": {
+        "branch": "work-83-3100",
+        "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+      },
+      "service": "slot-3100",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+    }
+  }
+}

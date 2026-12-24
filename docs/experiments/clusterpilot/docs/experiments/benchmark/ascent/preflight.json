@@ -1,0 +1,115 @@
+{
+  "purpose": "Only development setup, service availability and non-scored checks. All scored runs are in separate immutable directories. No endpoint credential, prior task answer or raw model text retained.",
+  "prior_diagnostics": "Local catalog profiling and field coverage checks on public development inputs, comparison of archived trajectories and error classifications guided later policies. The public suite is not a blind hold-out.",
+  "availability": "An isolated HTTPS relay tested models 1214, 1017, 0813 and 0731 with a short availability message. The archive verifies returned model labels only. Probes, transport debugging, local replays and dry runs are excluded from scored usage. Total invoiced cost is not known.",
+  "kernel_snapshot": {
+    "command": "RUSTUP_TOOLCHAIN=1.100.1 cargo test --offline --locked --lib cognition::",
+    "passed": 73,
+    "failed": 0,
+    "filtered_out": 56,
+    "source_manifest": "round1/protocol.json"
+  },
+  "checks": [
+    [
+      "smoke1",
+      120,
+      132,
+      "Offline dummy decisions, discovery and fresh epochs; also tested partial readback outside scoring."
+    ],
+    [
+      "smoke2",
+      120,
+      132,
+      "Offline dummy decisions with scope configuration."
+    ],
+    [
+      "check3",
+      120,
+      136,
+      "Fake solver calls with paid-tool format path exercised where enabled."
+    ],
+    [
+      "check4",
+      40,
+      46,
+      "Invalid draft then valid count on a zero-row compiler copy."
+    ],
+    [
+      "preflight",
+      200,
+      null,
+      "Simulation completed its workers, export failed on nested trace.execution.status. The runner exposes trace.status. No model calls or score."
+    ],
+    [
+      "preflight2",
+      200,
+      220,
+      "Fixed status lookup. Fresh five-worker upstream simulation passed."
+    ],
+    [
+      "check5",
+      120,
+      252,
+      "Manual simulation controller initially omitted completion marker. Checked all three 40-row outputs, added simulation-only marker, replayed 252 of 252."
+    ],
+    [
+      "check6",
+      120,
+      138,
+      "Field guide and draft checks with a dummy call."
+    ],
+    [
+      "shiftcheck",
+      80,
+      92,
+      "Offline transfer control. The audit now distinguishes zero-call simulations. Replayed 92 of 92."
+    ],
+    [
+      "check9",
+      40,
+      46,
+      "All dummy calls completed but the padded catalog exceeded the 1800-character observation bound and calibration was unavailable."
+    ],
+    [
+      "check9b",
+      40,
+      46,
+      "The single JSON column was still padded. Only two labels recovered, so the experiment was not started."
+    ],
+    [
+      "check9c",
+      40,
+      46,
+      "Omit redundant row facets when a hierarchy exists. Reject a truncated observation. All 3 labels backed on both stages. Replayed 46 of 46."
+    ],
+    [
+      "checkcounter",
+      80,
+      92,
+      "Synthetic count-only check. On the perturbed phase the sample mapped 1 of 3 correctly and the measured variant 3 of 3."
+    ],
+    [
+      "check10",
+      40,
+      46,
+      "Measured scopes and context policy tested on both stages with stubbed model output."
+    ],
+    [
+      "checkretest",
+      80,
+      92,
+      "Two measured policies on new generated snapshots. Offline archive and graph verification passed."
+    ]
+  ],
+  "columns": [
+    "simulation",
+    "positions",
+    "query_count_if_exported",
+    "notes"
+  ],
+  "audit_notes": [
+    "A missing local module path for a view-summary import was corrected before publication. It had no role in scoring.",
+    "The first concordance pass ignored locally empty table_info observations. It found one unmatched archived result. Repeating with explicit empty results matched it only to the post-migration snapshot. Both counts are preserved."
+  ],
+  "no_replacement": "No failed live query, missing delivery or model error was replaced by a later trial or post-score diagnostic."
+}

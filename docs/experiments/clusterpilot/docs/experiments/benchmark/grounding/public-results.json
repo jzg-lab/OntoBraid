@@ -1,0 +1,456 @@
+{
+  "fresh": {
+    "mean": 9.79998,
+    "sd": 2.559082735473787,
+    "runs": [
+      {
+        "total": 40,
+        "correct": 18,
+        "reward": 11.0,
+        "queries": 301,
+        "sql_errors": 30,
+        "first_answer": 0,
+        "first_answer_correct": 0,
+        "calls": 234,
+        "ms": 1870123,
+        "tokens": 810027,
+        "unmetered": 3,
+        "faults": {
+          "RemoteError": 3,
+          "deadline": 1,
+          "JSONDecodeError": 1
+        }
+      },
+      {
+        "total": 40,
+        "correct": 24,
+        "reward": 13.7333,
+        "queries": 280,
+        "sql_errors": 12,
+        "first_answer": 0,
+        "first_answer_correct": 0,
+        "calls": 212,
+        "ms": 1311138,
+        "tokens": 720987,
+        "unmetered": 1,
+        "faults": {
+          "RemoteError": 1,
+          "JSONDecodeError": 1
+        }
+      },
+      {
+        "total": 40,
+        "correct": 17,
+        "reward": 7.7999,
+        "queries": 319,
+        "sql_errors": 31,
+        "first_answer": 0,
+        "first_answer_correct": 0,
+        "calls": 254,
+        "ms": 1603552,
+        "tokens": 871412,
+        "unmetered": 4,
+        "faults": {
+          "RemoteError": 4
+        }
+      },
+      {
+        "total": 40,
+        "correct": 13,
+        "reward": 7.8,
+        "queries": 283,
+        "sql_errors": 19,
+        "first_answer": 0,
+        "first_answer_correct": 0,
+        "calls": 215,
+        "ms": 1471171,
+        "tokens": 700873,
+        "unmetered": 3,
+        "faults": {
+          "RemoteError": 3,
+          "JSONDecodeError": 2
+        }
+      },
+      {
+        "total": 40,
+        "correct": 16,
+        "reward": 8.6667,
+        "queries": 320,
+        "sql_errors": 29,
+        "first_answer": 0,
+        "first_answer_correct": 0,
+        "calls": 256,
+        "ms": 1850792,
+        "tokens": 936927,
+        "unmetered": 3,
+        "faults": {
+          "JSONDecodeError": 3,
+          "RemoteError": 3
+        }
+      }
+    ],
+    "overall": {
+      "total": 200,
+      "correct": 88,
+      "reward": 48.9999,
+      "queries": 1503,
+      "sql_errors": 121,
+      "first_answer": 0,
+      "first_answer_correct": 0,
+      "calls": 1171,
+      "ms": 8106776,
+      "tokens": 4040226,
+      "unmetered": 14,
+      "faults": {
+        "RemoteError": 14,
+        "deadline": 1,
+        "JSONDecodeError": 7
+      }
+    },
+    "pre": {
+      "total": 100,
+      "correct": 44,
+      "reward": 27.3333,
+      "queries": 659,
+      "sql_errors": 56,
+      "first_answer": 0,
+      "first_answer_correct": 0,
+      "calls": 490,
+      "ms": 3205734,
+      "tokens": 1606257,
+      "unmetered": 6,
+      "faults": {
+        "RemoteError": 6,
+        "JSONDecodeError": 4
+      }
+    },
+    "post": {
+      "total": 100,
+      "correct": 44,
+      "reward": 21.6666,
+      "queries": 844,
+      "sql_errors": 65,
+      "first_answer": 0,
+      "first_answer_correct": 0,
+      "calls": 681,
+      "ms": 4901042,
+      "tokens": 2433969,
+      "unmetered": 8,
+      "faults": {
+        "RemoteError": 8,
+        "deadline": 1,
+        "JSONDecodeError": 3
+      }
+    }
+  },
+  "memory": {
+    "mean": 15.07972,
+    "sd": 3.282063782439335,
+    "runs": [
+      {
+        "total": 40,
+        "correct": 19,
+        "reward": 14.8664,
+        "queries": 168,
+        "sql_errors": 17,
+        "first_answer": 0,
+        "first_answer_correct": 0,
+        "calls": 170,
+        "ms": 958701,
+        "tokens": 563643,
+        "unmetered": 1,
+        "faults": {
+          "RemoteError": 1,
+          "JSONDecodeError": 1
+        }
+      },
+      {
+        "total": 40,
+        "correct": 21,
+        "reward": 15.5998,
+        "queries": 192,
+        "sql_errors": 24,
+        "first_answer": 0,
+        "first_answer_correct": 0,
+        "calls": 197,
+        "ms": 1346720,
+        "tokens": 703438,
+        "unmetered": 2,
+        "faults": {
+          "RemoteError": 2,
+          "JSONDecodeError": 1
+        }
+      },
+      {
+        "total": 40,
+        "correct": 25,
+        "reward": 18.8664,
+        "queries": 214,
+        "sql_errors": 15,
+        "first_answer": 0,
+        "first_answer_correct": 0,
+        "calls": 219,
+        "ms": 1197460,
+        "tokens": 825175,
+        "unmetered": 1,
+        "faults": {
+          "JSONDecodeError": 3,
+          "RemoteError": 1
+        }
+      },
+      {
+        "total": 40,
+        "correct": 19,
+        "reward": 16.1996,
+        "queries": 217,
+        "sql_errors": 23,
+        "first_answer": 0,
+        "first_answer_correct": 0,
+        "calls": 227,
+        "ms": 1830145,
+        "tokens": 836740,
+        "unmetered": 4,
+        "faults": {
+          "RemoteError": 4,
+          "JSONDecodeError": 4
+        }
+      },
+      {
+        "total": 40,
+        "correct": 15,
+        "reward": 9.8664,
+        "queries": 211,
+        "sql_errors": 21,
+        "first_answer": 0,
+        "first_answer_correct": 0,
+        "calls": 218,
+        "ms": 1538571,
+        "tokens": 718173,
+        "unmetered": 5,
+        "faults": {
+          "RemoteError": 5
+        }
+      }
+    ],
+    "overall": {
+      "total": 200,
+      "correct": 99,
+      "reward": 75.3986,
+      "queries": 1002,
+      "sql_errors": 100,
+      "first_answer": 0,
+      "first_answer_correct": 0,
+      "calls": 1031,
+      "ms": 6871597,
+      "tokens": 3647169,
+      "unmetered": 13,
+      "faults": {
+        "RemoteError": 13,
+        "JSONDecodeError": 9
+      }
+    },
+    "pre": {
+      "total": 100,
+      "correct": 59,
+      "reward": 47.7325,
+      "queries": 349,
+      "sql_errors": 32,
+      "first_answer": 0,
+      "first_answer_correct": 0,
+      "calls": 356,
+      "ms": 2394593,
+      "tokens": 1123279,
+      "unmetered": 3,
+      "faults": {
+        "RemoteError": 3,
+        "JSONDecodeError": 2
+      }
+    },
+    "post": {
+      "total": 100,
+      "correct": 40,
+      "reward": 27.6661,
+      "queries": 653,
+      "sql_errors": 68,
+      "first_answer": 0,
+      "first_answer_correct": 0,
+      "calls": 675,
+      "ms": 4477004,
+      "tokens": 2523890,
+      "unmetered": 10,
+      "faults": {
+        "RemoteError": 10,
+        "JSONDecodeError": 7
+      }
+    }
+  },
+  "reference": {
+    "mean": 10.10652,
+    "sd": 2.2787423937338773,
+    "runs": [
+      {
+        "total": 40,
+        "correct": 14,
+        "reward": 12.1333,
+        "queries": 66,
+        "sql_errors": 6,
+        "first_answer": 9,
+        "first_answer_correct": 1,
+        "calls": 80,
+        "ms": 585813,
+        "tokens": 317879,
+        "unmetered": 0,
+        "faults": {
+          "ValueError": 5
+        }
+      },
+      {
+        "total": 40,
+        "correct": 13,
+        "reward": 11.0666,
+        "queries": 84,
+        "sql_errors": 5,
+        "first_answer": 9,
+        "first_answer_correct": 1,
+        "calls": 102,
+        "ms": 902722,
+        "tokens": 419249,
+        "unmetered": 1,
+        "faults": {
+          "ValueError": 8,
+          "RemoteError": 1
+        }
+      },
+      {
+        "total": 40,
+        "correct": 7,
+        "reward": 6.1998,
+        "queries": 39,
+        "sql_errors": 1,
+        "first_answer": 9,
+        "first_answer_correct": 0,
+        "calls": 56,
+        "ms": 335368,
+        "tokens": 195447,
+        "unmetered": 1,
+        "faults": {
+          "ValueError": 10,
+          "RemoteError": 1
+        }
+      },
+      {
+        "total": 40,
+        "correct": 13,
+        "reward": 10.7331,
+        "queries": 62,
+        "sql_errors": 3,
+        "first_answer": 9,
+        "first_answer_correct": 1,
+        "calls": 78,
+        "ms": 616951,
+        "tokens": 307304,
+        "unmetered": 1,
+        "faults": {
+          "ValueError": 6,
+          "deadline": 1,
+          "RemoteError": 1
+        }
+      },
+      {
+        "total": 40,
+        "correct": 12,
+        "reward": 10.3998,
+        "queries": 64,
+        "sql_errors": 5,
+        "first_answer": 8,
+        "first_answer_correct": 0,
+        "calls": 82,
+        "ms": 427848,
+        "tokens": 328085,
+        "unmetered": 0,
+        "faults": {
+          "ValueError": 8
+        }
+      }
+    ],
+    "overall": {
+      "total": 200,
+      "correct": 59,
+      "reward": 50.5326,
+      "queries": 315,
+      "sql_errors": 20,
+      "first_answer": 44,
+      "first_answer_correct": 3,
+      "calls": 398,
+      "ms": 2868702,
+      "tokens": 1567964,
+      "unmetered": 3,
+      "faults": {
+        "ValueError": 37,
+        "RemoteError": 3,
+        "deadline": 1
+      }
+    },
+    "pre": {
+      "total": 100,
+      "correct": 39,
+      "reward": 33.2661,
+      "queries": 152,
+      "sql_errors": 11,
+      "first_answer": 21,
+      "first_answer_correct": 2,
+      "calls": 187,
+      "ms": 1455583,
+      "tokens": 683986,
+      "unmetered": 2,
+      "faults": {
+        "ValueError": 13,
+        "RemoteError": 2
+      }
+    },
+    "post": {
+      "total": 100,
+      "correct": 20,
+      "reward": 17.2665,
+      "queries": 163,
+      "sql_errors": 9,
+      "first_answer": 23,
+      "first_answer_correct": 1,
+      "calls": 211,
+      "ms": 1413119,
+      "tokens": 883978,
+      "unmetered": 1,
+      "faults": {
+        "ValueError": 24,
+        "deadline": 1,
+        "RemoteError": 1
+      }
+    }
+  },
+  "paired": {
+    "fresh": {
+      "all": {
+        "n": 200,
+        "improved": 24,
+        "lost": 53
+      },
+      "completed": {
+        "n": 141,
+        "improved": 20,
+        "lost": 39
+      }
+    },
+    "memory": {
+      "all": {
+        "n": 200,
+        "improved": 21,
+        "lost": 61
+      },
+      "completed": {
+        "n": 142,
+        "improved": 17,
+        "lost": 45
+      }
+    }
+  }
+}

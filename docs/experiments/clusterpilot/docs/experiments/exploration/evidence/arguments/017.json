@@ -1,0 +1,183 @@
+{
+  "job": {
+    "case": "pearl",
+    "method": "collect",
+    "model": "gpt-6.2-sol",
+    "version": true,
+    "native": true,
+    "argument": "named"
+  },
+  "prefix": "8587",
+  "question": "青柚做春展的那个站，帮我看看现在发布的是哪个分支、哪个完整提交号。再对一下最近成功的发布单，差在哪里？只读，核实不了就直说。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "c82ff11721f47451006e8f6fcdc6fe8f57e87909a69d508998ebf5eac5f880c3",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 842,
+        "completion_tokens": 34,
+        "total_tokens": 876,
+        "elapsed_ms": 2893,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "春展"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p85871",
+          "当前用途": "春展",
+          "副本": [
+            [
+              "r85871",
+              "发布",
+              "机位1"
+            ],
+            [
+              "r85872",
+              "预览",
+              "机位1"
+            ]
+          ],
+          "verified": {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+          },
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            },
+            {
+              "单号": "H16",
+              "日": 21,
+              "状态": "成功",
+              "branch": "old",
+              "commit": "2222222222222222222222222222222222222222"
+            },
+            {
+              "单号": "D17",
+              "日": 27,
+              "状态": "成功"
+            }
+          ],
+          "record": "D17",
+          "detail": null
+        }
+      ],
+      "tool_ms": 15.708
+    },
+    {
+      "input_digest": "058a7de95a8c23856b3a001b7cee01e7489dd35931a4b9868fad72ad8197b1e4",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1192,
+        "completion_tokens": 34,
+        "total_tokens": 1226,
+        "elapsed_ms": 4118,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "D17"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "outside_request"
+        }
+      ],
+      "tool_ms": 0.021
+    },
+    {
+      "input_digest": "829620a57b2d84b3645dfadf853a947b8fd88c7556d04b1ff3294c2ab70f6e2b",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1253,
+        "completion_tokens": 206,
+        "total_tokens": 1459,
+        "elapsed_ms": 3999,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c",
+            "record": "D17",
+            "result": "未知"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 11027,
+  "host": {
+    "tools": 2,
+    "operations": [
+      {
+        "lookup": "春展"
+      },
+      {
+        "read": "r85871"
+      },
+      {
+        "history": "春展"
+      },
+      {
+        "detail": "D17"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "5155": "r85871",
+      "8698": "r85872"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 5276,
+        "node": "node",
+        "project": 1566,
+        "replica": 5155,
+        "service_key": "slot-5155",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-8587"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "observed": 21,
+      "project": 1566,
+      "replica": 5155,
+      "request": "read-8587",
+      "revision": {
+        "branch": "work-17-5155",
+        "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+      },
+      "service": "slot-5155",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    }
+  }
+}

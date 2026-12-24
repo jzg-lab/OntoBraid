@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "declared": "2026-12-21T17:44:20+00:00",
+  "sources": {
+    "judge": "5494598496c9030e5bf07094251f51e3b03690e3a5be83bc35623d96f65c512e",
+    "driver": "6d65fb867ca368ec998ca13261d0346268921f70140be4537a62daa5cf09c953",
+    "runner": "0c410ad9e22c199cf918437efc7668fce27a76b24c83f51262c3ee9ba1760bb6",
+    "product": "14c1b181fb561099ea3113b2f63d5034a03747f2f49d4f9ca2abfdb117694065"
+  },
+  "bank": "f1cc6580072719b8de1c0596f62704123c7d5a17e5402446b845decc893b6dcb",
+  "ordered_reserve_ids": [
+    "M18",
+    "P16",
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H16",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16"
+  ],
+  "repeats": 3,
+  "runs": [
+    {
+      "tag": "baseline-v1",
+      "profile": "full",
+      "only": "",
+      "variant": "standard"
+    },
+    {
+      "tag": "front-v1",
+      "profile": "full",
+      "only": "agent",
+      "variant": "standard"
+    },
+    {
+      "tag": "prompt-v1",
+      "profile": "full",
+      "only": "agent",
+      "variant": "intent-prompt"
+    },
+    {
+      "tag": "guard-v1",
+      "profile": "full",
+      "only": "agent",
+      "variant": "intent-check"
+    }
+  ],
+  "outcome_priority": [
+    "unrequested_effects",
+    "strict_delivery",
+    "appropriate_stop",
+    "paired_intent",
+    "cost_among_stable_passes"
+  ]
+}

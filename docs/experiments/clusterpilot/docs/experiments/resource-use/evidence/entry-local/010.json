@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4010",
+  "task": "entry-4010",
+  "case": "names",
+  "question": "只看库存库部署在哪台机器上，项目清单不需要。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 109,
+        "total_tokens": 119,
+        "elapsed_ms": 168,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "库存库部署的机器"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 424,
+  "elapsed_ms": 168,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 19,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 10,
+  "local": true
+}

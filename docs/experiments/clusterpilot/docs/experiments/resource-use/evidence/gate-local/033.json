@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4033",
+  "task": "entry-4033",
+  "case": "gate",
+  "question": "按当前登记，哪些项目会受账目库调整影响？只列证据，不做操作。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 116,
+        "total_tokens": 122,
+        "elapsed_ms": 121,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": false
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "skip",
+  "bytes": 458,
+  "elapsed_ms": 121,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 39,
+    "shape": "deep"
+  },
+  "experiment": "entry",
+  "index": 33,
+  "local": true
+}

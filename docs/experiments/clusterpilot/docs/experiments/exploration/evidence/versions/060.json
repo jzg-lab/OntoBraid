@@ -1,0 +1,209 @@
+{
+  "job": {
+    "case": "leaf",
+    "method": "collect",
+    "model": "gpt-6.2-sol",
+    "native": true,
+    "version": true
+  },
+  "prefix": "9638",
+  "question": "只读查一下帆影「公益日」站点的发布版本，给我分支和完整提交号。再对照最近一次成功发布单，看是否一致，哪一项不同。核实不到的别猜。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "498394dc96c4470d68ecf1be042f8c7bccf780a9ad53785b1e9e347cc962bfc5",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 806,
+        "completion_tokens": 34,
+        "total_tokens": 840,
+        "elapsed_ms": 2630,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "当前发布副本"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "outside_request"
+        }
+      ],
+      "tool_ms": 0.004
+    },
+    {
+      "input_digest": "b3b81c51d8ed312d11aba73d599e1aaab8faedaad0f12bf745515d84d819c2ae",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 867,
+        "completion_tokens": 83,
+        "total_tokens": 950,
+        "elapsed_ms": 3024,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "公益日"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p96385",
+          "当前用途": "公益日",
+          "副本": [
+            [
+              "r96381",
+              "预览",
+              "机位15"
+            ],
+            [
+              "r96382",
+              "发布",
+              "机位15"
+            ]
+          ],
+          "verified": {
+            "branch": "work-212-1919",
+            "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+          },
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            },
+            {
+              "单号": "H16",
+              "日": 21,
+              "状态": "成功",
+              "branch": "old",
+              "commit": "2222222222222222222222222222222222222222"
+            },
+            {
+              "单号": "D212",
+              "日": 27,
+              "状态": "成功"
+            }
+          ],
+          "record": "D212",
+          "detail": {
+            "branch": "work-212-1919",
+            "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae29"
+          }
+        }
+      ],
+      "tool_ms": 6.87
+    },
+    {
+      "input_digest": "bec695b26547ecf3479d60194833924872d5b9a86850b4baf6564d74e704804b",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1275,
+        "completion_tokens": 213,
+        "total_tokens": 1488,
+        "elapsed_ms": 4226,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "D212"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "outside_request"
+        }
+      ],
+      "tool_ms": 0.007
+    },
+    {
+      "input_digest": "d263db3824449fd7968f47177e512c673c4694561d31713e2281947b082b2a25",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1333,
+        "completion_tokens": 170,
+        "total_tokens": 1503,
+        "elapsed_ms": 4082,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-212-1919",
+            "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24",
+            "record": "D212",
+            "result": "仅提交号不同"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 13969,
+  "host": {
+    "tools": 3,
+    "operations": [
+      {
+        "lookup": "公益日"
+      },
+      {
+        "read": "r96382"
+      },
+      {
+        "history": "公益日"
+      },
+      {
+        "detail": "D212"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1392": "r96381",
+      "1919": "r96382"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 2513,
+        "node": "node",
+        "project": 4836,
+        "replica": 1919,
+        "service_key": "slot-1919",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-9638"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 2513,
+      "node": "node",
+      "observed": 21,
+      "project": 4836,
+      "replica": 1919,
+      "request": "read-9638",
+      "revision": {
+        "branch": "work-212-1919",
+        "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+      },
+      "service": "slot-1919",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    }
+  }
+}

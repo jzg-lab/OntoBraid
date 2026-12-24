@@ -1,0 +1,132 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4001",
+  "task": "entry-4001",
+  "case": "extract",
+  "question": "准备迁移归档库，哪些项目要一起核对？请给出依据和还没查清的地方。只查，不改。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 111,
+        "total_tokens": 119,
+        "elapsed_ms": 173,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "归档库"
+      }
+    }
+  ],
+  "tools": 2,
+  "status": "complete",
+  "bytes": 418,
+  "plan": {
+    "status": "complete",
+    "tools": 2,
+    "scans": 13,
+    "page_sizes": [
+      5
+    ],
+    "result": {
+      "complete_in_scope": true,
+      "answer": [
+        {
+          "project": "春季画册",
+          "via": [
+            "e40011"
+          ]
+        },
+        {
+          "project": "展厅预览",
+          "via": [
+            "e40012"
+          ]
+        },
+        {
+          "project": "刊物排版",
+          "via": [
+            "e40015",
+            "e40013"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "e40011",
+          "n40012",
+          "requires",
+          "n40011"
+        ],
+        [
+          "e40012",
+          "n40013",
+          "requires",
+          "n40011"
+        ],
+        [
+          "e40013",
+          "n40014",
+          "requires",
+          "n40011"
+        ],
+        [
+          "e40014",
+          "n40015",
+          "requires",
+          "n40011"
+        ],
+        [
+          "e40015",
+          "n40016",
+          "has_copy",
+          "n40014"
+        ]
+      ],
+      "objects": [
+        [
+          "n40011",
+          "database",
+          "归档库"
+        ],
+        [
+          "n40012",
+          "project",
+          "春季画册"
+        ],
+        [
+          "n40013",
+          "project",
+          "展厅预览"
+        ],
+        [
+          "n40014",
+          "replica",
+          "内审副本"
+        ],
+        [
+          "n40015",
+          "service",
+          "格式转换"
+        ],
+        [
+          "n40016",
+          "project",
+          "刊物排版"
+        ]
+      ],
+      "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+      "note": "每个项目列一条可见登记路径。"
+    }
+  },
+  "elapsed_ms": 201,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "extract",
+    "seed": 1,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 1,
+  "local": true
+}

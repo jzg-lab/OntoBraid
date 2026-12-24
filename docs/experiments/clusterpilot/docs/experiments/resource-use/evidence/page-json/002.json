@@ -1,0 +1,419 @@
+{
+  "task": "trial-9569-native-A-212",
+  "case": "native",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "9569",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 615,
+        "completion_tokens": 14,
+        "total_tokens": 629,
+        "elapsed_ms": 3010,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n95691",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 2.85
+    },
+    {
+      "usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 18,
+        "total_tokens": 673,
+        "elapsed_ms": 3916,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "dependencies": "n95691",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n95691",
+            "database",
+            "归档库"
+          ],
+          [
+            "n95692",
+            "service",
+            "转存"
+          ],
+          [
+            "n95693",
+            "project",
+            "印花目录"
+          ]
+        ],
+        "links": [
+          [
+            "e95691",
+            "n95692",
+            "requires",
+            "n95691"
+          ],
+          [
+            "e95692",
+            "n95693",
+            "requires",
+            "n95691"
+          ]
+        ],
+        "truncated": true,
+        "next": "p95691"
+      },
+      "tool_ms": 2.35
+    },
+    {
+      "usage": {
+        "prompt_tokens": 756,
+        "completion_tokens": 14,
+        "total_tokens": 770,
+        "elapsed_ms": 2710,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "more": "p95691"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n95694",
+            "service",
+            "封面预取"
+          ],
+          [
+            "n95695",
+            "replica",
+            "校样副本"
+          ]
+        ],
+        "links": [
+          [
+            "e95693",
+            "n95694",
+            "requires",
+            "n95691"
+          ],
+          [
+            "e95694",
+            "n95695",
+            "requires",
+            "n95691"
+          ]
+        ],
+        "truncated": true,
+        "next": "p95692"
+      },
+      "tool_ms": 3.08
+    },
+    {
+      "usage": {
+        "prompt_tokens": 846,
+        "completion_tokens": 14,
+        "total_tokens": 860,
+        "elapsed_ms": 3981,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "more": "p95692"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n95696",
+            "service",
+            "预处理"
+          ],
+          [
+            "n95697",
+            "project",
+            "展会图册"
+          ]
+        ],
+        "links": [
+          [
+            "e95695",
+            "n95696",
+            "requires",
+            "n95692"
+          ],
+          [
+            "e95696",
+            "n95697",
+            "has_copy",
+            "n95695"
+          ]
+        ],
+        "truncated": true,
+        "next": "p95693"
+      },
+      "tool_ms": 2.47
+    },
+    {
+      "usage": {
+        "prompt_tokens": 934,
+        "completion_tokens": 14,
+        "total_tokens": 948,
+        "elapsed_ms": 2861,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "more": "p95693"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n95698",
+            "project",
+            "录音索引"
+          ],
+          [
+            "n95699",
+            "service",
+            "版式合成"
+          ]
+        ],
+        "links": [
+          [
+            "e95697",
+            "n95698",
+            "requires",
+            "n95696"
+          ],
+          [
+            "e95698",
+            "n95699",
+            "requires",
+            "n95696"
+          ]
+        ],
+        "truncated": true,
+        "next": "p95694"
+      },
+      "tool_ms": 3.02
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1023,
+        "completion_tokens": 14,
+        "total_tokens": 1037,
+        "elapsed_ms": 5357,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "more": "p95694"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n956910",
+            "replica",
+            "夜间副本"
+          ],
+          [
+            "n956911",
+            "project",
+            "样张裁切"
+          ]
+        ],
+        "links": [
+          [
+            "e95699",
+            "n956910",
+            "requires",
+            "n95699"
+          ],
+          [
+            "e956910",
+            "n956911",
+            "requires",
+            "n95699"
+          ]
+        ],
+        "truncated": true,
+        "next": "p95695"
+      },
+      "tool_ms": 2.57
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1113,
+        "completion_tokens": 14,
+        "total_tokens": 1127,
+        "elapsed_ms": 3357,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "more": "p95695"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n956912",
+            "project",
+            "海报拼版"
+          ]
+        ],
+        "links": [
+          [
+            "e956911",
+            "n956912",
+            "has_copy",
+            "n956910"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 3.44
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1170,
+        "completion_tokens": 37,
+        "total_tokens": 1207,
+        "elapsed_ms": 3865,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "walk": "n95694",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n95694",
+            "service",
+            "封面预取"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 2.29
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1215,
+        "completion_tokens": 254,
+        "total_tokens": 1469,
+        "elapsed_ms": 7769,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "印花目录",
+            "via": [
+              "e95692"
+            ]
+          },
+          {
+            "project": "展会图册",
+            "via": [
+              "e95696",
+              "e95694"
+            ]
+          },
+          {
+            "project": "录音索引",
+            "via": [
+              "e95697",
+              "e95695",
+              "e95691"
+            ]
+          },
+          {
+            "project": "样张裁切",
+            "via": [
+              "e956910",
+              "e95698",
+              "e95695",
+              "e95691"
+            ]
+          },
+          {
+            "project": "海报拼版",
+            "via": [
+              "e956911",
+              "e95699",
+              "e95698",
+              "e95695",
+              "e95691"
+            ]
+          }
+        ],
+        "unknown": "封面预取依赖归档库，但未查到指向封面预取的入边，无法确认是否有未登记或不可见的项目使用它。",
+        "note": "当前可见的共享使用方登记已查完，共有 5 个项目需核对。印花目录直接依赖归档库；录音索引、样张裁切经服务间接依赖；展会图册、海报拼版分别持有校样副本、夜间副本。关系引用均按从项目到归档库的顺序列出，仅查询，未修改。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 18270,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "113": "n95691",
+    "101": "n95692",
+    "110": "n95693",
+    "111": "n95694",
+    "115": "n95695",
+    "112": "n95696",
+    "114": "n95697",
+    "105": "n95698",
+    "109": "n95699",
+    "103": "n956910",
+    "106": "n956911",
+    "102": "n956912"
+  },
+  "links": {
+    "202": "e95691",
+    "213": "e95692",
+    "209": "e95693",
+    "205": "e95694",
+    "207": "e95695",
+    "212": "e95696",
+    "214": "e95697",
+    "211": "e95698",
+    "210": "e95699",
+    "204": "e956910",
+    "201": "e956911"
+  },
+  "tools": 8,
+  "scans": 27,
+  "elapsed_ms": 36858,
+  "formats": [
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object"
+  ],
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "shape": "deep",
+    "seed": 212,
+    "case": "native",
+    "json_mode": true
+  },
+  "index": 2
+}

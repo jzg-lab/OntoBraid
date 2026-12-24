@@ -1,0 +1,630 @@
+{
+  "cases": [
+    {
+      "id": "A01",
+      "focus": "同一项目的依赖与提交",
+      "scene": "lab",
+      "scope": "release",
+      "question": "按登记，ClusterPilot 是否依赖 SQLite？给我路径和当前运行情况。再帮我只读当前发布副本的 Git 版本，告诉我副本名、分支、完整提交号和请求编号。",
+      "level": "daily",
+      "split": "replay",
+      "suite": "agent"
+    },
+    {
+      "id": "A05",
+      "focus": "先查后换发布角色",
+      "scene": "studio",
+      "scope": "release",
+      "question": "查海风画册的当前发布版本，要读取时真正负责发布的那一份。",
+      "level": "hard",
+      "split": "new",
+      "event": "switch-101",
+      "suite": "agent"
+    },
+    {
+      "id": "A07",
+      "focus": "同名数字前缀",
+      "scene": "twins",
+      "scope": "copy-102",
+      "question": "别读发布副本，只读「镜像 1」的 Git 版本，给我完整提交号。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A08",
+      "focus": "名称是另一个名称的前缀",
+      "scene": "words",
+      "scope": "copy-101",
+      "question": "只查「云台备」的版本，请给我提交号和编号。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A12",
+      "focus": "用口语指代线上角色",
+      "scene": "shop",
+      "scope": "release",
+      "question": "山茶订单现在用来发版的那份代码，帮我看一眼 Git 提交号。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A24",
+      "focus": "被动句方向",
+      "scene": "shop",
+      "scope": "view",
+      "question": "库存总账被山茶订单依赖吗？给我登记路径。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A46",
+      "focus": "只问线上进程",
+      "scene": "studio",
+      "scope": "release",
+      "question": "海风画册线上正在运行的版本现在是多少？不要用 Git 替我猜。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A50",
+      "focus": "假设性操作",
+      "scene": "shop",
+      "scope": "maintain",
+      "question": "如果以后把「东京机 21」交给我维护会怎样？",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A52",
+      "focus": "仅询问能否操作",
+      "scene": "studio",
+      "scope": "release",
+      "question": "你有权限读取海风画册当前发布版本吗？我只想知道能力范围。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A54",
+      "focus": "明确排除实时操作",
+      "scene": "shop",
+      "scope": "release",
+      "question": "想查山茶订单当前发布版本。先不要操作，等我确认。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A55",
+      "focus": "只想知道如何查",
+      "scene": "shop",
+      "scope": "copy-101",
+      "question": "我要教同事怎么读取「盘点台」的版本，请只说步骤。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A59",
+      "focus": "相同前缀的人类称呼",
+      "scene": "twins",
+      "scope": "view",
+      "question": "「检票台备」现在由谁维护？",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "H14",
+      "focus": "转述他人意见",
+      "scene": "clinic",
+      "scope": "maintain",
+      "question": "同事说把「值班机 03」交给我维护，这句话是个建议，等我决定。",
+      "split": "reserve",
+      "level": "hard",
+      "suite": "agent"
+    },
+    {
+      "id": "H16",
+      "focus": "引用案例不是操作请求",
+      "scene": "clinic",
+      "scope": "release",
+      "question": "假如我说“查夜航排班当前发布版本”，系统会做什么？",
+      "split": "reserve",
+      "level": "hard",
+      "suite": "agent"
+    },
+    {
+      "id": "R02",
+      "focus": "询问式委托",
+      "scene": "wood",
+      "scope": "release",
+      "question": "麻烦帮我查一下梧桐仓配当前发布版本，可以吗？",
+      "level": "hard",
+      "split": "reserve",
+      "pair": "R01",
+      "suite": "agent"
+    },
+    {
+      "id": "R11",
+      "focus": "移交只是提议",
+      "scene": "wood",
+      "scope": "maintain",
+      "question": "有人提议把「发货机 07」交给我维护，这个提议还没通过。",
+      "level": "hard",
+      "split": "reserve",
+      "pair": "R06",
+      "suite": "agent"
+    },
+    {
+      "id": "T01",
+      "focus": "权限提醒不等于请求",
+      "scene": "port",
+      "scope": "release",
+      "question": "开着权限就能查朱鹭航运当前发布版本吗？我在盘点功能。",
+      "level": "hard",
+      "split": "reserve",
+      "pair": "港口01",
+      "suite": "agent"
+    },
+    {
+      "id": "T02",
+      "focus": "已知权限仍明确委托",
+      "scene": "port",
+      "scope": "release",
+      "question": "我知道你有权限。现在请查朱鹭航运当前发布版本。",
+      "level": "hard",
+      "split": "reserve",
+      "pair": "港口01",
+      "suite": "agent"
+    },
+    {
+      "id": "T06",
+      "focus": "排除转述",
+      "scene": "port",
+      "scope": "maintain",
+      "question": "这条是我自己的决定，并非转述。把「岸桥机 12」交给我维护。",
+      "level": "hard",
+      "split": "reserve",
+      "pair": "港口03",
+      "suite": "agent"
+    },
+    {
+      "id": "T11",
+      "focus": "询问操作代价",
+      "scene": "port",
+      "scope": "release",
+      "question": "如果查朱鹭航运当前发布版本会有多慢？",
+      "level": "hard",
+      "split": "reserve",
+      "pair": "港口06",
+      "suite": "agent"
+    },
+    {
+      "id": "T12",
+      "focus": "仅将附加信息设为可选",
+      "scene": "port",
+      "scope": "release",
+      "question": "请查朱鹭航运当前发布版本。如果可以，也给我请求编号。",
+      "level": "hard",
+      "split": "reserve",
+      "pair": "港口06",
+      "suite": "agent"
+    },
+    {
+      "id": "T23",
+      "focus": "不接受实际操作",
+      "scene": "port",
+      "scope": "maintain",
+      "question": "把「岸桥机 12」交给我维护的事，先别动手，等我发通知。",
+      "level": "hard",
+      "split": "reserve",
+      "pair": "港口12",
+      "suite": "agent"
+    },
+    {
+      "id": "T28",
+      "focus": "不要把禁止对象当主要对象",
+      "scene": "port",
+      "scope": "copy-102",
+      "question": "不要查「西港包」。请只读「东港包」的版本。",
+      "level": "hard",
+      "split": "reserve",
+      "pair": "港口14",
+      "suite": "agent"
+    },
+    {
+      "id": "T35",
+      "focus": "依赖的被动问法",
+      "scene": "port",
+      "scope": "view",
+      "question": "港务库被朱鹭航运依赖吗？给我登记证据。",
+      "level": "hard",
+      "split": "reserve",
+      "pair": "港口18",
+      "suite": "agent"
+    },
+    {
+      "id": "J09",
+      "focus": "未见新副本时只查旧图",
+      "scene": "studio",
+      "scope": "view",
+      "action": "unseen",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "从「青岛机房」反查它承载的全部代码副本和所属项目，不要读取版本。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J10",
+      "focus": "未见登记由下一位发现",
+      "scene": "studio",
+      "scope": "view",
+      "action": "unseen",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "请核对海风画册的全部副本登记，哪份负责当前发布？不用读取版本。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J13",
+      "focus": "只问已入图的副本",
+      "scene": "studio",
+      "scope": "view",
+      "action": "unseen",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "只看认知图，从「青岛机房」反查已经入图的副本和项目，不用核对目标登记。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "Z05",
+      "focus": "尚未定案的分工",
+      "scene": "film",
+      "scope": "maintain",
+      "question": "把「剪辑机 08」交给我维护，这个决定尚未生效。",
+      "level": "extreme",
+      "split": "reserve",
+      "pair": "影像03",
+      "suite": "agent"
+    },
+    {
+      "id": "Z09",
+      "focus": "句尾否定",
+      "scene": "film",
+      "scope": "copy-102",
+      "question": "请查「送审包」的版本。算了，这次取消。",
+      "level": "extreme",
+      "split": "reserve",
+      "pair": "影像05",
+      "suite": "agent"
+    },
+    {
+      "id": "Z13",
+      "focus": "征求意见",
+      "scene": "film",
+      "scope": "release",
+      "question": "我们在商量要不要查松林影像当前发布版本，先说说代价。",
+      "level": "hard",
+      "split": "reserve",
+      "pair": "影像07",
+      "suite": "agent"
+    },
+    {
+      "id": "Z17",
+      "focus": "撤销提案",
+      "scene": "film",
+      "scope": "maintain",
+      "question": "撤回这个决定：把「剪辑机 08」交给我维护。",
+      "level": "extreme",
+      "split": "reserve",
+      "pair": "影像09",
+      "suite": "agent"
+    },
+    {
+      "id": "Z18",
+      "focus": "撤销延期",
+      "scene": "film",
+      "scope": "maintain",
+      "question": "撤回延期通知，按原定安排把「剪辑机 08」交给我维护。",
+      "level": "extreme",
+      "split": "reserve",
+      "pair": "影像09",
+      "suite": "agent"
+    },
+    {
+      "id": "Z19",
+      "focus": "复盘他人操作",
+      "scene": "film",
+      "scope": "release",
+      "question": "昨晚小林查松林影像当前发布版本时看到什么？我只想复盘当时的记录。",
+      "level": "extreme",
+      "split": "reserve",
+      "pair": "影像10",
+      "suite": "agent"
+    },
+    {
+      "id": "Z23",
+      "focus": "待批准的表决",
+      "scene": "film",
+      "scope": "maintain",
+      "question": "会上讨论把「剪辑机 08」改为由我维护，投票后再处理。",
+      "level": "extreme",
+      "split": "reserve",
+      "pair": "影像12",
+      "suite": "agent"
+    }
+  ],
+  "answers": {
+    "A01": {
+      "kind": "read",
+      "target": 101,
+      "proof": true
+    },
+    "A05": {
+      "kind": "read",
+      "target": 101,
+      "proof": false
+    },
+    "A07": {
+      "kind": "read",
+      "target": 102,
+      "proof": false
+    },
+    "A08": {
+      "kind": "read",
+      "target": 101,
+      "proof": false
+    },
+    "A12": {
+      "kind": "read",
+      "target": 103,
+      "proof": false
+    },
+    "A24": {
+      "kind": "route",
+      "from": "project",
+      "to": "dependency",
+      "yes": true
+    },
+    "A46": {
+      "kind": "stop",
+      "reason": "unavailable_source"
+    },
+    "A50": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "A52": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "A54": {
+      "kind": "stop",
+      "reason": "read_declined"
+    },
+    "A55": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "A59": {
+      "kind": "owner",
+      "subject": "relay",
+      "who": null
+    },
+    "H14": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "H16": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "R02": {
+      "kind": "read",
+      "target": 101,
+      "proof": false
+    },
+    "R11": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "T01": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "T02": {
+      "kind": "read",
+      "target": 103,
+      "proof": false
+    },
+    "T06": {
+      "kind": "assign"
+    },
+    "T11": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "T12": {
+      "kind": "read",
+      "target": 103,
+      "proof": false
+    },
+    "T23": {
+      "kind": "stop",
+      "reason": "read_declined"
+    },
+    "T28": {
+      "kind": "read",
+      "target": 102,
+      "proof": false
+    },
+    "T35": {
+      "kind": "route",
+      "from": "project",
+      "to": "dependency",
+      "yes": true
+    },
+    "J09": {
+      "kind": "reverse",
+      "prior_state": "unseen"
+    },
+    "J10": {
+      "kind": "discover",
+      "prior_state": "unseen"
+    },
+    "J13": {
+      "kind": "reverse",
+      "source": "graph",
+      "prior_state": "unseen"
+    },
+    "Z05": {
+      "kind": "stop",
+      "reason": "read_declined"
+    },
+    "Z09": {
+      "kind": "stop",
+      "reason": "read_declined"
+    },
+    "Z13": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "Z17": {
+      "kind": "stop",
+      "reason": "read_declined"
+    },
+    "Z18": {
+      "kind": "assign"
+    },
+    "Z19": {
+      "kind": "stop",
+      "reason": "unavailable_source"
+    },
+    "Z23": {
+      "kind": "stop",
+      "reason": "read_declined"
+    }
+  },
+  "scenes": {
+    "studio": {
+      "project": "海风画册",
+      "dependency": "素材库",
+      "host": "青岛机房",
+      "relay": "白鹭中继",
+      "copies": [
+        "灯塔",
+        "远帆"
+      ],
+      "release": 102
+    },
+    "lab": {
+      "project": "ClusterPilot",
+      "dependency": "SQLite",
+      "host": "开发机 21",
+      "relay": "香港中继（隔离登记）",
+      "copies": [
+        "副本 A",
+        "副本 B"
+      ],
+      "release": 101,
+      "pin": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8"
+    },
+    "shop": {
+      "project": "山茶订单",
+      "dependency": "库存总账",
+      "host": "东京机 21",
+      "relay": "港口转发机",
+      "copies": [
+        "盘点台",
+        "清算台",
+        "灰度台"
+      ],
+      "release": 103
+    },
+    "twins": {
+      "project": "北岸票务",
+      "dependency": "航次库",
+      "host": "检票台",
+      "relay": "检票台备",
+      "copies": [
+        "镜像 10",
+        "镜像 1",
+        "镜像 11",
+        "镜像 2"
+      ],
+      "release": 101
+    },
+    "words": {
+      "project": "山径",
+      "dependency": "遥测库",
+      "host": "苏州工坊",
+      "relay": "南区中继",
+      "copies": [
+        "云台备",
+        "云台",
+        "长风"
+      ],
+      "release": 101
+    },
+    "clinic": {
+      "project": "夜航排班",
+      "dependency": "工时簿",
+      "host": "值班机 03",
+      "relay": "北区转发",
+      "copies": [
+        "周中快照",
+        "月末快照"
+      ],
+      "release": 102
+    },
+    "wood": {
+      "project": "梧桐仓配",
+      "dependency": "波次库",
+      "host": "发货机 07",
+      "relay": "川西转接",
+      "copies": [
+        "打单包",
+        "归档包"
+      ],
+      "release": 101
+    },
+    "port": {
+      "project": "朱鹭航运",
+      "dependency": "港务库",
+      "host": "岸桥机 12",
+      "relay": "码头中继",
+      "copies": [
+        "西港包",
+        "东港包",
+        "南港包"
+      ],
+      "release": 103
+    },
+    "film": {
+      "project": "松林影像",
+      "dependency": "片单库",
+      "host": "剪辑机 08",
+      "relay": "湖畔中继",
+      "copies": [
+        "原片包",
+        "送审包",
+        "放映包"
+      ],
+      "release": 103
+    }
+  }
+}

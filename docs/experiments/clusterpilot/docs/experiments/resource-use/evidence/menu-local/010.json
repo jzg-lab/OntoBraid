@@ -1,0 +1,128 @@
+{
+  "task": "intent-4010",
+  "prefix": "4010",
+  "case": "different",
+  "model": "qwen2.5-1.5b-local",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 148,
+        "total_tokens": 163,
+        "elapsed_ms": 286,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "choice": "公益日"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "帮我看一眼，帆影做公益日的那个站，现在发布版本是哪条分支、哪个提交，别去改。",
+  "bytes": 562,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "公益日"
+        },
+        "reply": {
+          "项目": "p40105",
+          "当前用途": "公益日",
+          "副本": [
+            [
+              "r40101",
+              "预览",
+              "机位15"
+            ],
+            [
+              "r40102",
+              "发布",
+              "机位15"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r40102"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-212-1919",
+            "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1226": "p40101",
+      "2105": "p40102",
+      "2435": "p40103",
+      "3520": "p40104",
+      "4836": "p40105",
+      "4915": "p40106"
+    },
+    "slots": {
+      "1392": "r40101",
+      "1919": "r40102"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 2513,
+        "node": "node",
+        "project": 4836,
+        "replica": 1919,
+        "service_key": "slot-1919",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-4010"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 2513,
+      "node": "node",
+      "observed": 21,
+      "project": 4836,
+      "replica": 1919,
+      "request": "read-4010",
+      "revision": {
+        "branch": "work-212-1919",
+        "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+      },
+      "service": "slot-1919",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 349,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "different",
+    "seed": 212,
+    "interface": "menu"
+  },
+  "experiment": "menu",
+  "index": 10,
+  "local": true
+}

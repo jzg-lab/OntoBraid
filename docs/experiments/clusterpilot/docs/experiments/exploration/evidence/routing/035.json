@@ -1,0 +1,144 @@
+{
+  "job": {
+    "case": "stock",
+    "method": "bulk",
+    "model": "gpt-6.2-astra",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "6918",
+  "question": "帮我核对一下库存库迁移涉及哪些直接和间接项目，附路径。按登记和近期记录判断现在还用不用。有疑点再看看日终路由，没证据的留未知。只读。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "7239df95ffc8098c7232ffa8597c794b6a580cf6c9127a1a5dfa253e29662c01",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1156,
+        "completion_tokens": 34,
+        "total_tokens": 1190,
+        "elapsed_ms": 3000,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "all_sources": "库存库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n69181",
+                "database",
+                "库存库"
+              ],
+              [
+                "n69182",
+                "project",
+                "门店盘点"
+              ]
+            ],
+            "links": [
+              [
+                "e69181",
+                "n69182",
+                "requires",
+                "n69181"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r25",
+              "门店盘点",
+              24,
+              "访问成功"
+            ],
+            [
+              "r73",
+              "春季画册",
+              30,
+              "演练"
+            ]
+          ],
+          "change": [
+            [
+              "c84",
+              "门店盘点",
+              30,
+              "计划切走"
+            ]
+          ],
+          "routes": {
+            "门店盘点": [
+              "s81",
+              30,
+              "生效",
+              "库存库"
+            ]
+          }
+        }
+      ],
+      "tool_ms": 6.072
+    },
+    {
+      "input_digest": "c0fed1c395ac1593f7b828ce0c752cf2841c171dd6e5166ecafd60a487f34b00",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1411,
+        "completion_tokens": 78,
+        "total_tokens": 1489,
+        "elapsed_ms": 3729,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "门店盘点",
+            "proof": [
+              "r25"
+            ],
+            "state": "在用",
+            "via": [
+              "e69181"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 6736,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "27": "n69181",
+      "26": "n69182"
+    },
+    "links": {
+      "35": "e69181"
+    },
+    "tools": 1,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        1
+      ]
+    ],
+    "tables": 2,
+    "scans": 9,
+    "route_lookups": [
+      "门店盘点"
+    ]
+  }
+}

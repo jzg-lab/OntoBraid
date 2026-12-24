@@ -1,0 +1,128 @@
+{
+  "task": "intent-4001",
+  "prefix": "4001",
+  "case": "different",
+  "model": "qwen2.5-1.5b-local",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 147,
+        "total_tokens": 162,
+        "elapsed_ms": 268,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "choice": "周年庆"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "我在岚山的周年庆站点，想对一下当前正式发布的分支名和完整提交，先别发布新版本。",
+  "bytes": 565,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "周年庆"
+        },
+        "reply": {
+          "项目": "p40016",
+          "当前用途": "周年庆",
+          "副本": [
+            [
+              "r40011",
+              "发布",
+              "机位16"
+            ],
+            [
+              "r40012",
+              "预览",
+              "机位16"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r40011"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1052": "p40011",
+      "1376": "p40012",
+      "1627": "p40013",
+      "2015": "p40014",
+      "3051": "p40015",
+      "5088": "p40016"
+    },
+    "slots": {
+      "1363": "r40011",
+      "1828": "r40012"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 8492,
+        "node": "node",
+        "project": 5088,
+        "replica": 1363,
+        "service_key": "slot-1363",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-4001"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 8492,
+      "node": "node",
+      "observed": 21,
+      "project": 5088,
+      "replica": 1363,
+      "request": "read-4001",
+      "revision": {
+        "branch": "work-317-1363",
+        "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+      },
+      "service": "slot-1363",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 332,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "different",
+    "seed": 317,
+    "interface": "menu"
+  },
+  "experiment": "menu",
+  "index": 1,
+  "local": true
+}

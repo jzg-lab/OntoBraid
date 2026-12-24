@@ -1,0 +1,106 @@
+{
+  "task": "trial-8331-focused-A-212",
+  "case": "focused",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "8331",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 615,
+        "completion_tokens": 14,
+        "total_tokens": 629,
+        "elapsed_ms": 3311,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n83311",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 3.74
+    },
+    {
+      "usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 18,
+        "total_tokens": 673,
+        "elapsed_ms": 3956,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "dependencies": "n83311",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n83311",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false,
+        "scope": {
+          "范围": "可见登记中从项目到该资源的路径",
+          "省略非项目路径关系": 56
+        }
+      },
+      "tool_ms": 13.17
+    },
+    {
+      "usage": {
+        "prompt_tokens": 724,
+        "completion_tokens": 133,
+        "total_tokens": 857,
+        "elapsed_ms": 6238,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [],
+        "unknown": "查询省略了 56 条非项目路径关系，未核对这些关系是否涉及需单独检查的资源；无法确认是否有未登记或不可见的项目使用归档库。",
+        "note": "已对归档库（n83311）完成只读依赖追溯。当前可见登记中未查到从项目到该库的路径，因此没有可据此列入核对清单的项目。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 4118,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "151": "n83311"
+  },
+  "links": {},
+  "tools": 2,
+  "scans": 128,
+  "raw_links": 56,
+  "shown_links": 0,
+  "complete": [
+    "n83311"
+  ],
+  "elapsed_ms": 13531,
+  "formats": [
+    "object",
+    "object",
+    "object"
+  ],
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "seed": 212,
+    "shape": "empty",
+    "case": "focused",
+    "json_mode": true
+  },
+  "index": 1
+}

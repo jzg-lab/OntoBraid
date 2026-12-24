@@ -1,0 +1,9 @@
+[package]
+name = "front-reader"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+clusterpilot-node = { path = "../../../node-rs" }
+serde_json = "1"

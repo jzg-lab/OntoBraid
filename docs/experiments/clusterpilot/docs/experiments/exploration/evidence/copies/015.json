@@ -1,0 +1,231 @@
+{
+  "job": {
+    "case": "fish",
+    "method": "raw",
+    "model": "gpt-6.2-astra",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "1997",
+  "question": "水产库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "fb45be869a9262e9ecee70553ac15060b5491d4f1f5c6ca472d4b90fbddb15f4",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 111,
+        "total_tokens": 1114,
+        "elapsed_ms": 3623,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "水产库"
+          },
+          {
+            "log": "水产库"
+          },
+          {
+            "change": "水产库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n19971",
+                "database",
+                "水产库"
+              ],
+              [
+                "n19972",
+                "project",
+                "批发结算"
+              ],
+              [
+                "n19973",
+                "service",
+                "汇总服务"
+              ],
+              [
+                "n19974",
+                "project",
+                "冷柜盘点"
+              ],
+              [
+                "n19975",
+                "replica",
+                "同步副本"
+              ],
+              [
+                "n19976",
+                "project",
+                "码头收货"
+              ]
+            ],
+            "links": [
+              [
+                "e19971",
+                "n19972",
+                "requires",
+                "n19971"
+              ],
+              [
+                "e19972",
+                "n19973",
+                "requires",
+                "n19971"
+              ],
+              [
+                "e19973",
+                "n19974",
+                "requires",
+                "n19973"
+              ],
+              [
+                "e19974",
+                "n19975",
+                "requires",
+                "n19973"
+              ],
+              [
+                "e19975",
+                "n19976",
+                "has_copy",
+                "n19975"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "log": [
+            [
+              "r17",
+              "冷柜盘点",
+              29,
+              "访问成功"
+            ],
+            [
+              "r10",
+              "批发结算",
+              27,
+              "访问成功"
+            ],
+            [
+              "r32",
+              "码头收货",
+              20,
+              "访问成功"
+            ],
+            [
+              "r80",
+              "考勤汇总",
+              30,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c28",
+              "批发结算",
+              30,
+              "完成切走"
+            ],
+            [
+              "c11",
+              "码头收货",
+              30,
+              "计划切走"
+            ],
+            [
+              "c41",
+              "冷柜盘点",
+              28,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 5.237
+    },
+    {
+      "input_digest": "1d9dc5a58e4e71c4b60368a7ab44e0bec5f63f5d53a3118eea387886fde500c9",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1615,
+        "completion_tokens": 175,
+        "total_tokens": 1790,
+        "elapsed_ms": 4533,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "批发结算",
+            "proof": [
+              "c28"
+            ],
+            "state": "已迁",
+            "via": [
+              "e19971"
+            ]
+          },
+          {
+            "project": "冷柜盘点",
+            "proof": [
+              "r17"
+            ],
+            "state": "在用",
+            "via": [
+              "e19973",
+              "e19972"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 8162,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "26": "n19971",
+      "21": "n19972",
+      "23": "n19973",
+      "22": "n19974",
+      "24": "n19975",
+      "28": "n19976"
+    },
+    "links": {
+      "34": "e19971",
+      "36": "e19972",
+      "32": "e19973",
+      "35": "e19974",
+      "33": "e19975"
+    },
+    "tools": 3,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 2,
+    "scans": 13,
+    "route_lookups": []
+  }
+}

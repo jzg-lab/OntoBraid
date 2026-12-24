@@ -1,0 +1,11 @@
+{
+  "model": "gpt-6.1-sol",
+  "usage": {
+    "prompt_tokens": 26,
+    "completion_tokens": 39,
+    "total_tokens": 65,
+    "elapsed_ms": 6938,
+    "served": "gpt-6.1-sol"
+  },
+  "status": "ok"
+}

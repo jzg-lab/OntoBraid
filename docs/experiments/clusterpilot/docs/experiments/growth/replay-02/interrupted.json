@@ -1,0 +1,203 @@
+{
+  "scope": "learn",
+  "tools": [
+    "overview",
+    "resolve_name",
+    "search",
+    "details",
+    "explore",
+    "dependencies",
+    "dependency_route",
+    "resume",
+    "relation",
+    "owner",
+    "maintained_by",
+    "inspect_registry",
+    "write_knowledge",
+    "finish"
+  ],
+  "calls": [
+    {
+      "tool": "search",
+      "args": {
+        "term": "灯塔"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "灯塔",
+            "ref": "o7df846a83927-0-1",
+            "type": "replica"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 4
+    },
+    {
+      "tool": "write_knowledge",
+      "args": {
+        "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+        "changes": [
+          {
+            "op": "note",
+            "object": "o7df846a83927-0-1",
+            "text": "等待新材料"
+          }
+        ]
+      },
+      "reply": {
+        "changes": 1,
+        "references_expired": true,
+        "refs": {
+          "o7df846a83927-0-1": "o7df846a83927-1-1"
+        },
+        "revision": 7,
+        "written": true
+      },
+      "ms": 3
+    }
+  ],
+  "report": {
+    "entry": {
+      "actor": "agent-interrupted",
+      "ended": 1797896298,
+      "last_tool": "write_knowledge",
+      "review": {
+        "corrected": [],
+        "knowledge": {
+          "batches": 1,
+          "concepts": {},
+          "current": 1,
+          "paired": true,
+          "superseded": []
+        },
+        "review": {
+          "at": {
+            "policy": 1,
+            "revision": 7,
+            "subject": "reviewer"
+          },
+          "findings": [
+            {
+              "evidence": null,
+              "key": {
+                "wiki": 101
+              },
+              "verdict": "missing_evidence"
+            }
+          ]
+        }
+      },
+      "started": 1797896298,
+      "state": "interrupted",
+      "task": "7df846a83927af07e518f82b5e2c3467"
+    },
+    "log": {
+      "actions": [
+        {
+          "actor": "agent-interrupted",
+          "at": 1797896298,
+          "event": {
+            "lookup": {
+              "objects": [
+                101
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-interrupted",
+          "at": 1797896298,
+          "event": {
+            "tool": {
+              "name": "search",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-interrupted",
+          "at": 1797896298,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+              "keys": [
+                {
+                  "wiki": 101
+                }
+              ]
+            }
+          },
+          "revision": 7
+        },
+        {
+          "actor": "agent-interrupted",
+          "at": 1797896298,
+          "event": {
+            "tool": {
+              "name": "knowledge_commit",
+              "result": {
+                "changes": 1,
+                "concept_basis": {}
+              }
+            }
+          },
+          "revision": 7
+        },
+        {
+          "actor": "agent-interrupted",
+          "at": 1797896298,
+          "event": {
+            "tool": {
+              "name": "write_knowledge",
+              "result": {
+                "changes": 1,
+                "revision": 7,
+                "written": true
+              }
+            }
+          },
+          "revision": 7
+        }
+      ],
+      "operations": [
+        {
+          "actor": "agent-interrupted",
+          "at": 1797896298,
+          "delta": {
+            "after": {
+              "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+              "fact": {
+                "object": 101,
+                "text": "等待新材料",
+                "type": "wiki"
+              },
+              "observed": 1797896298,
+              "revision": 7
+            },
+            "before": null
+          },
+          "revision": 7
+        }
+      ]
+    },
+    "review_note": null,
+    "verified": []
+  }
+}

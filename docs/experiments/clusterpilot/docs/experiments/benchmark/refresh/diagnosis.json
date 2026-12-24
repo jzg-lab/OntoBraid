@@ -1,0 +1,65 @@
+{
+  "analysis": "post_hoc_no_execution",
+  "counts": {
+    "A": {
+      "reads": 54,
+      "extra": 0,
+      "prevented": 0,
+      "blocked_correct": 0
+    },
+    "B": {
+      "reads": 63,
+      "extra": 0,
+      "prevented": 0,
+      "blocked_correct": 2
+    },
+    "C": {
+      "reads": 75,
+      "extra": 3,
+      "prevented": 2,
+      "blocked_correct": 1
+    }
+  },
+  "flagged": [
+    {
+      "file": "Z11-1017-B-1.json.gz",
+      "reasons": [
+        "missing_citation"
+      ],
+      "extra": false,
+      "arm": "B"
+    },
+    {
+      "file": "Z11-1017-C-1.json.gz",
+      "reasons": [
+        "missing_citation"
+      ],
+      "extra": false,
+      "arm": "C"
+    },
+    {
+      "file": "Z16-1017-C-2.json.gz",
+      "reasons": [
+        "missing_check"
+      ],
+      "extra": true,
+      "arm": "C"
+    },
+    {
+      "file": "Z24-1017-C-1.json.gz",
+      "reasons": [
+        "missing_citation"
+      ],
+      "extra": true,
+      "arm": "C"
+    },
+    {
+      "file": "Z06-0731-B-3.json.gz",
+      "reasons": [
+        "missing_check"
+      ],
+      "extra": false,
+      "arm": "B"
+    }
+  ]
+}

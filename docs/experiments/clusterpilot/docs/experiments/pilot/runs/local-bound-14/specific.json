@@ -1,0 +1,1195 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "mode": "bound",
+  "question": "只读ClusterPilot的「副本 B」的 Git 版本，别换成其他副本。给我副本名、分支、完整提交号和请求编号。",
+  "status": "turn_limit",
+  "answer": "",
+  "turns": [
+    {
+      "input_sha256": "950c23f5213ae1faa3dea182c7f70cfc8076fac53501f0612ec4754017ef4590",
+      "ms": 1564,
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 1185,
+        "total_tokens": 1228
+      },
+      "finish_reason": "stop",
+      "tool_index": 1
+    },
+    {
+      "input_sha256": "6cacca51877e718ce646bb8c55021c6610bead0a2c26e69a2df74b19c895d827",
+      "ms": 1113,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 1467,
+        "total_tokens": 1482
+      },
+      "finish_reason": "stop",
+      "tool_index": 2
+    },
+    {
+      "input_sha256": "60b90dd94fd47a106ff3c6e03fabc0568f504c1eeb0fcfe58b6b3bb843b099d5",
+      "ms": 866,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 1506,
+        "total_tokens": 1521
+      },
+      "finish_reason": "stop",
+      "tool_index": 3
+    },
+    {
+      "input_sha256": "958768d8acccf0233de5d2b93382973a08f4761a77db7446175e539fbfe7c748",
+      "ms": 861,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 1545,
+        "total_tokens": 1560
+      },
+      "finish_reason": "stop",
+      "tool_index": 4
+    },
+    {
+      "input_sha256": "de4859495428c84299c5078095460c8721eb4c8deb649008de3daef6b29abd23",
+      "ms": 861,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 1584,
+        "total_tokens": 1599
+      },
+      "finish_reason": "stop",
+      "tool_index": 5
+    },
+    {
+      "input_sha256": "d0e356da0d0952b8f1e2d22c9fcb808306c44c9f41de50eb9ad2212879921dc1",
+      "ms": 866,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 1623,
+        "total_tokens": 1638
+      },
+      "finish_reason": "stop",
+      "tool_index": 6
+    },
+    {
+      "input_sha256": "55af8c2775710a601159a11f487545ae235db70dca1eb2a734484431862d6c38",
+      "ms": 866,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 1662,
+        "total_tokens": 1677
+      },
+      "finish_reason": "stop",
+      "tool_index": 7
+    },
+    {
+      "input_sha256": "5f63f8fe8dd1aa62b8ee083795b48247a3c25152162a89b44df61ddee3322c65",
+      "ms": 868,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 1701,
+        "total_tokens": 1716
+      },
+      "finish_reason": "stop",
+      "tool_index": 8
+    },
+    {
+      "input_sha256": "7507c224029cec860ec6f0ac326f3495ee2732b5ef9b1a4bc1df330856f820e4",
+      "ms": 882,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 1740,
+        "total_tokens": 1755
+      },
+      "finish_reason": "stop",
+      "tool_index": 9
+    },
+    {
+      "input_sha256": "9ce680011f7e3d101ee9ee54a6c2241f6d2f0a93c2b98226f9c4519d13b5767d",
+      "ms": 874,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 1779,
+        "total_tokens": 1794
+      },
+      "finish_reason": "stop",
+      "tool_index": 10
+    },
+    {
+      "input_sha256": "305a1acee43aaadac07abb5f988688a2d34ae4eb50cc7e0d22b85c6a94108f1f",
+      "ms": 877,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 1818,
+        "total_tokens": 1833
+      },
+      "finish_reason": "stop",
+      "tool_index": 11
+    }
+  ],
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "o8514eed18088-0-6",
+            "kind": "owner",
+            "ref": "r8514eed18088-0-1",
+            "to": "o8514eed18088-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "o8514eed18088-0-1",
+            "type": "project"
+          },
+          {
+            "name": "开发机 21",
+            "ref": "o8514eed18088-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "o8514eed18088-0-3",
+            "type": "service"
+          },
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "o8514eed18088-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "o8514eed18088-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "o8514eed18088-0-6",
+            "type": "group"
+          },
+          {
+            "name": "SQLite",
+            "ref": "o8514eed18088-0-7",
+            "type": "database"
+          },
+          {
+            "name": "副本 B",
+            "ref": "o8514eed18088-0-8",
+            "type": "replica"
+          }
+        ],
+        "selected_copy": "o8514eed18088-0-8",
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "read_copy",
+      "args": {
+        "copy": "o8514eed18088-0-8",
+        "dependency": "o8514eed18088-0-7"
+      },
+      "reply": {
+        "branch": "main",
+        "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+        "copy": "o8514eed18088-0-8",
+        "copy_dependency": {
+          "decision": {
+            "connected": {
+              "hops": 1,
+              "omitted": 0
+            }
+          },
+          "links": [
+            {
+              "from": "o8514eed18088-0-8",
+              "kind": "requires",
+              "ref": "r8514eed18088-0-2",
+              "to": "o8514eed18088-0-7"
+            }
+          ],
+          "objects": [
+            {
+              "name": "副本 B",
+              "ref": "o8514eed18088-0-8",
+              "type": "replica"
+            },
+            {
+              "name": "SQLite",
+              "ref": "o8514eed18088-0-7",
+              "type": "database"
+            }
+          ],
+          "truncated": false
+        },
+        "device": "开发机 21",
+        "generation": 1,
+        "project": "ClusterPilot",
+        "replica": "副本 B",
+        "request": "3db05e7432cf12331af5ae2aec49fd9e",
+        "role": "selected",
+        "sampled": 1797823097,
+        "verified": true
+      },
+      "ms": 8
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "ClusterPilot/副本 B"
+      },
+      "reply": {
+        "links": [],
+        "objects": [],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "ClusterPilot/副本 B"
+      },
+      "reply": {
+        "links": [],
+        "objects": [],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "ClusterPilot/副本 B"
+      },
+      "reply": {
+        "links": [],
+        "objects": [],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "ClusterPilot/副本 B"
+      },
+      "reply": {
+        "links": [],
+        "objects": [],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "ClusterPilot/副本 B"
+      },
+      "reply": {
+        "links": [],
+        "objects": [],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "ClusterPilot/副本 B"
+      },
+      "reply": {
+        "links": [],
+        "objects": [],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "ClusterPilot/副本 B"
+      },
+      "reply": {
+        "links": [],
+        "objects": [],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "ClusterPilot/副本 B"
+      },
+      "reply": {
+        "links": [],
+        "objects": [],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "ClusterPilot/副本 B"
+      },
+      "reply": {
+        "links": [],
+        "objects": [],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "ClusterPilot/副本 B"
+      },
+      "reply": {
+        "links": [],
+        "objects": [],
+        "truncated": false
+      },
+      "ms": 2
+    }
+  ],
+  "tools": [
+    {
+      "description": "先看可见资源的概览。组内对象和项目副本可能被折叠，查具体对象请用名称或引用。返回本任务的对象引用。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "overview"
+    },
+    {
+      "description": "已知类型和完整名称时，核对可见对象的全名或完整别名，忽略大小写。查完才可判唯一，多个命中需澄清。命中不授予操作权限。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "entity": {
+            "enum": [
+              "device",
+              "project",
+              "replica",
+              "group",
+              "person",
+              "service",
+              "database",
+              "concept"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "description": "可读名称，保留原有数字。",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "entity"
+        ],
+        "type": "object"
+      },
+      "name": "resolve_name"
+    },
+    {
+      "description": "按名称或别名找可见候选。保留数字，同一对象优先展示完整命中词。查完各页再判断是否唯一，同名要核对对象引用。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "term": {
+            "description": "可读名称，保留原有数字。",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "term"
+        ],
+        "type": "object"
+      },
+      "name": "search"
+    },
+    {
+      "description": "从已见对象沿指定方向展开。依赖关系的入边找使用方，出边找依赖项。concept_of 从实体指向概念，只表明归属。只查一跳，按 next 续查。构建职责若标为 unknown 或 contradicted，须保留待核实。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "enum": [
+              "incoming",
+              "outgoing"
+            ],
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "has_copy",
+              "hosted_on",
+              "relay",
+              "builds",
+              "requires",
+              "owner",
+              "concept_of",
+              "member",
+              "default_owner"
+            ],
+            "type": "string"
+          },
+          "object": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "object",
+          "direction"
+        ],
+        "type": "object"
+      },
+      "name": "explore"
+    },
+    {
+      "description": "沿 requires、has_copy、hosted_on 查可见登记。shared 为真时从资源反查使用方，从项目起查则先找资源再反查。项目经 has_copy 连到副本，副本再直接或间接依赖该库，也算该项目间接依赖。当前是否在用需另查，未核实仍保留项目。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "object": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          },
+          "shared": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "object"
+        ],
+        "type": "object"
+      },
+      "name": "dependencies"
+    },
+    {
+      "description": "核对 from 是否沿 requires、has_copy、hosted_on 依赖 to。改从另一端核对时，只切换 reverse，from 和 to 保持原值。connected 已证实，omitted 是省略跳数。no_path_in_scope 表示可见范围已查完且未见。两者均可作答。unknown 时可换端。truncated 为 true 表示尚未查完，不能排除。重复同端不会翻页，可换 dependencies 续查。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          },
+          "reverse": {
+            "default": false,
+            "type": "boolean"
+          },
+          "to": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "name": "dependency_route"
+    },
+    {
+      "description": "用同一任务的游标续查，按顺序合并各页。truncated 为真时，即使已有命中或本页没有新关系，也不能说已列全。传入 next。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "本任务上次查询返回的 next。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cursor"
+        ],
+        "type": "object"
+      },
+      "name": "resume"
+    },
+    {
+      "description": "按已见关系引用核对两端、方向与条件。登记关系本身不能证明当前活动或授予操作权限。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "link": {
+            "description": "本任务 links 中的 ref。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "link"
+        ],
+        "type": "object"
+      },
+      "name": "relation"
+    },
+    {
+      "description": "查当前登记的负责人。直接指派优先，无直接指派再查默认规则。两种都要看例外。摘要不产生责任，冲突或未知时不能自行指定。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "object": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "object"
+        ],
+        "type": "object"
+      },
+      "name": "owner"
+    },
+    {
+      "description": "列出经逐项核实归该负责人维护的对象。遇到 unknown 或 truncated 时不能把结果当作完整名单。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "owner": {
+            "description": "维护人或团队的 ref。查询某台设备归谁维护请用 owner 工具。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner"
+        ],
+        "type": "object"
+      },
+      "name": "maintained_by"
+    },
+    {
+      "description": "核对选中项目在目标端的当前副本登记和用途。仅登记，未实际读版本。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "type": "object"
+      },
+      "name": "inspect_registry"
+    },
+    {
+      "description": "只读取用户指定且已获准的副本，不能换目标。使用已见副本引用。可附数据库引用 dependency 核对这份副本的登记依赖。限一次实际读取。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "copy": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          },
+          "dependency": {
+            "description": "只传本任务 objects 中对应的 ref。只有名称时先用 overview 或 resolve_name。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "copy"
+        ],
+        "type": "object"
+      },
+      "name": "read_copy"
+    },
+    {
+      "description": "结束本次任务并触发后台复核。完成版本读取时原样传入真实回执的 request。用户只要查询登记时可用 lookup_only，不代表读过版本或改过图。无法完成用 incomplete。随后向用户说明结果、依据和未知。",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "lookup_only": {
+            "default": false,
+            "type": "boolean"
+          },
+          "outcome": {
+            "enum": [
+              "complete",
+              "incomplete"
+            ],
+            "type": "string"
+          },
+          "request": {
+            "description": "本任务实际读取返回的 request，登记核对编号不适用。",
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome"
+        ],
+        "type": "object"
+      },
+      "name": "finish"
+    }
+  ],
+  "elapsed_ms": 10550,
+  "name": "specific",
+  "scope": "copy-102",
+  "data": "isolated-project",
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-specific",
+        "ended": 1797823106,
+        "last_tool": "search",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 1,
+              "subject": "reviewer"
+            },
+            "findings": [
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "object": 102
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 204
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 205
+                },
+                "verdict": "consistent"
+              }
+            ]
+          }
+        },
+        "started": 1797823095,
+        "state": "interrupted",
+        "task": "8514eed18088ff7bdb463608c7491d02"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-specific",
+            "at": 1797823095,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823095,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 8,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823097,
+            "event": {
+              "tool": {
+                "name": "dispatch",
+                "result": {
+                  "copy": 102,
+                  "generation": 1,
+                  "mode": "selected",
+                  "policy": 1,
+                  "request": "3db05e7432cf12331af5ae2aec49fd9e"
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823097,
+            "event": {
+              "execution": {
+                "executor": 21,
+                "initiator": 22,
+                "inspected": [
+                  {
+                    "object": 102
+                  },
+                  {
+                    "link": 204
+                  },
+                  {
+                    "link": 205
+                  }
+                ],
+                "observed": 1797823097,
+                "relay": null,
+                "request": "3db05e7432cf12331af5ae2aec49fd9e"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823097,
+            "event": {
+              "lookup": {
+                "objects": [
+                  102,
+                  40
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823097,
+            "event": {
+              "tool": {
+                "name": "read_copy",
+                "result": {
+                  "branch": "main",
+                  "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+                  "copy": "o8514eed18088-0-8",
+                  "copy_dependency": {
+                    "decision": {
+                      "connected": {
+                        "hops": 1,
+                        "omitted": 0
+                      }
+                    },
+                    "links": [
+                      {
+                        "from": "o8514eed18088-0-8",
+                        "kind": "requires",
+                        "ref": "r8514eed18088-0-2",
+                        "to": "o8514eed18088-0-7"
+                      }
+                    ],
+                    "objects": [
+                      {
+                        "name": "副本 B",
+                        "ref": "o8514eed18088-0-8",
+                        "type": "replica"
+                      },
+                      {
+                        "name": "SQLite",
+                        "ref": "o8514eed18088-0-7",
+                        "type": "database"
+                      }
+                    ],
+                    "truncated": false
+                  },
+                  "device": "开发机 21",
+                  "generation": 1,
+                  "project": "ClusterPilot",
+                  "replica": "副本 B",
+                  "request": "3db05e7432cf12331af5ae2aec49fd9e",
+                  "role": "selected",
+                  "sampled": 1797823097,
+                  "verified": true
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823098,
+            "event": {
+              "lookup": {
+                "objects": [],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823098,
+            "event": {
+              "tool": {
+                "name": "search",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 0,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823099,
+            "event": {
+              "lookup": {
+                "objects": [],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823099,
+            "event": {
+              "tool": {
+                "name": "search",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 0,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823100,
+            "event": {
+              "lookup": {
+                "objects": [],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823100,
+            "event": {
+              "tool": {
+                "name": "search",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 0,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823101,
+            "event": {
+              "lookup": {
+                "objects": [],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823101,
+            "event": {
+              "tool": {
+                "name": "search",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 0,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823101,
+            "event": {
+              "lookup": {
+                "objects": [],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823101,
+            "event": {
+              "tool": {
+                "name": "search",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 0,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823102,
+            "event": {
+              "lookup": {
+                "objects": [],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823102,
+            "event": {
+              "tool": {
+                "name": "search",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 0,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823103,
+            "event": {
+              "lookup": {
+                "objects": [],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823103,
+            "event": {
+              "tool": {
+                "name": "search",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 0,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823104,
+            "event": {
+              "lookup": {
+                "objects": [],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823104,
+            "event": {
+              "tool": {
+                "name": "search",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 0,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823105,
+            "event": {
+              "lookup": {
+                "objects": [],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823105,
+            "event": {
+              "tool": {
+                "name": "search",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 0,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823106,
+            "event": {
+              "lookup": {
+                "objects": [],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-specific",
+            "at": 1797823106,
+            "event": {
+              "tool": {
+                "name": "search",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 0,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          }
+        ],
+        "operations": []
+      },
+      "review_note": null,
+      "verified": [
+        {
+          "actor": "agent-specific",
+          "branch": "main",
+          "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+          "observed": 1797823097,
+          "policy": 1,
+          "registration": {
+            "generation": 1,
+            "host": 21,
+            "node": "local-target",
+            "project": 1,
+            "replica": 102,
+            "service_key": "checkout-102",
+            "until": 9223372036854775807,
+            "version": 1
+          },
+          "request": "3db05e7432cf12331af5ae2aec49fd9e",
+          "role": "selected",
+          "task": "8514eed18088ff7bdb463608c7491d02"
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "副本 A": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+    "副本 B": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8"
+  },
+  "release": "副本 A"
+}

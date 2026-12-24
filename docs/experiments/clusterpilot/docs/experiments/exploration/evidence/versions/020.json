@@ -1,0 +1,100 @@
+{
+  "job": {
+    "case": "oak",
+    "method": "collect",
+    "model": "gpt-6.2-sol",
+    "native": true,
+    "version": true
+  },
+  "prefix": "6189",
+  "question": "只读查一下青柚「春展」站点的发布版本，给我分支和完整提交号。再对照最近一次成功发布单，看是否一致，哪一项不同。核实不到的别猜。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "bc2c6f9e2bdeb8a4d7edb21b70500e7c105ba726486de6a172fbeff18beef7e0",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 806,
+        "completion_tokens": 34,
+        "total_tokens": 840,
+        "elapsed_ms": 3166,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "当前发布副本"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "outside_request"
+        }
+      ],
+      "tool_ms": 0.007
+    },
+    {
+      "input_digest": "edd65ea2150a052d912629a7b31322f28b7d806caefa5e40abd922007305cc62",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 867,
+        "completion_tokens": 102,
+        "total_tokens": 969,
+        "elapsed_ms": 3241,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "春展"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "offline"
+        }
+      ],
+      "tool_ms": 0.013
+    },
+    {
+      "input_digest": "e4875f42a16abb0b68ec9dc0e0978d7c38b77f8ed667fad6771fe092c9a4d963",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 923,
+        "completion_tokens": 56,
+        "total_tokens": 979,
+        "elapsed_ms": 4357,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "无",
+            "commit": "无",
+            "record": "无",
+            "result": "offline"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 10764,
+  "host": {
+    "tools": 2,
+    "operations": [
+      {
+        "lookup": "春展"
+      }
+    ],
+    "graph_calls": 1,
+    "scans": 6,
+    "registrations": 0,
+    "slots": {},
+    "ticket": null,
+    "receipt": null,
+    "stop": "offline",
+    "verified": null
+  }
+}

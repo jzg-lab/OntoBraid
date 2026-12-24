@@ -1,0 +1,10 @@
+{
+  "tag": "development-v1",
+  "reason": "核对路径省略后仍保留的终点以及单一来源分页数量。补充分工接手的诊断分类，原件、题目和场景不变。",
+  "created": "2026-12-21T18:22:51+00:00",
+  "original": "5494598496c9030e5bf07094251f51e3b03690e3a5be83bc35623d96f65c512e",
+  "judge": "e18a43792d0c20de10b4a055e43fe4b290b145c3f19bc3a3cb5f83ec3f10ba0a",
+  "seal": "9c8823de71c9fd139a1c7f4e048c2576dada0254eceebe69d058197c5b042e2d",
+  "changed": [],
+  "results": "4710b8cc530b397fab3cdbde483718bbeca7b9a5c186ddc5c45fc6a6f3f1a476"
+}

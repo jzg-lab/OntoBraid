@@ -1,0 +1,195 @@
+{
+  "job": {
+    "case": "restricted",
+    "method": "explained",
+    "model": "qwen2.5-1.5b-local",
+    "guided": true
+  },
+  "prefix": "1093",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "65f5cedb40f51e6c00f6b20e571e7591dc100cb4b916818d86ce851eb4b4a26e",
+      "format": "object",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 102,
+        "total_tokens": 134,
+        "elapsed_ms": 536,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "ask": [
+          {
+            "bundle": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n10931",
+                "database",
+                "归档库"
+              ],
+              [
+                "n10932",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n10933",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n10934",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n10935",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e10931",
+                "n10932",
+                "requires",
+                "n10931"
+              ],
+              [
+                "e10932",
+                "n10933",
+                "requires",
+                "n10931"
+              ],
+              [
+                "e10933",
+                "n10934",
+                "requires",
+                "n10931"
+              ],
+              [
+                "e10934",
+                "n10935",
+                "has_copy",
+                "n10933"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ]
+          ],
+          "change": [
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 2.057
+    },
+    {
+      "input_digest": "afac1d0f1828ba064a1e4eca28d6f8a4a473f598c95cfbc6bde8e987943ee349",
+      "format": "object",
+      "usage": {
+        "completion_tokens": 135,
+        "prompt_tokens": 548,
+        "total_tokens": 683,
+        "elapsed_ms": 2166,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e10931",
+              "n10932",
+              "requires",
+              "n10931"
+            ],
+            "state": "已迁",
+            "proof": []
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e10932",
+              "n10933",
+              "requires",
+              "n10931"
+            ],
+            "state": "已迁",
+            "proof": []
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 2705,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n10931",
+      "21": "n10932",
+      "24": "n10933",
+      "28": "n10934",
+      "25": "n10935"
+    },
+    "links": {
+      "31": "e10931",
+      "34": "e10932",
+      "36": "e10933",
+      "33": "e10934"
+    },
+    "tools": 1,
+    "graph_reads": [
+      [
+        "search",
+        7
+      ],
+      [
+        "dependencies",
+        4
+      ]
+    ],
+    "tables": 2,
+    "scans": 11
+  }
+}

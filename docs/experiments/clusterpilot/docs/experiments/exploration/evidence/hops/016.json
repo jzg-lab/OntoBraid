@@ -1,0 +1,190 @@
+{
+  "job": {
+    "case": "stock",
+    "method": "branches",
+    "model": "gpt-6.2-astra",
+    "native": true
+  },
+  "prefix": "2205",
+  "question": "准备迁移库存库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "15e7721b4a905756bb90ebc8d2c17ac01ed37f0959d82fc32f305c83d65b13d7",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1074,
+        "completion_tokens": 31,
+        "total_tokens": 1105,
+        "elapsed_ms": 3679,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "find": "库存库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "near": {
+            "objects": [
+              [
+                "n22051",
+                "database",
+                "库存库"
+              ]
+            ],
+            "links": [],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 2.638
+    },
+    {
+      "input_digest": "cf5b7c7ea559285221915b27a405473af8f89a5a450b08d501f865382c144bdb",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1163,
+        "completion_tokens": 32,
+        "total_tokens": 1195,
+        "elapsed_ms": 3088,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "up": "n22051"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "near": {
+            "objects": [
+              [
+                "n22051",
+                "database",
+                "库存库"
+              ],
+              [
+                "n22052",
+                "project",
+                "门店盘点"
+              ]
+            ],
+            "links": [
+              [
+                "e22051",
+                "n22052",
+                "requires",
+                "n22051"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 2.529
+    },
+    {
+      "input_digest": "c57a2112e819948eba4a9fcaa6cb2b46abb2491e285c23576adc103861cab1d3",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1299,
+        "completion_tokens": 105,
+        "total_tokens": 1404,
+        "elapsed_ms": 3415,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "库存库",
+            "project": "门店盘点"
+          },
+          {
+            "change": "库存库",
+            "project": "门店盘点"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r25",
+              "门店盘点",
+              24,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c84",
+              "门店盘点",
+              30,
+              "计划切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.648
+    },
+    {
+      "input_digest": "310496cc4b173d7dd3d3e7fea39b5cbf832c8b3d4981558cea33682136bdc669",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1498,
+        "completion_tokens": 78,
+        "total_tokens": 1576,
+        "elapsed_ms": 4033,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "门店盘点",
+            "proof": [
+              "r25"
+            ],
+            "state": "在用",
+            "via": [
+              "e22051"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 14222,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "27": "n22051",
+      "26": "n22052"
+    },
+    "links": {
+      "35": "e22051"
+    },
+    "tools": 4,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "explore",
+        1
+      ]
+    ],
+    "tables": 2,
+    "scans": 9
+  }
+}

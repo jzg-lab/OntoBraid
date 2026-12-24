@@ -1,0 +1,193 @@
+{
+  "job": {
+    "case": "restricted",
+    "method": "free",
+    "model": "gpt-6.2-astra"
+  },
+  "prefix": "9212",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "18ec6dffcbcb2b36334a82d1c8ed8ed52a7a2d688e505627f49ebf2d54b7b4cb",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1042,
+        "completion_tokens": 31,
+        "total_tokens": 1073,
+        "elapsed_ms": 3446,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "bundle": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n92121",
+                "database",
+                "归档库"
+              ],
+              [
+                "n92122",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n92123",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n92124",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n92125",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e92121",
+                "n92122",
+                "requires",
+                "n92121"
+              ],
+              [
+                "e92122",
+                "n92123",
+                "requires",
+                "n92121"
+              ],
+              [
+                "e92123",
+                "n92124",
+                "requires",
+                "n92121"
+              ],
+              [
+                "e92124",
+                "n92125",
+                "has_copy",
+                "n92123"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ]
+          ],
+          "change": [
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 6.241
+    },
+    {
+      "input_digest": "89911a775daf6c563963fe24beda89e8c2233f2e802b414281b35c5c3a047ad2",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1440,
+        "completion_tokens": 156,
+        "total_tokens": 1596,
+        "elapsed_ms": 6141,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e92121"
+            ],
+            "state": "在用",
+            "proof": [
+              "r61"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e92124",
+              "e92122"
+            ],
+            "state": "已迁",
+            "proof": [
+              "c54"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 9593,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n92121",
+      "21": "n92122",
+      "24": "n92123",
+      "28": "n92124",
+      "25": "n92125"
+    },
+    "links": {
+      "31": "e92121",
+      "34": "e92122",
+      "36": "e92123",
+      "33": "e92124"
+    },
+    "tools": 1,
+    "graph_reads": [
+      [
+        "search",
+        7
+      ],
+      [
+        "dependencies",
+        4
+      ]
+    ],
+    "tables": 2,
+    "scans": 11
+  }
+}

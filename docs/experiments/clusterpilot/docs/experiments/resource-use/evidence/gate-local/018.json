@@ -1,0 +1,46 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4018",
+  "task": "entry-4018",
+  "case": "gate",
+  "question": "只确认归档库的容量够不够。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 105,
+        "total_tokens": 111,
+        "elapsed_ms": 107,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": true
+      }
+    },
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 105,
+        "total_tokens": 113,
+        "elapsed_ms": 137,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "归档库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 804,
+  "elapsed_ms": 244,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 25,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 18,
+  "local": true
+}

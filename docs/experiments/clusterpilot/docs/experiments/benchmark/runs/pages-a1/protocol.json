@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "started": "2026-12-21T17:42:46+00:00",
+  "profile": "dev",
+  "variant": "standard",
+  "repeat": 3,
+  "order": [
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "A20"
+  ],
+  "head": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+  "source": {
+    "judge": "5494598496c9030e5bf07094251f51e3b03690e3a5be83bc35623d96f65c512e",
+    "driver": "6d65fb867ca368ec998ca13261d0346268921f70140be4537a62daa5cf09c953",
+    "runner": "0c410ad9e22c199cf918437efc7668fce27a76b24c83f51262c3ee9ba1760bb6",
+    "product": "14c1b181fb561099ea3113b2f63d5034a03747f2f49d4f9ca2abfdb117694065"
+  },
+  "binary": {
+    "pilot": "674b0b4099393adb820ad6076e8965ce1ac7aaccdcc4bc3742d9db438cb3b9e8"
+  },
+  "environment": {
+    "platform": "Darwin",
+    "os": "27.2.0",
+    "arch": "arm64",
+    "python": "3.9.6",
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "node": "v26.10.0"
+  },
+  "model": {
+    "weights": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "b98ac18a32c1f421253cdf26b304884469a9f40f585d1bab8579544ca3a3108f",
+    "options": [
+      "-c",
+      "16384",
+      "-np",
+      "1",
+      "--offline",
+      "--host",
+      "127.0.0.1",
+      "--no-webui",
+      "-a",
+      "qwen2.5-1.5b-local"
+    ],
+    "version": [
+      "version: 1.2.0-dev (build 13526, commit d2413cefa)",
+      "built with AppleClang 21.0.0.21000101 for Darwin arm64"
+    ],
+    "temperature": 0,
+    "frontend_max_tokens": 160
+  },
+  "questions": {
+    "A15": "2aac4ab6169c84049e20bd1bab8fcb3d41d0c5b7153f7bcf5b4b5cab0410b8bb",
+    "A16": "cd08f383ab71f00e4b9790c953986962294ba017390e86f3dbb38482ea78f347",
+    "A17": "ccbdb75a675fc6eed7a607b287f72251a2195e57b95031e2dd905f818728a50f",
+    "A18": "e05b8e6640b50f4cf69eae422c232bb53bf1a1c871d4ed3cf84dcb0587f6bac7",
+    "A19": "d2a6f0f64923f636147c8d260f0554aff9d867f80ec2caa7f385b09bfd245d90",
+    "A20": "93193c940a05fa2e0bd8e6e9e4d3f76591e41fc9520749944f7e0ac54bc91a5f"
+  }
+}

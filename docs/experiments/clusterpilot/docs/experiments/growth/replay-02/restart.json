@@ -1,0 +1,277 @@
+{
+  "scope": "recall",
+  "tools": [
+    "overview",
+    "resolve_name",
+    "search",
+    "details",
+    "explore",
+    "dependencies",
+    "dependency_route",
+    "resume",
+    "relation",
+    "owner",
+    "maintained_by",
+    "inspect_registry",
+    "finish"
+  ],
+  "calls": [
+    {
+      "tool": "search",
+      "args": {
+        "term": "灯塔"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "灯塔",
+            "ref": "o75a458caa886-0-1",
+            "type": "replica"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "details",
+      "args": {
+        "object": "o75a458caa886-0-1"
+      },
+      "reply": {
+        "fields": {
+          "已核": {
+            "conflict": false,
+            "definitions": [
+              {
+                "definition": {
+                  "format": "flag",
+                  "meaning": "外印许可已核对",
+                  "required": false,
+                  "unit": null
+                },
+                "object": "o75a458caa886-0-2",
+                "source": "agent"
+              }
+            ],
+            "recorded": 1797896298,
+            "source": "agent",
+            "unit": null,
+            "unknown": false,
+            "value": true
+          }
+        },
+        "links": [
+          {
+            "from": "o75a458caa886-0-1",
+            "kind": "concept_of",
+            "ref": "r75a458caa886-0-1",
+            "to": "o75a458caa886-0-3"
+          },
+          {
+            "from": "o75a458caa886-0-1",
+            "kind": "concept_of",
+            "ref": "r75a458caa886-0-2",
+            "source": "agent",
+            "to": "o75a458caa886-0-2"
+          }
+        ],
+        "note": {
+          "recorded": 1797896298,
+          "source": "agent",
+          "text": "等待新材料"
+        },
+        "objects": [
+          {
+            "name": "灯塔",
+            "ref": "o75a458caa886-0-1",
+            "type": "replica"
+          },
+          {
+            "name": "版本库",
+            "ref": "o75a458caa886-0-3",
+            "type": "concept"
+          },
+          {
+            "name": "复查出口",
+            "ref": "o75a458caa886-0-2",
+            "source": "agent",
+            "type": "concept"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "海风画册"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "海风画册",
+            "ref": "o75a458caa886-0-4",
+            "type": "project"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "read_release",
+      "args": {
+        "project": "o75a458caa886-0-4"
+      },
+      "reply": {
+        "error": "Unknown tool",
+        "code": -32602
+      },
+      "ms": 0
+    },
+    {
+      "tool": "finish",
+      "args": {
+        "outcome": "complete",
+        "lookup_only": true
+      },
+      "reply": {
+        "activity": "lookup",
+        "outcome": "completed",
+        "reviewed": true,
+        "task": "75a458caa8863c1426a60dfb183c438f"
+      },
+      "ms": 2
+    }
+  ],
+  "report": {
+    "entry": {
+      "actor": "agent-restart",
+      "ended": 1797896298,
+      "last_tool": "search",
+      "review": {
+        "corrected": [],
+        "review": {
+          "at": {
+            "policy": 1,
+            "revision": 7,
+            "subject": "reviewer"
+          },
+          "findings": []
+        }
+      },
+      "started": 1797896298,
+      "state": "completed",
+      "task": "75a458caa8863c1426a60dfb183c438f"
+    },
+    "log": {
+      "actions": [
+        {
+          "actor": "agent-restart",
+          "at": 1797896298,
+          "event": {
+            "lookup": {
+              "objects": [
+                101
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 7
+        },
+        {
+          "actor": "agent-restart",
+          "at": 1797896298,
+          "event": {
+            "tool": {
+              "name": "search",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 7
+        },
+        {
+          "actor": "agent-restart",
+          "at": 1797896298,
+          "event": {
+            "lookup": {
+              "objects": [
+                101,
+                41,
+                4294967294
+              ],
+              "purpose": "browse"
+            }
+          },
+          "revision": 7
+        },
+        {
+          "actor": "agent-restart",
+          "at": 1797896298,
+          "event": {
+            "tool": {
+              "name": "details",
+              "result": {
+                "fields": 1,
+                "links": 2,
+                "note": true
+              }
+            }
+          },
+          "revision": 7
+        },
+        {
+          "actor": "agent-restart",
+          "at": 1797896298,
+          "event": {
+            "lookup": {
+              "objects": [
+                1
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 7
+        },
+        {
+          "actor": "agent-restart",
+          "at": 1797896298,
+          "event": {
+            "tool": {
+              "name": "search",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 7
+        }
+      ],
+      "operations": []
+    },
+    "review_note": null,
+    "verified": []
+  }
+}

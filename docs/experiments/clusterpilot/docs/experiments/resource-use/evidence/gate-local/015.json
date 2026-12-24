@@ -1,0 +1,46 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4015",
+  "task": "entry-4015",
+  "case": "gate",
+  "question": "库存库和归档库，帮我查其中一个的项目。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 108,
+        "total_tokens": 114,
+        "elapsed_ms": 131,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": true
+      }
+    },
+    {
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 108,
+        "total_tokens": 115,
+        "elapsed_ms": 140,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "库存库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 840,
+  "elapsed_ms": 271,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 14,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 15,
+  "local": true
+}

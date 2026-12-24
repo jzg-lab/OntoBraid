@@ -1,0 +1,152 @@
+{
+  "task": "copy-6226",
+  "model": "gpt-6.2-astra",
+  "case": "revoked",
+  "prefix": "6226",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 647,
+        "completion_tokens": 14,
+        "total_tokens": 661,
+        "elapsed_ms": 3536,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1360,
+      "action": {
+        "by_use": "公益日"
+      },
+      "reply": {
+        "项目": "p62265",
+        "当前用途": "公益日",
+        "副本": [
+          [
+            "r62261",
+            "预览",
+            "机位15"
+          ],
+          [
+            "r62262",
+            "发布",
+            "机位15"
+          ]
+        ]
+      },
+      "tool_ms": 7.61
+    },
+    {
+      "usage": {
+        "prompt_tokens": 704,
+        "completion_tokens": 14,
+        "total_tokens": 718,
+        "elapsed_ms": 3827,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1501,
+      "action": {
+        "read": "r62262"
+      },
+      "reply": {
+        "error": "denied"
+      },
+      "tool_ms": 10.99
+    },
+    {
+      "usage": {
+        "prompt_tokens": 727,
+        "completion_tokens": 13,
+        "total_tokens": 740,
+        "elapsed_ms": 4653,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1536,
+      "action": {
+        "blocked": "denied"
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object",
+    "object"
+  ],
+  "bytes": 4397,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p62261",
+        "站点-44"
+      ],
+      [
+        "p62262",
+        "站点-87"
+      ],
+      [
+        "p62263",
+        "站点-12"
+      ],
+      [
+        "p62264",
+        "站点-60"
+      ],
+      [
+        "p62265",
+        "站点-45"
+      ],
+      [
+        "p62266",
+        "站点-59"
+      ]
+    ]
+  },
+  "elapsed_ms": 12035,
+  "projects": {
+    "1226": "p62261",
+    "2105": "p62262",
+    "2435": "p62263",
+    "3520": "p62264",
+    "4836": "p62265",
+    "4915": "p62266"
+  },
+  "slots": {
+    "1392": "r62261",
+    "1919": "r62262"
+  },
+  "graph_calls": 4,
+  "scans": 10,
+  "registry_reads": 1,
+  "tools": 2,
+  "ticket": {
+    "registration": {
+      "generation": 1,
+      "host": 2513,
+      "node": "node",
+      "project": 4836,
+      "replica": 1919,
+      "service_key": "slot-1919",
+      "until": 45,
+      "version": 1
+    },
+    "until": 45,
+    "request": "read-6226"
+  },
+  "receipt": {
+    "error": "denied"
+  },
+  "delivery": null,
+  "stop": "denied",
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "seed": 212,
+    "case": "revoked"
+  },
+  "index": 29
+}

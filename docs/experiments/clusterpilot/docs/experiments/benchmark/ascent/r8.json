@@ -1,0 +1,31 @@
+{
+  "design": "Matched memory controls for round6/notes and its replication. Keep model, complete notes, tools, 3 format queries per cold epoch and checks identical. Compare sequential per-question rediscovery, catalog reuse without examples, and all successful examples. Only reset system state, preserve official transition. These are attribution controls, not new candidates for selection. Record complete five-run grids and compare the two semantic trials separately.",
+  "workers": 8,
+  "arms": [
+    {
+      "name": "rediscover",
+      "memory": "semantic",
+      "solver": "field_notes",
+      "reset": true
+    },
+    {
+      "name": "evidence",
+      "memory": "catalog",
+      "solver": "field_notes"
+    },
+    {
+      "name": "examples",
+      "memory": "all",
+      "solver": "field_notes"
+    }
+  ],
+  "modules": [
+    "first.py",
+    "brief.py",
+    "scope.py",
+    "guide.py",
+    "calibrate.py",
+    "checked.py",
+    "field_notes.py"
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>测试实验室 · ClusterPilot</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/view.js"></script>
+</head>
+<body>
+  <main id="lock">
+    <img src="/icon.svg" width="40" height="40" alt="">
+    <h1>ClusterPilot 测试实验室</h1>
+    <p id="message" role="status">请从本机管理员的一次性入口进入。</p>
+  </main>
+  <div id="app" hidden>
+    <header>
+      <div class="bar wrap">
+        <div class="brand"><img src="/icon.svg" width="34" height="34" alt="">ClusterPilot <span>测试实验室</span></div>
+        <nav aria-label="主导航">
+          <button data-nav="results">测试结果</button>
+          <button data-nav="bank">题库</button>
+          <button data-nav="compare">批次对比</button>
+          <button data-nav="history">实验记录</button>
+        </nav>
+        <div class="account"><span id="adminMark"></span><span>本机管理员</span><button id="logout">退出</button></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="notice" role="status" hidden></div>
+      <div class="titleline"><h1 id="heading"></h1><div id="actions"></div></div>
+      <section id="overview" aria-label="概览"></section>
+      <section id="explorer" aria-label="题目和记录">
+        <div id="filters">
+          <div id="states" aria-label="状态"></div>
+          <div id="inputs">
+            <label class="search"><span id="searchIcon"></span><input id="search" type="search" autocomplete="off" placeholder="题号、题目或项目" aria-label="搜索题号、题目或项目"></label>
+            <select id="suite" aria-label="能力分类"></select>
+            <select id="cause" aria-label="失败原因" hidden></select>
+            <select id="level" aria-label="难度"></select>
+            <select id="split" aria-label="题目来源"></select>
+          </div>
+        </div>
+        <div id="selection" role="status" hidden></div>
+        <div id="list"></div>
+        <div id="pager"></div>
+      </section>
+    </main>
+    <footer class="wrap"><span>只读实验档案</span><span id="foot"></span></footer>
+  </div>
+  <dialog id="detail" aria-labelledby="detailTitle">
+    <div class="drawerhead">
+      <b id="detailTitle">题目详情</b>
+      <button id="close" class="square" aria-label="关闭详情"></button>
+    </div>
+    <div id="contents"></div>
+  </dialog>
+  <div id="tip" role="tooltip" hidden></div>
+</body>
+</html>

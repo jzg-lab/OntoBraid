@@ -1,0 +1,244 @@
+{
+  "model": "gpt-6.2-sol",
+  "seed": 17,
+  "task": "reverse",
+  "mode": "lazy",
+  "turns": [
+    {
+      "action": {
+        "sync": "东京机"
+      },
+      "usage": {
+        "prompt_tokens": 5329,
+        "completion_tokens": 27,
+        "total_tokens": 5356,
+        "elapsed_ms": 9798,
+        "served": "gpt-6.2-sol"
+      },
+      "writes": 20,
+      "reply": {
+        "当前登记完整范围": "东京机",
+        "项目": [
+          [
+            "官网",
+            474
+          ],
+          [
+            "分析台",
+            884
+          ]
+        ]
+      }
+    },
+    {
+      "action": {
+        "near": [
+          474,
+          884
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5368,
+        "completion_tokens": 35,
+        "total_tokens": 5403,
+        "elapsed_ms": 2913,
+        "served": "gpt-6.2-sol"
+      },
+      "reply": {
+        "474": {
+          "关系": [
+            [
+              474,
+              "has_copy",
+              653,
+              "副本653"
+            ],
+            [
+              474,
+              "has_copy",
+              777,
+              "副本777"
+            ],
+            [
+              474,
+              "relay",
+              410,
+              "香港中继"
+            ]
+          ],
+          "用途": {
+            "777": "发布",
+            "653": "预览"
+          }
+        },
+        "884": {
+          "关系": [
+            [
+              884,
+              "has_copy",
+              493,
+              "副本493"
+            ],
+            [
+              884,
+              "has_copy",
+              934,
+              "副本934"
+            ],
+            [
+              884,
+              "relay",
+              410,
+              "香港中继"
+            ]
+          ],
+          "用途": {
+            "493": "发布",
+            "934": "预览"
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "near": [
+          653,
+          777,
+          493,
+          934
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5490,
+        "completion_tokens": 28,
+        "total_tokens": 5518,
+        "elapsed_ms": 4109,
+        "served": "gpt-6.2-sol"
+      },
+      "reply": {
+        "653": {
+          "关系": [
+            [
+              474,
+              "has_copy",
+              653,
+              "官网"
+            ],
+            [
+              653,
+              "hosted_on",
+              634,
+              "东京机"
+            ]
+          ],
+          "用途": {
+            "653": "预览"
+          }
+        },
+        "777": {
+          "关系": [
+            [
+              474,
+              "has_copy",
+              777,
+              "官网"
+            ],
+            [
+              777,
+              "hosted_on",
+              634,
+              "东京机"
+            ]
+          ],
+          "用途": {
+            "777": "发布"
+          }
+        },
+        "493": {
+          "关系": [
+            [
+              884,
+              "has_copy",
+              493,
+              "分析台"
+            ],
+            [
+              493,
+              "hosted_on",
+              634,
+              "东京机"
+            ]
+          ],
+          "用途": {
+            "493": "发布"
+          }
+        },
+        "934": {
+          "关系": [
+            [
+              884,
+              "has_copy",
+              934,
+              "分析台"
+            ],
+            [
+              934,
+              "hosted_on",
+              634,
+              "东京机"
+            ]
+          ],
+          "用途": {
+            "934": "预览"
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "answer": [
+          474,
+          884
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5652,
+        "completion_tokens": 11,
+        "total_tokens": 5663,
+        "elapsed_ms": 2449,
+        "served": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "expected": [
+    474,
+    884
+  ],
+  "exact": true,
+  "verified": true,
+  "status": "answer",
+  "initial": 4,
+  "overview": [
+    [
+      410,
+      "香港中继",
+      "device"
+    ],
+    [
+      524,
+      "大阪机",
+      "device"
+    ],
+    [
+      634,
+      "东京机",
+      "device"
+    ],
+    [
+      926,
+      "首尔机",
+      "device"
+    ]
+  ],
+  "group": "main"
+}

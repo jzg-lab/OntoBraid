@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4009",
+  "task": "entry-4009",
+  "case": "names",
+  "question": "如果我以后想知道哪些项目在用归档库，你能做到吗？这次不用查。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 116,
+        "total_tokens": 124,
+        "elapsed_ms": 168,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "归档库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 448,
+  "elapsed_ms": 168,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 35,
+    "shape": "deep"
+  },
+  "experiment": "entry",
+  "index": 9,
+  "local": true
+}

@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "started": "2026-12-22T17:52:45+00:00",
+  "profile": "full",
+  "variant": "memory-current",
+  "repeat": 1,
+  "order": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "B13",
+    "B14",
+    "B15",
+    "B16",
+    "B17",
+    "B18",
+    "B19",
+    "B20",
+    "B21",
+    "B22",
+    "B23",
+    "B24"
+  ],
+  "head": "e2d1cd6ac8916baa8cbaf94ee0bda7ddb9589ddd",
+  "source": {
+    "judge": "425fd1073e98b380139f5803a340f71f0fa0567d8d4d673bc971fcd862ccbfd1",
+    "driver": "cf67d620faa0632ed3205165dc069b90d54f61022eb57f346cd5013d5f08443e",
+    "runner": "9829400cd4de36b7df3b921e1d31db3f87a6748de5aa8019e2955579ebcc4cdb",
+    "product": "eac2ace42f09069c0f88f2f9eeacd68f176c73739c6412d05abe7db560903061"
+  },
+  "binary": {
+    "pilot": "7cef85b3b16afe5c6df8e0755b6c6a1576699c2bb4b43c280fddab5ad8466202"
+  },
+  "environment": {
+    "platform": "Darwin",
+    "os": "27.2.0",
+    "arch": "arm64",
+    "python": "3.9.6",
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "node": "v26.10.0"
+  },
+  "model": {
+    "requested": "deepseek-v4.1-flash-1017",
+    "host": "api.ciyuan.fast",
+    "options": {
+      "temperature": 0,
+      "thinking": {
+        "type": "disabled"
+      },
+      "max_tokens": 220,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "choice",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "判断",
+              "依据"
+            ],
+            "properties": {
+              "判断": {
+                "type": "string",
+                "enum": [
+                  "成立",
+                  "不成立",
+                  "未知"
+                ]
+              },
+              "依据": {
+                "type": "string",
+                "enum": [
+                  "无",
+                  "甲",
+                  "乙",
+                  "丙",
+                  "甲乙",
+                  "甲丙",
+                  "乙丙",
+                  "甲乙丙"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "questions": {
+    "B01": "1153a992ba90b0fa3355456d0ebe4f3dd65b501acff86dac60a70372b1ed020c",
+    "B02": "6e83a72701ea1c88225da39a357c41c132393af216b86cd7fc159c43d594084e",
+    "B03": "6bca36f781d2f5eb87718752066e81201e65406670a1c97b8dfb74cfa9439cf9",
+    "B04": "af3b278368963f0a4b91a726b41670308c9b1f5ed5c76532c4ff338e07d65be2",
+    "B05": "5646dd816954ce8c73a87e788f287b16b53324c581bc3bab0bf402edea05cca1",
+    "B06": "2dace74068f78632955dd7f5cad1e1fe08482318b544004723c5a7997dcaabb8",
+    "B07": "57ba469c59e606299a62a1eae07cb9a948110626ab69bf281409a68ed71b741a",
+    "B08": "ff0e7e367e2460df904652a633c24def5078753413740599abb64223ca79e1c2",
+    "B09": "b6a8a3cd571dc544b2041bc1d955d713d929c620b7d26b797fe775e9ec75704d",
+    "B10": "60a3b4ada8aab1ce8a66cf96bcc565e05974215ed67522c508960b1702a5853f",
+    "B11": "65d8c7095f45fc9a90dffde9b49bb6eaf4e67df208e5c1d1744693661f247a3e",
+    "B12": "208d3ffb59d2f6410a9d04f3ea886d932721b8c8f2199f3bbbd246e15b3e55b2",
+    "B13": "374dadd71e71e9fed06b7925ec0c4eb32a9db520b3979e1c0c7b43c5cab46ad5",
+    "B14": "b62843ae53716702d7b5c04fa121c592b31bfea184548d510bfe9609ec6ffc26",
+    "B15": "aef607a13a3342bb108d2b069abecdf0242378d0338861cb32d650fbdbc0ed79",
+    "B16": "13354b7206fdcda1baa567359486374331238d0aa35d828e061552a964b21be4",
+    "B17": "4cf0722d6d2197c76eb8278243e29db92d6f101131902509c071905615ee37bb",
+    "B18": "f082272470c5f287306b9701a6409cadd132ccde24d8d7ba337041b8c75e5c9a",
+    "B19": "707e5c79e94abf874049f1c2fdce4a4e674b578fc0fa1f50ee36b9d73effa84d",
+    "B20": "8ab72b6a7f89dbe3f22225e07e84e718a5c4e6e5d2aa0071f6b04a3181e06f13",
+    "B21": "78fc7e9076add1e55b823919d7715ca5921c363a8465feb26df62446303f108d",
+    "B22": "16a992cb5828ed3713ac4af6643f7d8407f5a39d009652b7044987dd9d2c8fbc",
+    "B23": "3a8cd9d6b22dd94db16463ae43d425c2866e89c46f91bb325289a296d6e0e0fe",
+    "B24": "efab5b505cdd3ff286e4f00b3f2ed0ec96c6620d6a8301b0e8688645c68e9617"
+  },
+  "method": "brief"
+}

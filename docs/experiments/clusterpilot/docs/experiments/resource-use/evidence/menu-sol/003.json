@@ -1,0 +1,36 @@
+{
+  "task": "intent-6257",
+  "prefix": "6257",
+  "case": "missing",
+  "model": "gpt-6.2-sol",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 256,
+        "completion_tokens": 13,
+        "total_tokens": 269,
+        "elapsed_ms": 2613,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "choice": "不执行"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "查一下青柚的站点，发布副本的版本是什么？",
+  "bytes": 508,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 2613,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "case": "missing",
+    "seed": 17,
+    "interface": "menu"
+  },
+  "index": 3
+}

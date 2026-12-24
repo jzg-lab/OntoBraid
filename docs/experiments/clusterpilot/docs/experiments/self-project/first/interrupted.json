@@ -1,0 +1,60 @@
+{
+  "entry": {
+    "actor": "agent-organize-1797905560",
+    "ended": 1797905561,
+    "last_tool": "overview",
+    "review": {
+      "corrected": [],
+      "review": {
+        "at": {
+          "policy": 1,
+          "revision": 1,
+          "subject": "reviewer",
+          "workspace": "f5b59fef6e8e1a76e6c4e7395e04c6e6"
+        },
+        "findings": []
+      }
+    },
+    "started": 1797905561,
+    "state": "interrupted",
+    "task": "7ca09f8dff6536f4c68ec19354aecc00"
+  },
+  "log": {
+    "actions": [
+      {
+        "actor": "agent-organize-1797905560",
+        "at": 1797905561,
+        "event": {
+          "lookup": {
+            "objects": [
+              1,
+              21,
+              22
+            ],
+            "purpose": "browse"
+          }
+        },
+        "revision": 1
+      },
+      {
+        "actor": "agent-organize-1797905560",
+        "at": 1797905561,
+        "event": {
+          "tool": {
+            "name": "overview",
+            "result": {
+              "decision": null,
+              "edges": 0,
+              "nodes": 3,
+              "truncated": false
+            }
+          }
+        },
+        "revision": 1
+      }
+    ],
+    "operations": []
+  },
+  "review_note": null,
+  "verified": []
+}

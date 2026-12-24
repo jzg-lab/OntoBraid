@@ -1,0 +1,166 @@
+{
+  "result": {
+    "calls": 0,
+    "reason": "no_unresolved_build_assignment"
+  },
+  "final": {
+    "entry": {
+      "actor": "agent-observer",
+      "ended": 1797820282,
+      "last_tool": "record_builder",
+      "review": {
+        "corrected": [
+          {
+            "link": 52
+          }
+        ],
+        "review": {
+          "at": {
+            "policy": 1,
+            "revision": 3,
+            "subject": "reviewer"
+          },
+          "findings": [
+            {
+              "evidence": "目标端当前登记",
+              "key": {
+                "link": 52
+              },
+              "verdict": "consistent"
+            }
+          ]
+        }
+      },
+      "started": 1797820282,
+      "state": "completed",
+      "task": "d1e8f18a294ded45826da4c6b349dc70"
+    },
+    "log": {
+      "actions": [
+        {
+          "actor": "agent-observer",
+          "at": 1797820282,
+          "event": {
+            "lookup": {
+              "objects": [
+                1,
+                23
+              ],
+              "purpose": "browse"
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-observer",
+          "at": 1797820282,
+          "event": {
+            "tool": {
+              "name": "overview",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 2,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-observer",
+          "at": 1797820282,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "前台登记 · 构建职责，待核对服务登记",
+              "keys": [
+                {
+                  "link": 52
+                }
+              ]
+            }
+          },
+          "revision": 2
+        },
+        {
+          "actor": "agent-observer",
+          "at": 1797820282,
+          "event": {
+            "tool": {
+              "name": "record_builder",
+              "result": {
+                "references_expired": true,
+                "revision": 2,
+                "written": true
+              }
+            }
+          },
+          "revision": 2
+        },
+        {
+          "actor": "reviewer",
+          "at": 1797820283,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "目标端当前登记",
+              "keys": [
+                {
+                  "link": 52
+                }
+              ]
+            }
+          },
+          "revision": 3
+        }
+      ],
+      "operations": [
+        {
+          "actor": "agent-observer",
+          "at": 1797820282,
+          "delta": {
+            "after": {
+              "evidence": "前台登记 · 构建职责，待核对服务登记",
+              "fact": {
+                "id": 52,
+                "kind": "builds",
+                "source": 23,
+                "target": 1,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797820282,
+              "revision": 2
+            },
+            "before": null
+          },
+          "revision": 2
+        },
+        {
+          "actor": "reviewer",
+          "at": 1797820283,
+          "delta": {
+            "after": null,
+            "before": {
+              "evidence": "前台登记 · 构建职责，待核对服务登记",
+              "fact": {
+                "id": 52,
+                "kind": "builds",
+                "source": 23,
+                "target": 1,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797820282,
+              "revision": 2
+            }
+          },
+          "revision": 3
+        }
+      ]
+    },
+    "review_note": null,
+    "verified": []
+  }
+}

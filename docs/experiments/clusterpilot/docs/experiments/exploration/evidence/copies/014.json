@@ -1,0 +1,260 @@
+{
+  "job": {
+    "case": "film",
+    "method": "raw",
+    "model": "gpt-6.2-sol",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "5333",
+  "question": "分镜库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "8dec34726e6db4c6d027a8511a1f9cb0aa250d339c1f6503a2a27b47b4ea75fb",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 32,
+        "total_tokens": 1035,
+        "elapsed_ms": 2685,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "分镜库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n53331",
+                "database",
+                "分镜库"
+              ],
+              [
+                "n53332",
+                "service",
+                "汇总服务"
+              ],
+              [
+                "n53333",
+                "project",
+                "短剧样片"
+              ],
+              [
+                "n53334",
+                "replica",
+                "同步副本"
+              ],
+              [
+                "n53335",
+                "project",
+                "对白字幕"
+              ],
+              [
+                "n53336",
+                "project",
+                "场记整理"
+              ]
+            ],
+            "links": [
+              [
+                "e53331",
+                "n53332",
+                "requires",
+                "n53331"
+              ],
+              [
+                "e53332",
+                "n53333",
+                "requires",
+                "n53331"
+              ],
+              [
+                "e53333",
+                "n53334",
+                "requires",
+                "n53331"
+              ],
+              [
+                "e53334",
+                "n53335",
+                "requires",
+                "n53332"
+              ],
+              [
+                "e53335",
+                "n53336",
+                "has_copy",
+                "n53334"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 6.512
+    },
+    {
+      "input_digest": "a3d57e1a082f51986c62c4a00a0e0a8f26d2af0fc96bfd88f235eb62b903942f",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1319,
+        "completion_tokens": 85,
+        "total_tokens": 1404,
+        "elapsed_ms": 2650,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "分镜库"
+          },
+          {
+            "change": "分镜库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r17",
+              "对白字幕",
+              29,
+              "访问成功"
+            ],
+            [
+              "r80",
+              "配乐回收",
+              30,
+              "访问成功"
+            ],
+            [
+              "r32",
+              "场记整理",
+              29,
+              "访问成功"
+            ],
+            [
+              "r10",
+              "短剧样片",
+              27,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c55",
+              "场记整理",
+              30,
+              "完成切走"
+            ],
+            [
+              "c28",
+              "短剧样片",
+              30,
+              "完成切走"
+            ],
+            [
+              "c41",
+              "对白字幕",
+              28,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.53
+    },
+    {
+      "input_digest": "e7c19e852deba265c7ceececc9334fc01d7befc09d87b51e08e7c24adf315bee",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1610,
+        "completion_tokens": 282,
+        "total_tokens": 1892,
+        "elapsed_ms": 4412,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "短剧样片",
+            "proof": [
+              "c28"
+            ],
+            "state": "已迁",
+            "via": [
+              "e53332"
+            ]
+          },
+          {
+            "project": "对白字幕",
+            "proof": [
+              "r17"
+            ],
+            "state": "在用",
+            "via": [
+              "e53334",
+              "e53331"
+            ]
+          },
+          {
+            "project": "场记整理",
+            "proof": [
+              "c55"
+            ],
+            "state": "已迁",
+            "via": [
+              "e53335",
+              "e53333"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 9755,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "25": "n53331",
+      "23": "n53332",
+      "27": "n53333",
+      "28": "n53334",
+      "26": "n53335",
+      "24": "n53336"
+    },
+    "links": {
+      "33": "e53331",
+      "36": "e53332",
+      "35": "e53333",
+      "34": "e53334",
+      "32": "e53335"
+    },
+    "tools": 3,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 2,
+    "scans": 13,
+    "route_lookups": []
+  }
+}

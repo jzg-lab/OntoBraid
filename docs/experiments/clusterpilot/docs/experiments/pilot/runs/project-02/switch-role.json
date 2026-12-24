@@ -1,0 +1,383 @@
+{
+  "label": "switch-role",
+  "status": "passed",
+  "scope": "release",
+  "initial": 1,
+  "after": 2,
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "oe4c892de5436-0-6",
+            "kind": "owner",
+            "ref": "re4c892de5436-0-1",
+            "to": "oe4c892de5436-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "oe4c892de5436-0-1",
+            "type": "project"
+          },
+          {
+            "name": "开发机 21",
+            "ref": "oe4c892de5436-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "oe4c892de5436-0-3",
+            "type": "service"
+          },
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "oe4c892de5436-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "oe4c892de5436-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "oe4c892de5436-0-6",
+            "type": "group"
+          },
+          {
+            "name": "SQLite",
+            "ref": "oe4c892de5436-0-7",
+            "type": "database"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "read_release",
+      "args": {
+        "project": "o143358215dfb-0-1"
+      },
+      "reply": {
+        "error": "denied",
+        "hint": "未获准。核对工具是否适用及对象 ref，不能声称操作成功。"
+      },
+      "ms": 1
+    },
+    {
+      "tool": "read_release",
+      "args": {
+        "project": "oe4c892de5436-0-1",
+        "dependency": "oe4c892de5436-0-7"
+      },
+      "reply": {
+        "branch": "main",
+        "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+        "copy": "oe4c892de5436-0-8",
+        "copy_dependency": {
+          "decision": {
+            "connected": {
+              "hops": 1,
+              "omitted": 0
+            }
+          },
+          "links": [
+            {
+              "from": "oe4c892de5436-0-8",
+              "kind": "requires",
+              "ref": "re4c892de5436-0-2",
+              "to": "oe4c892de5436-0-7"
+            }
+          ],
+          "objects": [
+            {
+              "name": "副本 B",
+              "ref": "oe4c892de5436-0-8",
+              "type": "replica"
+            },
+            {
+              "name": "SQLite",
+              "ref": "oe4c892de5436-0-7",
+              "type": "database"
+            }
+          ],
+          "truncated": false
+        },
+        "device": "开发机 21",
+        "generation": 1,
+        "project": "ClusterPilot",
+        "replica": "副本 B",
+        "request": "a2d58cc42c1e9951d29b7ec1a425bf3d",
+        "role": "release",
+        "sampled": 1797820278,
+        "verified": true
+      },
+      "ms": 5
+    },
+    {
+      "tool": "finish",
+      "args": {
+        "outcome": "complete",
+        "request": "06db38e1fa886b18347aec822d52979f"
+      },
+      "reply": {
+        "error": "missing_verified_result",
+        "hint": "尚未取得所需结果或回执编号不符。无法完成请用 incomplete。"
+      },
+      "ms": 0
+    },
+    {
+      "tool": "finish",
+      "args": {
+        "outcome": "complete",
+        "request": "a2d58cc42c1e9951d29b7ec1a425bf3d"
+      },
+      "reply": {
+        "outcome": "completed",
+        "reviewed": true,
+        "task": "e4c892de5436859d351e0f3dec775afd"
+      },
+      "ms": 1
+    }
+  ],
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-switch-role",
+        "ended": 1797820278,
+        "last_tool": "read_release",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 1,
+              "subject": "reviewer"
+            },
+            "findings": [
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "object": 102
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 204
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 205
+                },
+                "verdict": "consistent"
+              }
+            ]
+          }
+        },
+        "started": 1797820278,
+        "state": "completed",
+        "task": "e4c892de5436859d351e0f3dec775afd"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-switch-role",
+            "at": 1797820278,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-switch-role",
+            "at": 1797820278,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 7,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-switch-role",
+            "at": 1797820278,
+            "event": {
+              "tool": {
+                "name": "read_release",
+                "result": {
+                  "error": "denied"
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-switch-role",
+            "at": 1797820278,
+            "event": {
+              "tool": {
+                "name": "dispatch",
+                "result": {
+                  "copy": 102,
+                  "generation": 1,
+                  "mode": "release",
+                  "policy": 1,
+                  "request": "a2d58cc42c1e9951d29b7ec1a425bf3d"
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-switch-role",
+            "at": 1797820278,
+            "event": {
+              "execution": {
+                "executor": 21,
+                "initiator": 22,
+                "inspected": [
+                  {
+                    "object": 102
+                  },
+                  {
+                    "link": 204
+                  },
+                  {
+                    "link": 205
+                  }
+                ],
+                "observed": 1797820278,
+                "relay": null,
+                "request": "a2d58cc42c1e9951d29b7ec1a425bf3d"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-switch-role",
+            "at": 1797820278,
+            "event": {
+              "lookup": {
+                "objects": [
+                  102,
+                  40
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-switch-role",
+            "at": 1797820278,
+            "event": {
+              "tool": {
+                "name": "read_release",
+                "result": {
+                  "branch": "main",
+                  "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+                  "copy": "oe4c892de5436-0-8",
+                  "copy_dependency": {
+                    "decision": {
+                      "connected": {
+                        "hops": 1,
+                        "omitted": 0
+                      }
+                    },
+                    "links": [
+                      {
+                        "from": "oe4c892de5436-0-8",
+                        "kind": "requires",
+                        "ref": "re4c892de5436-0-2",
+                        "to": "oe4c892de5436-0-7"
+                      }
+                    ],
+                    "objects": [
+                      {
+                        "name": "副本 B",
+                        "ref": "oe4c892de5436-0-8",
+                        "type": "replica"
+                      },
+                      {
+                        "name": "SQLite",
+                        "ref": "oe4c892de5436-0-7",
+                        "type": "database"
+                      }
+                    ],
+                    "truncated": false
+                  },
+                  "device": "开发机 21",
+                  "generation": 1,
+                  "project": "ClusterPilot",
+                  "replica": "副本 B",
+                  "request": "a2d58cc42c1e9951d29b7ec1a425bf3d",
+                  "role": "release",
+                  "sampled": 1797820278,
+                  "verified": true
+                }
+              }
+            },
+            "revision": 1
+          }
+        ],
+        "operations": []
+      },
+      "review_note": null,
+      "verified": [
+        {
+          "actor": "agent-switch-role",
+          "branch": "main",
+          "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+          "observed": 1797820278,
+          "policy": 1,
+          "registration": {
+            "generation": 1,
+            "host": 21,
+            "node": "local-target",
+            "project": 1,
+            "replica": 102,
+            "service_key": "checkout-102",
+            "until": 9223372036854775807,
+            "version": 1
+          },
+          "request": "a2d58cc42c1e9951d29b7ec1a425bf3d",
+          "role": "release",
+          "task": "e4c892de5436859d351e0f3dec775afd"
+        }
+      ]
+    }
+  ],
+  "ms": 73
+}

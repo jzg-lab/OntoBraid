@@ -1,0 +1,116 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4045",
+  "task": "entry-4045",
+  "case": "gate",
+  "question": "这回该看看账目库了，哪个项目直接或绕了一层在用它？",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 115,
+        "total_tokens": 121,
+        "elapsed_ms": 116,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": true
+      }
+    },
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 116,
+        "total_tokens": 124,
+        "elapsed_ms": 150,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "账目库"
+      }
+    }
+  ],
+  "tools": 2,
+  "status": "complete",
+  "bytes": 876,
+  "plan": {
+    "status": "complete",
+    "tools": 2,
+    "scans": 19,
+    "page_sizes": [
+      3
+    ],
+    "result": {
+      "complete_in_scope": true,
+      "answer": [
+        {
+          "project": "原料批次",
+          "via": [
+            "e40451"
+          ]
+        },
+        {
+          "project": "外卖结算",
+          "via": [
+            "e40453",
+            "e40452"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "e40451",
+          "n40452",
+          "requires",
+          "n40451"
+        ],
+        [
+          "e40452",
+          "n40453",
+          "requires",
+          "n40451"
+        ],
+        [
+          "e40453",
+          "n40454",
+          "requires",
+          "n40453"
+        ]
+      ],
+      "objects": [
+        [
+          "n40451",
+          "database",
+          "账目库"
+        ],
+        [
+          "n40452",
+          "project",
+          "原料批次"
+        ],
+        [
+          "n40453",
+          "service",
+          "对账"
+        ],
+        [
+          "n40454",
+          "project",
+          "外卖结算"
+        ]
+      ],
+      "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+      "note": "每个项目列一条可见登记路径。"
+    }
+  },
+  "elapsed_ms": 299,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 9,
+    "shape": "deep"
+  },
+  "experiment": "entry",
+  "index": 45,
+  "local": true
+}

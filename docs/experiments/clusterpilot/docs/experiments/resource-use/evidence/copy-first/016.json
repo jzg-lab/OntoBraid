@@ -1,0 +1,174 @@
+{
+  "task": "copy-7319",
+  "model": "gpt-6.2-astra",
+  "case": "indexed",
+  "prefix": "7319",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 647,
+        "completion_tokens": 14,
+        "total_tokens": 661,
+        "elapsed_ms": 3155,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1357,
+      "action": {
+        "by_use": "春展"
+      },
+      "reply": {
+        "项目": "p73191",
+        "当前用途": "春展",
+        "副本": [
+          [
+            "r73191",
+            "发布",
+            "机位1"
+          ],
+          [
+            "r73192",
+            "预览",
+            "机位1"
+          ]
+        ]
+      },
+      "tool_ms": 1.66
+    },
+    {
+      "usage": {
+        "prompt_tokens": 704,
+        "completion_tokens": 14,
+        "total_tokens": 718,
+        "elapsed_ms": 5861,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1490,
+      "action": {
+        "read": "r73191"
+      },
+      "reply": {
+        "verified": {
+          "branch": "work-17-5155",
+          "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+        }
+      },
+      "tool_ms": 3.91
+    },
+    {
+      "usage": {
+        "prompt_tokens": 760,
+        "completion_tokens": 46,
+        "total_tokens": 806,
+        "elapsed_ms": 5116,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1597,
+      "action": {
+        "answer": {
+          "branch": "work-17-5155",
+          "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object",
+    "object"
+  ],
+  "bytes": 4444,
+  "delivery_ms": 9022,
+  "entry": {
+    "站点": [
+      [
+        "p73191",
+        "站点-77"
+      ],
+      [
+        "p73192",
+        "站点-53"
+      ],
+      [
+        "p73193",
+        "站点-20"
+      ],
+      [
+        "p73194",
+        "站点-14"
+      ],
+      [
+        "p73195",
+        "站点-90"
+      ],
+      [
+        "p73196",
+        "站点-46"
+      ]
+    ]
+  },
+  "delivery_turn": 2,
+  "elapsed_ms": 14137,
+  "projects": {
+    "1566": "p73191",
+    "1670": "p73192",
+    "2011": "p73193",
+    "3532": "p73194",
+    "3711": "p73195",
+    "4356": "p73196"
+  },
+  "slots": {
+    "5155": "r73191",
+    "8698": "r73192"
+  },
+  "graph_calls": 4,
+  "scans": 10,
+  "registry_reads": 1,
+  "tools": 2,
+  "ticket": {
+    "registration": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "project": 1566,
+      "replica": 5155,
+      "service_key": "slot-5155",
+      "until": 45,
+      "version": 1
+    },
+    "until": 45,
+    "request": "read-7319"
+  },
+  "receipt": {
+    "generation": 1,
+    "host": 5276,
+    "node": "node",
+    "observed": 21,
+    "project": 1566,
+    "replica": 5155,
+    "request": "read-7319",
+    "revision": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "service": "slot-5155",
+    "version": 1
+  },
+  "delivery": {
+    "branch": "work-17-5155",
+    "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+  },
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "seed": 17,
+    "case": "indexed"
+  },
+  "index": 16
+}

@@ -1,0 +1,78 @@
+{
+  "model": "gpt-6.2-sol",
+  "seed": 17,
+  "task": "switch",
+  "mode": "hybrid",
+  "turns": [
+    {
+      "action": {},
+      "usage": {
+        "prompt_tokens": 560,
+        "completion_tokens": 197,
+        "total_tokens": 757,
+        "elapsed_ms": 6952,
+        "served": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "expected": [
+    653
+  ],
+  "exact": false,
+  "verified": false,
+  "status": "format",
+  "initial": 52,
+  "overview": [
+    [
+      278,
+      "结算服务",
+      "project"
+    ],
+    [
+      396,
+      "文档站",
+      "project"
+    ],
+    [
+      410,
+      "香港中继",
+      "device"
+    ],
+    [
+      474,
+      "官网",
+      "project"
+    ],
+    [
+      524,
+      "大阪机",
+      "device"
+    ],
+    [
+      634,
+      "东京机",
+      "device"
+    ],
+    [
+      821,
+      "图片库",
+      "project"
+    ],
+    [
+      822,
+      "工单系统",
+      "project"
+    ],
+    [
+      884,
+      "分析台",
+      "project"
+    ],
+    [
+      926,
+      "首尔机",
+      "device"
+    ]
+  ],
+  "group": "main"
+}

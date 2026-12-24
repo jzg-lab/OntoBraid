@@ -1,0 +1,127 @@
+{
+  "task": "intent-8178",
+  "prefix": "8178",
+  "case": "spoken",
+  "model": "gpt-6.2-astra",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 271,
+        "completion_tokens": 13,
+        "total_tokens": 284,
+        "elapsed_ms": 2891,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "choice": "公益日"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "帮我看看帆影这边的公益日站点，现在发布的是哪个分支、哪个提交？别碰预览，也别改。",
+  "bytes": 568,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "公益日"
+        },
+        "reply": {
+          "项目": "p81785",
+          "当前用途": "公益日",
+          "副本": [
+            [
+              "r81781",
+              "预览",
+              "机位15"
+            ],
+            [
+              "r81782",
+              "发布",
+              "机位15"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r81782"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-212-1919",
+            "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1226": "p81781",
+      "2105": "p81782",
+      "2435": "p81783",
+      "3520": "p81784",
+      "4836": "p81785",
+      "4915": "p81786"
+    },
+    "slots": {
+      "1392": "r81781",
+      "1919": "r81782"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 2513,
+        "node": "node",
+        "project": 4836,
+        "replica": 1919,
+        "service_key": "slot-1919",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-8178"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 2513,
+      "node": "node",
+      "observed": 21,
+      "project": 4836,
+      "replica": 1919,
+      "request": "read-8178",
+      "revision": {
+        "branch": "work-212-1919",
+        "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+      },
+      "service": "slot-1919",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 2962,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "case": "spoken",
+    "seed": 212,
+    "interface": "menu"
+  },
+  "index": 5
+}

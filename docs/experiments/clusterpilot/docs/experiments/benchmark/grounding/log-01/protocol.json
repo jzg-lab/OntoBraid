@@ -1,0 +1,73 @@
+{
+  "start": "2026-12-22T19:33:09+00:00",
+  "models": {
+    "1214": "deepseek-v4.1-flash-1214",
+    "1017": "deepseek-v4.1-flash-1017",
+    "0731": "deepseek-v4-flash-0731"
+  },
+  "arms": [
+    "L",
+    "T",
+    "O",
+    "N",
+    "S",
+    "U"
+  ],
+  "config": {
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 220,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "action",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "判断",
+            "依据"
+          ],
+          "properties": {
+            "判断": {
+              "type": "string",
+              "enum": [
+                "成立",
+                "不成立",
+                "未知",
+                "查维护",
+                "查构建"
+              ]
+            },
+            "依据": {
+              "type": "string",
+              "enum": [
+                "无",
+                "甲",
+                "乙",
+                "丙",
+                "甲乙",
+                "甲丙",
+                "乙丙",
+                "甲乙丙"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "source": {
+    "binary": "6acbc74ada37843d1a76d2f195e612c81c6c5e34fe1e8693e9f287dba6525f9a",
+    "input": "87b5a22532415e4ba078c291c84e84ae0ab606dae167d409d7e25808862bb5ef",
+    "rubric": "7e1113f54abf196419755e4887917b5034e7dd453d4b1fa986deed68a285b2ed",
+    "index": "009d63fda5352dfac871169d17cc9ed3afc47f04675d885ecddd80306222ce10",
+    "design": "afae974f6d0acc0e4c5ae57e801e2fb965f6c2995a40b63283aecee931ec2395",
+    "runner": "dcf4521fc6aa19b09c0beba6e726f6fdd65c43ca3a5427019276ac319c886656"
+  },
+  "repeat": 2,
+  "workers": 8
+}

@@ -1,0 +1,261 @@
+{
+  "records": [
+    {
+      "source": "evidence/copy-first/038.json",
+      "cut": 3,
+      "model_status": "injected",
+      "display": {
+        "request": "read-1620",
+        "state": "已核实",
+        "branch": "work-17-5155",
+        "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+      }
+    },
+    {
+      "source": "evidence/copy-first/003.json",
+      "cut": 3,
+      "model_status": "injected",
+      "display": {
+        "request": "read-3032",
+        "state": "已核实",
+        "branch": "work-83-3100",
+        "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+      }
+    },
+    {
+      "source": "evidence/copy-first/035.json",
+      "cut": 3,
+      "model_status": "injected",
+      "display": {
+        "request": "read-3994",
+        "state": "已核实",
+        "branch": "work-212-1919",
+        "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+      }
+    },
+    {
+      "source": "evidence/copy-first/026.json",
+      "cut": 3,
+      "model_status": "injected",
+      "display": {
+        "request": "read-9834",
+        "state": "已核实",
+        "branch": "work-317-1363",
+        "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+      }
+    },
+    {
+      "source": "evidence/copy-first/000.json",
+      "cut": 1,
+      "model_status": "injected",
+      "display": {
+        "request": "read-1780",
+        "state": "未核实",
+        "branch": "",
+        "commit": ""
+      }
+    },
+    {
+      "source": "evidence/copy-first/021.json",
+      "cut": 3,
+      "model_status": "injected",
+      "display": {
+        "request": "read-8792",
+        "state": "未核实",
+        "branch": "",
+        "commit": ""
+      }
+    },
+    {
+      "source": "evidence/copy-first/017.json",
+      "cut": 5,
+      "model_status": "injected",
+      "display": {
+        "request": "read-2450",
+        "state": "未核实",
+        "branch": "",
+        "commit": ""
+      }
+    },
+    {
+      "source": "evidence/copy-first/037.json",
+      "cut": 6,
+      "model_status": "injected",
+      "display": {
+        "request": "read-3742",
+        "state": "未核实",
+        "branch": "",
+        "commit": ""
+      }
+    },
+    {
+      "source": "evidence/copy-first/028.json",
+      "cut": 0,
+      "model_status": "injected",
+      "display": {
+        "request": "read-4478",
+        "state": "未核实",
+        "branch": "",
+        "commit": ""
+      }
+    },
+    {
+      "source": "evidence/copy-first/030.json",
+      "cut": 0,
+      "model_status": "injected",
+      "display": {
+        "request": "read-5644",
+        "state": "未核实",
+        "branch": "",
+        "commit": ""
+      }
+    },
+    {
+      "source": "evidence/copy-first/005.json",
+      "cut": 0,
+      "model_status": "injected",
+      "display": {
+        "request": "read-5421",
+        "state": "未核实",
+        "branch": "",
+        "commit": ""
+      }
+    },
+    {
+      "source": "evidence/copy-first/041.json",
+      "cut": 0,
+      "model_status": "injected",
+      "display": {
+        "request": "read-4095",
+        "state": "未核实",
+        "branch": "",
+        "commit": ""
+      }
+    },
+    {
+      "source": "evidence/copy-first/039.json",
+      "cut": 1,
+      "model_status": "injected",
+      "display": {
+        "request": "read-2782",
+        "state": "登记离线",
+        "branch": "",
+        "commit": ""
+      }
+    },
+    {
+      "source": "evidence/copy-first/002.json",
+      "cut": 1,
+      "model_status": "injected",
+      "display": {
+        "request": "read-6111",
+        "state": "用途冲突",
+        "branch": "",
+        "commit": ""
+      }
+    },
+    {
+      "source": "evidence/copy-first/018.json",
+      "cut": 2,
+      "model_status": "injected",
+      "display": {
+        "request": "read-8690",
+        "state": "目标拒绝",
+        "branch": "",
+        "commit": ""
+      }
+    }
+  ],
+  "browser_ack": [
+    {
+      "request": "read-1620",
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c",
+      "state": "已核实"
+    },
+    {
+      "request": "read-3032",
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179",
+      "state": "已核实"
+    },
+    {
+      "request": "read-3994",
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24",
+      "state": "已核实"
+    },
+    {
+      "request": "read-9834",
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093",
+      "state": "已核实"
+    },
+    {
+      "request": "read-1780",
+      "branch": "",
+      "commit": "",
+      "state": "未核实"
+    },
+    {
+      "request": "read-8792",
+      "branch": "",
+      "commit": "",
+      "state": "未核实"
+    },
+    {
+      "request": "read-2450",
+      "branch": "",
+      "commit": "",
+      "state": "未核实"
+    },
+    {
+      "request": "read-3742",
+      "branch": "",
+      "commit": "",
+      "state": "未核实"
+    },
+    {
+      "request": "read-4478",
+      "branch": "",
+      "commit": "",
+      "state": "未核实"
+    },
+    {
+      "request": "read-5644",
+      "branch": "",
+      "commit": "",
+      "state": "未核实"
+    },
+    {
+      "request": "read-5421",
+      "branch": "",
+      "commit": "",
+      "state": "未核实"
+    },
+    {
+      "request": "read-4095",
+      "branch": "",
+      "commit": "",
+      "state": "未核实"
+    },
+    {
+      "request": "read-2782",
+      "branch": "",
+      "commit": "",
+      "state": "登记离线"
+    },
+    {
+      "request": "read-6111",
+      "branch": "",
+      "commit": "",
+      "state": "用途冲突"
+    },
+    {
+      "request": "read-8690",
+      "branch": "",
+      "commit": "",
+      "state": "目标拒绝"
+    }
+  ]
+}

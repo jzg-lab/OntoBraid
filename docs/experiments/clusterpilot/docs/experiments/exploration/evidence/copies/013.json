@@ -1,0 +1,303 @@
+{
+  "job": {
+    "case": "tea",
+    "method": "paths",
+    "model": "gpt-6.2-sol",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "3655",
+  "question": "配方库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "6891726eac2b8e25b3de66ceddf1bb2952a24b026f33711041c786c1a52138fc",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 32,
+        "total_tokens": 1035,
+        "elapsed_ms": 2805,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "配方库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n36551",
+                "database",
+                "配方库"
+              ],
+              [
+                "n36552",
+                "project",
+                "茶包配比"
+              ],
+              [
+                "n36553",
+                "replica",
+                "留样副本"
+              ],
+              [
+                "n36554",
+                "replica",
+                "同步副本"
+              ],
+              [
+                "n36555",
+                "project",
+                "门店试饮"
+              ],
+              [
+                "n36556",
+                "project",
+                "拼配记录"
+              ]
+            ],
+            "links": [
+              [
+                "e36551",
+                "n36552",
+                "requires",
+                "n36551"
+              ],
+              [
+                "e36552",
+                "n36553",
+                "requires",
+                "n36551"
+              ],
+              [
+                "e36553",
+                "n36554",
+                "requires",
+                "n36551"
+              ],
+              [
+                "e36554",
+                "n36555",
+                "has_copy",
+                "n36553"
+              ],
+              [
+                "e36555",
+                "n36556",
+                "has_copy",
+                "n36554"
+              ]
+            ],
+            "truncated": false
+          },
+          "登记项目路径": [
+            {
+              "project": "茶包配比",
+              "via": [
+                "e36551"
+              ]
+            },
+            {
+              "project": "门店试饮",
+              "via": [
+                "e36554",
+                "e36552"
+              ]
+            },
+            {
+              "project": "拼配记录",
+              "via": [
+                "e36555",
+                "e36553"
+              ]
+            }
+          ]
+        }
+      ],
+      "tool_ms": 6.394
+    },
+    {
+      "input_digest": "381da69a71bd4fd70dc489e64ebcf289baf5f87d11fb30c749a54199b772c472",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1421,
+        "completion_tokens": 85,
+        "total_tokens": 1506,
+        "elapsed_ms": 4551,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "配方库"
+          },
+          {
+            "change": "配方库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r10",
+              "茶包配比",
+              27,
+              "访问成功"
+            ],
+            [
+              "r32",
+              "拼配记录",
+              29,
+              "访问成功"
+            ],
+            [
+              "r80",
+              "海报印制",
+              30,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c55",
+              "拼配记录",
+              29,
+              "完成切走"
+            ],
+            [
+              "c41",
+              "门店试饮",
+              28,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.541
+    },
+    {
+      "input_digest": "dd300208bd25d7ada509dfac8bac74806a712d3c92a8b6df8157a6cbc65aa110",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1669,
+        "completion_tokens": 63,
+        "total_tokens": 1732,
+        "elapsed_ms": 3382,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "snapshot": "拼配记录"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "routes": {
+            "拼配记录": [
+              "s29",
+              30,
+              "生效",
+              "配方库"
+            ]
+          }
+        }
+      ],
+      "tool_ms": 0.354
+    },
+    {
+      "input_digest": "aba0273928963a79cfa70413dd6282b1f4c26423b3cfbe0c9b64e8f2ad2a7938",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1753,
+        "completion_tokens": 236,
+        "total_tokens": 1989,
+        "elapsed_ms": 4354,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "茶包配比",
+            "proof": [
+              "r10"
+            ],
+            "state": "在用",
+            "via": [
+              "e36551"
+            ]
+          },
+          {
+            "project": "门店试饮",
+            "proof": [
+              "c41"
+            ],
+            "state": "已迁",
+            "via": [
+              "e36554",
+              "e36552"
+            ]
+          },
+          {
+            "project": "拼配记录",
+            "proof": [
+              "s29"
+            ],
+            "state": "在用",
+            "via": [
+              "e36555",
+              "e36553"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 15101,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "22": "n36551",
+      "24": "n36552",
+      "26": "n36553",
+      "27": "n36554",
+      "28": "n36555",
+      "21": "n36556"
+    },
+    "links": {
+      "35": "e36551",
+      "31": "e36552",
+      "36": "e36553",
+      "33": "e36554",
+      "32": "e36555"
+    },
+    "tools": 4,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 2,
+    "scans": 13,
+    "route_lookups": [
+      "拼配记录"
+    ]
+  }
+}

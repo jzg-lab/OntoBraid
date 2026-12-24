@@ -1,0 +1,93 @@
+{
+  "task": "copy-4005",
+  "model": "qwen2.5-1.5b-local",
+  "case": "current",
+  "prefix": "4005",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 359,
+        "total_tokens": 379,
+        "elapsed_ms": 402,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1279,
+      "action": {
+        "answer": {
+          "branch": "站点-77",
+          "commit": "p40051"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object"
+  ],
+  "bytes": 1279,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p40051",
+        "站点-77"
+      ],
+      [
+        "p40052",
+        "站点-53"
+      ],
+      [
+        "p40053",
+        "站点-20"
+      ],
+      [
+        "p40054",
+        "站点-14"
+      ],
+      [
+        "p40055",
+        "站点-90"
+      ],
+      [
+        "p40056",
+        "站点-46"
+      ]
+    ],
+    "可选分类": [
+      "c4005",
+      "青柚·春展入口"
+    ]
+  },
+  "elapsed_ms": 402,
+  "projects": {
+    "1566": "p40051",
+    "1670": "p40052",
+    "2011": "p40053",
+    "3532": "p40054",
+    "3711": "p40055",
+    "4356": "p40056"
+  },
+  "slots": {},
+  "graph_calls": 2,
+  "scans": 6,
+  "registry_reads": 0,
+  "tools": 0,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "seed": 17,
+    "case": "current"
+  },
+  "experiment": "copies",
+  "index": 5,
+  "local": true
+}

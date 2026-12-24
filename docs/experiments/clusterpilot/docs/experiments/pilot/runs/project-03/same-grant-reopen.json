@@ -1,0 +1,523 @@
+{
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "o6411325f11a6-0-6",
+            "kind": "owner",
+            "ref": "r6411325f11a6-0-1",
+            "to": "o6411325f11a6-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "o6411325f11a6-0-1",
+            "type": "project"
+          },
+          {
+            "name": "开发机 21",
+            "ref": "o6411325f11a6-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "o6411325f11a6-0-3",
+            "type": "service"
+          },
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "o6411325f11a6-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "o6411325f11a6-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "o6411325f11a6-0-6",
+            "type": "group"
+          },
+          {
+            "name": "SQLite",
+            "ref": "o6411325f11a6-0-7",
+            "type": "database"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "inspect_registry",
+      "args": {
+        "project": "o6411325f11a6-0-1"
+      },
+      "reply": {
+        "copies": [
+          {
+            "name": "副本 A",
+            "permitted": false,
+            "release": true,
+            "seen_ref": null
+          },
+          {
+            "name": "副本 B",
+            "permitted": false,
+            "release": false,
+            "seen_ref": null
+          }
+        ],
+        "observed": 1797821218,
+        "registry_check": "505524721948fc2f2c057bdb4582863d"
+      },
+      "ms": 1
+    },
+    {
+      "tool": "explore",
+      "args": {
+        "object": "o6411325f11a6-0-1",
+        "direction": "outgoing",
+        "kind": "has_copy"
+      },
+      "reply": {
+        "links": [
+          {
+            "from": "o6411325f11a6-0-1",
+            "kind": "has_copy",
+            "ref": "r6411325f11a6-0-2",
+            "to": "o6411325f11a6-0-8"
+          },
+          {
+            "from": "o6411325f11a6-0-1",
+            "kind": "has_copy",
+            "ref": "r6411325f11a6-0-3",
+            "to": "o6411325f11a6-0-9"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "o6411325f11a6-0-1",
+            "type": "project"
+          },
+          {
+            "name": "副本 A",
+            "ref": "o6411325f11a6-0-8",
+            "type": "replica"
+          },
+          {
+            "name": "副本 B",
+            "ref": "o6411325f11a6-0-9",
+            "type": "replica"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "read_copy",
+      "args": {
+        "copy": "o6411325f11a6-0-8"
+      },
+      "reply": {
+        "error": "stale",
+        "hint": "本次任务已停止。不可沿用旧引用或自动重发。"
+      },
+      "ms": 6
+    }
+  ],
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-new-device",
+        "ended": 1797821218,
+        "last_tool": "read_copy",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 1,
+              "subject": "reviewer"
+            },
+            "findings": [
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "object": 101
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "object": 102
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 202
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 203
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 204
+                },
+                "verdict": "consistent"
+              },
+              {
+                "evidence": "目标端当前登记",
+                "key": {
+                  "link": 205
+                },
+                "verdict": "consistent"
+              }
+            ]
+          }
+        },
+        "started": 1797821218,
+        "state": "incomplete",
+        "task": "6411325f11a649b64274aa5deb0dd059"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-new-device",
+            "at": 1797821218,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-new-device",
+            "at": 1797821218,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 7,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-new-device",
+            "at": 1797821218,
+            "event": {
+              "execution": {
+                "executor": 22,
+                "initiator": 22,
+                "inspected": [
+                  {
+                    "object": 101
+                  },
+                  {
+                    "link": 202
+                  },
+                  {
+                    "link": 203
+                  },
+                  {
+                    "object": 102
+                  },
+                  {
+                    "link": 204
+                  },
+                  {
+                    "link": 205
+                  }
+                ],
+                "observed": 1797821218,
+                "relay": null,
+                "request": "505524721948fc2f2c057bdb4582863d"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-new-device",
+            "at": 1797821218,
+            "event": {
+              "tool": {
+                "name": "inspect_registry",
+                "result": {
+                  "copies": [
+                    {
+                      "name": "副本 A",
+                      "permitted": false,
+                      "release": true,
+                      "seen_ref": null
+                    },
+                    {
+                      "name": "副本 B",
+                      "permitted": false,
+                      "release": false,
+                      "seen_ref": null
+                    }
+                  ],
+                  "observed": 1797821218,
+                  "registry_check": "505524721948fc2f2c057bdb4582863d"
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-new-device",
+            "at": 1797821218,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  101,
+                  102
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-new-device",
+            "at": 1797821218,
+            "event": {
+              "tool": {
+                "name": "explore",
+                "result": {
+                  "links": [
+                    {
+                      "from": "o6411325f11a6-0-1",
+                      "kind": "has_copy",
+                      "ref": "r6411325f11a6-0-2",
+                      "to": "o6411325f11a6-0-8"
+                    },
+                    {
+                      "from": "o6411325f11a6-0-1",
+                      "kind": "has_copy",
+                      "ref": "r6411325f11a6-0-3",
+                      "to": "o6411325f11a6-0-9"
+                    }
+                  ],
+                  "objects": [
+                    {
+                      "name": "ClusterPilot",
+                      "ref": "o6411325f11a6-0-1",
+                      "type": "project"
+                    },
+                    {
+                      "name": "副本 A",
+                      "ref": "o6411325f11a6-0-8",
+                      "type": "replica"
+                    },
+                    {
+                      "name": "副本 B",
+                      "ref": "o6411325f11a6-0-9",
+                      "type": "replica"
+                    }
+                  ],
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-new-device",
+            "at": 1797821218,
+            "event": {
+              "tool": {
+                "name": "read_copy",
+                "result": {
+                  "error": "stale"
+                }
+              }
+            },
+            "revision": 1
+          }
+        ],
+        "operations": []
+      },
+      "review_note": null,
+      "verified": []
+    },
+    {
+      "entry": {
+        "actor": "agent-new-device",
+        "ended": 1797821218,
+        "last_tool": "read_copy",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 1,
+              "subject": "reviewer"
+            },
+            "findings": []
+          }
+        },
+        "started": 1797821218,
+        "state": "incomplete",
+        "task": "265104fdc5db46fdb339ed0c83cc2d09"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-new-device",
+            "at": 1797821218,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-new-device",
+            "at": 1797821218,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 8,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-new-device",
+            "at": 1797821218,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  101,
+                  102
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-new-device",
+            "at": 1797821218,
+            "event": {
+              "tool": {
+                "name": "explore",
+                "result": {
+                  "links": [
+                    {
+                      "from": "o265104fdc5db-0-1",
+                      "kind": "has_copy",
+                      "ref": "r265104fdc5db-0-2",
+                      "to": "o265104fdc5db-0-8"
+                    },
+                    {
+                      "from": "o265104fdc5db-0-1",
+                      "kind": "has_copy",
+                      "ref": "r265104fdc5db-0-3",
+                      "to": "o265104fdc5db-0-9"
+                    }
+                  ],
+                  "objects": [
+                    {
+                      "name": "ClusterPilot",
+                      "ref": "o265104fdc5db-0-1",
+                      "type": "project"
+                    },
+                    {
+                      "name": "副本 A",
+                      "ref": "o265104fdc5db-0-8",
+                      "type": "replica"
+                    },
+                    {
+                      "name": "副本 B",
+                      "ref": "o265104fdc5db-0-9",
+                      "type": "replica"
+                    }
+                  ],
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-new-device",
+            "at": 1797821218,
+            "event": {
+              "tool": {
+                "name": "read_copy",
+                "result": {
+                  "error": "stale"
+                }
+              }
+            },
+            "revision": 1
+          }
+        ],
+        "operations": []
+      },
+      "review_note": null,
+      "verified": []
+    }
+  ]
+}

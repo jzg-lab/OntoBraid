@@ -1,0 +1,160 @@
+{
+  "job": {
+    "case": "sage",
+    "method": "collect",
+    "model": "gpt-6.2-sol",
+    "version": true,
+    "native": true,
+    "argument": "generic"
+  },
+  "prefix": "5569",
+  "question": "看看帆影公益日站点现在的发布版本，告诉我分支、完整提交号。再对一下最近成功的发布单，差在哪里？只读，核实不了就直说。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "9eb6466e792ca9ab319556ce8d16fbab2b2703c06b384ebb9fed42830d233f1c",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 796,
+        "completion_tokens": 34,
+        "total_tokens": 830,
+        "elapsed_ms": 3084,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "当前发布副本"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "outside_request"
+        }
+      ],
+      "tool_ms": 0.011
+    },
+    {
+      "input_digest": "0a4cfd64f3157f10726a6480bd5741987b347d13c8ed8fafa160cde3992577e5",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 857,
+        "completion_tokens": 151,
+        "total_tokens": 1008,
+        "elapsed_ms": 4596,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "帆影公益日"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "outside_request"
+        }
+      ],
+      "tool_ms": 0.014
+    },
+    {
+      "input_digest": "bdb91edea31274d6af7869925e83135f114be2873e920894501e1e201849a531",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 920,
+        "completion_tokens": 131,
+        "total_tokens": 1051,
+        "elapsed_ms": 3908,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "公益日"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p55695",
+          "当前用途": "公益日",
+          "副本": [
+            [
+              "r55691",
+              "预览",
+              "机位15"
+            ],
+            [
+              "r55692",
+              "发布",
+              "机位15"
+            ]
+          ],
+          "error": "denied"
+        }
+      ],
+      "tool_ms": 12.602
+    },
+    {
+      "input_digest": "66631f21f3cf6a93e808fadfd39bbad50611e81b95a94527a5f47c61831b4bed",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1044,
+        "completion_tokens": 58,
+        "total_tokens": 1102,
+        "elapsed_ms": 2750,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "无",
+            "commit": "无",
+            "record": "无",
+            "result": "denied"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 14351,
+  "host": {
+    "tools": 3,
+    "operations": [
+      {
+        "lookup": "公益日"
+      },
+      {
+        "read": "r55692"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1392": "r55691",
+      "1919": "r55692"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 2513,
+        "node": "node",
+        "project": 4836,
+        "replica": 1919,
+        "service_key": "slot-1919",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-5569"
+    },
+    "receipt": {
+      "error": "denied"
+    },
+    "stop": "denied",
+    "verified": null
+  }
+}

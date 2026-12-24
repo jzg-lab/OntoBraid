@@ -1,0 +1,19 @@
+{
+  "design": "Independent confirmation after selection. Original configuration and five untouched permutations, one fresh database, graph and system per rollout. Include every result.",
+  "workers": 5,
+  "arms": [
+    {
+      "name": "confirmed",
+      "memory": "all",
+      "solver": "checked"
+    }
+  ],
+  "modules": [
+    "first.py",
+    "brief.py",
+    "scope.py",
+    "guide.py",
+    "calibrate.py",
+    "checked.py"
+  ]
+}

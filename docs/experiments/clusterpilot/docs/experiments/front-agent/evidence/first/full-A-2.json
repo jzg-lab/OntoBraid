@@ -1,0 +1,16 @@
+{
+  "task": "trial-112-full-A-2",
+  "case": "full",
+  "group": "A",
+  "model": "gpt-6.2-sol",
+  "prefix": "112",
+  "turns": [],
+  "status": "timeout",
+  "bytes": 1237,
+  "before": 1,
+  "after": 1,
+  "objects": {},
+  "links": {},
+  "tools": 0,
+  "elapsed_ms": 65221
+}

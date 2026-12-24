@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4001",
+  "task": "entry-4001",
+  "case": "gate",
+  "question": "查库存库的使用项目，算了，取消。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 106,
+        "total_tokens": 112,
+        "elapsed_ms": 215,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": false
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "skip",
+  "bytes": 416,
+  "elapsed_ms": 215,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 17,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 1,
+  "local": true
+}

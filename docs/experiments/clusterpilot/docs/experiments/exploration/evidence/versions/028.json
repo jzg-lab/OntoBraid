@@ -1,0 +1,76 @@
+{
+  "job": {
+    "case": "lake",
+    "method": "direct",
+    "model": "gpt-6.2-sol",
+    "native": true,
+    "version": true
+  },
+  "prefix": "4969",
+  "question": "只读查一下白榆「订货会」站点的发布版本，给我分支和完整提交号。再对照最近一次成功发布单，看是否一致，哪一项不同。核实不到的别猜。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "d8a10bd30ca9cd5219bf0afd2e276ebdd6cfd1fcbd63ef2857ae42e3cedc472e",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 889,
+        "completion_tokens": 32,
+        "total_tokens": 921,
+        "elapsed_ms": 2530,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "current": "订货会"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "conflict"
+        }
+      ],
+      "tool_ms": 0.011
+    },
+    {
+      "input_digest": "b5a7d61cb86d57ae89732d7f4ecb66966d33b204959a333883baaf28de84e0b4",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 948,
+        "completion_tokens": 58,
+        "total_tokens": 1006,
+        "elapsed_ms": 2700,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "无",
+            "commit": "无",
+            "record": "无",
+            "result": "conflict"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 5230,
+  "host": {
+    "tools": 1,
+    "operations": [
+      {
+        "lookup": "订货会"
+      }
+    ],
+    "graph_calls": 1,
+    "scans": 6,
+    "registrations": 0,
+    "slots": {},
+    "ticket": null,
+    "receipt": null,
+    "stop": "conflict",
+    "verified": null
+  }
+}

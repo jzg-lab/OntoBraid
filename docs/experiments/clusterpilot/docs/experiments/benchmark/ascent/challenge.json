@@ -1,0 +1,89 @@
+{
+  "experiment": "round6",
+  "plan_sha": "0384c81766e2959b44c08d4426e5e51a0d2517c6bd1f6dfd3273ee8e295a8442",
+  "minimum_exclusive": {
+    "correct": 178,
+    "mean": 32.44
+  },
+  "candidates": [
+    {
+      "tag": "round6",
+      "arm": {
+        "name": "notes",
+        "memory": "semantic",
+        "solver": "field_notes"
+      },
+      "rollouts": [
+        "6dcf177a426ec32c87ee4f0d458e1daf471e2dd04baa1ae039f356ffa2582b8f",
+        "32993878516e085f671e8371663a5f613dd9ff1db3f40f94fcacd1f1aaa9c0e9",
+        "a1847d7809f4593d999a1cb13874958db9125846cfaeb6054909be01ce834039",
+        "a15a2fcc4bf07ea6b0f2a8bdf959da40df0e1073d3ab3315c0da6d26c8d5f8ed",
+        "b74aaf3ffb317ac5ffeacfbe20c5eb24a1d471186105586e7b657aa8874af148"
+      ],
+      "n": 5,
+      "mean": 33.48,
+      "sem": 0.357398004,
+      "trace": 33.47902,
+      "correct": 184,
+      "before": 95,
+      "after": 89,
+      "queries": 272,
+      "successful_queries": 249,
+      "warm_one": 162,
+      "warm_one_correct": 152
+    },
+    {
+      "tag": "round6",
+      "arm": {
+        "name": "lean",
+        "memory": "semantic",
+        "solver": "lean"
+      },
+      "rollouts": [
+        "1531a9fa325072bfa0fb82a147f94f49357e56c41645988a76a2364d91b151ac",
+        "56016587f4a7ac29df92eb6d4f6ed8b9a9e9baa4e282c650e929d0109751f9eb",
+        "2d7cbf18916343d69c89c2961f54c25e0222321055b672160b7a12227a813f46",
+        "ed558e30822e8abbd492cdcc9a5386c37f37150d5057086070c1e5664d650661",
+        "64b2bd6e40e7fc664da55da7fb85fc548a2cb953ad3dd03679aa8ac1f094ce02"
+      ],
+      "n": 5,
+      "mean": 31.933333333,
+      "sem": 0.558967302,
+      "trace": 31.93234,
+      "correct": 176,
+      "before": 94,
+      "after": 82,
+      "queries": 282,
+      "successful_queries": 245,
+      "warm_one": 158,
+      "warm_one_correct": 148
+    },
+    {
+      "tag": "round6",
+      "arm": {
+        "name": "plain",
+        "memory": "catalog",
+        "solver": "lean"
+      },
+      "rollouts": [
+        "23e480e5218fbe7a845189d7e7b703eea777591d5788f8778096d9f1e0990add",
+        "c8f354aa6d287e110eaff2c37d84112d680818b1bdb5c52e3624ce60b8994a9d",
+        "fbbbebdf188df7beb753595f8008c75b48ff2a9813c6a7e9c8ff3f767dc554fe",
+        "16f8c3b11de22493158d49e92257722424426320509dcf65ce619417dfb3bca4",
+        "6f143da1aee9c880793107a2a37380151e74aead493f0d1776a9b73ab51ac8f6"
+      ],
+      "n": 5,
+      "mean": 30.8,
+      "sem": 0.669659947,
+      "trace": 30.79912,
+      "correct": 170,
+      "before": 90,
+      "after": 80,
+      "queries": 296,
+      "successful_queries": 240,
+      "warm_one": 151,
+      "warm_one_correct": 138
+    }
+  ],
+  "winner": "notes"
+}

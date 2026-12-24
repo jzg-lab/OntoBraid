@@ -1,0 +1,124 @@
+{
+  "memory": {
+    "mean": 15.07972,
+    "sd": 3.282063782439335,
+    "runs": [
+      {
+        "reward": 14.8664,
+        "correct": 19,
+        "pre": 11,
+        "post": 8,
+        "queries": 168,
+        "calls": 170,
+        "errors": 2,
+        "tokens": 563643,
+        "unmetered": 1
+      },
+      {
+        "reward": 15.5998,
+        "correct": 21,
+        "pre": 13,
+        "post": 8,
+        "queries": 192,
+        "calls": 197,
+        "errors": 3,
+        "tokens": 703438,
+        "unmetered": 2
+      },
+      {
+        "reward": 18.8664,
+        "correct": 25,
+        "pre": 15,
+        "post": 10,
+        "queries": 214,
+        "calls": 219,
+        "errors": 4,
+        "tokens": 825175,
+        "unmetered": 1
+      },
+      {
+        "reward": 16.1996,
+        "correct": 19,
+        "pre": 12,
+        "post": 7,
+        "queries": 217,
+        "calls": 227,
+        "errors": 8,
+        "tokens": 836740,
+        "unmetered": 4
+      },
+      {
+        "reward": 9.8664,
+        "correct": 15,
+        "pre": 8,
+        "post": 7,
+        "queries": 211,
+        "calls": 218,
+        "errors": 5,
+        "tokens": 718173,
+        "unmetered": 5
+      }
+    ]
+  },
+  "fresh": {
+    "mean": 9.79998,
+    "sd": 2.559082735473787,
+    "runs": [
+      {
+        "reward": 11.0,
+        "correct": 18,
+        "pre": 10,
+        "post": 8,
+        "queries": 301,
+        "calls": 234,
+        "errors": 5,
+        "tokens": 810027,
+        "unmetered": 3
+      },
+      {
+        "reward": 13.7333,
+        "correct": 24,
+        "pre": 11,
+        "post": 13,
+        "queries": 280,
+        "calls": 212,
+        "errors": 2,
+        "tokens": 720987,
+        "unmetered": 1
+      },
+      {
+        "reward": 7.7999,
+        "correct": 17,
+        "pre": 10,
+        "post": 7,
+        "queries": 319,
+        "calls": 254,
+        "errors": 4,
+        "tokens": 871412,
+        "unmetered": 4
+      },
+      {
+        "reward": 7.8,
+        "correct": 13,
+        "pre": 7,
+        "post": 6,
+        "queries": 283,
+        "calls": 215,
+        "errors": 5,
+        "tokens": 700873,
+        "unmetered": 3
+      },
+      {
+        "reward": 8.6667,
+        "correct": 16,
+        "pre": 6,
+        "post": 10,
+        "queries": 320,
+        "calls": 256,
+        "errors": 6,
+        "tokens": 936927,
+        "unmetered": 3
+      }
+    ]
+  }
+}

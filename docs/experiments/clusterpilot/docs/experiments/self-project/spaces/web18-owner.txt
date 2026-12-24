@@ -1,0 +1,4 @@
+verified Mac handoff and passkey settings
+verified globe and device entry, four protected assets match
+verified four mapped sites, five bindings, graph assets, aliases and views [9, 17] layers 6
+signed out, unauthenticated inventory rejected

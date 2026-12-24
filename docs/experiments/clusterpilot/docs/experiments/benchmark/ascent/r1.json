@@ -1,0 +1,6 @@
+{
+ "design":"Compare current version only, plus prior successful samples retrieved by local keyword or by sentence embeddings. Shared agent and prompt. Use deterministic observed summary and request a computed scalar rather than guessing. No failure text.",
+ "workers":15,
+ "arms":[{"name":"catalog","memory":"catalog","solver":"first"},{"name":"lexical","memory":"local","solver":"first"},{"name":"semantic","memory":"semantic","solver":"first"}],
+ "modules":["first.py"]
+}

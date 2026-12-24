@@ -1,0 +1,174 @@
+{
+  "job": {
+    "case": "stock",
+    "method": "split",
+    "model": "gpt-6.2-sol",
+    "native": true
+  },
+  "prefix": "9327",
+  "question": "准备迁移库存库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "66cb2851a1ffa844a62d7086e3d871ec51f41b8c515248911eeb6b2b8df94e00",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1102,
+        "completion_tokens": 30,
+        "total_tokens": 1132,
+        "elapsed_ms": 4340,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "库存库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n93271",
+                "database",
+                "库存库"
+              ],
+              [
+                "n93272",
+                "project",
+                "门店盘点"
+              ]
+            ],
+            "links": [
+              [
+                "e93271",
+                "n93272",
+                "requires",
+                "n93271"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 2.055
+    },
+    {
+      "input_digest": "44bd485a9e54d366fbbf473f0ba56f4dc8d5e5f93d95610e05274d91f716133c",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1236,
+        "completion_tokens": 42,
+        "total_tokens": 1278,
+        "elapsed_ms": 4365,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "库存库",
+            "project": "门店盘点"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r25",
+              "门店盘点",
+              24,
+              "访问成功"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.217
+    },
+    {
+      "input_digest": "48f5ca0e443adb88896fb0299a4250a9d3b8788fa286d3a5cdaa08a393060139",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1326,
+        "completion_tokens": 43,
+        "total_tokens": 1369,
+        "elapsed_ms": 4259,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "change": "库存库",
+            "project": "门店盘点"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "change": [
+            [
+              "c84",
+              "门店盘点",
+              30,
+              "计划切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.158
+    },
+    {
+      "input_digest": "86bd6bea8cde8f5c4ba1dcb8f98c5b503205e2faa83c828d35a8ad160bd3c203",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1418,
+        "completion_tokens": 115,
+        "total_tokens": 1533,
+        "elapsed_ms": 3895,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "门店盘点",
+            "proof": [
+              "r25"
+            ],
+            "state": "在用",
+            "via": [
+              "e93271"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 16862,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "27": "n93271",
+      "26": "n93272"
+    },
+    "links": {
+      "35": "e93271"
+    },
+    "tools": 3,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        1
+      ]
+    ],
+    "tables": 2,
+    "scans": 9
+  }
+}

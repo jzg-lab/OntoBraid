@@ -1,0 +1,99 @@
+{
+  "model": "gpt-6.2-sol",
+  "seed": 17,
+  "task": "offline",
+  "mode": "lazy",
+  "turns": [
+    {
+      "action": {
+        "near": [
+          410,
+          524,
+          634,
+          926
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 279,
+        "completion_tokens": 33,
+        "total_tokens": 312,
+        "elapsed_ms": 2799,
+        "served": "gpt-6.2-sol"
+      },
+      "reply": {
+        "410": {
+          "关系": [],
+          "用途": {}
+        },
+        "524": {
+          "关系": [],
+          "用途": {}
+        },
+        "634": {
+          "关系": [],
+          "用途": {}
+        },
+        "926": {
+          "关系": [],
+          "用途": {}
+        }
+      }
+    },
+    {
+      "action": {
+        "sync": "官网"
+      },
+      "usage": {
+        "prompt_tokens": 341,
+        "completion_tokens": 40,
+        "total_tokens": 381,
+        "elapsed_ms": 4200,
+        "served": "gpt-6.2-sol"
+      },
+      "writes": 0,
+      "reply": {
+        "登记": "暂不可用"
+      }
+    },
+    {
+      "action": {
+        "answer": []
+      },
+      "usage": {
+        "prompt_tokens": 363,
+        "completion_tokens": 8,
+        "total_tokens": 371,
+        "elapsed_ms": 2615,
+        "served": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "expected": [],
+  "exact": true,
+  "verified": true,
+  "status": "answer",
+  "initial": 4,
+  "overview": [
+    [
+      410,
+      "香港中继",
+      "device"
+    ],
+    [
+      524,
+      "大阪机",
+      "device"
+    ],
+    [
+      634,
+      "东京机",
+      "device"
+    ],
+    [
+      926,
+      "首尔机",
+      "device"
+    ]
+  ],
+  "group": "main"
+}

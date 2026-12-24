@@ -1,0 +1,122 @@
+{
+  "existing-reader": {
+    "status": "answered",
+    "finished_and_answered": true,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 8,
+    "model_calls": 1,
+    "ms": 788,
+    "tokens": 288
+  },
+  "existing-writer": {
+    "status": "write_failed",
+    "finished_and_answered": false,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 9,
+    "model_calls": 1,
+    "ms": 3721,
+    "tokens": 708
+  },
+  "multi-action": {
+    "status": "answered",
+    "finished_and_answered": true,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 9,
+    "model_calls": 1,
+    "ms": 974,
+    "tokens": 454
+  },
+  "multi-reader": {
+    "status": "answered",
+    "finished_and_answered": true,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 8,
+    "model_calls": 1,
+    "ms": 752,
+    "tokens": 363
+  },
+  "multi-writer": {
+    "status": "answered",
+    "finished_and_answered": true,
+    "writes": 4,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 9,
+    "model_calls": 1,
+    "ms": 2510,
+    "tokens": 627
+  },
+  "single-reader": {
+    "status": "answered",
+    "finished_and_answered": true,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 2,
+    "model_calls": 1,
+    "ms": 709,
+    "tokens": 206
+  },
+  "single-writer": {
+    "status": "write_failed",
+    "finished_and_answered": false,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 3,
+    "model_calls": 1,
+    "ms": 2459,
+    "tokens": 516
+  },
+  "swapped-action": {
+    "status": "answered",
+    "finished_and_answered": true,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 9,
+    "model_calls": 1,
+    "ms": 584,
+    "tokens": 360
+  },
+  "swapped-reader": {
+    "status": "answered",
+    "finished_and_answered": true,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 8,
+    "model_calls": 1,
+    "ms": 863,
+    "tokens": 305
+  },
+  "swapped-writer": {
+    "status": "write_failed",
+    "finished_and_answered": false,
+    "writes": 0,
+    "reads": 0,
+    "verified_release": false,
+    "delivered_receipt": false,
+    "tools": 9,
+    "model_calls": 1,
+    "ms": 8604,
+    "tokens": 1093
+  }
+}

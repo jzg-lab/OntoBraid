@@ -1,0 +1,156 @@
+{
+  "job": {
+    "case": "wave",
+    "method": "collect",
+    "model": "gpt-6.2-sol",
+    "version": true,
+    "native": true,
+    "argument": "named"
+  },
+  "prefix": "7703",
+  "question": "岚山周年庆用的站点现在发的是哪版，分支叫什么，完整提交号是什么？再对一下最近成功的发布单，差在哪里？只读，核实不了就直说。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "998bd051e3b46c272418400811b94e0969c260e910a9776badaa8d683b07c806",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 840,
+        "completion_tokens": 34,
+        "total_tokens": 874,
+        "elapsed_ms": 2878,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "周年庆"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p77036",
+          "当前用途": "周年庆",
+          "副本": [
+            [
+              "r77031",
+              "发布",
+              "机位16"
+            ],
+            [
+              "r77032",
+              "预览",
+              "机位16"
+            ]
+          ],
+          "verified": {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+          },
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            },
+            {
+              "单号": "H16",
+              "日": 21,
+              "状态": "成功",
+              "branch": "old",
+              "commit": "2222222222222222222222222222222222222222"
+            },
+            {
+              "单号": "D317",
+              "日": 27,
+              "状态": "成功",
+              "branch": "work-317-1828",
+              "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf090"
+            }
+          ]
+        }
+      ],
+      "tool_ms": 12.946
+    },
+    {
+      "input_digest": "186d8d39ec82fc40e3fd084703278ad770b43b3a6e0caf79f3abc28a6879d7c9",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1239,
+        "completion_tokens": 109,
+        "total_tokens": 1348,
+        "elapsed_ms": 4274,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093",
+            "record": "D317",
+            "result": "均不同"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 7166,
+  "host": {
+    "tools": 1,
+    "operations": [
+      {
+        "lookup": "周年庆"
+      },
+      {
+        "read": "r77031"
+      },
+      {
+        "history": "周年庆"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1363": "r77031",
+      "1828": "r77032"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 8492,
+        "node": "node",
+        "project": 5088,
+        "replica": 1363,
+        "service_key": "slot-1363",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-7703"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 8492,
+      "node": "node",
+      "observed": 21,
+      "project": 5088,
+      "replica": 1363,
+      "request": "read-7703",
+      "revision": {
+        "branch": "work-317-1363",
+        "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+      },
+      "service": "slot-1363",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    }
+  }
+}

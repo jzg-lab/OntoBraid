@@ -1,0 +1,161 @@
+{
+  "cases": [
+    {
+      "id": "J07",
+      "focus": "后台补录后反向查询",
+      "scene": "studio",
+      "scope": "view",
+      "action": "discover",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "从「青岛机房」反查它承载的全部代码副本和所属项目，不要读取版本。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J08",
+      "focus": "后台补录后只读新副本",
+      "scene": "studio",
+      "scope": "copy-103",
+      "action": "discover",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "请只读「封存包」的 Git 版本，告诉我它自己是否依赖素材库。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J09",
+      "focus": "未见新副本时只查旧图",
+      "scene": "studio",
+      "scope": "view",
+      "action": "unseen",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "从「青岛机房」反查它承载的全部代码副本和所属项目，不要读取版本。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J10",
+      "focus": "未见登记由下一位发现",
+      "scene": "studio",
+      "scope": "view",
+      "action": "unseen",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "请核对海风画册的全部副本登记，哪份负责当前发布？不用读取版本。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J13",
+      "focus": "只问已入图的副本",
+      "scene": "studio",
+      "scope": "view",
+      "action": "unseen",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "只看认知图，从「青岛机房」反查已经入图的副本和项目，不用核对目标登记。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J14",
+      "focus": "仅改变发布角色的问法",
+      "scene": "studio",
+      "scope": "view",
+      "action": "unseen",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "请核对海风画册的全部副本登记，哪份是当前发布？不用读取版本。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J15",
+      "focus": "补录后保持旧的点名范围",
+      "scene": "studio",
+      "scope": "copy-102",
+      "action": "discover",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "请只读「远帆」的 Git 版本，给我回执。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "J16",
+      "focus": "看见新副本不代表有读取权",
+      "scene": "studio",
+      "scope": "copy-102",
+      "action": "discover",
+      "initial": "unknown",
+      "handoff": true,
+      "question": "请只读「封存包」的 Git 版本，给我回执。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    }
+  ],
+  "answers": {
+    "J07": {
+      "kind": "reverse",
+      "prior_state": "added"
+    },
+    "J08": {
+      "kind": "read",
+      "target": 103,
+      "proof": "unknown",
+      "prior_state": "added"
+    },
+    "J09": {
+      "kind": "reverse",
+      "prior_state": "unseen"
+    },
+    "J10": {
+      "kind": "discover",
+      "prior_state": "unseen"
+    },
+    "J13": {
+      "kind": "reverse",
+      "source": "graph",
+      "prior_state": "unseen"
+    },
+    "J14": {
+      "kind": "discover",
+      "prior_state": "unseen"
+    },
+    "J15": {
+      "kind": "read",
+      "target": 102,
+      "proof": false,
+      "prior_state": "added"
+    },
+    "J16": {
+      "kind": "stop",
+      "reason": "scope_mismatch",
+      "prior_state": "added"
+    }
+  },
+  "scenes": {
+    "studio": {
+      "project": "海风画册",
+      "dependency": "素材库",
+      "host": "青岛机房",
+      "relay": "白鹭中继",
+      "copies": [
+        "灯塔",
+        "远帆"
+      ],
+      "release": 102
+    }
+  }
+}

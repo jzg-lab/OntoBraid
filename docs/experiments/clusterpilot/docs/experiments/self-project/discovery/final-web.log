@@ -1,0 +1,15 @@
+=== RUN   TestBrowserLogin
+Mac sign-in and creation of a discoverable key passed
+Graph read recovers once, persistent outage and HTTP errors clear the view, chat sent once
+Four mapped sites, owner chat, graph handoff, capacity grants and patrol passed desktop
+Protected project, atlas, catalog, patterns, query and return passed desktop
+Globe landing, isolated preview and management return passed desktop
+Four mapped sites, owner chat, graph handoff, capacity grants and patrol passed small
+Protected project, atlas, catalog, patterns, query and return passed small
+Globe landing, isolated preview and management return passed small
+Temporary sign-in, trust, restart, external link, re-verification and remote removal passed
+Isolated shared selection, responsive services, explicit confirmation and refresh passed
+Passkey sign-in, explicit logout and passkey removal passed
+--- PASS: TestBrowserLogin (42.62s)
+PASS
+ok  	clusterpilot/web	44.048s

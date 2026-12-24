@@ -1,0 +1,305 @@
+{
+  "task": "trial-6010-wide-A-83",
+  "case": "wide",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "6010",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 615,
+        "completion_tokens": 14,
+        "total_tokens": 629,
+        "elapsed_ms": 4361,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n60101",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 3.21
+    },
+    {
+      "usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 18,
+        "total_tokens": 673,
+        "elapsed_ms": 14119,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "dependencies": "n60101",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n60101",
+            "database",
+            "归档库"
+          ],
+          [
+            "n60102",
+            "replica",
+            "校样副本"
+          ],
+          [
+            "n60103",
+            "service",
+            "封面预取"
+          ],
+          [
+            "n60104",
+            "project",
+            "印花目录"
+          ],
+          [
+            "n60105",
+            "service",
+            "转存"
+          ],
+          [
+            "n60106",
+            "project",
+            "展会图册"
+          ],
+          [
+            "n60107",
+            "service",
+            "预处理"
+          ],
+          [
+            "n60108",
+            "service",
+            "版式合成"
+          ],
+          [
+            "n60109",
+            "project",
+            "录音索引"
+          ]
+        ],
+        "links": [
+          [
+            "e60101",
+            "n60102",
+            "requires",
+            "n60101"
+          ],
+          [
+            "e60102",
+            "n60103",
+            "requires",
+            "n60101"
+          ],
+          [
+            "e60103",
+            "n60104",
+            "requires",
+            "n60101"
+          ],
+          [
+            "e60104",
+            "n60105",
+            "requires",
+            "n60101"
+          ],
+          [
+            "e60105",
+            "n60106",
+            "has_copy",
+            "n60102"
+          ],
+          [
+            "e60106",
+            "n60107",
+            "requires",
+            "n60105"
+          ],
+          [
+            "e60107",
+            "n60108",
+            "requires",
+            "n60107"
+          ],
+          [
+            "e60108",
+            "n60109",
+            "requires",
+            "n60107"
+          ]
+        ],
+        "truncated": true,
+        "next": "p60101"
+      },
+      "tool_ms": 3.81
+    },
+    {
+      "usage": {
+        "prompt_tokens": 918,
+        "completion_tokens": 14,
+        "total_tokens": 932,
+        "elapsed_ms": 3878,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "more": "p60101"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n601010",
+            "replica",
+            "夜间副本"
+          ],
+          [
+            "n601011",
+            "project",
+            "样张裁切"
+          ],
+          [
+            "n601012",
+            "project",
+            "海报拼版"
+          ]
+        ],
+        "links": [
+          [
+            "e60109",
+            "n601010",
+            "requires",
+            "n60108"
+          ],
+          [
+            "e601010",
+            "n601011",
+            "requires",
+            "n60108"
+          ],
+          [
+            "e601011",
+            "n601012",
+            "has_copy",
+            "n601010"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 1.54
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1030,
+        "completion_tokens": 240,
+        "total_tokens": 1270,
+        "elapsed_ms": 7529,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "印花目录",
+            "via": [
+              "e60103"
+            ]
+          },
+          {
+            "project": "展会图册",
+            "via": [
+              "e60105",
+              "e60101"
+            ]
+          },
+          {
+            "project": "录音索引",
+            "via": [
+              "e60108",
+              "e60106",
+              "e60104"
+            ]
+          },
+          {
+            "project": "样张裁切",
+            "via": [
+              "e601010",
+              "e60107",
+              "e60106",
+              "e60104"
+            ]
+          },
+          {
+            "project": "海报拼版",
+            "via": [
+              "e601011",
+              "e60109",
+              "e60107",
+              "e60106",
+              "e60104"
+            ]
+          }
+        ],
+        "unknown": "封面预取依赖归档库，但未见使用该服务的项目登记，无法确认是否还需核对其他项目。",
+        "note": "已查完当前可见的共享使用方登记，共确认 5 个项目。印花目录直接依赖归档库；录音索引、样张裁切经服务间接依赖；展会图册、海报拼版持有的副本依赖归档库。关系引用均按项目到归档库的顺序排列。仅查询，未修改。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 6987,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "116": "n60101",
+    "102": "n60102",
+    "112": "n60103",
+    "114": "n60104",
+    "115": "n60105",
+    "103": "n60106",
+    "108": "n60107",
+    "101": "n60108",
+    "107": "n60109",
+    "109": "n601010",
+    "111": "n601011",
+    "106": "n601012"
+  },
+  "links": {
+    "205": "e60101",
+    "202": "e60102",
+    "207": "e60103",
+    "203": "e60104",
+    "209": "e60105",
+    "206": "e60106",
+    "208": "e60107",
+    "204": "e60108",
+    "214": "e60109",
+    "211": "e601010",
+    "212": "e601011"
+  },
+  "tools": 3,
+  "scans": 27,
+  "elapsed_ms": 29903,
+  "formats": [
+    "object",
+    "object",
+    "object",
+    "object"
+  ],
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "shape": "deep",
+    "seed": 83,
+    "case": "wide",
+    "json_mode": true
+  },
+  "index": 17
+}

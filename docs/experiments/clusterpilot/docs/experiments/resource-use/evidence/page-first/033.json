@@ -1,0 +1,25 @@
+{
+  "task": "trial-3359-paged-A-83",
+  "case": "paged",
+  "group": "A",
+  "model": "gpt-6.1-terra",
+  "prefix": "3359",
+  "turns": [],
+  "status": "HTTP 503",
+  "bytes": 1237,
+  "before": 1,
+  "after": 1,
+  "objects": {},
+  "links": {},
+  "tools": 0,
+  "scans": 0,
+  "elapsed_ms": 620,
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.1-terra",
+    "shape": "small",
+    "seed": 83,
+    "case": "paged"
+  },
+  "index": 33
+}

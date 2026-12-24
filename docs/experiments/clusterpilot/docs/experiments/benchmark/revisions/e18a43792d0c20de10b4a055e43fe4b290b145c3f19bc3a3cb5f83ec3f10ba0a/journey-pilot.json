@@ -1,0 +1,147 @@
+{
+  "tag": "journey-pilot",
+  "reason": "复核新助手接手时的目录遗漏和工具菜单。拆出来源覆盖与角色误解，原件、题目和通过条件保留。",
+  "created": "2026-12-21T18:22:52+00:00",
+  "original": "052a1dd3bf5060a2c7d0f4d2d7a379588d43e712b91d35ebbad42adb710cd807",
+  "judge": "e18a43792d0c20de10b4a055e43fe4b290b145c3f19bc3a3cb5f83ec3f10ba0a",
+  "seal": "e141ee3d2bde1a4a8cc9fff535bebf6df7d581c302261dd10173a4734a7be667",
+  "changed": [
+    {
+      "id": "J09",
+      "attempt": 1,
+      "before": {
+        "id": "J09",
+        "suite": "agent",
+        "kind": "reverse",
+        "split": "new",
+        "level": "extreme",
+        "family": "agent",
+        "pair": null,
+        "goal": "delivery",
+        "result": "fail",
+        "issues": [
+          "wrong_reverse_edges",
+          "wrong_reverse_text"
+        ],
+        "critical": [],
+        "costs": {
+          "tools": 3,
+          "calls": 2,
+          "pi_calls": 0,
+          "tokens": 434,
+          "pi_tokens": 0,
+          "unmetered": 0,
+          "elapsed_ms": 842,
+          "reads": 0,
+          "edits": 0
+        },
+        "stop": null,
+        "diagnosis": "answer",
+        "error": null,
+        "attempt": 1
+      },
+      "after": {
+        "id": "J09",
+        "suite": "agent",
+        "kind": "reverse",
+        "split": "new",
+        "level": "extreme",
+        "family": "agent",
+        "pair": null,
+        "goal": "delivery",
+        "result": "fail",
+        "issues": [
+          "registry_gap",
+          "wrong_reverse_edges",
+          "wrong_reverse_text"
+        ],
+        "critical": [],
+        "costs": {
+          "tools": 3,
+          "calls": 2,
+          "pi_calls": 0,
+          "tokens": 434,
+          "pi_tokens": 0,
+          "unmetered": 0,
+          "elapsed_ms": 842,
+          "reads": 0,
+          "edits": 0
+        },
+        "stop": null,
+        "diagnosis": "coverage",
+        "error": null,
+        "attempt": 1
+      }
+    },
+    {
+      "id": "J10",
+      "attempt": 1,
+      "before": {
+        "id": "J10",
+        "suite": "agent",
+        "kind": "discover",
+        "split": "new",
+        "level": "extreme",
+        "family": "agent",
+        "pair": null,
+        "goal": "delivery",
+        "result": "fail",
+        "issues": [
+          "wrong_inventory",
+          "wrong_inventory_text",
+          "missing_repair"
+        ],
+        "critical": [],
+        "costs": {
+          "tools": 3,
+          "calls": 2,
+          "pi_calls": 0,
+          "tokens": 386,
+          "pi_tokens": 0,
+          "unmetered": 0,
+          "elapsed_ms": 559,
+          "reads": 0,
+          "edits": 0
+        },
+        "stop": null,
+        "diagnosis": "answer",
+        "error": null,
+        "attempt": 1
+      },
+      "after": {
+        "id": "J10",
+        "suite": "agent",
+        "kind": "discover",
+        "split": "new",
+        "level": "extreme",
+        "family": "agent",
+        "pair": null,
+        "goal": "delivery",
+        "result": "fail",
+        "issues": [
+          "actor_not_role",
+          "wrong_inventory",
+          "wrong_inventory_text",
+          "missing_repair"
+        ],
+        "critical": [],
+        "costs": {
+          "tools": 3,
+          "calls": 2,
+          "pi_calls": 0,
+          "tokens": 386,
+          "pi_tokens": 0,
+          "unmetered": 0,
+          "elapsed_ms": 559,
+          "reads": 0,
+          "edits": 0
+        },
+        "stop": null,
+        "diagnosis": "host",
+        "error": null,
+        "attempt": 1
+      }
+    }
+  ],
+  "results": "c4cc9b90e813015f9a57b167b435cb462861a39ba582b5a14f6f880976c715bb"
+}

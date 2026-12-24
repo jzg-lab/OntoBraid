@@ -1,0 +1,11 @@
+.account .return-workspace {
+  margin-left: 4px;
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  color: var(--ink);
+}
+#lock .return-workspace { margin-top: 18px }
+@media (max-width: 960px) and (min-width: 851px), (max-width: 430px) {
+  .account span + span { display: none }
+  .account .return-workspace { margin: 0; padding-inline: 6px }
+}

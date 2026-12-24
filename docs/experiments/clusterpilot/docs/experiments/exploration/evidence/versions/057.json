@@ -1,0 +1,230 @@
+{
+  "job": {
+    "case": "leaf",
+    "method": "steps",
+    "model": "gpt-6.2-sol",
+    "native": true,
+    "version": true
+  },
+  "prefix": "7372",
+  "question": "只读查一下帆影「公益日」站点的发布版本，给我分支和完整提交号。再对照最近一次成功发布单，看是否一致，哪一项不同。核实不到的别猜。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "498394dc96c4470d68ecf1be042f8c7bccf780a9ad53785b1e9e347cc962bfc5",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 960,
+        "completion_tokens": 31,
+        "total_tokens": 991,
+        "elapsed_ms": 2957,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "lookup": "公益日"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p73725",
+          "当前用途": "公益日",
+          "副本": [
+            [
+              "r73721",
+              "预览",
+              "机位15"
+            ],
+            [
+              "r73722",
+              "发布",
+              "机位15"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 1.086
+    },
+    {
+      "input_digest": "a8467b0fbf092063a773effcdc48620973f2891a3c56cb0d437df2879f14b3d2",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1076,
+        "completion_tokens": 32,
+        "total_tokens": 1108,
+        "elapsed_ms": 5088,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "read": "r73722"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "verified": {
+            "branch": "work-212-1919",
+            "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+          }
+        }
+      ],
+      "tool_ms": 5.092
+    },
+    {
+      "input_digest": "97c007c5ac511a87223d1e79cb37fa80830b225f9a076bfd0e1c4fb626371d64",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1193,
+        "completion_tokens": 31,
+        "total_tokens": 1224,
+        "elapsed_ms": 2474,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "history": "公益日"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            },
+            {
+              "单号": "H16",
+              "日": 21,
+              "状态": "成功",
+              "branch": "old",
+              "commit": "2222222222222222222222222222222222222222"
+            },
+            {
+              "单号": "D212",
+              "日": 27,
+              "状态": "成功"
+            }
+          ]
+        }
+      ],
+      "tool_ms": 0.247
+    },
+    {
+      "input_digest": "aa09699e2a18c4e00fe89acd8a6675494e8eae7ab39191a247a780b082287192",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1392,
+        "completion_tokens": 31,
+        "total_tokens": 1423,
+        "elapsed_ms": 2717,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "detail": "D212"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "record": "D212",
+          "detail": {
+            "branch": "work-212-1919",
+            "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae29"
+          }
+        }
+      ],
+      "tool_ms": 0.203
+    },
+    {
+      "input_digest": "ebb03ed24243e1630b3187f69556281b78f16e7b1c661f046af68801f3a2b06c",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1517,
+        "completion_tokens": 112,
+        "total_tokens": 1629,
+        "elapsed_ms": 4240,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-212-1919",
+            "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24",
+            "record": "D212",
+            "result": "仅提交号不同"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 17483,
+  "host": {
+    "tools": 4,
+    "operations": [
+      {
+        "lookup": "公益日"
+      },
+      {
+        "read": "r73722"
+      },
+      {
+        "history": "公益日"
+      },
+      {
+        "detail": "D212"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1392": "r73721",
+      "1919": "r73722"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 2513,
+        "node": "node",
+        "project": 4836,
+        "replica": 1919,
+        "service_key": "slot-1919",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-7372"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 2513,
+      "node": "node",
+      "observed": 21,
+      "project": 4836,
+      "replica": 1919,
+      "request": "read-7372",
+      "revision": {
+        "branch": "work-212-1919",
+        "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+      },
+      "service": "slot-1919",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    }
+  }
+}

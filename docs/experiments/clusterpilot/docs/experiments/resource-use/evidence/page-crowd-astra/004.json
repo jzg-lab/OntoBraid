@@ -1,0 +1,42 @@
+{
+  "task": "trial-5342-eight-A-83",
+  "case": "eight",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "5342",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 615,
+        "completion_tokens": 45,
+        "total_tokens": 660,
+        "elapsed_ms": 4425,
+        "served": "gpt-6.2-astra"
+      }
+    }
+  ],
+  "status": "format",
+  "bytes": 1237,
+  "before": 1,
+  "after": 1,
+  "objects": {},
+  "links": {},
+  "tools": 0,
+  "scans": 0,
+  "raw_links": 0,
+  "shown_links": 0,
+  "complete": [],
+  "elapsed_ms": 4431,
+  "formats": [
+    "trailing"
+  ],
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "seed": 83,
+    "shape": "busy",
+    "case": "eight",
+    "json_mode": true
+  },
+  "index": 4
+}

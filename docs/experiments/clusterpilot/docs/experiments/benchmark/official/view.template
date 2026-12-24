@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>数据库迁移 · ClusterPilot 测试实验室</title>
+<style>
+*{box-sizing:border-box}body,select,button{margin:0;color:#163835;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+body{background:#f1f6f5}main,.brand{max-width:1180px;padding:0 4vw;margin:auto}main{padding-bottom:50px}
+header{background:white;border-bottom:1px solid #d5e2e0}.brand,.strip,nav,label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{height:56px;font-size:16px;font-weight:650}.brand svg{width:28px}.strip{justify-content:space-between;margin:22px 0 12px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,31px);letter-spacing:-.03em}h2{font-size:20px}
+p,small,th{color:#516c68}small{font-size:13px}p{margin-top:7px}b{font-weight:620}a{color:#05695e}
+section{padding:18px 22px;background:white;border:1px solid #d6e5e2;border-radius:12px}
+nav{background:#dcebe8;border-radius:8px;gap:2px;padding:3px}
+button,select{cursor:pointer;border:none;background:transparent;border-radius:6px;padding:7px 14px;font-size:14px}
+select{border:1px solid #afc9c4;background:white;padding:6px 9px}
+button[aria-pressed=true]{background:#00695f;color:white}button:focus-visible,select:focus-visible{outline:3px solid #1476c3;outline-offset:2px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;font-size:14px;padding:11px 8px;border-bottom:1px solid #e0ebe9}
+th{font-size:13px;font-weight:520}tr>:first-child{text-align:left;padding-left:0}tr>:last-child{padding-right:0}tr:last-child td{border-bottom:0}
+.bar{min-width:146px;width:25%;text-align:left}.track{height:11px;border-radius:3px;background:#e6eeed}.fill{height:100%;background:#148675;border-radius:3px}
+.win,.ok{color:#007361;font-weight:650}.miss{color:#ac402c}.note{font-size:13px;border-top:1px solid #e0ebe9;padding-top:12px}
+.keys{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:#516c68}.token{width:12px;height:12px;background:#147d72;display:inline-block;border-radius:3px}
+.matrix{min-width:708px}.line{display:grid;grid-template-columns:108px repeat(20,1fr);gap:4px;align-items:center;margin:5px 0;font-size:14px}
+.line button,.line span{text-align:center;padding:5px 0;font-size:13px}.line button{background:#edf1f0;font-weight:600;border-radius:4px}
+.line .c1{background:#c9e6df}.line .c2{background:#91cfc1}.line .c3{background:#4b9e8e;color:#092922}
+.line .c4{background:#147d72;color:white}.line .c5{background:#004b45;color:white}
+.line .selected{box-shadow:inset 0 0 0 2px #c3690c}.line .number{font-size:12px;color:#526662}.line .number.selected{background:#fae3c3;color:#7e3c11}
+.line .number:hover,button:hover{filter:brightness(.93)}.detail{margin-top:20px;border-top:1px solid #d6e5e2;padding-top:16px}
+.label{font-size:13px;color:#516c68}#explain{margin-top:12px;font-size:14px}.minor{display:block;font-size:13px;color:#516c68;max-width:245px;white-space:normal}
+#proof td{padding:8px}.refs{max-width:230px;white-space:normal}footer{margin-top:18px;font-size:13px;color:#516c68}
+@media(max-width:720px){section{padding:12px}.strip{gap:9px;margin:17px 0 10px}.brand{font-size:15px;height:50px}nav button{padding:6px 10px}td,th{padding:8px 7px}.bar{min-width:88px}.line{grid-template-columns:92px repeat(20,1fr)}.matrix{min-width:640px}td:first-child,th:first-child,.line b{position:sticky;left:0;background:white;z-index:1}.refs{white-space:nowrap}.line b{font-size:13px}#proof td{padding:7px 5px}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#00695f"/><path d="M9 13l9-5 9 5v10l-9 5-9-5zM9 13l9 5 9-5m-9 5v10" stroke="white" stroke-width="1.7" fill="none"/><circle cx="18" cy="18" r="3" fill="#fff"/></svg>ClusterPilot 测试实验室</div></header>
+<main>
+<div class="strip"><h1>换库后，哪些记忆还管用？</h1><small>CL-Bench　/　Database Exploration</small></div>
+<p>DeepSeek V4.1 Flash 1214 · 40 道题，各跑 5 轮。第 21 题通知换库，所有组重新探查。按正确数、累计奖励排序。</p>
+<div class="strip"><nav aria-label="比较范围" id="phase"></nav><small id="scope"></small></div>
+<section><div class="scroll"><table id="board"></table></div>
+<p class="note">答对得 1 − 查询次数 ÷ 15，答错得 0。表中为五轮均分 ± 均值标准误。调用异常保留计零，Token 只加总网关已报告的用量。</p>
+<p class="note">同一前台的五种记忆配置，使用官方单轮执行器。公开榜的 Claude Code 配 Sonnet 4.6 得 22.053 ± 1.182，答对 126/200。仅可对照完整两阶段，未向榜单提交。</p></section>
+<div class="strip"><h2>逐题看记忆来源</h2><div class="keys">答对轮数 <span>0</span><i class="token" style="background:#dce5e3"></i><i class="token" style="background:#91cfc1"></i><i class="token"></i><i class="token" style="background:#004b45"></i><span>5</span></div></div>
+<section>
+<div class="scroll" id="grid"></div>
+<div class="strip detail"><b id="question"></b><label>查看
+<select id="round" aria-label="轮次"><option value="0">第 1 轮</option><option value="1">第 2 轮</option><option value="2">第 3 轮</option><option value="3">第 4 轮</option><option value="4">第 5 轮</option></select></label></div>
+<div class="scroll"><table id="proof"></table></div>
+<p id="explain"></p>
+</section>
+<footer>点击题号或色块切换题目。成功范例与失败提示列出同轮、同阶段的历史题号。Mem0 采用本机向量检索，复核组由程序比对双日志并标记失败尝试。题面、答案和原始 SQL 不在报告中。</footer>
+</main>
+<script>
+const data=/*RECORDS*/;
+const $=id=>document.getElementById(id);
+const names={reset:'每题重查',history:'全部成功范例',mem0:'Mem0 向量',graph:'Rust 双网',review:'双网加复核'};
+const keys=Object.keys(names), sum=arr=>arr.reduce((a,b)=>a+b,0), fmt=n=>n.toLocaleString('zh-CN');
+const status={timeout:'超时',RemoteError:'请求失败',JSONDecodeError:'解析失败',ValueError:'格式错误',guard:'查询拦截',budget:'次数用尽',label:'模型标签不符',deadline:'超时',scalar:'查询单值',answer:'直接作答'};
+let phase=0, focusId=null;
+const ids=Array.from(new Set(data.reset.map(r=>r[0]))).sort((a,b)=>a-b);
+function display(){
+  const stages=phase===0?[0,1]:[phase-1];
+  const visible=ids.filter(id=>stages.includes(Number(id>100)));
+  if(!visible.includes(focusId)) focusId=visible[0];
+  $('phase').innerHTML=['全部','迁移前','迁移后'].map((s,i)=>'<button data-index="'+i+'" aria-pressed="'+(phase===i)+'">'+s+'</button>').join('');
+  $('scope').textContent='每组 '+visible.length*5+' 次 · 每轮满分 '+visible.length;
+  const summary=keys.map(k=>{
+    const rows=data[k].filter(r=>visible.includes(r[0])), m=rows.length/5;
+    const scores=Array.from({length:5},(_,i)=>sum(rows.slice(i*m,(i+1)*m).map(r=>r[2])));
+    const score=sum(scores)/5, sem=Math.sqrt(sum(scores.map(v=>(v-score)**2))/20);
+    const total=i=>sum(rows.map(r=>r[i]));
+    return {k,score,sem,ok:total(1),pct:100*total(1)/rows.length,queries:total(3),calls:total(4),tokens:total(5),failed:rows.filter(r=>!['scalar','answer','budget','guard'].includes(r[6])).length};
+  }).sort((a,b)=>b.ok-a.ok || b.score-a.score);
+  $('board').innerHTML='<thead><tr><th>记忆方式</th><th class="bar">答对比例</th><th>正确数</th><th>累计奖励</th><th>SQL 查询</th><th>模型调用</th><th>调用异常</th><th>报告 Token</th></tr></thead><tbody>'+summary.map(d=>'<tr><td><b>'+names[d.k]+'</b></td><td class="bar"><div class="track"><div class="fill" style="width:'+d.pct+'%"></div></div></td><td>'+d.ok+' · '+d.pct.toFixed(1)+'%</td><td class="'+(d.score===Math.max(...summary.map(x=>x.score))?'win':'')+'">'+d.score.toFixed(3)+' ± '+d.sem.toFixed(3)+'</td><td>'+fmt(d.queries)+'</td><td>'+fmt(d.calls)+'</td><td>'+d.failed+'</td><td>'+fmt(d.tokens)+'</td></tr>').join('')+'</tbody>';
+  $('grid').innerHTML=stages.map(stage=>{
+    const cols=ids.slice(stage*20,stage*20+20);
+    return '<div class="matrix">'+['',...keys].map(k=>'<div class="line"><b>'+(names[k]||(stage?'迁移后':'迁移前'))+'</b>'+cols.map(id=>{
+      const n=k?sum(data[k].filter(r=>r[0]===id).map(r=>r[1])):id;
+      return '<button class="'+(k?'c'+n:'number')+(id===focusId?' selected':'')+'" data-q="'+id+'" aria-label="题 '+id+(k?' '+names[k]+' 答对 '+n+' 轮':'')+'">'+n+'</button>'
+    }).join('')+'</div>').join('')+'</div>';
+  }).join('');
+  detail();
+}
+function detail(){
+  const start=Number($('round').value)*40;
+  const pos=data.reset.slice(start,start+40).findIndex(r=>r[0]===focusId);
+  $('question').textContent='题 '+focusId+'　·　'+(pos<20?'迁移前':'迁移后')+'　·　本轮第 '+(pos+1)+' 题';
+  $('proof').innerHTML='<thead><tr><th>记忆方式</th><th>判定</th><th>奖励</th><th>查询</th><th>调用</th><th>报告 Token</th><th>交付</th><th>成功范例</th><th>失败提示</th></tr></thead><tbody>'+keys.map(k=>{
+    const [id,ok,score,q,c,t,s,h,b]=data[k][start+pos];
+    return '<tr><td>'+names[k]+'</td><td class="'+(ok?'ok':'miss')+'">'+(ok?'答对':'未答对')+'</td><td>'+score.toFixed(4)+'</td><td>'+q+'</td><td>'+c+'</td><td>'+fmt(t)+'</td><td>'+(status[s]||'调用异常')+'</td><td class="refs">'+(h.join('、')||'—')+'</td><td>'+(b.join('、')||'—')+'</td></tr>';
+  }).join('')+'</tbody>';
+  $('explain').textContent=pos%20===0?'本题是阶段首题。五组都从空记忆开始，查询次数含结构和格式探查。':'本题只有每题重查组重新获取结构和格式。其他组复用当前阶段的观察。';
+}
+$('phase').onclick=e=>{if(e.target.dataset.index!==undefined){phase=Number(e.target.dataset.index);display()}};
+$('grid').onclick=e=>{if(e.target.dataset.q){focusId=Number(e.target.dataset.q);for(const b of $('grid').querySelectorAll('button'))b.classList.toggle('selected',Number(b.dataset.q)===focusId);detail()}};
+$('round').onchange=detail;
+display();
+</script></html>

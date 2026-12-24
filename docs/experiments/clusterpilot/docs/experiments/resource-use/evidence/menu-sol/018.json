@@ -1,0 +1,36 @@
+{
+  "task": "intent-6259",
+  "prefix": "6259",
+  "case": "defer",
+  "model": "gpt-6.2-sol",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 263,
+        "completion_tokens": 13,
+        "total_tokens": 276,
+        "elapsed_ms": 2660,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "choice": "不执行"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "帆影公益日的预览，别给我发布副本的版本。只读查一下。",
+  "bytes": 526,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 2661,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "case": "defer",
+    "seed": 212,
+    "interface": "menu"
+  },
+  "index": 18
+}

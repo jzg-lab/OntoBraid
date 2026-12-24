@@ -1,0 +1,10 @@
+{
+  "search": "按名称或别名找可见候选。保留名称里的数字，完整命中优先。未查完不能认定唯一，同名要核对对象引用。",
+  "explore": "从已见对象沿指定方向展开。入边找使用方，出边看它依赖什么。只把问题允许的关系算作依赖。",
+  "dependencies": "沿 requires、has_copy、hosted_on 查可见登记。shared 为真时从资源反查使用方，从项目起查则先找资源再反查。项目经 has_copy 连到副本，副本再直接或间接依赖该库，也算该项目间接依赖。当前是否在用需另查，未核实仍保留项目。",
+  "resume": "用同一任务返回的游标续查，按顺序合并各页。truncated 为真表示未查完，即使本页没有新关系。",
+  "relation": "按已见关系引用核对两端、方向与条件。登记关系本身不能证明当前活动或授予操作权限。",
+  "route": "按指定方向找一条可见最短路径。不限关系时，连通也可能只是同组或中继，判断依赖请用 dependency_route。",
+  "dependency_route": "核对 from 到 to 是否沿 requires、has_copy、hosted_on 依赖。reverse 只改变起查端。omitted 表示省略的跳数，未查完要保留未知。",
+  "impact": "沿 requires 和 hosted_on 反查影响。只有 coverage_complete 为真才能在已核实的范围内排除影响。"
+}

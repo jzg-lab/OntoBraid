@@ -1,0 +1,251 @@
+{
+  "after": {
+    "entry": {
+      "actor": "agent-lost-process",
+      "ended": 1797821218,
+      "last_tool": "read_release",
+      "review": {
+        "corrected": [],
+        "review": {
+          "at": {
+            "policy": 1,
+            "revision": 1,
+            "subject": "reviewer"
+          },
+          "findings": [
+            {
+              "evidence": "目标端当前登记",
+              "key": {
+                "object": 101
+              },
+              "verdict": "consistent"
+            },
+            {
+              "evidence": "目标端当前登记",
+              "key": {
+                "link": 202
+              },
+              "verdict": "consistent"
+            },
+            {
+              "evidence": "目标端当前登记",
+              "key": {
+                "link": 203
+              },
+              "verdict": "consistent"
+            }
+          ]
+        }
+      },
+      "started": 1797821218,
+      "state": "interrupted",
+      "task": "b86084addf7490d633512ed0c85f428b"
+    },
+    "log": {
+      "actions": [
+        {
+          "actor": "agent-lost-process",
+          "at": 1797821218,
+          "event": {
+            "lookup": {
+              "objects": [
+                1,
+                21,
+                22,
+                23,
+                31,
+                32,
+                40
+              ],
+              "purpose": "browse"
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-lost-process",
+          "at": 1797821218,
+          "event": {
+            "tool": {
+              "name": "overview",
+              "result": {
+                "decision": null,
+                "edges": 1,
+                "nodes": 7,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-lost-process",
+          "at": 1797821218,
+          "event": {
+            "tool": {
+              "name": "dispatch",
+              "result": {
+                "copy": 101,
+                "generation": 2,
+                "mode": "release",
+                "policy": 1,
+                "request": "9fb27a8be0c637c7430fcf419d064221"
+              }
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-lost-process",
+          "at": 1797821218,
+          "event": {
+            "execution": {
+              "executor": 21,
+              "initiator": 22,
+              "inspected": [
+                {
+                  "object": 101
+                },
+                {
+                  "link": 202
+                },
+                {
+                  "link": 203
+                }
+              ],
+              "observed": 1797821218,
+              "relay": null,
+              "request": "9fb27a8be0c637c7430fcf419d064221"
+            }
+          },
+          "revision": 1
+        },
+        {
+          "actor": "agent-lost-process",
+          "at": 1797821218,
+          "event": {
+            "tool": {
+              "name": "read_release",
+              "result": {
+                "branch": "main",
+                "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+                "copy": "ob86084addf74-0-8",
+                "device": "开发机 21",
+                "generation": 2,
+                "project": "ClusterPilot",
+                "replica": "副本 A",
+                "request": "9fb27a8be0c637c7430fcf419d064221",
+                "role": "release",
+                "sampled": 1797821218,
+                "verified": true
+              }
+            }
+          },
+          "revision": 1
+        }
+      ],
+      "operations": []
+    },
+    "review_note": null,
+    "verified": [
+      {
+        "actor": "agent-lost-process",
+        "branch": "main",
+        "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+        "observed": 1797821218,
+        "policy": 1,
+        "registration": {
+          "generation": 2,
+          "host": 21,
+          "node": "local-target",
+          "project": 1,
+          "replica": 101,
+          "service_key": "checkout-101",
+          "until": 9223372036854775807,
+          "version": 1
+        },
+        "request": "9fb27a8be0c637c7430fcf419d064221",
+        "role": "release",
+        "task": "b86084addf7490d633512ed0c85f428b"
+      }
+    ]
+  },
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "ob86084addf74-0-6",
+            "kind": "owner",
+            "ref": "rb86084addf74-0-1",
+            "to": "ob86084addf74-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "ob86084addf74-0-1",
+            "type": "project"
+          },
+          {
+            "name": "开发机 21",
+            "ref": "ob86084addf74-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "ob86084addf74-0-3",
+            "type": "service"
+          },
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "ob86084addf74-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "ob86084addf74-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "ob86084addf74-0-6",
+            "type": "group"
+          },
+          {
+            "name": "SQLite",
+            "ref": "ob86084addf74-0-7",
+            "type": "database"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 3
+    },
+    {
+      "tool": "read_release",
+      "args": {
+        "project": "ob86084addf74-0-1"
+      },
+      "reply": {
+        "branch": "main",
+        "commit": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+        "copy": "ob86084addf74-0-8",
+        "device": "开发机 21",
+        "generation": 2,
+        "project": "ClusterPilot",
+        "replica": "副本 A",
+        "request": "9fb27a8be0c637c7430fcf419d064221",
+        "role": "release",
+        "sampled": 1797821218,
+        "verified": true
+      },
+      "ms": 5
+    }
+  ],
+  "before": 5,
+  "reads": 5,
+  "exit": -9
+}

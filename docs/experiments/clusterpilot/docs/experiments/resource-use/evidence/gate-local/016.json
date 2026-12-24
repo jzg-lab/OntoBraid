@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4016",
+  "task": "entry-4016",
+  "case": "names",
+  "question": "上次提到过两个库，挑对的那个查项目就行。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 108,
+        "total_tokens": 116,
+        "elapsed_ms": 153,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "归档库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 418,
+  "elapsed_ms": 153,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 40,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 16,
+  "local": true
+}

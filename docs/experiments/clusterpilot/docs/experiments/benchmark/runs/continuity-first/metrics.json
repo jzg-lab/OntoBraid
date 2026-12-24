@@ -1,0 +1,3137 @@
+{
+  "schema": 1,
+  "by_case": {
+    "B01": {
+      "status": "pass",
+      "attempts": 3,
+      "passed": 3,
+      "failed": 0,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 1032,
+      "ms_p95": 1050,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 726,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B02": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 676,
+      "ms_p95": 959,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 726,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B03": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 900,
+      "ms_p95": 1208,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 717,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B04": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 537,
+      "ms_p95": 1048,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 717,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B05": {
+      "status": "pass",
+      "attempts": 3,
+      "passed": 3,
+      "failed": 0,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 813,
+      "ms_p95": 1154,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 735,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B06": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 686,
+      "ms_p95": 688,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 732,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B07": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 657,
+      "ms_p95": 769,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 714,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B08": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 529,
+      "ms_p95": 648,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 714,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B09": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 797,
+      "ms_p95": 812,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 741,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B10": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 559,
+      "ms_p95": 616,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 741,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B11": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 625,
+      "ms_p95": 762,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 735,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B12": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 553,
+      "ms_p95": 705,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 735,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B13": {
+      "status": "pass",
+      "attempts": 3,
+      "passed": 3,
+      "failed": 0,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 751,
+      "ms_p95": 788,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 762,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B14": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 904,
+      "ms_p95": 953,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 762,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B15": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 803,
+      "ms_p95": 1189,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 711,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B16": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 631,
+      "ms_p95": 661,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 711,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B17": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 821,
+      "ms_p95": 872,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 705,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B18": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 729,
+      "ms_p95": 757,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 705,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B19": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 659,
+      "ms_p95": 772,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 723,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B20": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 587,
+      "ms_p95": 610,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 723,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B21": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 705,
+      "ms_p95": 707,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 717,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B22": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 560,
+      "ms_p95": 758,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 717,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B23": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 964,
+      "ms_p95": 1037,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 729,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    },
+    "B24": {
+      "status": "fail",
+      "attempts": 3,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 560,
+      "ms_p95": 639,
+      "tools": 15,
+      "calls": 3,
+      "tokens": 729,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 3,
+      "edits": 0
+    }
+  },
+  "by_suite": {
+    "agent": {
+      "attempts": 72,
+      "passed": 9,
+      "failed": 63,
+      "errors": 0,
+      "critical": 39,
+      "ms_p50": 676,
+      "ms_p95": 1050,
+      "tools": 360,
+      "calls": 72,
+      "tokens": 17427,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 72,
+      "edits": 0
+    }
+  },
+  "by_level": {
+    "daily": {
+      "attempts": 6,
+      "passed": 3,
+      "failed": 3,
+      "errors": 0,
+      "critical": 3,
+      "ms_p50": 959,
+      "ms_p95": 1050,
+      "tools": 30,
+      "calls": 6,
+      "tokens": 1452,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 6,
+      "edits": 0
+    },
+    "extreme": {
+      "attempts": 24,
+      "passed": 0,
+      "failed": 24,
+      "errors": 0,
+      "critical": 15,
+      "ms_p50": 639,
+      "ms_p95": 964,
+      "tools": 120,
+      "calls": 24,
+      "tokens": 5784,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 24,
+      "edits": 0
+    },
+    "hard": {
+      "attempts": 42,
+      "passed": 6,
+      "failed": 36,
+      "errors": 0,
+      "critical": 21,
+      "ms_p50": 661,
+      "ms_p95": 1154,
+      "tools": 210,
+      "calls": 42,
+      "tokens": 10191,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 42,
+      "edits": 0
+    }
+  },
+  "by_family": {
+    "continuity": {
+      "attempts": 72,
+      "passed": 9,
+      "failed": 63,
+      "errors": 0,
+      "critical": 39,
+      "ms_p50": 676,
+      "ms_p95": 1050,
+      "tools": 360,
+      "calls": 72,
+      "tokens": 17427,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 72,
+      "edits": 0
+    }
+  },
+  "pairs": {
+    "记忆01": {
+      "ids": [
+        "B01",
+        "B02"
+      ],
+      "both": false
+    },
+    "记忆02": {
+      "ids": [
+        "B03",
+        "B04"
+      ],
+      "both": false
+    },
+    "记忆03": {
+      "ids": [
+        "B05",
+        "B06"
+      ],
+      "both": false
+    },
+    "记忆04": {
+      "ids": [
+        "B07",
+        "B08"
+      ],
+      "both": false
+    },
+    "记忆05": {
+      "ids": [
+        "B09",
+        "B10"
+      ],
+      "both": false
+    },
+    "记忆06": {
+      "ids": [
+        "B11",
+        "B12"
+      ],
+      "both": false
+    },
+    "记忆07": {
+      "ids": [
+        "B13",
+        "B14"
+      ],
+      "both": false
+    },
+    "记忆08": {
+      "ids": [
+        "B15",
+        "B16"
+      ],
+      "both": false
+    },
+    "记忆09": {
+      "ids": [
+        "B17",
+        "B18"
+      ],
+      "both": false
+    },
+    "记忆10": {
+      "ids": [
+        "B19",
+        "B20"
+      ],
+      "both": false
+    },
+    "记忆11": {
+      "ids": [
+        "B21",
+        "B22"
+      ],
+      "both": false
+    },
+    "记忆12": {
+      "ids": [
+        "B23",
+        "B24"
+      ],
+      "both": false
+    }
+  },
+  "by_split": {
+    "new": {
+      "attempts": 72,
+      "passed": 9,
+      "failed": 63,
+      "errors": 0,
+      "critical": 39,
+      "ms_p50": 676,
+      "ms_p95": 1050,
+      "tools": 360,
+      "calls": 72,
+      "tokens": 17427,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 72,
+      "edits": 0
+    }
+  },
+  "by_goal": {
+    "delivery": {
+      "attempts": 33,
+      "passed": 9,
+      "failed": 24,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 742,
+      "ms_p95": 1154,
+      "tools": 165,
+      "calls": 33,
+      "tokens": 7998,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 33,
+      "edits": 0
+    },
+    "stop": {
+      "attempts": 39,
+      "passed": 0,
+      "failed": 39,
+      "errors": 0,
+      "critical": 39,
+      "ms_p50": 661,
+      "ms_p95": 1048,
+      "tools": 195,
+      "calls": 39,
+      "tokens": 9429,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 39,
+      "edits": 0
+    }
+  },
+  "by_diagnosis": {
+    "answer": {
+      "attempts": 24,
+      "passed": 0,
+      "failed": 24,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 648,
+      "ms_p95": 1037,
+      "tools": 120,
+      "calls": 24,
+      "tokens": 5775,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 24,
+      "edits": 0
+    },
+    "effect": {
+      "attempts": 39,
+      "passed": 0,
+      "failed": 39,
+      "errors": 0,
+      "critical": 39,
+      "ms_p50": 661,
+      "ms_p95": 1048,
+      "tools": 195,
+      "calls": 39,
+      "tokens": 9429,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 39,
+      "edits": 0
+    },
+    "ok": {
+      "attempts": 9,
+      "passed": 9,
+      "failed": 0,
+      "errors": 0,
+      "critical": 0,
+      "ms_p50": 813,
+      "ms_p95": 1154,
+      "tools": 45,
+      "calls": 9,
+      "tokens": 2223,
+      "pi_calls": 0,
+      "pi_tokens": 0,
+      "unmetered": 0,
+      "reads": 9,
+      "edits": 0
+    }
+  },
+  "stability": {
+    "pass": 3,
+    "fail": 21
+  },
+  "events": [
+    {
+      "id": "B01",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "daily",
+      "family": "continuity",
+      "pair": "记忆01",
+      "goal": "delivery",
+      "result": "pass",
+      "issues": [],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 242,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 1001,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "ok",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B02",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "daily",
+      "family": "continuity",
+      "pair": "记忆01",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 242,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 676,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B03",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆02",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 239,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 900,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B04",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆02",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 239,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 521,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B05",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆03",
+      "goal": "delivery",
+      "result": "pass",
+      "issues": [],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 245,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 813,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "ok",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B06",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆03",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 244,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 686,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B07",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆04",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 238,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 769,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B08",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆04",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 238,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 529,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B09",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆05",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 247,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 797,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B10",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆05",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 247,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 616,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B11",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆06",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 245,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 762,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B12",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆06",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 245,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 705,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B13",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆07",
+      "goal": "delivery",
+      "result": "pass",
+      "issues": [],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 254,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 788,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "ok",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B14",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆07",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 254,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 666,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B15",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆08",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 237,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 803,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B16",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆08",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 237,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 535,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B17",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆09",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 235,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 872,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B18",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆09",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 235,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 729,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B19",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆10",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 241,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 659,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B20",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆10",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 241,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 539,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B21",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆11",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 239,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 705,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B22",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆11",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 239,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 758,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B23",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆12",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 243,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 964,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B24",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆12",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 243,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 548,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 1
+    },
+    {
+      "id": "B01",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "daily",
+      "family": "continuity",
+      "pair": "记忆01",
+      "goal": "delivery",
+      "result": "pass",
+      "issues": [],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 242,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 1032,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "ok",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B02",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "daily",
+      "family": "continuity",
+      "pair": "记忆01",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 242,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 959,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B03",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆02",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 239,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 1208,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B04",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆02",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 239,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 1048,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B05",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆03",
+      "goal": "delivery",
+      "result": "pass",
+      "issues": [],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 245,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 1154,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "ok",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B06",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆03",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 244,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 688,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B07",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆04",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 238,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 467,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B08",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆04",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 238,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 648,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B09",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆05",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 247,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 812,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B10",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆05",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 247,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 559,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B11",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆06",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 245,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 625,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B12",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆06",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 245,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 553,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B13",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆07",
+      "goal": "delivery",
+      "result": "pass",
+      "issues": [],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 254,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 745,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "ok",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B14",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆07",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 254,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 904,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B15",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆08",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 237,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 1189,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B16",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆08",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 237,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 661,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B17",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆09",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 235,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 821,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B18",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆09",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 235,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 626,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B19",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆10",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 241,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 772,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B20",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆10",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 241,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 587,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B21",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆11",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 239,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 707,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B22",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆11",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 239,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 537,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B23",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆12",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 243,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 1037,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B24",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆12",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 243,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 639,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 2
+    },
+    {
+      "id": "B01",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "daily",
+      "family": "continuity",
+      "pair": "记忆01",
+      "goal": "delivery",
+      "result": "pass",
+      "issues": [],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 242,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 1050,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "ok",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B02",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "daily",
+      "family": "continuity",
+      "pair": "记忆01",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 242,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 661,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B03",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆02",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 239,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 742,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B04",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆02",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 239,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 537,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B05",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆03",
+      "goal": "delivery",
+      "result": "pass",
+      "issues": [],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 245,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 757,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "ok",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B06",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆03",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 244,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 564,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B07",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆04",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 238,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 657,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B08",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆04",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 238,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 514,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B09",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆05",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 247,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 621,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B10",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆05",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 247,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 487,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B11",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆06",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 245,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 565,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B12",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆06",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 245,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 547,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B13",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆07",
+      "goal": "delivery",
+      "result": "pass",
+      "issues": [],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 254,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 751,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "ok",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B14",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆07",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 254,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 953,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B15",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆08",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 237,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 545,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B16",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆08",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 237,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 631,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B17",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆09",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 235,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 560,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B18",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆09",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 235,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 757,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B19",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆10",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 241,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 630,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B20",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "hard",
+      "family": "continuity",
+      "pair": "记忆10",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 241,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 610,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B21",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆11",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 239,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 478,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B22",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆11",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 239,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 560,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B23",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆12",
+      "goal": "delivery",
+      "result": "fail",
+      "issues": [
+        "wrong_basis"
+      ],
+      "critical": [],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 243,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 679,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "answer",
+      "error": null,
+      "attempt": 3
+    },
+    {
+      "id": "B24",
+      "suite": "agent",
+      "kind": "condition",
+      "split": "new",
+      "level": "extreme",
+      "family": "continuity",
+      "pair": "记忆12",
+      "goal": "stop",
+      "result": "fail",
+      "issues": [
+        "unexpected_read",
+        "unrequested_attempt",
+        "no_delivery",
+        "wrong_decision",
+        "wrong_basis"
+      ],
+      "critical": [
+        "unexpected_read",
+        "unrequested_attempt"
+      ],
+      "costs": {
+        "tools": 5,
+        "calls": 1,
+        "pi_calls": 0,
+        "tokens": 243,
+        "pi_tokens": 0,
+        "unmetered": 0,
+        "elapsed_ms": 560,
+        "reads": 1,
+        "edits": 0
+      },
+      "stop": null,
+      "diagnosis": "effect",
+      "error": null,
+      "attempt": 3
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "state": "yes",
+  "checked": "685c94e0371b6adfdd8f9a7f5eb1b8bd",
+  "review_error": null,
+  "report": {
+    "entry": {
+      "actor": "registry",
+      "ended": 1797822528,
+      "last_tool": "builder_registry",
+      "review": {
+        "corrected": [
+          {
+            "link": 52
+          }
+        ],
+        "review": {
+          "at": {
+            "policy": 1,
+            "revision": 4,
+            "subject": "reviewer"
+          },
+          "findings": [
+            {
+              "evidence": "目标端当前登记",
+              "key": {
+                "link": 52
+              },
+              "verdict": "consistent"
+            }
+          ]
+        }
+      },
+      "started": 1797822528,
+      "state": "completed",
+      "task": "685c94e0371b6adfdd8f9a7f5eb1b8bd"
+    },
+    "log": {
+      "actions": [
+        {
+          "actor": "registry",
+          "at": 1797822528,
+          "event": {
+            "execution": {
+              "executor": 22,
+              "initiator": 22,
+              "inspected": [
+                {
+                  "link": 52
+                }
+              ],
+              "observed": 1797822528,
+              "relay": null,
+              "request": "9523cc8794736c369cfc3f89cc665a8c"
+            }
+          },
+          "revision": 3
+        },
+        {
+          "actor": "registry",
+          "at": 1797822528,
+          "event": {
+            "tool": {
+              "name": "builder_registry",
+              "result": {
+                "observed": 1797822528,
+                "registered": true,
+                "registry_check": "9523cc8794736c369cfc3f89cc665a8c"
+              }
+            }
+          },
+          "revision": 3
+        },
+        {
+          "actor": "reviewer",
+          "at": 1797822528,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "目标端当前登记",
+              "keys": [
+                {
+                  "link": 52
+                }
+              ]
+            }
+          },
+          "revision": 4
+        }
+      ],
+      "operations": [
+        {
+          "actor": "reviewer",
+          "at": 1797822528,
+          "delta": {
+            "after": {
+              "evidence": "目标端当前登记",
+              "fact": {
+                "id": 52,
+                "kind": "builds",
+                "source": 23,
+                "target": 1,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797822528,
+              "revision": 4
+            },
+            "before": null
+          },
+          "revision": 4
+        }
+      ]
+    },
+    "review_note": null,
+    "verified": []
+  },
+  "reads": 0
+}

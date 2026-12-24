@@ -1,0 +1,35 @@
+{
+  "task": "trial-9843-native-A-83",
+  "case": "native",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "9843",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 326,
+        "completion_tokens": 41,
+        "total_tokens": 367,
+        "elapsed_ms": 6069,
+        "served": "gpt-6.2-astra"
+      }
+    }
+  ],
+  "status": "format",
+  "bytes": 1237,
+  "before": 1,
+  "after": 1,
+  "objects": {},
+  "links": {},
+  "tools": 0,
+  "scans": 0,
+  "elapsed_ms": 6076,
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "shape": "deep",
+    "seed": 83,
+    "case": "native"
+  },
+  "index": 5
+}

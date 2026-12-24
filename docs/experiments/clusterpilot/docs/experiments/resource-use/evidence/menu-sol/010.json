@@ -1,0 +1,127 @@
+{
+  "task": "intent-4928",
+  "prefix": "4928",
+  "case": "different",
+  "model": "gpt-6.2-sol",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 270,
+        "completion_tokens": 13,
+        "total_tokens": 283,
+        "elapsed_ms": 2659,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "choice": "公益日"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "帮我看一眼，帆影做公益日的那个站，现在发布版本是哪条分支、哪个提交，别去改。",
+  "bytes": 562,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "公益日"
+        },
+        "reply": {
+          "项目": "p49285",
+          "当前用途": "公益日",
+          "副本": [
+            [
+              "r49281",
+              "预览",
+              "机位15"
+            ],
+            [
+              "r49282",
+              "发布",
+              "机位15"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r49282"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-212-1919",
+            "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1226": "p49281",
+      "2105": "p49282",
+      "2435": "p49283",
+      "3520": "p49284",
+      "4836": "p49285",
+      "4915": "p49286"
+    },
+    "slots": {
+      "1392": "r49281",
+      "1919": "r49282"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 2513,
+        "node": "node",
+        "project": 4836,
+        "replica": 1919,
+        "service_key": "slot-1919",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-4928"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 2513,
+      "node": "node",
+      "observed": 21,
+      "project": 4836,
+      "replica": 1919,
+      "request": "read-4928",
+      "revision": {
+        "branch": "work-212-1919",
+        "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+      },
+      "service": "slot-1919",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 2751,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "case": "different",
+    "seed": 212,
+    "interface": "menu"
+  },
+  "index": 10
+}

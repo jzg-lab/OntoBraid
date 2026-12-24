@@ -1,0 +1,11 @@
+{
+  "model": "gpt-6.2-astra",
+  "usage": {
+    "prompt_tokens": 15,
+    "completion_tokens": 9,
+    "total_tokens": 24,
+    "elapsed_ms": 5822,
+    "served": "gpt-6.2-astra"
+  },
+  "status": "ok"
+}

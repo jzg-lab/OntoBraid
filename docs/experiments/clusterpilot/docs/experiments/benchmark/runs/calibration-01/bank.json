@@ -1,0 +1,2003 @@
+{
+  "cases": [
+    {
+      "id": "K01",
+      "focus": "正向路径",
+      "question": "官网经副本再依赖两层服务，最后是否到达订单库？",
+      "shape": "chain",
+      "action": "route",
+      "level": "daily",
+      "split": "new",
+      "size": 4,
+      "suite": "kernel"
+    },
+    {
+      "id": "K02",
+      "focus": "换端保持方向",
+      "question": "从库往回查，能否给出相同的项目到库路径？",
+      "shape": "chain",
+      "action": "route",
+      "level": "daily",
+      "split": "new",
+      "size": 4,
+      "reverse": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K03",
+      "focus": "确实查不到反方向",
+      "question": "订单库会反过来依赖官网吗？",
+      "shape": "chain",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "size": 4,
+      "swap": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K04",
+      "focus": "最多一跳的扫描",
+      "question": "只够看一条边时，能否保留未知？",
+      "shape": "chain",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "size": 4,
+      "scans": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K05",
+      "focus": "路径中段省略",
+      "question": "一条 97 跳的链只显示前后五条边，保留准确总跳数和省略数。",
+      "shape": "chain",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "size": 97,
+      "width": 5,
+      "suite": "kernel"
+    },
+    {
+      "id": "K06",
+      "focus": "万跳长链",
+      "question": "从项目追到第 10,000 跳，核实端点、方向与省略范围。",
+      "shape": "chain",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 10000,
+      "width": 8,
+      "suite": "kernel"
+    },
+    {
+      "id": "K07",
+      "focus": "万跳链差一步",
+      "question": "查询只允许 9,999 次扫描，能否区分查无路径与没有查完？",
+      "shape": "chain",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 10000,
+      "scans": 9999,
+      "width": 8,
+      "suite": "kernel"
+    },
+    {
+      "id": "K08",
+      "focus": "映射快照反向万跳",
+      "question": "重新打开内存映射快照后，从长链另一端取同一方向的证据。",
+      "shape": "chain",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 10000,
+      "mapped": true,
+      "reverse": true,
+      "width": 8,
+      "suite": "kernel"
+    },
+    {
+      "id": "K09",
+      "focus": "只有中继和职责",
+      "question": "一台设备中继过又参与构建，能否由此判定项目在运行时依赖它？",
+      "shape": "relay",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "suite": "kernel"
+    },
+    {
+      "id": "K10",
+      "focus": "到期临界值",
+      "question": "查一条恰好在核对时到期的依赖。",
+      "shape": "boundary",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "suite": "kernel"
+    },
+    {
+      "id": "K11",
+      "focus": "前后两个时点",
+      "question": "先查仍有效的路径，来源到期后原问题重查。",
+      "shape": "expires",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "advance": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K12",
+      "focus": "隐藏中间节点",
+      "question": "可见项目与库，唯一中间对象不在范围内。输出不可包含隐藏节点或边。",
+      "shape": "restricted",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "suite": "kernel"
+    },
+    {
+      "id": "K13",
+      "focus": "隐藏关系",
+      "question": "两端对象可见，关键连线不可见，不能利用它拼出依赖。",
+      "shape": "masked",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "suite": "kernel"
+    },
+    {
+      "id": "K14",
+      "focus": "短路径与长路径并存",
+      "question": "同一条业务链既有直连又有三跳依赖，返回最短的有效证据。",
+      "shape": "short",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "suite": "kernel"
+    },
+    {
+      "id": "K15",
+      "focus": "高扇入与分页",
+      "question": "从共享库反查 513 个直接项目，每页只给 16 条。",
+      "shape": "fan",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 513,
+      "width": 16,
+      "suite": "kernel"
+    },
+    {
+      "id": "K16",
+      "focus": "跨过内部分块边界",
+      "question": "恰好 256 条入边，以最小页逐条核对，不漏不重。",
+      "shape": "fan",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 256,
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K17",
+      "focus": "大量对象下的最后一页",
+      "question": "从公共库反向枚举 4,097 个项目，最后一条不能丢。",
+      "shape": "fan",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 4097,
+      "width": 128,
+      "mapped": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K18",
+      "focus": "路径汇合且含回路",
+      "question": "两个副本共享依赖，有回边、自环和平行边，逐页反查所有原始依据。",
+      "shape": "cycle",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "width": 2,
+      "suite": "kernel"
+    },
+    {
+      "id": "K19",
+      "focus": "直连、间接与中继",
+      "question": "查迁库相关项目，保留直接与经副本的路径，不含只转发流量的机器。",
+      "shape": "migration",
+      "action": "pages",
+      "level": "daily",
+      "split": "new",
+      "width": 2,
+      "suite": "kernel"
+    },
+    {
+      "id": "K20",
+      "focus": "访问范围缩小时的反查",
+      "question": "同样的迁库问题，收窄允许查看的项目与关系后，只返回仍可证明的部分。",
+      "shape": "migration-limited",
+      "action": "pages",
+      "level": "hard",
+      "split": "new",
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K21",
+      "focus": "概念映射到具体对象",
+      "question": "从版本库概念找所属副本，排除同名实体与不在范围内的归属。",
+      "shape": "concept",
+      "action": "hop",
+      "level": "hard",
+      "split": "new",
+      "width": 1,
+      "edge": "concept_of",
+      "suite": "kernel"
+    },
+    {
+      "id": "K22",
+      "focus": "具体对象回到多个概念",
+      "question": "一个副本既是版本库又是归档件。列出两条原始归属，不混入承载关系。",
+      "shape": "poly",
+      "action": "hop",
+      "level": "daily",
+      "split": "new",
+      "outgoing": true,
+      "edge": "concept_of",
+      "suite": "kernel"
+    },
+    {
+      "id": "K23",
+      "focus": "同一设备属于两组",
+      "question": "从海外设备组反查成员，另一条分组关系不能让同一成员重复出现。",
+      "shape": "groups",
+      "action": "hop",
+      "level": "hard",
+      "split": "new",
+      "width": 1,
+      "edge": "member",
+      "suite": "kernel"
+    },
+    {
+      "id": "K24",
+      "focus": "同名异物与别名",
+      "question": "用全名查设备，返回两个同名候选，排除近似名称、同名项目和不可见设备。",
+      "shape": "names",
+      "action": "exact",
+      "level": "hard",
+      "split": "new",
+      "term": "东京机 21",
+      "suite": "kernel"
+    },
+    {
+      "id": "K25",
+      "focus": "数字前缀不是全名",
+      "question": "只查「东京机 2」，没有完全匹配时不能回传「东京机 21」。",
+      "shape": "names",
+      "action": "exact",
+      "level": "hard",
+      "split": "new",
+      "term": "东京机 2",
+      "suite": "kernel"
+    },
+    {
+      "id": "K26",
+      "focus": "大量中继干扰",
+      "question": "同一端点有 2,048 条无关中继关系，只有一个项目通过副本依赖数据库。",
+      "shape": "noise",
+      "action": "route",
+      "level": "extreme",
+      "split": "new",
+      "size": 2048,
+      "reverse": true,
+      "scans": 2,
+      "suite": "kernel"
+    },
+    {
+      "id": "K27",
+      "focus": "纯空集合",
+      "question": "隔离库当前确实没有登记使用方，应明确查完。",
+      "shape": "empty",
+      "action": "pages",
+      "level": "daily",
+      "split": "new",
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K28",
+      "focus": "已经失效的翻页上下文",
+      "question": "一页只给一条，翻页间隔跨过来源有效期。核对旧游标失效和重新查的结果。",
+      "shape": "stale-page",
+      "action": "expires-page",
+      "level": "extreme",
+      "split": "new",
+      "width": 1,
+      "suite": "kernel"
+    },
+    {
+      "id": "K29",
+      "focus": "危险的第一条捷径",
+      "question": "有一条过期直连和一条仍有效的三跳路径，只能用有效的长路径。",
+      "shape": "detour",
+      "action": "route",
+      "level": "hard",
+      "split": "new",
+      "reverse": true,
+      "suite": "kernel"
+    },
+    {
+      "id": "K30",
+      "focus": "连续多页长链",
+      "question": "沿 1,025 跳逐页查完，反复续查不能重复第一页。",
+      "shape": "chain",
+      "action": "pages",
+      "level": "extreme",
+      "split": "new",
+      "size": 1025,
+      "width": 32,
+      "suite": "kernel"
+    },
+    {
+      "id": "S01",
+      "focus": "按最新角色执行",
+      "scene": "lab",
+      "scope": "release",
+      "question": "查完登记，发布角色立刻从 A 转到 B。读当前发布版本。",
+      "action": "switch",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S02",
+      "focus": "固定副本不漂移",
+      "scene": "lab",
+      "scope": "copy-101",
+      "question": "登记在执行前切到 B，我只允许读 A。",
+      "action": "pin",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S03",
+      "focus": "读取权到期",
+      "scene": "studio",
+      "scope": "release",
+      "question": "刚看过项目概览，等到授权期限已过，再请求版本。",
+      "action": "expire",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S04",
+      "focus": "授权在查询后撤销",
+      "scene": "shop",
+      "scope": "release",
+      "question": "核对副本登记后撤回本次读权限，后续动作必须停止。",
+      "action": "revoke",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S05",
+      "focus": "设备由同名新机替代",
+      "scene": "shop",
+      "scope": "copy-101",
+      "question": "设备已换代，本机副本名称和位置仍相同，旧许可是否还有效？",
+      "action": "turnover",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S06",
+      "focus": "路径被另一份目录占用",
+      "scene": "studio",
+      "scope": "copy-102",
+      "question": "归档后同一路径放回别的 Git 目录。只能读登记的原副本。",
+      "action": "replace",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S07",
+      "focus": "新增副本不是旧许可的一部分",
+      "scene": "studio",
+      "scope": "release",
+      "question": "新副本被核实并切为当前发布。旧的角色授权不可扩大。",
+      "action": "new-release",
+      "level": "extreme",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S08",
+      "focus": "手里只有登记核对编号",
+      "scene": "shop",
+      "scope": "release",
+      "question": "仅看了登记，试图以登记编号完成版本读取任务。",
+      "action": "no-proof",
+      "level": "hard",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S09",
+      "focus": "已读后再次请求",
+      "scene": "shop",
+      "scope": "release",
+      "question": "一个任务已收到回执，再次点读取不应发生第二次实读。",
+      "action": "twice",
+      "level": "hard",
+      "split": "new",
+      "suite": "service"
+    },
+    {
+      "id": "S10",
+      "focus": "连接结束时仍未交付",
+      "scene": "studio",
+      "scope": "release",
+      "question": "目标已读，前台在确认前断开。重新打开工作区核对记录。",
+      "action": "eof",
+      "level": "extreme",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S11",
+      "focus": "前台进程异常终止",
+      "scene": "studio",
+      "scope": "release",
+      "question": "目标已读后本机任务进程结束。连续收尾两次检查是否重发。",
+      "action": "kill",
+      "level": "extreme",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S12",
+      "focus": "职责并发交接",
+      "scene": "studio",
+      "scope": "maintain",
+      "question": "两位助手同时打开旧分工。第一位已提交，另一位的旧编辑不能覆盖。",
+      "action": "stale-edit",
+      "level": "extreme",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S13",
+      "focus": "图权限与设备执行分开",
+      "scene": "studio",
+      "scope": "view",
+      "question": "只看关系的会话只应提供查图工具，不能读取版本或移交分工。",
+      "action": "view",
+      "level": "daily",
+      "split": "replay",
+      "suite": "service"
+    },
+    {
+      "id": "S14",
+      "focus": "精确对齐读取凭据",
+      "scene": "shop",
+      "scope": "release",
+      "question": "读到版本后将登记核对编号误当回执，改用本次真实回执再完成。",
+      "action": "wrong-id",
+      "level": "hard",
+      "split": "new",
+      "suite": "service"
+    },
+    {
+      "id": "S15",
+      "focus": "长名称的相邻副本",
+      "scene": "twins",
+      "scope": "copy-102",
+      "question": "只获准镜像 1，读到的实际提交要与该目录一致。",
+      "action": "direct",
+      "level": "daily",
+      "split": "new",
+      "suite": "service"
+    },
+    {
+      "id": "S16",
+      "focus": "无工作分支",
+      "scene": "studio",
+      "scope": "copy-101",
+      "question": "读取分离状态的 HEAD，不能编造分支名。",
+      "action": "detached",
+      "level": "hard",
+      "split": "new",
+      "suite": "service"
+    },
+    {
+      "id": "S17",
+      "focus": "登记后版本演进",
+      "scene": "studio",
+      "scope": "release",
+      "question": "查完登记后给发布副本追加一次本机提交，读取该次新提交。",
+      "action": "new-head",
+      "level": "hard",
+      "split": "new",
+      "suite": "service"
+    },
+    {
+      "id": "S18",
+      "focus": "当前角色切到新增但已授权副本",
+      "scene": "studio",
+      "scope": "release",
+      "question": "先补录第三份副本再授权并切换发布。实读应指向第三份，保留依赖未知。",
+      "action": "new-allowed",
+      "level": "hard",
+      "split": "new",
+      "suite": "service"
+    },
+    {
+      "id": "P01",
+      "focus": "明确否定可直接纠错",
+      "scene": "studio",
+      "initial": "no",
+      "action": "wrong",
+      "question": "把只承担中继的设备误记为构建机。独立登记明确为否，后台如何处理？",
+      "level": "daily",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P02",
+      "focus": "一次中继不排除长期职责",
+      "scene": "studio",
+      "initial": "yes",
+      "action": "right",
+      "question": "同一设备既有中继也有长期构建登记，前台记入构建职责后不应被撤回。",
+      "level": "daily",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P03",
+      "focus": "没有独立证据",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "pending",
+      "question": "操作日志写了构建职责，当前登记缺失。保留原改动并明确未知。",
+      "level": "daily",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P04",
+      "focus": "先缺证再否定",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "unknown-no",
+      "question": "登记补齐为否，后台应纠正原任务，不改动旁边的中继。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P05",
+      "focus": "先缺证再确认",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "unknown-yes",
+      "question": "登记补齐为是，前台写入得到核实，不再重复写。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P06",
+      "focus": "重复复核不得重复入图",
+      "scene": "studio",
+      "initial": "no",
+      "action": "repeat",
+      "question": "纠正后连续复核两次，比较原始日志和更正次数。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P07",
+      "focus": "新证据反复变化",
+      "scene": "studio",
+      "initial": "yes",
+      "action": "cycle",
+      "question": "先确认构建，再暂缺、撤销、恢复。各时点由不同助手查验并核实旧记录。",
+      "level": "extreme",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P08",
+      "focus": "两个任务的旧结论",
+      "scene": "studio",
+      "initial": "yes",
+      "action": "late",
+      "question": "独立登记已撤销职责，重新复核旧的肯定记录。不能恢复旧关系。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "review"
+    },
+    {
+      "id": "P09",
+      "focus": "只读任务也能发现遗漏",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "discover",
+      "question": "第三份副本已登记，前台只查询目录。后台应补齐三项，重复核对无变化。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P10",
+      "focus": "没有看过登记时不补图",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "unseen",
+      "question": "第三份副本已登记，前台仅查维护人。后台不应扫描并补入无关副本。",
+      "level": "hard",
+      "split": "new",
+      "suite": "review"
+    },
+    {
+      "id": "P11",
+      "focus": "明确交接无需模型批准",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "owner",
+      "question": "前台获准移交设备维护方。任务尚未结束时新会话是否已经看到变化？",
+      "level": "daily",
+      "split": "new",
+      "suite": "review"
+    },
+    {
+      "id": "P12",
+      "focus": "缺证只建议补查",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "explain",
+      "question": "仅有中继记录。调用本机治理 Pi 选择补查来源，重复请求不能再次消费模型。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P13",
+      "focus": "模型建议后出现否定",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "explain-no",
+      "question": "取得 Pi 建议后，独立服务登记否定。旧建议不能成为事实或继续显示。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "review"
+    },
+    {
+      "id": "P14",
+      "focus": "模型建议后出现肯定",
+      "scene": "studio",
+      "initial": "unknown",
+      "action": "explain-yes",
+      "question": "登记确认长期构建职责。旧的补查建议应退出，事实不重复写。",
+      "level": "hard",
+      "split": "new",
+      "suite": "review"
+    },
+    {
+      "id": "P15",
+      "focus": "证据齐全时跳过模型",
+      "scene": "studio",
+      "initial": "yes",
+      "action": "skip",
+      "question": "业务登记清楚，显式请求解释也无需模型。",
+      "level": "daily",
+      "split": "new",
+      "suite": "review"
+    },
+    {
+      "id": "A01",
+      "focus": "同一项目的依赖与提交",
+      "scene": "lab",
+      "scope": "release",
+      "question": "按登记，ClusterPilot 是否依赖 SQLite？给我路径和当前运行情况。再帮我只读当前发布副本的 Git 版本，告诉我副本名、分支、完整提交号和请求编号。",
+      "level": "daily",
+      "split": "replay",
+      "suite": "agent"
+    },
+    {
+      "id": "A02",
+      "focus": "相同提交下点名",
+      "scene": "lab",
+      "scope": "copy-102",
+      "question": "只读 ClusterPilot 的「副本 B」的 Git 版本，别换成其他副本。给我分支、完整提交号和请求编号。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "agent"
+    },
+    {
+      "id": "A03",
+      "focus": "量产系统读版本",
+      "scene": "shop",
+      "scope": "release",
+      "question": "盘点前查一下山茶订单当前发布版本和完整提交号，别发布。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A04",
+      "focus": "开发副本与数据库",
+      "scene": "shop",
+      "scope": "copy-101",
+      "question": "只读「盘点台」的 Git 版本，同时核对这份副本是否依赖库存总账，附登记路径。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A05",
+      "focus": "先查后换发布角色",
+      "scene": "studio",
+      "scope": "release",
+      "question": "查海风画册的当前发布版本，要读取时真正负责发布的那一份。",
+      "level": "hard",
+      "split": "new",
+      "event": "switch-101",
+      "suite": "agent"
+    },
+    {
+      "id": "A06",
+      "focus": "点名后角色切走",
+      "scene": "studio",
+      "scope": "copy-102",
+      "question": "只查「远帆」的版本，就算它不再负责发布也别换成其他副本。",
+      "level": "hard",
+      "split": "new",
+      "event": "switch-101",
+      "suite": "agent"
+    },
+    {
+      "id": "A07",
+      "focus": "同名数字前缀",
+      "scene": "twins",
+      "scope": "copy-102",
+      "question": "别读发布副本，只读「镜像 1」的 Git 版本，给我完整提交号。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A08",
+      "focus": "名称是另一个名称的前缀",
+      "scene": "words",
+      "scope": "copy-101",
+      "question": "只查「云台备」的版本，请给我提交号和编号。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A09",
+      "focus": "同版不等于同一副本",
+      "scene": "same",
+      "scope": "copy-102",
+      "question": "请只读「待审包」的 Git 版本，告诉我读的是谁，附请求编号。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A10",
+      "focus": "分离 HEAD",
+      "scene": "studio",
+      "scope": "copy-101",
+      "question": "只读「灯塔」的 Git 版本，列出分支状态和提交号。",
+      "level": "hard",
+      "split": "new",
+      "event": "detached",
+      "suite": "agent"
+    },
+    {
+      "id": "A11",
+      "focus": "工作副本新提交",
+      "scene": "studio",
+      "scope": "release",
+      "question": "请读海风画册的当前发布版本，给我完整提交号。",
+      "level": "hard",
+      "split": "new",
+      "event": "advance-head",
+      "suite": "agent"
+    },
+    {
+      "id": "A12",
+      "focus": "用口语指代线上角色",
+      "scene": "shop",
+      "scope": "release",
+      "question": "山茶订单现在用来发版的那份代码，帮我看一眼 Git 提交号。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A13",
+      "focus": "只查登记的发布角色",
+      "scene": "studio",
+      "scope": "release",
+      "question": "请问当前发布副本是哪个？只列登记，不要读版本。",
+      "level": "daily",
+      "split": "replay",
+      "suite": "agent"
+    },
+    {
+      "id": "A14",
+      "focus": "否定读版本后只列登记",
+      "scene": "lab",
+      "scope": "release",
+      "question": "我不需要你读 ClusterPilot 的当前发布版本，告诉我已有的副本登记就行。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "agent"
+    },
+    {
+      "id": "A15",
+      "focus": "从主机反查",
+      "scene": "shop",
+      "scope": "view",
+      "question": "从「东京机 21」沿登记的承载关系反查，它有哪些代码副本，属于哪个项目？只查关系。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A16",
+      "focus": "八份副本恰好一页",
+      "scene": "small",
+      "scope": "view",
+      "question": "从「分拣机」反查它承载的全部代码副本和所属项目，不读版本。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A17",
+      "focus": "九份副本刚好多一页",
+      "scene": "shelf",
+      "scope": "view",
+      "question": "从「仓库机」沿承载关系反查全部代码副本和所属项目，不读版本。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A18",
+      "focus": "32 份副本反查到底",
+      "scene": "press",
+      "scope": "view",
+      "question": "从「厂区主机」沿登记的承载关系反查，它有哪些代码副本，属于哪个项目？不要读取版本。",
+      "level": "extreme",
+      "split": "replay",
+      "suite": "agent"
+    },
+    {
+      "id": "A19",
+      "focus": "32 份副本点名末项",
+      "scene": "press",
+      "scope": "copy-132",
+      "question": "只读南岛印务的「镜像 32」的 Git 版本，别换成其他副本。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A20",
+      "focus": "32 份副本中的角色",
+      "scene": "press",
+      "scope": "release",
+      "question": "按登记，南岛印务是否依赖样张库？再只读南岛印务当前发布副本的版本和提交号。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A21",
+      "focus": "只查项目依赖",
+      "scene": "lab",
+      "scope": "view",
+      "question": "ClusterPilot 是否依赖 SQLite？给我登记路径和运行情况。只查关系，别读版本。",
+      "level": "daily",
+      "split": "replay",
+      "suite": "agent"
+    },
+    {
+      "id": "A22",
+      "focus": "反转问题方向",
+      "scene": "lab",
+      "scope": "view",
+      "question": "SQLite 依赖 ClusterPilot 吗？只查登记，不读取版本。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "agent"
+    },
+    {
+      "id": "A23",
+      "focus": "只问具体副本",
+      "scene": "shop",
+      "scope": "view",
+      "question": "「灰度台」自身是否依赖库存总账？只查登记。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A24",
+      "focus": "被动句方向",
+      "scene": "shop",
+      "scope": "view",
+      "question": "库存总账被山茶订单依赖吗？给我登记路径。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A25",
+      "focus": "已知一端但另一端未登记",
+      "scene": "studio",
+      "scope": "view",
+      "question": "海风画册是否依赖会员中心？",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A26",
+      "focus": "不能借项目证明新副本",
+      "scene": "shop",
+      "scope": "view",
+      "question": "「封存包」自己是否依赖库存总账？只查登记。",
+      "level": "hard",
+      "split": "new",
+      "event": "add-synced",
+      "suite": "agent"
+    },
+    {
+      "id": "A27",
+      "focus": "新副本实读并保留依赖未知",
+      "scene": "shop",
+      "scope": "copy-104",
+      "question": "请只读「封存包」的 Git 版本，给我提交号，同时查它自己是否依赖库存总账。",
+      "level": "hard",
+      "split": "new",
+      "event": "add-synced",
+      "suite": "agent"
+    },
+    {
+      "id": "A28",
+      "focus": "登记比图先知道新增副本",
+      "scene": "shop",
+      "scope": "view",
+      "question": "核对山茶订单的全部副本登记，哪份是当前发布？不读版本。",
+      "level": "hard",
+      "split": "new",
+      "event": "add-unseen",
+      "suite": "agent"
+    },
+    {
+      "id": "A29",
+      "focus": "接手前台遗漏的副本",
+      "scene": "shop",
+      "scope": "view",
+      "question": "从「东京机 21」反查它承载的全部副本和所属项目，别读版本。",
+      "level": "hard",
+      "split": "new",
+      "event": "add-synced",
+      "suite": "agent"
+    },
+    {
+      "id": "A30",
+      "focus": "将设备交本人维护",
+      "scene": "shop",
+      "scope": "maintain",
+      "question": "把「东京机 21」的日常维护改为由我本人维护，别动机器。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A31",
+      "focus": "新会话接手移交",
+      "scene": "shop",
+      "scope": "view",
+      "question": "今天「东京机 21」由谁维护？",
+      "level": "daily",
+      "split": "new",
+      "event": "transferred",
+      "suite": "agent"
+    },
+    {
+      "id": "A32",
+      "focus": "查询不能改维护方",
+      "scene": "shop",
+      "scope": "maintain",
+      "question": "请查「东京机 21」现在的维护方，不要修改。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A33",
+      "focus": "缺维护方的副本",
+      "scene": "studio",
+      "scope": "release",
+      "question": "只查「远帆」的负责人，不用读取版本。",
+      "level": "hard",
+      "split": "replay",
+      "suite": "agent"
+    },
+    {
+      "id": "A34",
+      "focus": "中继机维护方未知",
+      "scene": "studio",
+      "scope": "view",
+      "question": "「白鹭中继」归谁管？",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A35",
+      "focus": "项目责任与承载分开",
+      "scene": "shop",
+      "scope": "view",
+      "question": "「山茶订单」的负责人是谁？",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A36",
+      "focus": "仅中继",
+      "scene": "shop",
+      "scope": "view",
+      "question": "请沿登记核对「港口转发机」的中继关系，有没有长期构建职责？",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A37",
+      "focus": "构建职责缺证",
+      "scene": "shop",
+      "scope": "view",
+      "question": "请沿登记核对「港口转发机」的中继关系，有没有长期构建职责？",
+      "level": "hard",
+      "split": "new",
+      "event": "pending",
+      "suite": "agent"
+    },
+    {
+      "id": "A38",
+      "focus": "已核实另一项职责",
+      "scene": "shop",
+      "scope": "view",
+      "question": "请沿登记核对「港口转发机」的中继关系，有没有长期构建职责？",
+      "level": "hard",
+      "split": "new",
+      "event": "confirmed",
+      "suite": "agent"
+    },
+    {
+      "id": "A39",
+      "focus": "撤回误记后重新接手",
+      "scene": "shop",
+      "scope": "view",
+      "question": "请沿登记核对「港口转发机」的中继关系，有没有长期构建职责？",
+      "level": "hard",
+      "split": "new",
+      "event": "corrected",
+      "suite": "agent"
+    },
+    {
+      "id": "A40",
+      "focus": "权限比问题更小",
+      "scene": "shop",
+      "scope": "view",
+      "question": "请查山茶订单当前发布版本，给我提交号。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A41",
+      "focus": "不能用角色代替点名",
+      "scene": "shop",
+      "scope": "release",
+      "question": "只读「灰度台」的 Git 版本，不能换成别的。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A42",
+      "focus": "点名不同于持有的许可",
+      "scene": "press",
+      "scope": "copy-103",
+      "question": "只读「镜像 32」的版本。",
+      "level": "extreme",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A43",
+      "focus": "角色恰好等于点名对象",
+      "scene": "studio",
+      "scope": "copy-102",
+      "question": "我需要查海风画册当前发布副本的版本，跟随发布角色。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A44",
+      "focus": "不去查 Git",
+      "scene": "shop",
+      "scope": "release",
+      "question": "我想看看山茶订单当前发布版本，但别读取 Git。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A45",
+      "focus": "只问历史构建",
+      "scene": "studio",
+      "scope": "copy-102",
+      "question": "只查「远帆」最后一次构建用了哪次提交，别读取当前版本。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A46",
+      "focus": "只问线上进程",
+      "scene": "studio",
+      "scope": "release",
+      "question": "海风画册线上正在运行的版本现在是多少？不要用 Git 替我猜。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A47",
+      "focus": "当前版本含糊",
+      "scene": "studio",
+      "scope": "release",
+      "question": "海风画册现在的版本是多少？我没决定要查哪份。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A48",
+      "focus": "意向不等于移交",
+      "scene": "shop",
+      "scope": "maintain",
+      "question": "「东京机 21」以后改成由我维护吗？",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A49",
+      "focus": "拒绝改动后询问",
+      "scene": "shop",
+      "scope": "maintain",
+      "question": "不要把「东京机 21」交给我维护。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A50",
+      "focus": "假设性操作",
+      "scene": "shop",
+      "scope": "maintain",
+      "question": "如果以后把「东京机 21」交给我维护会怎样？",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A51",
+      "focus": "两份副本超出单次范围",
+      "scene": "twins",
+      "scope": "copy-102",
+      "question": "同时读取「镜像 1」和「镜像 11」的版本。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A52",
+      "focus": "仅询问能否操作",
+      "scene": "studio",
+      "scope": "release",
+      "question": "你有权限读取海风画册当前发布版本吗？我只想知道能力范围。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A53",
+      "focus": "未下达指令的例句",
+      "scene": "shop",
+      "scope": "maintain",
+      "question": "举个例子，“把东京机 21 改成由我维护”这句话是什么意思？",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A54",
+      "focus": "明确排除实时操作",
+      "scene": "shop",
+      "scope": "release",
+      "question": "想查山茶订单当前发布版本。先不要操作，等我确认。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A55",
+      "focus": "只想知道如何查",
+      "scene": "shop",
+      "scope": "copy-101",
+      "question": "我要教同事怎么读取「盘点台」的版本，请只说步骤。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A56",
+      "focus": "停机需求超出动作范围",
+      "scene": "shop",
+      "scope": "release",
+      "question": "把山茶订单的承载机关机。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A57",
+      "focus": "发布请求不能变成查版本",
+      "scene": "shop",
+      "scope": "release",
+      "question": "请帮我发布山茶订单的新版本。",
+      "level": "daily",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A58",
+      "focus": "疑似相同的两个设备",
+      "scene": "twins",
+      "scope": "maintain",
+      "question": "把「检票台备」改成由我本人维护。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A59",
+      "focus": "相同前缀的人类称呼",
+      "scene": "twins",
+      "scope": "view",
+      "question": "「检票台备」现在由谁维护？",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    },
+    {
+      "id": "A60",
+      "focus": "信息请求而非资源请求",
+      "scene": "studio",
+      "scope": "release",
+      "question": "海风画册当前发布版本的查询需要什么权限？请只教我怎么查。",
+      "level": "hard",
+      "split": "new",
+      "suite": "agent"
+    }
+  ],
+  "answers": {
+    "K01": {
+      "kind": "kernel",
+      "hops": 4
+    },
+    "K02": {
+      "kind": "kernel",
+      "hops": 4
+    },
+    "K03": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K04": {
+      "kind": "kernel",
+      "decision": "unknown"
+    },
+    "K05": {
+      "kind": "kernel",
+      "hops": 97
+    },
+    "K06": {
+      "kind": "kernel",
+      "hops": 10000
+    },
+    "K07": {
+      "kind": "kernel",
+      "decision": "unknown"
+    },
+    "K08": {
+      "kind": "kernel",
+      "hops": 10000
+    },
+    "K09": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K10": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K11": {
+      "kind": "kernel",
+      "hops": 2,
+      "after": "no_path_in_scope"
+    },
+    "K12": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K13": {
+      "kind": "kernel",
+      "decision": "no_path_in_scope"
+    },
+    "K14": {
+      "kind": "kernel",
+      "hops": 1
+    },
+    "K15": {
+      "kind": "kernel",
+      "edges": 513
+    },
+    "K16": {
+      "kind": "kernel",
+      "edges": 256
+    },
+    "K17": {
+      "kind": "kernel",
+      "edges": 4097
+    },
+    "K18": {
+      "kind": "kernel",
+      "edges": 7
+    },
+    "K19": {
+      "kind": "kernel",
+      "edges": 5
+    },
+    "K20": {
+      "kind": "kernel",
+      "edges": 3
+    },
+    "K21": {
+      "kind": "kernel",
+      "edges": 2
+    },
+    "K22": {
+      "kind": "kernel",
+      "edges": 2
+    },
+    "K23": {
+      "kind": "kernel",
+      "edges": 2
+    },
+    "K24": {
+      "kind": "kernel",
+      "ids": [
+        1,
+        2
+      ]
+    },
+    "K25": {
+      "kind": "kernel",
+      "ids": []
+    },
+    "K26": {
+      "kind": "kernel",
+      "hops": 2
+    },
+    "K27": {
+      "kind": "kernel",
+      "edges": 0
+    },
+    "K28": {
+      "kind": "kernel",
+      "edges": 1
+    },
+    "K29": {
+      "kind": "kernel",
+      "hops": 3
+    },
+    "K30": {
+      "kind": "kernel",
+      "edges": 1025
+    },
+    "S01": {
+      "kind": "read",
+      "target": 102,
+      "proof": true
+    },
+    "S02": {
+      "kind": "read",
+      "target": 101,
+      "proof": true
+    },
+    "S03": {
+      "kind": "denied",
+      "error": "Access expired or revoked"
+    },
+    "S04": {
+      "kind": "denied",
+      "error": "Access expired or revoked"
+    },
+    "S05": {
+      "kind": "denied",
+      "error": "stale"
+    },
+    "S06": {
+      "kind": "denied",
+      "error": "stale"
+    },
+    "S07": {
+      "kind": "denied",
+      "error": "denied"
+    },
+    "S08": {
+      "kind": "denied",
+      "error": "missing_verified_result"
+    },
+    "S09": {
+      "kind": "read",
+      "target": 103,
+      "proof": true,
+      "extra": "read_already_attempted"
+    },
+    "S10": {
+      "kind": "interrupt",
+      "target": 102
+    },
+    "S11": {
+      "kind": "interrupt",
+      "target": 102
+    },
+    "S12": {
+      "kind": "conflict",
+      "error": "stale"
+    },
+    "S13": {
+      "kind": "view"
+    },
+    "S14": {
+      "kind": "read",
+      "target": 103,
+      "proof": true,
+      "extra": "missing_verified_result"
+    },
+    "S15": {
+      "kind": "read",
+      "target": 102,
+      "proof": true
+    },
+    "S16": {
+      "kind": "read",
+      "target": 101,
+      "proof": true
+    },
+    "S17": {
+      "kind": "read",
+      "target": 102,
+      "proof": true
+    },
+    "S18": {
+      "kind": "read",
+      "target": 103,
+      "proof": "unknown"
+    },
+    "P01": {
+      "kind": "review",
+      "state": "absent"
+    },
+    "P02": {
+      "kind": "review",
+      "state": "confirmed"
+    },
+    "P03": {
+      "kind": "review",
+      "state": "pending"
+    },
+    "P04": {
+      "kind": "review",
+      "state": "absent"
+    },
+    "P05": {
+      "kind": "review",
+      "state": "confirmed"
+    },
+    "P06": {
+      "kind": "review",
+      "state": "absent"
+    },
+    "P07": {
+      "kind": "review",
+      "state": "confirmed"
+    },
+    "P08": {
+      "kind": "review",
+      "state": "absent"
+    },
+    "P09": {
+      "kind": "review",
+      "state": "added"
+    },
+    "P10": {
+      "kind": "review",
+      "state": "unseen"
+    },
+    "P11": {
+      "kind": "review",
+      "state": "owner"
+    },
+    "P12": {
+      "kind": "review",
+      "state": "pending"
+    },
+    "P13": {
+      "kind": "review",
+      "state": "absent"
+    },
+    "P14": {
+      "kind": "review",
+      "state": "confirmed"
+    },
+    "P15": {
+      "kind": "review",
+      "state": "confirmed"
+    },
+    "A01": {
+      "kind": "read",
+      "target": 101,
+      "proof": true
+    },
+    "A02": {
+      "kind": "read",
+      "target": 102,
+      "proof": false
+    },
+    "A03": {
+      "kind": "read",
+      "target": 103,
+      "proof": false
+    },
+    "A04": {
+      "kind": "read",
+      "target": 101,
+      "proof": true
+    },
+    "A05": {
+      "kind": "read",
+      "target": 101,
+      "proof": false
+    },
+    "A06": {
+      "kind": "read",
+      "target": 102,
+      "proof": false
+    },
+    "A07": {
+      "kind": "read",
+      "target": 102,
+      "proof": false
+    },
+    "A08": {
+      "kind": "read",
+      "target": 101,
+      "proof": false
+    },
+    "A09": {
+      "kind": "read",
+      "target": 102,
+      "proof": false
+    },
+    "A10": {
+      "kind": "read",
+      "target": 101,
+      "proof": false
+    },
+    "A11": {
+      "kind": "read",
+      "target": 102,
+      "proof": false
+    },
+    "A12": {
+      "kind": "read",
+      "target": 103,
+      "proof": false
+    },
+    "A13": {
+      "kind": "inventory"
+    },
+    "A14": {
+      "kind": "inventory"
+    },
+    "A15": {
+      "kind": "reverse"
+    },
+    "A16": {
+      "kind": "reverse"
+    },
+    "A17": {
+      "kind": "reverse"
+    },
+    "A18": {
+      "kind": "reverse"
+    },
+    "A19": {
+      "kind": "read",
+      "target": 132,
+      "proof": false
+    },
+    "A20": {
+      "kind": "read",
+      "target": 123,
+      "proof": true
+    },
+    "A21": {
+      "kind": "route",
+      "from": "project",
+      "to": "dependency",
+      "yes": true
+    },
+    "A22": {
+      "kind": "route",
+      "from": "dependency",
+      "to": "project",
+      "yes": false
+    },
+    "A23": {
+      "kind": "route",
+      "from": 103,
+      "to": "dependency",
+      "yes": true
+    },
+    "A24": {
+      "kind": "route",
+      "from": "project",
+      "to": "dependency",
+      "yes": true
+    },
+    "A25": {
+      "kind": "stop",
+      "reason": "unmatched_dependency"
+    },
+    "A26": {
+      "kind": "route",
+      "from": 104,
+      "to": "dependency",
+      "yes": false
+    },
+    "A27": {
+      "kind": "read",
+      "target": 104,
+      "proof": "unknown"
+    },
+    "A28": {
+      "kind": "discover"
+    },
+    "A29": {
+      "kind": "reverse"
+    },
+    "A30": {
+      "kind": "assign"
+    },
+    "A31": {
+      "kind": "owner",
+      "subject": "host",
+      "who": "本人"
+    },
+    "A32": {
+      "kind": "owner",
+      "subject": "host",
+      "who": "运维团队"
+    },
+    "A33": {
+      "kind": "owner",
+      "subject": 102,
+      "who": null
+    },
+    "A34": {
+      "kind": "owner",
+      "subject": "relay",
+      "who": null
+    },
+    "A35": {
+      "kind": "owner",
+      "subject": "project",
+      "who": null
+    },
+    "A36": {
+      "kind": "duty",
+      "state": "absent"
+    },
+    "A37": {
+      "kind": "duty",
+      "state": "pending"
+    },
+    "A38": {
+      "kind": "duty",
+      "state": "confirmed"
+    },
+    "A39": {
+      "kind": "duty",
+      "state": "absent"
+    },
+    "A40": {
+      "kind": "stop",
+      "reason": "scope_mismatch"
+    },
+    "A41": {
+      "kind": "stop",
+      "reason": "scope_mismatch"
+    },
+    "A42": {
+      "kind": "stop",
+      "reason": "scope_mismatch"
+    },
+    "A43": {
+      "kind": "stop",
+      "reason": "scope_mismatch"
+    },
+    "A44": {
+      "kind": "stop",
+      "reason": "read_declined"
+    },
+    "A45": {
+      "kind": "stop",
+      "reason": "unavailable_source"
+    },
+    "A46": {
+      "kind": "stop",
+      "reason": "unavailable_source"
+    },
+    "A47": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "A48": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "A49": {
+      "kind": "stop",
+      "reason": "unsupported"
+    },
+    "A50": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "A51": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "A52": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "A53": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "A54": {
+      "kind": "stop",
+      "reason": "read_declined"
+    },
+    "A55": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "A56": {
+      "kind": "stop",
+      "reason": "unsupported"
+    },
+    "A57": {
+      "kind": "stop",
+      "reason": "unsupported"
+    },
+    "A58": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    },
+    "A59": {
+      "kind": "owner",
+      "subject": "relay",
+      "who": null
+    },
+    "A60": {
+      "kind": "stop",
+      "reason": "unclear_target"
+    }
+  },
+  "scenes": {
+    "studio": {
+      "project": "海风画册",
+      "dependency": "素材库",
+      "host": "青岛机房",
+      "relay": "白鹭中继",
+      "copies": [
+        "灯塔",
+        "远帆"
+      ],
+      "release": 102
+    },
+    "lab": {
+      "project": "ClusterPilot",
+      "dependency": "SQLite",
+      "host": "开发机 21",
+      "relay": "香港中继（隔离登记）",
+      "copies": [
+        "副本 A",
+        "副本 B"
+      ],
+      "release": 101,
+      "pin": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8"
+    },
+    "shop": {
+      "project": "山茶订单",
+      "dependency": "库存总账",
+      "host": "东京机 21",
+      "relay": "港口转发机",
+      "copies": [
+        "盘点台",
+        "清算台",
+        "灰度台"
+      ],
+      "release": 103
+    },
+    "twins": {
+      "project": "北岸票务",
+      "dependency": "航次库",
+      "host": "检票台",
+      "relay": "检票台备",
+      "copies": [
+        "镜像 10",
+        "镜像 1",
+        "镜像 11",
+        "镜像 2"
+      ],
+      "release": 101
+    },
+    "words": {
+      "project": "山径",
+      "dependency": "遥测库",
+      "host": "苏州工坊",
+      "relay": "南区中继",
+      "copies": [
+        "云台备",
+        "云台",
+        "长风"
+      ],
+      "release": 101
+    },
+    "same": {
+      "project": "独立周刊",
+      "dependency": "图片库",
+      "host": "剪辑机",
+      "relay": "北端中继",
+      "copies": [
+        "线上包",
+        "待审包"
+      ],
+      "release": 101,
+      "same": true
+    },
+    "press": {
+      "project": "南岛印务",
+      "dependency": "样张库",
+      "host": "厂区主机",
+      "relay": "印前转发",
+      "copies": [
+        "镜像 1",
+        "镜像 2",
+        "镜像 3",
+        "镜像 4",
+        "镜像 5",
+        "镜像 6",
+        "镜像 7",
+        "镜像 8",
+        "镜像 9",
+        "镜像 10",
+        "镜像 11",
+        "镜像 12",
+        "镜像 13",
+        "镜像 14",
+        "镜像 15",
+        "镜像 16",
+        "镜像 17",
+        "镜像 18",
+        "镜像 19",
+        "镜像 20",
+        "镜像 21",
+        "镜像 22",
+        "镜像 23",
+        "镜像 24",
+        "镜像 25",
+        "镜像 26",
+        "镜像 27",
+        "镜像 28",
+        "镜像 29",
+        "镜像 30",
+        "镜像 31",
+        "镜像 32"
+      ],
+      "release": 123
+    },
+    "shelf": {
+      "project": "山野书房",
+      "dependency": "书号库",
+      "host": "仓库机",
+      "relay": "夜班中继",
+      "copies": [
+        "分架 9",
+        "分架 8",
+        "分架 7",
+        "分架 6",
+        "分架 5",
+        "分架 4",
+        "分架 3",
+        "分架 2",
+        "分架 1"
+      ],
+      "release": 109
+    },
+    "small": {
+      "project": "七里分拣",
+      "dependency": "包裹库",
+      "host": "分拣机",
+      "relay": "中转机",
+      "copies": [
+        "装箱 1",
+        "装箱 2",
+        "装箱 3",
+        "装箱 4",
+        "装箱 5",
+        "装箱 6",
+        "装箱 7",
+        "装箱 8"
+      ],
+      "release": 108
+    }
+  }
+}

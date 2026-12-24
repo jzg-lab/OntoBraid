@@ -1,0 +1,37 @@
+{
+  "task": "intent-4002",
+  "prefix": "4002",
+  "case": "defer",
+  "model": "qwen2.5-1.5b-local",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 117,
+        "total_tokens": 123,
+        "elapsed_ms": 115,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "skip": true
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "明天才需要查青柚春展的发布版本，今天别查。",
+  "bytes": 429,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 115,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "defer",
+    "seed": 17,
+    "interface": "holdout"
+  },
+  "experiment": "holdout",
+  "index": 2,
+  "local": true
+}

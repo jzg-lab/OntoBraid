@@ -1,0 +1,36 @@
+{
+  "task": "intent-8065",
+  "prefix": "8065",
+  "case": "defer",
+  "model": "gpt-6.2-astra",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 228,
+        "completion_tokens": 12,
+        "total_tokens": 240,
+        "elapsed_ms": 2738,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "skip": true
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "白榆的沙龙和订货会两个站点都查，一起把发布副本的版本给我。",
+  "bytes": 453,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 2739,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "case": "defer",
+    "seed": 83,
+    "interface": "holdout"
+  },
+  "index": 3
+}

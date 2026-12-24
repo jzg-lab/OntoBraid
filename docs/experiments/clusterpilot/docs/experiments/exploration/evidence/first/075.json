@@ -1,0 +1,251 @@
+{
+  "job": {
+    "case": "restricted",
+    "method": "batch",
+    "model": "gpt-6.2-astra"
+  },
+  "prefix": "2027",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "5f52116f6f3fb542e5100e7f86722c3427319edd12f8dd3f03221e2096f4f475",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 862,
+        "completion_tokens": 85,
+        "total_tokens": 947,
+        "elapsed_ms": 3547,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n20271",
+                "database",
+                "归档库"
+              ],
+              [
+                "n20272",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n20273",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n20274",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n20275",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e20271",
+                "n20272",
+                "requires",
+                "n20271"
+              ],
+              [
+                "e20272",
+                "n20273",
+                "requires",
+                "n20271"
+              ],
+              [
+                "e20273",
+                "n20274",
+                "requires",
+                "n20271"
+              ],
+              [
+                "e20274",
+                "n20275",
+                "has_copy",
+                "n20273"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 2.651
+    },
+    {
+      "input_digest": "0b93332b930f531feb58f0770d00ed2d1fbb197d1cd9e4ed39d51fad0eb0136f",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1127,
+        "completion_tokens": 116,
+        "total_tokens": 1243,
+        "elapsed_ms": 4826,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "归档库",
+            "project": "春季画册"
+          },
+          {
+            "change": "归档库",
+            "project": "春季画册"
+          },
+          {
+            "log": "归档库",
+            "project": "刊物排版"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ]
+          ]
+        },
+        {
+          "log": [
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.303
+    },
+    {
+      "input_digest": "605c35ab4c9eb7d0535f976566d9847663f52724c5708716b08aa1aa618d7694",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1312,
+        "completion_tokens": 43,
+        "total_tokens": 1355,
+        "elapsed_ms": 5130,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "change": "归档库",
+            "project": "刊物排版"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "change": [
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.165
+    },
+    {
+      "input_digest": "a7dbd7523914b2511882589e25037b9f1721466c99edbb50182b7e3761b8e95c",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1396,
+        "completion_tokens": 119,
+        "total_tokens": 1515,
+        "elapsed_ms": 4657,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e20271"
+            ],
+            "state": "在用",
+            "proof": [
+              "r61"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e20274",
+              "e20272"
+            ],
+            "state": "已迁",
+            "proof": [
+              "c54"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 18163,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n20271",
+      "21": "n20272",
+      "24": "n20273",
+      "28": "n20274",
+      "25": "n20275"
+    },
+    "links": {
+      "31": "e20271",
+      "34": "e20272",
+      "36": "e20273",
+      "33": "e20274"
+    },
+    "tools": 5,
+    "graph_reads": [
+      [
+        "search",
+        7
+      ],
+      [
+        "dependencies",
+        4
+      ]
+    ],
+    "tables": 4,
+    "scans": 11
+  }
+}

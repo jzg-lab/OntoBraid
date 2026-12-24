@@ -1,0 +1,259 @@
+{
+  "job": {
+    "case": "ledger",
+    "method": "branches",
+    "model": "gpt-6.2-astra",
+    "native": true
+  },
+  "prefix": "2734",
+  "question": "准备迁移账目库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "25654ab128723020eea02f2d2addaa8405da8de3f6579ac8b5c25be30f43bdda",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1076,
+        "completion_tokens": 32,
+        "total_tokens": 1108,
+        "elapsed_ms": 4116,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "find": "账目库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "near": {
+            "objects": [
+              [
+                "n27341",
+                "database",
+                "账目库"
+              ]
+            ],
+            "links": [],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 1.54
+    },
+    {
+      "input_digest": "fc21ac2ba14f9cedafdc344295a6ece8375359a8d0a3ee15b24e1ecfe9311659",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1168,
+        "completion_tokens": 32,
+        "total_tokens": 1200,
+        "elapsed_ms": 3115,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "up": "n27341"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "near": {
+            "objects": [
+              [
+                "n27341",
+                "database",
+                "账目库"
+              ],
+              [
+                "n27342",
+                "project",
+                "原料批次"
+              ],
+              [
+                "n27343",
+                "service",
+                "对账"
+              ]
+            ],
+            "links": [
+              [
+                "e27341",
+                "n27342",
+                "requires",
+                "n27341"
+              ],
+              [
+                "e27342",
+                "n27343",
+                "requires",
+                "n27341"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 1.465
+    },
+    {
+      "input_digest": "a73bdb90865197df9e17e3e660de9d3f4f0e33e563d4e1695ba5893c29257ad7",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1348,
+        "completion_tokens": 111,
+        "total_tokens": 1459,
+        "elapsed_ms": 7345,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "up": "n27343"
+          },
+          {
+            "log": "账目库"
+          },
+          {
+            "change": "账目库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "near": {
+            "objects": [
+              [
+                "n27343",
+                "service",
+                "对账"
+              ],
+              [
+                "n27344",
+                "project",
+                "外卖结算"
+              ]
+            ],
+            "links": [
+              [
+                "e27343",
+                "n27344",
+                "requires",
+                "n27343"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "log": [
+            [
+              "r33",
+              "外卖结算",
+              28,
+              "访问成功"
+            ],
+            [
+              "r41",
+              "原料批次",
+              21,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c91",
+              "外卖结算",
+              28,
+              "完成切走"
+            ],
+            [
+              "c12",
+              "原料批次",
+              24,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 2.083
+    },
+    {
+      "input_digest": "170444cee920036ba51e6398ca5779c2c5f598c9b37db4c5ed7df155361e9aaf",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1702,
+        "completion_tokens": 131,
+        "total_tokens": 1833,
+        "elapsed_ms": 4136,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "原料批次",
+            "proof": [
+              "c12"
+            ],
+            "state": "已迁",
+            "via": [
+              "e27341"
+            ]
+          },
+          {
+            "project": "外卖结算",
+            "proof": [
+              "r33",
+              "c91"
+            ],
+            "state": "未知",
+            "via": [
+              "e27343",
+              "e27342"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 18717,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "107": "n27341",
+      "104": "n27342",
+      "116": "n27343",
+      "108": "n27344"
+    },
+    "links": {
+      "203": "e27341",
+      "208": "e27342",
+      "206": "e27343"
+    },
+    "tools": 5,
+    "graph_reads": [
+      [
+        "search",
+        16
+      ],
+      [
+        "explore",
+        2
+      ],
+      [
+        "explore",
+        1
+      ]
+    ],
+    "tables": 2,
+    "scans": 19
+  }
+}

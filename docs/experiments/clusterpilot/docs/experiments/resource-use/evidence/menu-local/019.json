@@ -1,0 +1,37 @@
+{
+  "task": "intent-4019",
+  "prefix": "4019",
+  "case": "cancelled",
+  "model": "qwen2.5-1.5b-local",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 143,
+        "total_tokens": 158,
+        "elapsed_ms": 264,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "choice": "不执行"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "本来打算查岚山的周年庆站点的发布分支和提交号，算了，取消这次查询。",
+  "bytes": 547,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 264,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "cancelled",
+    "seed": 317,
+    "interface": "menu"
+  },
+  "experiment": "menu",
+  "index": 19,
+  "local": true
+}

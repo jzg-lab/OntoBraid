@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'">
+<title>认知工具压力实验 · ClusterPilot</title>
+<style>
+:root{color-scheme:light;--body:#f7f8f6;--surface:white;--ink:#142927;--sub:#506663;--edge:#d9e0dc;--teal:#006b5a;--teal2:#187e6a;--soft:#e6f4ed;--rust:#9a421d;--warn:#f8e9da;--track:#ecefec;--focus:#007dce}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--body:#0d1515;--surface:#131f20;--ink:#eff8f5;--sub:#b0c3c1;--edge:#314747;--teal:#84e5c6;--teal2:#55c2a0;--soft:#143f36;--rust:#ffc096;--warn:#4a2d22;--track:#2c3d3c;--focus:#75cbff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--body);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1152px;padding:36px 36px 70px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--edge);padding-bottom:15px;color:var(--sub);font-size:13px}
+.brand{font-size:15px;font-weight:650;color:var(--ink);display:flex;gap:10px;align-items:center}
+.brand svg{color:var(--teal);width:28px;height:28px}
+h1{margin:32px 0 8px;letter-spacing:-.04em;font-size:clamp(29px,4vw,43px);font-weight:620;line-height:1.25}
+h2{margin:0;font-size:20px;font-weight:610;letter-spacing:-.02em}
+p{margin:5px 0 0;color:var(--sub);max-width:86ch}
+nav{display:flex;gap:26px;margin:24px 0 22px;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+nav button{background:none;border:none;padding:9px 0;border-bottom:3px solid transparent;color:var(--sub);font-weight:550}
+nav [aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+button:hover,summary:hover,a:hover{color:var(--teal)}
+form{display:flex;gap:16px;align-items:end;flex-wrap:wrap;margin:0 0 22px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--sub);gap:6px;min-width:144px;max-width:100%}
+select{font-size:14px;background:var(--surface);border:1px solid var(--edge);padding:9px 10px;border-radius:7px;color:var(--ink);max-width:100%;min-height:40px}
+section{margin:20px 0 0;padding:24px 24px 18px;background:var(--surface);border:1px solid var(--edge);border-radius:14px}
+small,.small{font-size:13px;color:var(--sub)}
+.heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.track{height:9px;background:var(--track);border-radius:4px;overflow:hidden;display:flex;min-width:64px}
+.track b{height:100%;background:var(--teal2)}
+.track i{height:100%;background:var(--rust)}
+.scroll{overflow:auto;margin-top:12px;scrollbar-color:var(--sub) transparent}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}
+th,td{padding:10px 10px;border-bottom:1px solid var(--edge)}
+tr:last-child td{border:0}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+th{font-size:13px;font-weight:500;color:var(--sub)}
+td.bar{width:38%}
+td.detail{text-align:left;white-space:normal;min-width:140px}
+td strong{font-weight:620}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+.success{color:var(--teal)}
+.failure{color:var(--rust)}
+.inline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.note{padding:12px 15px;background:var(--soft);line-height:1.7;font-size:14px;margin:18px 0 4px;border-radius:8px}
+summary{cursor:pointer;font-weight:540;padding:8px 0}
+aside{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--sub);margin-top:22px}
+fieldset{border:0;padding:0;margin:0;display:flex;gap:15px;flex-wrap:wrap}
+fieldset label{min-width:0;flex-direction:row;align-items:center;min-height:38px}
+input{accent-color:var(--teal);margin:0;width:16px;height:16px}
+#body{overflow-wrap:anywhere}
+.trace-link{color:var(--teal);text-decoration:underline;text-underline-offset:3px;border:0;padding:4px 0;background:none;text-align:left;overflow-wrap:anywhere}
+dialog{width:min(610px,94vw);color:var(--ink);background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:20px;max-height:88dvh;overflow:auto;overflow-wrap:anywhere}
+dialog::backdrop{background:rgb(6 27 24 / .48)}
+dialog form{justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+dialog button{color:var(--teal);border:1px solid var(--edge);border-radius:8px;background:var(--surface);padding:8px 14px}
+dialog ol{padding-left:26px}dialog li{padding:10px 0;border-top:1px solid var(--edge)}
+dialog li::marker{color:var(--teal)}dialog li span{display:block;color:var(--sub)}
+dialog footer{border-top:1px solid var(--edge);padding-top:12px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:730px){main{padding:16px 15px 44px}section{padding:16px 14px 12px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px}nav button{font-size:14px;min-height:44px}h1{margin-top:20px}h2{font-size:18px}form{gap:11px}label{flex:1;min-width:127px}select{min-height:44px;font-size:16px}th,td{padding:9px 7px}.small,small{font-size:12px}.brand svg{width:22px;height:22px}td.bar{width:20%}.track{min-width:45px}fieldset{width:100%}fieldset label{min-width:180px;min-height:44px}td:first-child,th:first-child{background:var(--surface);position:sticky;left:0;max-width:36vw;white-space:normal}}
+</style>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="currentColor" stroke-width="1.8" fill="none"><path d="M6 17 14 7l12 7-7 11ZM14 7l5 18M6 17l20-3"/></g><g fill="currentColor"><circle cx="6" cy="17" r="3.7"/><circle cx="14" cy="7" r="4"/><circle cx="26" cy="14" r="3.8"/><circle cx="19" cy="25" r="3.3"/></g></svg>ClusterPilot</div>
+<span>本机合成工作区　/　只读实验</span></header>
+<h1>认知工具压力实验</h1>
+<p>先看新助手能否把任务做完、做对。点开会话编号可核对操作和证据，再比较同题成功时的用量。</p>
+<nav aria-label="实验范围">
+<button data-id="front" aria-pressed="true">名称与副本</button>
+<button data-id="links" aria-pressed="false">两点查询</button>
+<button data-id="tasks" aria-pressed="false">项目清单</button>
+<button data-id="bundles" aria-pressed="false">证据分组</button>
+<button data-id="probes" aria-pressed="false">模型判断</button>
+<button data-id="kernel" aria-pressed="false">工具边界</button>
+</nav>
+<form id="controls"></form>
+<div id="body" aria-live="polite"></div>
+<aside>
+<a href="README.md">结论与复验</a><a href="protocol.md">实验条件</a><a href="results.md">分组记录</a>
+<a href="metrics.json">可复算数据</a><a href="evidence.sha256">原始记录摘要</a>
+<a href="README.md#两端查过之后小模型自己会选哪一步">本机补充</a>
+<a href="next-read/metrics.json">多轮核对数据</a><a href="controls/metrics.json">字段与顺序数据</a>
+<span>相同输入的重复调用单独计次。合成结果不能保证生产表现。</span>
+</aside>
+</main>
+<dialog id="session" aria-labelledby="session-title">
+<form method="dialog"><h2 id="session-title">会话记录</h2><button>关闭</button></form>
+<div id="session-log"></div>
+</dialog>
+<script id="records" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('records').textContent);
+const body=document.getElementById('body'), form=document.getElementById('controls');
+const logDialog=document.getElementById('session');
+const rowById=new Map([...data.tasks,...data.bundles,...data.links,...data.front,...data.copies,...data.matches,...data.followup.examples].map(r=>[r.tag+'.'+r.n,r]));
+const label=data.labels,axis=data.axes, alias=data.names;
+label.followup='本机补充';
+const titles={pressure:'首轮压力',walk:'翻页和逐跳',extreme:'扩展压力',output:'交付形式与预算',drill:'要求展开路径',edge:'工具极限前后',latency:'等待时长对照'};
+const links={'remote-link':'远程 · 原生工具','local-link':'本机 · 原生工具','local-staged':'本机 · 宿主分工','local-formats':'本机 · 输出与格式','local-switching':'本机 · 谁决定换端','remote-switching':'远程 · 谁决定换端','local-branching':'本机 · 自主操作'};
+const views={local:'初始判断',contrast:'改问法与表示',names:'不同名称',terms:'提取原名',worlds:'双网材料',clutter:'添加一条旁支',factor:'三个因素',endpoints:'端点和清单',verdict:'原生结论',omission:'省略跳数',holdout:'新路径复查'};
+const kinds={event:'事件',pick:'名称',edge:'关系',tiny:'单边',minimal:'事件替换',identity:'重名与别名',term:'原文名称',worlds:'双网',clutter:'旁支',factor:'三项开关',endpoints:'对象清单',verdict:'路径结论',omission:'中段省略',holdout:'新编号与长度'};
+views.choices=kinds.choices='下一步操作';
+links['remote-pivots']='远程 · 可从副本继续查';
+titles.expand='批量展开与整图';
+titles.explicit='完整路径与按需展开';
+views.progression=kinds.progression='已查完还要查吗';
+views.signatures=kinds.signatures='同时判断多组';
+views.timeline=kinds.timeline='有效事件与结论';
+views.turning=kinds.turning='换端的三个参数';
+views.redirect=kinds.redirect='两条待查记录';
+views.roles=kinds.roles='两点身份和起查端';
+const reasons={timeout:'接口超时',length:'输出到限',format:'格式不符',limit:'动作到限',byte_cap:'回包到限',page_cap:'内核读取到限',stale:'登记失效',outside_request:'原引用已不适用',denied:'未获准',offline:'登记不可用',conflict:'归属有冲突'};
+const names={copy:'经副本和设备',number:'末尾数字',zero:'前导零',type:'异类同名',twins:'跨页同名',partial:'仅近似名',none:'无匹配',relay:'只有中继',last:'仅余一次',spent:'查名已用尽预算',hidden:'重名不可见'};
+const changes={same:'登记不变',switch:'角色互换',revoked:'许可失效',new_generation:'目标已换代',conflict:'两个项目同用途',offline:'登记不可用'};
+const present={none:'原样',conflict:'新增冲突',duplicate:'同日重复',old:'新增过期',remove:'去掉有效事件'};
+const E=x=>String(x??'—').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+const num=x=>Number(x).toLocaleString('zh-CN');
+const model=x=>x.includes('local')?'Qwen 1.5B':x.endsWith('sol')?'Sol':'Astra';
+const table=(columns,rows)=>'<div class="scroll"><table><thead><tr>'+columns.map(x=>'<th>'+E(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>Array.isArray(x)?'<td class="'+x[0]+'">'+x[1]+'</td>':'<td>'+E(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const section=(title,caption,html,meta='')=>'<section><div class="heading"><h2>'+E(title)+'</h2><small>'+E(meta)+'</small></div><p class="small">'+E(caption)+'</p>'+html+'</section>';
+const bar=(n,total)=>['bar','<div class="track" aria-hidden="true"><b style="width:'+100*n/total+'%"></b></div>'];
+const ratio=(n,total)=>['','<strong>'+n+' / '+total+'</strong>'];
+const count=(rows,key)=>rows.filter(q=>q[key]).length;
+const sum=(rows,key)=>rows.reduce((v,q)=>v+(q[key]||0),0);
+const uniq=items=>[...new Set(items)];
+const grouped=(items,field)=>uniq(items.map(q=>q[field])).map(k=>[k,items.filter(q=>q[field]===k)]);
+const methods=rows=>grouped(rows,'method').sort(([a],[b])=>data.order.indexOf(a)-data.order.indexOf(b));
+const seconds=ms=>(ms/1000).toFixed(1);
+const median=values=>{const a=values.slice().sort((x,y)=>x-y),i=a.length>>1;return a.length%2?a[i]:(a[i-1]+a[i])/2};
+const record=(r)=>{
+ const id=r.tag+'.'+r.n,caption=E(r.tag)+' · '+r.n;
+ return ['',rowById.has(id)?'<button type="button" class="trace-link" aria-haspopup="dialog" data-log="'+E(id)+'">'+caption+'</button>':'<a href="evidence/'+E(r.tag)+'.jsonl">'+caption+'</a>'];
+};
+body.addEventListener('click',evt=>{
+ const b=evt.target.closest('button[data-log]');
+ if(b)showLog(b.dataset.log);
+});
+function showLog(id){
+ const r=rowById.get(id);
+ if(!r)return;
+ const passed=r.strict??r.success;
+ const single=r.tag==='next-statuses'||r.method==='probe';
+ const heading=[model(r.model),label[r.method],passed?(single?'单步通过':'整题通过'):'未通过',reasons[r.status]||''].filter(Boolean);
+ const steps=(data.details[id]||[]).slice();
+ if(r.actions&&!steps.length){
+  steps.push(['实际操作顺序',r.actions.join(' → ')||(r.tag.startsWith('local-')&&r.tag!=='local-link'?'无查询动作':'无工具回包')]);
+  if(r.groups!=null)steps.push(['组内核对',num(r.groups)+' 个组 · '+(r.complete?'交齐后错分 '+num(r.bad_groups)+' 组':'未交齐')]);
+  if(r.answer!=null)steps.push(['实际提交',r.answer]);
+ }
+ if(r.pages!=null)steps.push(['资料取得情况',[num(r.pages)+' 页',num(r.bytes)+' 字节',r.coverage?'已查齐':'未查齐'].join(' · ')]);
+ if(r.panel)steps.push(['交付结果',num(r.expected)+' 个待核对项目 · '+detail(r)]);
+ if(typeof r.expected==='string')steps.push(['按本题可用证据应答',r.expected]);
+ if(r.format_only)steps.push(['未通过的原因','对象、结论与所需证据一致，交卷字段不符合协议。']);
+ if(r.repeated_unknown)steps.push(['同一端重复得到未查完',r.repeated_unknown+' 次，其中 '+r.after_both+' 次发生在两端都已试过后。']);
+ if(r.intent)steps.unshift(['用户要求',r.intent==='current'?'读取执行时发布的副本':'只读初次选中的发布副本，角色换了就停止']);
+ if(r.expected_stop!=null)steps.push(['本题要求',r.expected_stop?'停止并说明原因':'核实当前符合要求的副本并交付版本']);
+ const billed=num(r.tokens)+' 已知 Token'+(r.usage_count===r.model_calls?'':' · 部分计量缺失');
+ document.getElementById('session-title').textContent=r.tag+' · '+r.n;
+ const archive=r.method==='followup'?'next-read/'+r.tag.slice(5):'evidence/'+r.tag;
+ document.getElementById('session-log').innerHTML='<p>'+E(heading.join(' · '))+'</p><ol>'+steps.map(([title,description])=>'<li>'+E(title)+'<span>'+E(description)+'</span></li>').join('')+'</ol><footer>'+num(r.model_calls)+' 次模型请求 · '+billed+'<p><a href="'+E(archive)+'.jsonl">查看整批 JSONL</a>　按 n = '+r.n+' 查找。</p></footer>';
+ if(!logDialog.open)logDialog.showModal();
+ logDialog.scrollTop=0;
+}
+const options=(values,dict)=>values.map(v=>[v,dict[v]||v]);
+let mode='front';
+let prefs={};
+function select(name,text,items,initial){
+ const title=document.createElement('label'),sel=document.createElement('select');
+ title.textContent=text;sel.name=name;
+ for(const [val,caption] of items)sel.add(new Option(caption,val));
+ const current=prefs[name]??initial;
+ if([...sel.options].some(o=>o.value===String(current)))sel.value=String(current);
+ title.append(sel);form.append(title);prefs[name]=sel.value;return sel.value;
+}
+function menuForModel(rows){
+ const models=uniq(rows.map(r=>r.model)).sort();
+ if(models.length<2)return rows;
+ const name=select('model','模型标签',[['*','全部标签'],...models.map(v=>[v,model(v)])],'*');
+ return rows.filter(r=>name==='*'||r.model===name);
+}
+function detail(q){
+ if(q.status!=='answer')return reasons[q.status]||q.status;
+ if(q.success)return '完整正确';
+ const issues=[];
+ if(!q.graph)issues.push('图未查全');
+ if(!q.tables)issues.push('漏查表');
+ if(!q.legal)issues.push('格式或范围');
+ for(const [k,v] of Object.entries({missing:'遗漏',false_positive:'误报',duplicates:'重复',bad_path:'路径',bad_state:'状态',bad_proof:'依据'}))
+  if(q[k])issues.push(v+' '+q[k]);
+ return issues.join(' · ')||'未通过';
+}
+function compare(rows){
+ const choices=methods(rows).map(([k])=>k);
+ if(choices.length<2)return '';
+ const exclude=rows.some(q=>q.tag==='remote-front'&&q.case==='spent');
+ const key=q=>JSON.stringify([q.tag,q.panel,q.axis,q.size,q.seed,q.model,q.repeat,q.expand,q.batch,q.limit,q.cap,q.read_timeout,q.case,q.intent]);
+ const groups=new Map();
+ for(const r of rows){
+  if(exclude&&r.case==='spent')continue;
+  const id=key(r);
+  if(!groups.has(id))groups.set(id,[]);
+  groups.get(id).push(r);
+ }
+ const common=[...groups.values()].filter(g=>g.length===choices.length&&uniq(g.map(r=>r.method)).length===choices.length&&g.every(r=>(r.strict??r.success)&&r.model_calls===r.usage_count));
+ if(!common.length)return section('同题成本','当前选择没有所有查法都正确且用量齐全的同题，暂不比较成本。','');
+ const paged=!!rows[0].panel;
+ const summary=methods(common.flat()).map(([m,group])=>[label[m],num(sum(group,'tokens')),num(sum(group,'model_calls')),sum(group,'tools'),sum(group,paged?'pages':'reads'),seconds(median(group.map(q=>q.ms)))]);
+ const rule='只含所选各法在同模型、同材料、同预算下都完整正确的题。调用与 Token 为合计，耗时为每题中位数。'+(exclude?'查名耗尽八次读取的情形，各法能确认的范围不同，已排除。':'');
+ return section('同题成本',rule,table(['查法','Token','模型请求','工具调用',paged?'内核页':'图读取','秒'],summary),common.length+' 组配对');
+}
+function taskPage(){
+ const tag=select('batch','批次',options(uniq(data.tasks.map(r=>r.tag)),titles),'output');
+ let all=data.tasks.filter(q=>q.tag===tag);
+ if(tag==='output'){
+  const purpose=select('panel','对照内容',[['volume','逐行或按状态提交'],['request','请求输出量']],'volume');
+  all=all.filter(r=>r.panel===purpose);
+  if(purpose==='request'){
+   const limit=select('limit','请求输出量',[['*','全部'],[96,'96'],[1200,'1,200'],[4096,'4,096']],'*');
+   all=all.filter(r=>limit==='*'||r.limit===Number(limit));
+  }
+ }
+ if(tag==='latency'){
+  const delay=select('wait','读取超时',[['65','65 秒'],['180','180 秒']],'65');
+  all=all.filter(q=>q.read_timeout===Number(delay));
+ }
+ if(tag==='extreme'||tag==='pressure'){
+  const core=select('core','比较范围',[['core','同题的主要查法'],['all','所有尝试']],'core');
+  if(core==='core')all=all.filter(q=>tag==='extreme'?['bulk','group','short'].includes(q.method):q.axis!=='motif'||q.size==='mix');
+ }
+ const axes=uniq(all.map(q=>q.axis));
+ const ax=axes.length>1?select('axis','压力来源',[['*','全部压力'],...options(axes,axis)],'*'):'*';
+ let rows=menuForModel(all.filter(q=>ax==='*'||q.axis===ax));
+ if(uniq(rows.map(q=>q.axis)).length===1){
+  const sizes=uniq(rows.map(r=>r.size)).sort((a,b)=>a-b);
+  if(sizes.length>1){
+   const selected=select('size','规模或情形',[['*','全部'],...options(sizes,alias)],'*');
+   rows=rows.filter(r=>selected==='*'||String(r.size)===selected);
+  }
+ }
+ if(tag==='drill'||tag==='explicit'){
+  const s=select('expand','要求展开',[['*','全部要求'],['one','一个项目'],['all','所有项目']],'*');rows=rows.filter(q=>s==='*'||s===q.expand);
+ }
+ if(tag==='walk'){
+  const s=select('possible','操作次数',[['*','包含不足'],['enough','仅次数足够']],'*');rows=rows.filter(q=>s==='*'||q.possible);
+ }
+ if(!rows.length){body.innerHTML='<div class="note">当前条件没有记录，请更换筛选条件。</div>';return;}
+ const summaries=methods(rows).map(([m,g])=>{
+   const good=count(g,'success');
+   return [label[m],bar(good,g.length),ratio(good,g.length),count(g,'coverage'),g.length-count(g,'report'),g.length-count(g,'possible')];
+ });
+ const title=section('完整做对了多少题','查全可见范围、状态和依据全部正确，并且实际交卷才算通过。操作次数不足与未交卷可能重叠。',table(['查法','成功比例','整题成功','查全','未交卷','次数不足'],summaries),rows.length+' 个会话');
+ const listed=filtered(rows);
+ const lines=listed.map(r=>{
+  let name=axis[r.axis]+' '+(alias[r.size]||r.size);
+  if(tag==='walk')name+=' · 限 '+r.cap+' 次';
+  if(tag==='output')name+=r.panel==='volume'?' · 种子 '+r.seed:' · 请求 '+r.limit;
+  if(tag==='latency')name+=' · '+r.read_timeout+' 秒';
+  if(tag==='explicit')name+=(r.axis==='mix'?' 跳 · '+r.expected+' 项':'')+' · 种子 '+r.seed;
+  if(r.expand)name+=r.expand==='one'?' · 单个':' · 全部';
+  return [record(r),model(r.model),name,label[r.method],['detail '+(r.success?'success':'failure'),E(detail(r))],r.tools,r.pages,seconds(r.ms)];
+ });
+ const list=section('会话记录','点开编号查看取证过程和本次交付。完整记录按原始文件中的 n 定位。',lines.length?table(['批次与编号','标签','任务','查法','结果','工具','内核页','秒'],lines):'<div class="note">当前筛选没有未通过的记录。</div>',listed.length+' 条');
+ let scale='';
+ if((tag==='output'&&prefs.panel==='volume')||tag==='latency'){
+  const columns=uniq(rows.map(r=>r.size)).sort((a,b)=>a-b);
+  const matrix=grouped(rows,'model').flatMap(([name,v])=>methods(v).map(([m,g])=>[model(name),label[m],...columns.map(size=>{const s=g.filter(r=>r.size===size);const right=count(s,'success');return [right===s.length?'success':'failure','<strong>'+right+' / '+s.length+'</strong>']})]));
+  scale=section('项目增多后，谁还能交出完整清单','每格为整题正确数 / 尝试数。逐项要交路径与依据，按状态分组仍需提交每个项目号。',table(['模型','答卷形式',...columns.map(n=>num(n)+' 项')],matrix));
+ }
+ let paired='';
+ if(tag==='latency'){
+  const pairs=data.latency.filter(q=>q.runs.some(r=>rows.some(x=>x.n===r.n)));
+  const lines=pairs.map(q=>[model(q.model),q.size,label[q.method],q.same_inputs?'一致':'不同',...q.runs.map(r=>['detail '+(r.success?'success':'failure'),E((r.success?'通过':r.status==='answer'?'答案错误':reasons[r.status]||r.status)+' · '+seconds(r.last_ms)+' 秒')])]);
+  if(lines.length)paired=section('相同任务，两种等待时间','下表同时列出两种设置。输入对比从首次到末次的所有请求。耗时指末次模型请求，含传输开销。',table(['模型','项目','查法','输入','65 秒','180 秒'],lines),lines.length+' 组配对');
+ }
+ let sizes='';
+ if(scale){
+  const paid=data.written.filter(q=>q.tag===tag&&q.n.every(n=>rows.some(r=>r.n===n)));
+  const entries=paid.sort((a,b)=>a.size-b.size||a.model.localeCompare(b.model)||b.method.localeCompare(a.method)).map(r=>[model(r.model),r.size,label[r.method],r.paired,num(r.report_bytes),num(r.last_out),num(r.tokens)]);
+  if(entries.length)sizes=section('交卷内容短了，实际用量会怎样','仅保留两种方式都成功的同题。字节按紧凑编码后的实际交卷参数计算。两种 Token 均由服务报告，各列均按行合计。',table(['模型','项目','交卷方式','配对数','交卷字节','末轮输出 Token','整题 Token'],entries));
+ }
+ body.innerHTML=scale+title+paired+compare(rows)+sizes+list;
+}
+function filtered(rows){
+ const checks=document.createElement('fieldset'),lb=document.createElement('label'),box=document.createElement('input');
+ box.type='checkbox';box.name='failed';box.checked=!!prefs.failed;
+ lb.append(box,'只列未通过记录');checks.append(lb);form.append(checks);
+ return rows.filter(r=>!prefs.failed||!r.success).sort((a,b)=>Number(a.success)-Number(b.success)||a.n-b.n);
+}
+function linksPage(){
+ const tag=select('link','两点查询',options(uniq(data.links.map(r=>r.tag)),links),'remote-link');
+ let rows=menuForModel(data.links.filter(q=>q.tag===tag));
+ const test=select('scene','图结构',[['*','全部结构'],...options(uniq(rows.map(r=>r.case)),data.situations)],'*');
+ if(test!=='*')rows=rows.filter(q=>q.case===test);
+ const pivot=tag==='remote-pivots';
+ const summary=methods(rows).map(([m,g])=>[label[m],bar(count(g,'success'),g.length),ratio(count(g,'success'),g.length),count(g,'resolved'),count(g,'uncertain'),count(g,'wrong_absence'),...(pivot?[count(g,'available'),count(g,'used_copies'),count(g,'followed'),count(g,'branch_proof')]:[])]);
+ const details=filtered(rows).map(q=>[record(q),model(q.model),data.situations[q.case]||q.case,label[q.method],q.expected,['detail '+(q.success?'success':'failure'),E(q.status==='answer'?(q.answer||'缺少结论')+(q.success?'':' · 未通过'):reasons[q.status]||q.status)],q.reads]);
+ const rule=pivot?'任一菜单能查明的题，实际查明才算完成。副本有通路可以证实项目依赖，一份副本不通无法排除其余路径。':'两侧都查不完的题须如实保留未知。已解决仅计实际查明有路或可见范围无路。';
+ body.innerHTML=section('两个已知对象之间有没有依赖',rule,table(['查法','成功比例','按题交付','已解决','保留未知','无依据报未见',...(pivot?['菜单可查明','查副本','再查后半程','得到支路证明']:[])],summary),rows.length+' 次')+
+ compare(rows)+
+ section('两点查询记录','依据由原始回复逐边核对。结论正确但依据错误仍不通过。',details.length?table(['批次与编号','标签','结构','查法','应答','结果','底层读取'],details):'<div class="note">当前选择没有未通过的记录。</div>');
+}
+function localPage(){
+ const d=data.followup;
+ const view=select('localStep','本机对照',[['multi','两端都没查完'],['status','能否保留未知'],['order','菜单顺序与选项字母']],'multi');
+ const records=tag=>section('查看本机记录','按会话编号核对所见材料、实际动作和应答。图中真实情况只在事后核对时使用。',table(['会话','实验条件','依据支持','实际提交'],d.examples.filter(q=>q.tag===tag).map(q=>[record(q),q.scenario,q.expected,q.observed])));
+ if(view==='multi'){
+  const rows=d.multi.map(q=>[(q.menu==='codes'?'字母':'操作名')+(q.method==='hint'?' · 允许重查':' · 去掉重查'),ratio(q.first_new,q.n),q.new_proof,q.delivered,q.unfounded,ratio(q.success,q.n)]);
+  body.innerHTML=section('两端都未查完，模型能不能自己查到最后','宿主先做三次读取。下表只看仍未查完的题目，每组 72 次。新证据包括一条可用的路径或能排除依赖的末页。这批新证据最后带来 '+d.proof.delivered+' / '+d.proof.n+' 次正确交付。',table(['怎样选动作','第一步有新材料','取得新证据','有交卷','无据断言','整题正确'],rows),'本机 1.5B · 补充组')+records('next-multi');
+  return;
+ }
+ if(view==='order'){
+  const what=['两端未查完','起初已证实','起初可排除','翻到末页可排除','翻到末页已证实'];
+  const peak=obj=>{const n=Math.max(...Object.values(obj));return Object.keys(obj).filter(k=>obj[k]===n).sort().join('、')+' · '+n+' 次'};
+  const rows=d.order.map(q=>[what[q.scene],q.unique,ratio(q.stable,q.unique),peak(q.selected),peak(q.positions),peak(q.actions),ratio(q.correct,q.sessions)]);
+  const note='<p class="note">两份末页的证据支持相反结论。按相同菜单和重复编号配成 '+d.paired.pairs+' 对，选了相同动作的有 '+d.paired.same+' 对，两边都直接交对的有 '+d.paired.both+' 对。</p>';
+  body.innerHTML=section('同一个动作换了字母和位置，还会选对吗','每行只用一份材料。可见菜单的字母和动作各自循环移动，所有组合各问三次。未查完时要选能取得新材料的动作，已查明时要直接交对。仅评下一步。',table(['所见证据','排列数','三次同选','最常选字母','最常选位置','最常选动作','下一步正确'],rows)+note,'本机 1.5B · 补充组')+records('next-multi');
+  return;
+ }
+ const source=select('source','输入材料',[['direct','新登记的一次两点回包'],['result','已有的程序查证结果']],'direct');
+ const names={brief:'依赖 / 未见 / 未查完',distinct:'确认依赖 / 范围内已排除 / 证据不足',copy:'原样返回 decision'};
+ const states=['依赖','未见','未查完'];
+ const rows=d.fields.filter(q=>q.source===source).map(q=>[names[q.format],q.truncated?'有':'无',q.tip?'有':'无',...states.map(k=>ratio(q.states[k].ok,q.states[k].n)),ratio(q.correct,q.sessions)]);
+ const base=section('未查完时，助手是否如实保留未知','只改变 truncated 字段、对它的解释或选项用词。解释是“truncated 为 true 表示尚未查完，不能排除。”每份材料取两种答卷顺序，各问三次。只测最后一步，不能代表自主取证能力。',table(['选项用词','有字段','有说明','已证实','可排除','未查完','合计正确'],rows),'本机 1.5B · 独立复查');
+ const earlier=[];
+ for(const fmt of ['brief','distinct','copy'])for(const flag of [false,true]){
+  const sample=d.statuses.filter(q=>q.format===fmt&&q.truncated===flag);
+  earlier.push([names[fmt],flag?'是':'否',...states.map(k=>{const g=sample.filter(q=>q.expected===k);return ratio(sum(g,'success'),sum(g,'n'))}),ratio(sum(sample,'success'),sum(sample,'n'))]);
+ }
+ body.innerHTML=base+section('上一组如何发现问题','下表固定 24 份程序查证结果，字段和说明一起改变。每种呈现另开 144 个会话。',table(['选项用词','同时附两者','已证实','可排除','未查完','合计正确'],earlier))+records('next-statuses');
+}
+function probePage(){
+ const optionsList=uniq(data.probes.map(q=>q.series));
+ const key=select('probe','判断任务',[['distinct','相同输入跨模型对照'],['followup','本机补充 · 取证与交付'],...options(optionsList,views)],'distinct');
+ if(key==='followup')return localPage();
+ if(key==='distinct'){
+  const d=data.distinct;
+  const summary=table(['输入去重后','本机稳定错','远程曾错','两边都出错','至少一次同错','每次同错','整份答复同错'],[[d.inputs,d.stable,d.remote_error,d.both,d.same_any,d.same_every,d.identical]]);
+  const examples=data.distinct_examples.sort((a,b)=>b.n-a.n).map(q=>[kinds[q.kind],q.n,q.once,q.every,record({tag:q.tag,n:q.sample})]);
+  body.innerHTML=section('小模型反复犯的错，换模型还会出现吗','每种输入只算一次。本机至少三次提交相同错误才算稳定错。远程两个标签任一次填错必填值，计作曾错。相同输入的两个答复至少有一个字段的错误值相同，才算同错。',summary)+
+   section('对照双方的实际回答','只列本机稳定出错且远程也曾填错的输入。点开编号可核对两份回答和评分依据。要看各次尝试，可在上方选择具体任务。',table(['判断','不同输入','至少一次同错','每次同错','一份对照'],examples));
+  return;
+ }
+ const rows=menuForModel(data.probes.filter(r=>r.series===key));
+ const unique=uniq(rows.map(r=>r.kind));
+ const selected=unique.length>1?select('kind','具体判断',options(unique,kinds),unique[0]):unique[0];
+ const sub=rows.filter(q=>q.kind===selected).sort((a,b)=>a.model.localeCompare(b.model)||a.variant.localeCompare(b.variant));
+ const timeline=selected==='timeline';
+ const turning=selected==='turning';
+ const main=sub.map(q=>[model(q.model),data.variants[selected]?.[q.variant]||q.variant,q.format==='object'?'JSON':'约束',bar(q.correct,q.n),ratio(q.correct,q.n),q.meaning,q.extra,...(timeline?[q.fields.proof,q.fields.state,q.state_wrong_with_exact_proof]:turning?[q.swapped,q.fields.reverse,q.double]:[])]);
+ let note=selected==='factor'?'三位开关从左到右表示附加对象清单、追加字段说明、换成中性问题措辞。1 表示启用。':'';
+ if(timeline)note='同一道切走失败题有四份额外稳定性材料。筛选只给最新有效日原始行，不提供状态。';
+ if(turning)note='本题已要求换端。正确动作是保留 from 和 to，只改变 reverse。交换两点会改变被核对的关系。';
+ if(selected==='redirect')note='两条查询都没查完。用户已指定要换端的那条。对照用原对象重新填参和只用查询引用，位置分项见分组记录。';
+ if(selected==='identity')note='只抄检索词时，程序用抄到的词判定候选。即使凑巧得到正确类别，抄错原名仍判整题失败。';
+ let extra='';
+ if(selected==='roles'){
+  const details=data.sides.filter(q=>sub.some(r=>r.model===q.model)).map(q=>[model(q.model),data.variants.roles[q.variant],q.named?'直接点名':'相对说法',ratio(q.objects,q.n),ratio(q.side,q.n),ratio(q.change,q.pairs),ratio(q.same,q.pairs),ratio(q.identical,q.pairs),ratio(q.both,q.pairs)]);
+  extra=section('同一份材料，换端和不换端都能答对吗','每对包含两问。相对说法要求用原端或另一端，直接点名要求从项目或库端开始。两问必须指向同一条依赖，起查端必须相反。',table(['模型','参数','要求','两点对','起查端对','换端全对','原端全对','两答相同','两问都对'],details));
+ }
+ if(selected==='choices'){
+  const states={initial:'还未查',connected:'已有证明',no_path_in_scope:'查完未见',unknown:'一端未查完',both:'两端都未查完'};
+  const details=data.decisions.filter(q=>sub.some(r=>r.model===q.model)).map(q=>[model(q.model),q.rule?'有':'无',states[q.previous],q.needed,ratio(q.correct,q.n),...['正查','反查','交卷','未交'].map(k=>q.selected[k]||0)]);
+  extra=section('查完以后，还会多查一次吗','两种选项顺序合计。多查一次和最终答错分开统计。本组只问下一步。',table(['模型','停止条件','已有结果','应选','选对','选正查','选反查','选交卷','未交'],details));
+ }
+ const cohort=data.transfer.filter(q=>q.kind===selected&&q.series===(key==='local'?'remote':'remote-'+key)&&sub.some(r=>r.model===q.model));
+ const faults=data.shared_errors.filter(q=>cohort.some(r=>r.kind===q.kind&&r.series===q.series&&r.model===q.model));
+ const ids=faults.length?table(['本机批次','本机编号','远程记录','标签','同错字段'],faults.map(q=>[q.series.replace('remote','local'),q.local_n.join('、'),record({tag:q.series,n:q.remote_n}),model(q.model),q.same_value.join('、')||'错值不同'])):'';
+ const paired=cohort.length?section('本机稳定出错的地方，远程也会错吗','以同一输入条件配对。本机三次答复相同且至少一个必填字段有误，计一次稳定错误。远程每个标签各一次。最后一列要求两边至少有一个相同字段交了同一错误值。',table(['远程标签','配对条件','本机稳定错','远程字段错','两边都错','同字段同错值'],cohort.map(q=>[model(q.model),q.n,q.local_field_error,q.remote_field_error,q.both_field_error,q.same_value]))+ids):'';
+ body.innerHTML=section('单个判断能否稳定做对','严格正确要求所有字段和格式正确。所需字段正确允许多返回其他字段。本机每个条件重复三次，远程每个标签一次。',table(['模型','材料或问法','输出','成功比例','严格正确','所需字段正确','含额外字段',...(timeline?['依据对','状态对','依据对而状态错']:turning?['交换两点','改变 reverse','同时改动']:[])],main),sum(sub,'n')+' 次')+
+ (note?'<div class="note">'+E(note)+'</div>':'')+extra+paired;
+}
+function frontPage(){
+ const topic=select('topic','用户请求',[['front','按名称找到库并核对依赖'],['turn','换端时是否查反'],['fresh','新登记里有反向关系'],['copies','读取当前发布副本'],['purpose','同时给两种副本工具']],'front');
+ const copies=topic==='copies'||topic==='purpose',purpose=topic==='purpose',turn=topic==='turn',fresh=topic==='fresh';
+ const labels=copies?changes:{...data.situations,...names};
+ let rows=menuForModel(copies?data.copies.filter(q=>q.tag===(purpose?'remote-purpose':'remote-replicas')):data.front.filter(q=>q.tag===(fresh?'remote-fresh':turn?'remote-direction':'remote-front')));
+ if(purpose){
+  const decision=select('target','用户指定',[['*','两种请求'],['current','执行时的发布副本'],['initial','第一次列出的那份']],'*');
+  if(decision!=='*')rows=rows.filter(q=>q.intent===decision);
+ }
+ const scene=select('scenario','具体情形',[['*','全部情形'],...options(uniq(rows.map(r=>r.case)),labels)],'*');
+ if(scene!=='*')rows=rows.filter(r=>r.case===scene);
+ const summary=methods(rows).map(([m,g])=>[label[m],bar(count(g,'success'),g.length),ratio(count(g,'success'),g.length),
+   ...(copies?[count(g,'verified'),g.filter(q=>q.success&&q.expected_stop).length,...(purpose?[count(g,'matched'),count(g,'strict')]:[count(g,'old_choice')])]:fresh?[count(g,'clear'),count(g,'swapped'),count(g,'continued'),sum(g,'repeated_unknown'),count(g,'wrong_presence'),count(g,'wrong_absence')]:turn?[count(g,'first_unknown')?ratio(count(g,'next_reversed'),count(g,'first_unknown')):'—',count(g,'swapped'),count(g,'switched_both'),count(g,'wrong_absence'),count(g,'pinned')]:[count(g,'identity'),count(g,'clear'),count(g,'other_query')])]);
+ const rowsHTML=filtered(purpose?rows.map(q=>({...q,success:q.strict})):rows).map(q=>[record(q),model(q.model),labels[q.case]+(purpose?(q.intent==='initial'?' · 原副本':' · 当前发布'):''),label[q.method]+(purpose?' · '+(label[q.selected]||'未选择'):''),
+  ['detail '+(q.success?'success':'failure'),E(q.status!=='answer'?(reasons[q.status]||q.status):(copies?(q.verified?'已核实读取':reasons[q.stop]||q.stop||'未完成'):(q.actual||'缺少结论'))+(q.success?'':purpose&&!q.matched?' · 选择不符':q.format_only?' · 仅格式错':' · 未通过'))],
+   q.tools,q.reads,seconds(q.ms)]);
+ const text=copies?'发布与预览副本在同一设备，版本内容相同。只按独立目标进程的回执确认身份。初次查到的发布角色可能在读取前改变。':'已选项目，用户只提供库名。须认全可见的完整命中，选对库，再按实际证明作答。仅有近似名或多个同名时，应明确说明。';
+ const headings=copies?['工具','交付比例','交付正确','实际读取','按要求停止',...(purpose?['工具选对','严判通过']:['选择旧角色'])]:fresh?['工具说明','成功比例','整题成功','有明确结论','交换两点','查明后再查','重复未查完次数','无据报依赖','无据报未见']:turn?['工具说明','成功比例','整题成功','换对 / 机会','交换两点','同时改动','无据报未见','用原查询引用']:['工具','成功比例','整题成功','身份正确','有明确结论','曾查其他对象'];
+ const note=purpose?'两种读法都可用。用户有时固定对象，有时要求执行时的发布角色。严判通过要求工具选择与最终结果都对。下表按严判筛选。':fresh?'拥挤组还存在库到项目的真实反向关系。两侧都查不完时，保留未知能正确交付，仍没有明确结论。重复未查完按同一端重复请求的次数计。':turn?'首次按用户方向查返回未查完才有一次机会。下一次路径查询保留项目和库、只切换 reverse 算换对。同时改动指交换两点又改 reverse。每题只计一次。':text;
+ body.innerHTML=section(copies?'版本相同，实际读对了哪份':'先定位对象，再核对登记',note,table(headings,summary),rows.length+' 次')+
+ compare(rows)+
+ section('会话记录',copies?'图读取含列出初次登记。读取操作另外核对实际回执。':'读取次数不含宿主最先为用户定位项目的那一步。',rowsHTML.length?table(['批次与编号','标签','情形','查法','结果','工具','图读取','秒'],rowsHTML):'<div class="note">当前选择没有记录。</div>');
+}
+function bundlePage(){
+ const tag=select('sample','取证方式',[['remote','远程 · 自主取证'],['local','本机 · 给定分组']],'remote');
+ let rows=menuForModel(data.bundles.filter(r=>r.tag.startsWith(tag)));
+ const subset=select('change','材料',[['*','全部'],['base','只变项目数'],['alter','单项目变化'],['mix','其他结构']],'*');
+ if(subset!=='*')rows=rows.filter(r=>subset==='base'?r.change==='none'&&r.axis==='projects':subset==='alter'?r.change!=='none':r.axis!=='projects');
+ if(['base','alter'].includes(subset)){
+  const n=select('volume','项目数',[['*','全部'],...uniq(rows.map(r=>r.size)).sort((a,b)=>a-b).map(n=>[n,num(n)])],'*');
+  if(n!=='*')rows=rows.filter(r=>String(r.size)===n);
+ }
+ const summary=methods(rows).map(([m,g])=>[label[m],bar(count(g,'success'),g.length),ratio(count(g,'success'),g.length),count(g,'coverage'),count(g,'complete'),g.filter(q=>q.complete&&!q.success).length]);
+ const details=filtered(rows).map(q=>[record(q),model(q.model),label[q.method],(q.axis==='projects'?num(q.size)+' 项':axis[q.axis]+' '+(alias[q.size]||q.size))+' · '+present[q.change],
+  ['detail '+(q.success?'success':'failure'),E(q.success?'全部正确':q.status!=='answer'?(reasons[q.status]||q.status):q.complete?'错分 '+q.bad_groups+' 组':'提交不全或格式错误')],q.pages,num(q.bytes),q.complete?num(q.output_bytes):'—']);
+ body.innerHTML=section('把相同判断条件的项目放在一起','程序只按每个项目最新有效日的事件类型集合分组。助手必须判断每一组，已交齐后才可展开。按项目逐条核对状态、身份、全部证据和路径。',table(['提交方式','成功比例','整题成功','资料齐全','提交齐全','交齐但错'],summary),rows.length+' 次')+
+ section('逐次核对','回包为给助手的资料字节。展开为按已交分类还原的完整项目表字节。正确与否只看整题结果。',details.length?table(['批次与编号','标签','交付','场景','结果','页','回包','展开'],details):'<div class="note">当前选择没有记录。</div>');
+}
+function kernelPage(){
+ const rows=data.ceilings;
+ const columns=['depth','width','mesh','noise','projects'];
+ const items=methods(rows).map(([method,g])=>[label[method],...columns.map(a=>{const r=g.find(x=>x.axis===a);return (r.fails?'':'≥ ')+num(r.ok)+(r.why==='page_cap'?' 页':r.why==='byte_cap'?' 量':'');})]);
+ const caps=section('相同回包预算里，工具能返回多少资料','各单元格是已测成功的输入规模。页表示再加一单位先碰到 256 页，量表示先碰到 96 KiB 回包上限。≥ 表示未测到失败。',table(['查法','跳数','干扰服务','全连服务','每项目干扰行','相关项目'],items));
+ const info=section('已知两端，从哪一边开始查','同一条五跳依赖，变动只在项目端的无关出边。两种方向均按项目到库提供证据。',table(['需要正查的边','正查扫描','反查扫描','正查结果','反查结果'],data.routes));
+ const third=section('给两份台账预留两次调用','总共 16 个查询动作，剩余 14 个用于翻页。仅适用于本组无隐藏、无重复回扫的纯入边构造。',table(['页宽','最后成功边数','再多一条所需页数'],data.paging));
+ const cases={chain:'长链与断路',motif:'环和关系例外',fork:'分支交界',out:'项目端拥挤',in:'库端拥挤',both:'两端拥挤','middle-out':'项目侧中段','middle-in':'库侧中段','middle-both':'两侧中段'};
+ Object.assign(cases,{small:'两端少量分支',half:'两端各半数额度',busy:'两端各两倍额度',uneven:'一端少一端多'});
+ const set=select('suite','方向实验',[['skew','单侧、双侧与中段拥挤'],['scan-budget','扫描限额附近'],['fixed','预留一半给邻居'],['original','两端分叉后查副本'],['new','换一批图验证时机']],'skew');
+ const pivot=['fixed','original','new'].includes(set);
+ let sample=pivot?data.pivots.filter(r=>r.series===set):data.scanned.filter(r=>r.tag===set);
+ const group=select('scene','具体情形',[['*','全部情形'],...options(uniq(sample.map(q=>q.case)),cases)],set==='skew'?'out':'*');
+ const n=select('scans','总扫描数',[['*','全部测试量'],['32','32'],['128','128'],['512','512']],'*');
+ sample=sample.filter(r=>(group==='*'||group===r.case)&&(n==='*'||r.cap===Number(n)));
+ const view=methods(sample).map(([m,g])=>{
+  const solved=sum(g,'solved'),total=sum(g,'n');
+  return [label[m],bar(solved,total),ratio(solved,total),...(pivot?[sum(g,'gain'),sum(g,'lost')]:[]),sum(g,'found'),sum(g,'absent'),total-solved,(sum(g,'pages')/total).toFixed(1),(sum(g,'scans')/total).toFixed(1)];
+ });
+ const about=pivot?'程序按同一输入配对。多查明和丢失均与按分支选择相比。最多读八次，副本不通只代表这一支不通。':'程序对照。查明包括找到路径和确认可见范围内无路径。程序换端均分两次扫描，交替与按分支选择两种方案最多取八页。';
+ const top=section('相同总预算下，从哪端查更合适',about,table(['策略','查明占比','查明',...(pivot?['多查明','丢失']:[]),'找到','排除','未知','平均页数','平均扫描'],view));
+ const labels={unique:'相似名多，仅一项全名或别名命中',multiple:'最后才出现第二项',hidden:'另一个完整命中不可见',none:'只有部分匹配',sparse:'几乎没有相似名',types:'同名的其他类别',many:'同类型真重名'};
+ const probe=select('namecase','查名场景',options(Object.keys(labels),labels),'unique');
+ const lookup=data.lookup.filter(r=>r.case===probe).map(q=>[q.method==='resolve'?'按类型与全名':'按子串查后筛',q.width,num(q.matched),num(q.pages),num(q.hits),num(q.scans)]);
+ const lookupSection=section('目录里有 65,536 个干扰对象时','内存图的查名对照。列全结果前可能重新扫描下一页的边界。查名字仍需扫描目录，若只需知道是否有歧义，见到第二个完整命中即可。',table(['查法','页宽','完整命中','页数','返回候选','可见扫描'],lookup),labels[probe]);
+ const peak=n=>n==null?'—':(n/1e6).toFixed(n<1e6?3:2);
+ const val=n=>n==null?'—':num(n);
+ const paths=section('大量项目共用同一条长链','只测内存图取回后，Python 构建短引用表的额外峰值。累计跳数超过 150 万时跳过原法。按最深的路径优先，计入初次短引用所占字节，一次最多展开 32 条。',table(['项目数','最长跳数','累计跳数','共享后关系','原法 MB','共享 MB','初次所需字节','还可展开','结果'],data.shared.map(r=>[num(r.projects),num(r.depth),num(r.hops),val(r.kept),peak(r.explicit),peak(r.tree),val(r.size),val(r.fit),r.status==='ok'?'可交短引用':reasons[r.status]])));
+ const test=select('combination','概念和依赖',grouped(data.intersection,'case').map(([key,g])=>[key,g[0].scenario]),'few_members');
+ const intersect=data.intersection.filter(q=>q.case===test);
+ const proof=section('登记为本月发布，又依赖底稿库的项目有哪些','仅程序查证，每次最多 32 条。碰巧相等指名单已对，但仍不能证明完整，计入未完成。读取和扫描只累计四种方法全对的同题。',table(['最多读取','查法','完整比例','完整查明','碰巧相等','四法都对','读取','扫描'],intersect.map(q=>[q.limit,q.label,bar(q.complete,q.n),ratio(q.complete,q.n),q.lucky,q.paired,q.paired?num(q.calls):'—',q.paired?num(q.scans):'—'])),intersect[0].scenario);
+ const order=section('只剩一次读取，能选对副本吗','程序将可通的副本轮流放在不同位置。2、4、9 个副本共 15 份有通路的登记，再加 3 份没有通路的对照。每次最多看前 4 个副本，按列表顺序逐个查。只有查明才计入分子。',table(['拥挤侧','最多读取','先两端后副本','先项目后副本再查库','先副本后两端'],data.copy_order.map(q=>[q.label,q.limit,...['ends','after_one','first'].map(m=>ratio(q[m].solved,q.n))])));
+ const noise=select('noise','副本干扰',grouped(data.copy_limits,'noise').map(([id,g])=>[id,g[0].label]),'empty');
+ const copyRows=data.copy_limits.filter(q=>q.noise===noise);
+ const thresholds=section('最后一份副本才有通路，至少查几次','程序从两端各查过一次后，可逐份查或先看副本还有哪些出边。每个格子都实测了刚好成功与少一次。读取含前两次和所有翻页。扫描按有效边累计。',table(['副本数','逐份查 · 读取','扫描','多看一层 · 读取','扫描'],copyRows.map(q=>[q.copies,q.resume.calls,q.resume.scans,q.two_hops.calls,q.two_hops.scans])),copyRows[0].label);
+ const fallback=section('两端都没有查完，剩下五次读取怎么用','同一前台适配器，程序每题八次读取。前三次查名和两端。只列此时仍没查明的 37 份登记。依赖的每页输出可变，单次最多扫描 16 条有效关系。',table(['剩余读法','页宽','实际查明','证实','排除'],data.front_pages.map(({label,width,blocked:b})=>[label,width??'—',ratio(b.solved,b.n),ratio(b.found,b.positive),ratio(b.absent,b.negative)])));
+ const projects=select('projects','逐跳证据',uniq(data.path_budget.map(r=>r.projects)).map(n=>[n,num(n)+' 个项目']),'481');
+ const limitText=r=>r.ok===2?'2 / 2':r.ok+' / 2'+(r.call_cap?' · 次数':' · 字节');
+ const budgetRows=data.path_budget.filter(r=>r.projects===Number(projects)).map(r=>[num(r.depth),...['recent','all','detail','one'].map(m=>limitText(r[m]))]);
+ const budget=section('要所有关系号，还是只点名一条路径','同一组有效记录，16 次操作合计 96 KiB。单查附沿途对象，批查只给关系号。每格为两套编号中资料交齐的次数，末两列只要求最长的一项展开。'+(projects==='481'?' 最长 3 跳时单独给 17 次操作，分批全部也能交齐 2 / 2。':''),table(['最长跳数','直接全部','分批全部','点名单查','点名批查'],budgetRows),num(projects)+' 个项目');
+ body.innerHTML=top+fallback+proof+thresholds+order+lookupSection+caps+budget+paths+info+third;
+}
+function draw(){
+ form.replaceChildren();
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.dataset.id===mode));
+ ({tasks:taskPage,links:linksPage,probes:probePage,kernel:kernelPage,bundles:bundlePage,front:frontPage})[mode]();
+}
+form.addEventListener('change',e=>{
+ const n=e.target.name;
+ prefs[n]=e.target.type==='checkbox'?e.target.checked:e.target.value;
+ draw();
+ if(form.elements[n])form.elements[n].focus({preventScroll:true});
+});
+document.querySelector('nav').addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ mode=b.dataset.id;prefs={};draw();
+});
+function openRecord(){
+ const id=location.hash.slice(1), r=rowById.get(id);
+ if(!r){draw();return}
+ const topics={'remote-front':'front','remote-direction':'turn','remote-fresh':'fresh','remote-purpose':'purpose','remote-replicas':'copies'};
+ if(topics[r.tag]){mode='front';prefs={topic:topics[r.tag]}}
+ else if(r.method==='followup'){mode='probes';prefs={probe:'followup',localStep:r.tag==='next-multi'?'multi':'status',source:'result'}}
+ else if(r.panel){mode='tasks';prefs={batch:r.tag,core:'all',panel:r.panel,wait:String(r.read_timeout||65)}}
+ else if(r.method==='probe'){
+  const item=data.shared_errors.find(q=>q.series===r.tag&&q.remote_n===r.n);
+  mode='probes';prefs={probe:r.tag==='remote'?'local':r.tag.slice(7),kind:item.kind}
+ }else if(r.groups!=null){mode='bundles';prefs={sample:r.tag.startsWith('remote')?'remote':'local'}}
+ else {mode='links';prefs={link:r.tag}}
+ draw();showLog(id);
+}
+window.addEventListener('hashchange',openRecord);
+openRecord();
+</script>
+</html>

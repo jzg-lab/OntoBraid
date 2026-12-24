@@ -1,0 +1,127 @@
+{
+  "task": "intent-8979",
+  "prefix": "8979",
+  "case": "spoken",
+  "model": "gpt-6.2-sol",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 271,
+        "completion_tokens": 13,
+        "total_tokens": 284,
+        "elapsed_ms": 4081,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "choice": "周年庆"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "帮我看看岚山这边的周年庆站点，现在发布的是哪个分支、哪个提交？别碰预览，也别改。",
+  "bytes": 568,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "周年庆"
+        },
+        "reply": {
+          "项目": "p89796",
+          "当前用途": "周年庆",
+          "副本": [
+            [
+              "r89791",
+              "发布",
+              "机位16"
+            ],
+            [
+              "r89792",
+              "预览",
+              "机位16"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r89791"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1052": "p89791",
+      "1376": "p89792",
+      "1627": "p89793",
+      "2015": "p89794",
+      "3051": "p89795",
+      "5088": "p89796"
+    },
+    "slots": {
+      "1363": "r89791",
+      "1828": "r89792"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 8492,
+        "node": "node",
+        "project": 5088,
+        "replica": 1363,
+        "service_key": "slot-1363",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-8979"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 8492,
+      "node": "node",
+      "observed": 21,
+      "project": 5088,
+      "replica": 1363,
+      "request": "read-8979",
+      "revision": {
+        "branch": "work-317-1363",
+        "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+      },
+      "service": "slot-1363",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 4176,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "case": "spoken",
+    "seed": 317,
+    "interface": "menu"
+  },
+  "index": 6
+}

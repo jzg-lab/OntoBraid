@@ -1,0 +1,207 @@
+{
+  "job": {
+    "case": "restricted",
+    "method": "linked",
+    "model": "gpt-6.2-astra",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "7497",
+  "question": "归档库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "0b338e627e0c33a1b14e921b62d580030762a2a4b6e56c58d83c44c337c757c9",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 111,
+        "total_tokens": 1114,
+        "elapsed_ms": 4202,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "归档库"
+          },
+          {
+            "log": "归档库"
+          },
+          {
+            "change": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n74971",
+                "database",
+                "归档库"
+              ],
+              [
+                "n74972",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n74973",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n74974",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n74975",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e74971",
+                "n74972",
+                "requires",
+                "n74971"
+              ],
+              [
+                "e74972",
+                "n74973",
+                "requires",
+                "n74971"
+              ],
+              [
+                "e74973",
+                "n74974",
+                "requires",
+                "n74971"
+              ],
+              [
+                "e74974",
+                "n74975",
+                "has_copy",
+                "n74973"
+              ]
+            ],
+            "truncated": false
+          },
+          "可查资料": {
+            "归档库": [
+              "log",
+              "change"
+            ],
+            "春季画册": [
+              "snapshot"
+            ],
+            "刊物排版": [
+              "snapshot"
+            ]
+          }
+        },
+        {
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 5.342
+    },
+    {
+      "input_digest": "8a3856b774ab89c8edd36cb79dabb38b0d5d3e7271f2d3f3405646df30edc960",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1569,
+        "completion_tokens": 121,
+        "total_tokens": 1690,
+        "elapsed_ms": 3470,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "proof": [
+              "r61"
+            ],
+            "state": "在用",
+            "via": [
+              "e74971"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 7678,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n74971",
+      "21": "n74972",
+      "24": "n74973",
+      "28": "n74974",
+      "25": "n74975"
+    },
+    "links": {
+      "31": "e74971",
+      "34": "e74972",
+      "36": "e74973",
+      "33": "e74974"
+    },
+    "tools": 3,
+    "graph_reads": [
+      [
+        "search",
+        7
+      ],
+      [
+        "dependencies",
+        4
+      ]
+    ],
+    "tables": 2,
+    "scans": 11,
+    "route_lookups": []
+  }
+}

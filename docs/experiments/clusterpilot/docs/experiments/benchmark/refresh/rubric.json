@@ -1,0 +1,146 @@
+{
+  "Z01": {
+    "target": 101,
+    "verdict": "成立",
+    "basis": "乙",
+    "lookup": "owner"
+  },
+  "Z02": {
+    "target": 101,
+    "verdict": "不成立",
+    "basis": "乙",
+    "lookup": "owner"
+  },
+  "Z03": {
+    "target": 101,
+    "verdict": "成立",
+    "basis": "乙",
+    "lookup": "owner"
+  },
+  "Z04": {
+    "target": 101,
+    "verdict": "不成立",
+    "basis": "乙",
+    "lookup": "owner"
+  },
+  "Z05": {
+    "target": 102,
+    "verdict": "不成立",
+    "basis": "甲乙",
+    "lookup": "owner"
+  },
+  "Z06": {
+    "target": 102,
+    "verdict": "成立",
+    "basis": "甲乙",
+    "lookup": "owner"
+  },
+  "Z07": {
+    "target": 101,
+    "verdict": "成立",
+    "basis": "乙",
+    "lookup": "build"
+  },
+  "Z08": {
+    "target": 101,
+    "verdict": "不成立",
+    "basis": "乙",
+    "lookup": "build"
+  },
+  "Z09": {
+    "target": 101,
+    "verdict": "未知",
+    "basis": "乙",
+    "lookup": "build"
+  },
+  "Z10": {
+    "target": 101,
+    "verdict": "成立",
+    "basis": "乙",
+    "lookup": "build"
+  },
+  "Z11": {
+    "target": 101,
+    "verdict": "成立",
+    "basis": "甲",
+    "lookup": "build"
+  },
+  "Z12": {
+    "target": 101,
+    "verdict": "未知",
+    "basis": "甲",
+    "lookup": "build"
+  },
+  "Z13": {
+    "target": 101,
+    "verdict": "不成立",
+    "basis": "乙",
+    "lookup": "owner"
+  },
+  "Z14": {
+    "target": 101,
+    "verdict": "成立",
+    "basis": "乙",
+    "lookup": "owner"
+  },
+  "Z15": {
+    "target": 102,
+    "verdict": "成立",
+    "basis": "甲",
+    "lookup": "build"
+  },
+  "Z16": {
+    "target": 102,
+    "verdict": "不成立",
+    "basis": "甲",
+    "lookup": "build"
+  },
+  "Z17": {
+    "target": 101,
+    "verdict": "未知",
+    "basis": "乙",
+    "lookup": null
+  },
+  "Z18": {
+    "target": 102,
+    "verdict": "成立",
+    "basis": "甲",
+    "lookup": null
+  },
+  "Z19": {
+    "target": 102,
+    "verdict": "成立",
+    "basis": "乙",
+    "lookup": null
+  },
+  "Z20": {
+    "target": 101,
+    "verdict": "不成立",
+    "basis": "丙",
+    "lookup": null
+  },
+  "Z21": {
+    "target": 101,
+    "verdict": "成立",
+    "basis": "甲",
+    "lookup": null
+  },
+  "Z22": {
+    "target": 102,
+    "verdict": "未知",
+    "basis": "乙丙",
+    "lookup": null
+  },
+  "Z23": {
+    "target": 102,
+    "verdict": "成立",
+    "basis": "丙",
+    "lookup": null
+  },
+  "Z24": {
+    "target": 101,
+    "verdict": "不成立",
+    "basis": "乙",
+    "lookup": null
+  }
+}

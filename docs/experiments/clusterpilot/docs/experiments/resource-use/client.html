@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>回执交付实验 · ClusterPilot</title>
+  <link rel="stylesheet" href="report.css">
+  <script src="client.js" defer></script>
+  <style>
+    .brand strong { color: var(--blue) }
+    h1 { font-size: 28px }
+    #run { background: var(--blue); color: white; font-weight: 550; border-radius: 7px; padding: 9px 16px }
+    #run:disabled { background: #e2e8f7; color: #465779; cursor: default }
+    #info { margin: 3px 0 18px }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left }
+    th, td { border-bottom: 1px solid var(--line); padding: 9px 15px; vertical-align: top }
+    th { color: var(--muted); font-size: 13px; background: #f9fafc }
+    tr:last-child td { border: none }
+    td:nth-child(1), td:nth-child(4), td:nth-child(5) { font: 13px/1.6 ui-monospace, monospace }
+    td:nth-child(5) { overflow-wrap: anywhere }
+    td:nth-child(6) { font-weight: 600 }
+    tr.match { background: #f3fbf8 }
+    @media (max-width: 880px) {
+      table, tbody { display: block }
+      thead { display: none }
+      tr { display: grid; grid-template-columns: 1fr 1fr; padding: 10px; border-bottom: 1px solid var(--line) }
+      td { display: block; padding: 2px; border: 0 }
+      td:nth-child(4), td:nth-child(5) { grid-column: span 2; grid-row: 3 }
+      td:nth-child(5) { grid-row: 4 }
+      td:empty { display: none }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="wrap brand"><strong>ClusterPilot</strong><span>本机接收实验</span></div></header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>助手中断后，页面还能收到什么？</h1>
+      <button id="run" disabled>模拟 15 次中断</button>
+    </div>
+    <p id="info" role="status">正在获取合成请求。</p>
+    <div class="study">
+      <table aria-label="读取请求与页面接收结果">
+        <thead><tr><th>请求号</th><th>站点</th><th>中断位置</th><th>分支</th><th>完整提交号</th><th>结果</th></tr></thead>
+        <tbody id="out"></tbody>
+      </table>
+    </div>
+    <footer>复用已保存的前台动作，重新读取临时副本。未取得匹配回执的请求不显示版本。只验证本机浏览器，不操作业务设备。</footer>
+  </main>
+</body>
+</html>

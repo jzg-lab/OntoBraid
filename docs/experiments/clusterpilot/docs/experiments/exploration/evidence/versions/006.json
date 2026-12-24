@@ -1,0 +1,179 @@
+{
+  "job": {
+    "case": "wave",
+    "method": "collect",
+    "model": "gpt-6.2-sol",
+    "native": true,
+    "version": true
+  },
+  "prefix": "2469",
+  "question": "只读查一下岚山「周年庆」站点的发布版本，给我分支和完整提交号。再对照最近一次成功发布单，看是否一致，哪一项不同。核实不到的别猜。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "0ac055d73be829a12899b8b1cdff99acae4c594263387e85e9157720c636beb7",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 806,
+        "completion_tokens": 34,
+        "total_tokens": 840,
+        "elapsed_ms": 2772,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "当前发布副本"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "outside_request"
+        }
+      ],
+      "tool_ms": 0.006
+    },
+    {
+      "input_digest": "5edf96de5c9cbe60ef2ec4de285e18a1ec4ba223d77a05a60ea18c495435b17a",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 867,
+        "completion_tokens": 95,
+        "total_tokens": 962,
+        "elapsed_ms": 2925,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "周年庆"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p24696",
+          "当前用途": "周年庆",
+          "副本": [
+            [
+              "r24691",
+              "发布",
+              "机位16"
+            ],
+            [
+              "r24692",
+              "预览",
+              "机位16"
+            ]
+          ],
+          "verified": {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+          },
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            },
+            {
+              "单号": "H16",
+              "日": 21,
+              "状态": "成功",
+              "branch": "old",
+              "commit": "2222222222222222222222222222222222222222"
+            },
+            {
+              "单号": "D317",
+              "日": 27,
+              "状态": "成功",
+              "branch": "work-317-1828",
+              "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf090"
+            }
+          ]
+        }
+      ],
+      "tool_ms": 6.334
+    },
+    {
+      "input_digest": "199269a620fe430f43eeb66f2e389abd8470b988d6318cb638ef99f37caa9c24",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1263,
+        "completion_tokens": 158,
+        "total_tokens": 1421,
+        "elapsed_ms": 3242,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093",
+            "record": "D317",
+            "result": "均不同"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 8946,
+  "host": {
+    "tools": 2,
+    "operations": [
+      {
+        "lookup": "周年庆"
+      },
+      {
+        "read": "r24691"
+      },
+      {
+        "history": "周年庆"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1363": "r24691",
+      "1828": "r24692"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 8492,
+        "node": "node",
+        "project": 5088,
+        "replica": 1363,
+        "service_key": "slot-1363",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-2469"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 8492,
+      "node": "node",
+      "observed": 21,
+      "project": 5088,
+      "replica": 1363,
+      "request": "read-2469",
+      "revision": {
+        "branch": "work-317-1363",
+        "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+      },
+      "service": "slot-1363",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    }
+  }
+}

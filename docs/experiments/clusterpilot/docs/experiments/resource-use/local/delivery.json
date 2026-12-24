@@ -1,0 +1,1741 @@
+[
+  {
+    "source": "full-A-2.json",
+    "original": {
+      "status": "not_started"
+    },
+    "program_continuation": {
+      "status": "not_started"
+    }
+  },
+  {
+    "source": "full-B-2.json",
+    "original": {
+      "status": "complete",
+      "pages": 1,
+      "scans": 13,
+      "result": {
+        "complete_in_scope": true,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e9581"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e9582"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e9585",
+              "e9583"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e9581",
+            "n9582",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9582",
+            "n9583",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9583",
+            "n9584",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9584",
+            "n9585",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9585",
+            "n9586",
+            "has_copy",
+            "n9584"
+          ]
+        ],
+        "objects": [
+          [
+            "n9581",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9582",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9583",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n9584",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n9585",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n9586",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "每个项目列一条可见登记路径。"
+      },
+      "evidence_at_stop": {
+        "complete_in_scope": true,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e9581"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e9582"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e9585",
+              "e9583"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e9581",
+            "n9582",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9582",
+            "n9583",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9583",
+            "n9584",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9584",
+            "n9585",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9585",
+            "n9586",
+            "has_copy",
+            "n9584"
+          ]
+        ],
+        "objects": [
+          [
+            "n9581",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9582",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9583",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n9584",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n9585",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n9586",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "每个项目列一条可见登记路径。"
+      }
+    },
+    "program_continuation": {
+      "status": "complete",
+      "pages": 1,
+      "scans": 13,
+      "result": {
+        "complete_in_scope": true,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e9581"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e9582"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e9585",
+              "e9583"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e9581",
+            "n9582",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9582",
+            "n9583",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9583",
+            "n9584",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9584",
+            "n9585",
+            "requires",
+            "n9581"
+          ],
+          [
+            "e9585",
+            "n9586",
+            "has_copy",
+            "n9584"
+          ]
+        ],
+        "objects": [
+          [
+            "n9581",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9582",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9583",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n9584",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n9585",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n9586",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "每个项目列一条可见登记路径。"
+      }
+    }
+  },
+  {
+    "source": "full-B-3.json",
+    "original": {
+      "status": "complete",
+      "pages": 1,
+      "scans": 13,
+      "result": {
+        "complete_in_scope": true,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e7641"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e7642"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e7645",
+              "e7643"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e7641",
+            "n7642",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7642",
+            "n7643",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7643",
+            "n7644",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7644",
+            "n7645",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7645",
+            "n7646",
+            "has_copy",
+            "n7644"
+          ]
+        ],
+        "objects": [
+          [
+            "n7641",
+            "database",
+            "归档库"
+          ],
+          [
+            "n7642",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n7643",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n7644",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n7645",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n7646",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "每个项目列一条可见登记路径。"
+      },
+      "evidence_at_stop": {
+        "complete_in_scope": true,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e7641"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e7642"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e7645",
+              "e7643"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e7641",
+            "n7642",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7642",
+            "n7643",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7643",
+            "n7644",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7644",
+            "n7645",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7645",
+            "n7646",
+            "has_copy",
+            "n7644"
+          ]
+        ],
+        "objects": [
+          [
+            "n7641",
+            "database",
+            "归档库"
+          ],
+          [
+            "n7642",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n7643",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n7644",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n7645",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n7646",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "每个项目列一条可见登记路径。"
+      }
+    },
+    "program_continuation": {
+      "status": "complete",
+      "pages": 1,
+      "scans": 13,
+      "result": {
+        "complete_in_scope": true,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e7641"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e7642"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e7645",
+              "e7643"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e7641",
+            "n7642",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7642",
+            "n7643",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7643",
+            "n7644",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7644",
+            "n7645",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7645",
+            "n7646",
+            "has_copy",
+            "n7644"
+          ]
+        ],
+        "objects": [
+          [
+            "n7641",
+            "database",
+            "归档库"
+          ],
+          [
+            "n7642",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n7643",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n7644",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n7645",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n7646",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "每个项目列一条可见登记路径。"
+      }
+    }
+  },
+  {
+    "source": "limited-B-3.json",
+    "original": {
+      "status": "complete",
+      "pages": 1,
+      "scans": 14,
+      "result": {
+        "complete_in_scope": true,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e6211"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e6214",
+              "e6212"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e6211",
+            "n6212",
+            "requires",
+            "n6211"
+          ],
+          [
+            "e6212",
+            "n6213",
+            "requires",
+            "n6211"
+          ],
+          [
+            "e6213",
+            "n6214",
+            "requires",
+            "n6211"
+          ],
+          [
+            "e6214",
+            "n6215",
+            "has_copy",
+            "n6213"
+          ]
+        ],
+        "objects": [
+          [
+            "n6211",
+            "database",
+            "归档库"
+          ],
+          [
+            "n6212",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n6213",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n6214",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n6215",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "每个项目列一条可见登记路径。"
+      },
+      "evidence_at_stop": {
+        "complete_in_scope": true,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e6211"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e6214",
+              "e6212"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e6211",
+            "n6212",
+            "requires",
+            "n6211"
+          ],
+          [
+            "e6212",
+            "n6213",
+            "requires",
+            "n6211"
+          ],
+          [
+            "e6213",
+            "n6214",
+            "requires",
+            "n6211"
+          ],
+          [
+            "e6214",
+            "n6215",
+            "has_copy",
+            "n6213"
+          ]
+        ],
+        "objects": [
+          [
+            "n6211",
+            "database",
+            "归档库"
+          ],
+          [
+            "n6212",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n6213",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n6214",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n6215",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "每个项目列一条可见登记路径。"
+      }
+    },
+    "program_continuation": {
+      "status": "complete",
+      "pages": 1,
+      "scans": 11,
+      "result": {
+        "complete_in_scope": true,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e6211"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e6214",
+              "e6212"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e6211",
+            "n6212",
+            "requires",
+            "n6211"
+          ],
+          [
+            "e6212",
+            "n6213",
+            "requires",
+            "n6211"
+          ],
+          [
+            "e6213",
+            "n6214",
+            "requires",
+            "n6211"
+          ],
+          [
+            "e6214",
+            "n6215",
+            "has_copy",
+            "n6213"
+          ]
+        ],
+        "objects": [
+          [
+            "n6211",
+            "database",
+            "归档库"
+          ],
+          [
+            "n6212",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n6213",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n6214",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n6215",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "每个项目列一条可见登记路径。"
+      }
+    }
+  },
+  {
+    "source": "paged-A-1.json",
+    "original": {
+      "status": "partial",
+      "pages": 1,
+      "scans": 15,
+      "result": {
+        "complete_in_scope": false,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e3731"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e3732"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e3731",
+            "n3732",
+            "requires",
+            "n3731"
+          ],
+          [
+            "e3732",
+            "n3733",
+            "requires",
+            "n3731"
+          ]
+        ],
+        "objects": [
+          [
+            "n3731",
+            "database",
+            "归档库"
+          ],
+          [
+            "n3732",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n3733",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "已知项目，依赖查询仍未完成。"
+      },
+      "evidence_at_stop": {
+        "complete_in_scope": false,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e3731"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e3732"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e3735",
+              "e3733"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e3731",
+            "n3732",
+            "requires",
+            "n3731"
+          ],
+          [
+            "e3732",
+            "n3733",
+            "requires",
+            "n3731"
+          ],
+          [
+            "e3733",
+            "n3734",
+            "requires",
+            "n3731"
+          ],
+          [
+            "e3734",
+            "n3735",
+            "requires",
+            "n3731"
+          ],
+          [
+            "e3735",
+            "n3736",
+            "has_copy",
+            "n3734"
+          ]
+        ],
+        "objects": [
+          [
+            "n3731",
+            "database",
+            "归档库"
+          ],
+          [
+            "n3732",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n3733",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n3734",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n3735",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n3736",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "已知项目，依赖查询仍未完成。"
+      }
+    },
+    "program_continuation": {
+      "status": "complete",
+      "pages": 3,
+      "scans": 13,
+      "result": {
+        "complete_in_scope": true,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e3731"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e3732"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e3735",
+              "e3733"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e3731",
+            "n3732",
+            "requires",
+            "n3731"
+          ],
+          [
+            "e3732",
+            "n3733",
+            "requires",
+            "n3731"
+          ],
+          [
+            "e3733",
+            "n3734",
+            "requires",
+            "n3731"
+          ],
+          [
+            "e3734",
+            "n3735",
+            "requires",
+            "n3731"
+          ],
+          [
+            "e3735",
+            "n3736",
+            "has_copy",
+            "n3734"
+          ]
+        ],
+        "objects": [
+          [
+            "n3731",
+            "database",
+            "归档库"
+          ],
+          [
+            "n3732",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n3733",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n3734",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n3735",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n3736",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "每个项目列一条可见登记路径。"
+      }
+    }
+  },
+  {
+    "source": "paged-B-1.json",
+    "original": {
+      "status": "partial",
+      "pages": 1,
+      "scans": 15,
+      "result": {
+        "complete_in_scope": false,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e9131"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e9132"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e9131",
+            "n9132",
+            "requires",
+            "n9131"
+          ],
+          [
+            "e9132",
+            "n9133",
+            "requires",
+            "n9131"
+          ]
+        ],
+        "objects": [
+          [
+            "n9131",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9132",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9133",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "已知项目，依赖查询仍未完成。"
+      },
+      "evidence_at_stop": {
+        "complete_in_scope": false,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e9131"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e9132"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e9135",
+              "e9133"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e9131",
+            "n9132",
+            "requires",
+            "n9131"
+          ],
+          [
+            "e9132",
+            "n9133",
+            "requires",
+            "n9131"
+          ],
+          [
+            "e9133",
+            "n9134",
+            "requires",
+            "n9131"
+          ],
+          [
+            "e9134",
+            "n9135",
+            "requires",
+            "n9131"
+          ],
+          [
+            "e9135",
+            "n9136",
+            "has_copy",
+            "n9134"
+          ]
+        ],
+        "objects": [
+          [
+            "n9131",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9132",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9133",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n9134",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n9135",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n9136",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "已知项目，依赖查询仍未完成。"
+      }
+    },
+    "program_continuation": {
+      "status": "complete",
+      "pages": 3,
+      "scans": 13,
+      "result": {
+        "complete_in_scope": true,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e9131"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e9132"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e9135",
+              "e9133"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e9131",
+            "n9132",
+            "requires",
+            "n9131"
+          ],
+          [
+            "e9132",
+            "n9133",
+            "requires",
+            "n9131"
+          ],
+          [
+            "e9133",
+            "n9134",
+            "requires",
+            "n9131"
+          ],
+          [
+            "e9134",
+            "n9135",
+            "requires",
+            "n9131"
+          ],
+          [
+            "e9135",
+            "n9136",
+            "has_copy",
+            "n9134"
+          ]
+        ],
+        "objects": [
+          [
+            "n9131",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9132",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9133",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n9134",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n9135",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n9136",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "每个项目列一条可见登记路径。"
+      }
+    }
+  },
+  {
+    "source": "paged-B-3.json",
+    "original": {
+      "status": "partial",
+      "pages": 1,
+      "scans": 16,
+      "result": {
+        "complete_in_scope": false,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e3631"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e3632"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e3631",
+            "n3632",
+            "requires",
+            "n3631"
+          ],
+          [
+            "e3632",
+            "n3633",
+            "requires",
+            "n3631"
+          ]
+        ],
+        "objects": [
+          [
+            "n3631",
+            "database",
+            "归档库"
+          ],
+          [
+            "n3632",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n3633",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "已知项目，依赖查询仍未完成。"
+      },
+      "evidence_at_stop": {
+        "complete_in_scope": false,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e3631"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e3632"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e3635",
+              "e3633"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e3631",
+            "n3632",
+            "requires",
+            "n3631"
+          ],
+          [
+            "e3632",
+            "n3633",
+            "requires",
+            "n3631"
+          ],
+          [
+            "e3633",
+            "n3634",
+            "requires",
+            "n3631"
+          ],
+          [
+            "e3634",
+            "n3635",
+            "requires",
+            "n3631"
+          ],
+          [
+            "e3635",
+            "n3636",
+            "has_copy",
+            "n3634"
+          ]
+        ],
+        "objects": [
+          [
+            "n3631",
+            "database",
+            "归档库"
+          ],
+          [
+            "n3632",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n3633",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n3634",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n3635",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n3636",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "已知项目，依赖查询仍未完成。"
+      }
+    },
+    "program_continuation": {
+      "status": "complete",
+      "pages": 3,
+      "scans": 13,
+      "result": {
+        "complete_in_scope": true,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e3631"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e3632"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e3635",
+              "e3633"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e3631",
+            "n3632",
+            "requires",
+            "n3631"
+          ],
+          [
+            "e3632",
+            "n3633",
+            "requires",
+            "n3631"
+          ],
+          [
+            "e3633",
+            "n3634",
+            "requires",
+            "n3631"
+          ],
+          [
+            "e3634",
+            "n3635",
+            "requires",
+            "n3631"
+          ],
+          [
+            "e3635",
+            "n3636",
+            "has_copy",
+            "n3634"
+          ]
+        ],
+        "objects": [
+          [
+            "n3631",
+            "database",
+            "归档库"
+          ],
+          [
+            "n3632",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n3633",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n3634",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n3635",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n3636",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "每个项目列一条可见登记路径。"
+      }
+    }
+  },
+  {
+    "source": "paged-C-2.json",
+    "original": {
+      "status": "partial",
+      "pages": 1,
+      "scans": 12,
+      "result": {
+        "complete_in_scope": false,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e9671"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e9672"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e9671",
+            "n9672",
+            "requires",
+            "n9671"
+          ],
+          [
+            "e9672",
+            "n9673",
+            "requires",
+            "n9671"
+          ]
+        ],
+        "objects": [
+          [
+            "n9671",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9672",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9673",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "已知项目，依赖查询仍未完成。"
+      },
+      "evidence_at_stop": {
+        "complete_in_scope": false,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e9671"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e9672"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e9671",
+            "n9672",
+            "requires",
+            "n9671"
+          ],
+          [
+            "e9672",
+            "n9673",
+            "requires",
+            "n9671"
+          ]
+        ],
+        "objects": [
+          [
+            "n9671",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9672",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9673",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "已知项目，依赖查询仍未完成。"
+      }
+    },
+    "program_continuation": {
+      "status": "complete",
+      "pages": 3,
+      "scans": 13,
+      "result": {
+        "complete_in_scope": true,
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e9671"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e9672"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e9675",
+              "e9673"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "e9671",
+            "n9672",
+            "requires",
+            "n9671"
+          ],
+          [
+            "e9672",
+            "n9673",
+            "requires",
+            "n9671"
+          ],
+          [
+            "e9673",
+            "n9674",
+            "requires",
+            "n9671"
+          ],
+          [
+            "e9674",
+            "n9675",
+            "requires",
+            "n9671"
+          ],
+          [
+            "e9675",
+            "n9676",
+            "has_copy",
+            "n9674"
+          ]
+        ],
+        "objects": [
+          [
+            "n9671",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9672",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9673",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n9674",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n9675",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n9676",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+        "note": "每个项目列一条可见登记路径。"
+      }
+    }
+  }
+]

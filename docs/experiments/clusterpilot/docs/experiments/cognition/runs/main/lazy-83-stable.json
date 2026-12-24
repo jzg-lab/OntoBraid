@@ -1,0 +1,117 @@
+{
+  "model": "gpt-6.2-sol",
+  "seed": 83,
+  "task": "stable",
+  "mode": "lazy",
+  "turns": [
+    {
+      "action": {
+        "sync": "官网"
+      },
+      "usage": {
+        "prompt_tokens": 474,
+        "completion_tokens": 97,
+        "total_tokens": 571,
+        "elapsed_ms": 3329,
+        "served": "gpt-6.2-sol"
+      },
+      "writes": 10,
+      "reply": {
+        "当前登记完整范围": "官网",
+        "项目": [
+          [
+            "官网",
+            190
+          ]
+        ]
+      }
+    },
+    {
+      "action": {
+        "near": [
+          190
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 527,
+        "completion_tokens": 41,
+        "total_tokens": 568,
+        "elapsed_ms": 7981,
+        "served": "gpt-6.2-sol"
+      },
+      "reply": {
+        "190": {
+          "关系": [
+            [
+              190,
+              "has_copy",
+              293,
+              "副本293"
+            ],
+            [
+              190,
+              "has_copy",
+              317,
+              "副本317"
+            ],
+            [
+              190,
+              "relay",
+              570,
+              "香港中继"
+            ]
+          ],
+          "用途": {
+            "317": "发布",
+            "293": "预览"
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "answer": [
+          317
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 643,
+        "completion_tokens": 117,
+        "total_tokens": 760,
+        "elapsed_ms": 4642,
+        "served": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "expected": [
+    317
+  ],
+  "exact": true,
+  "verified": true,
+  "status": "answer",
+  "initial": 4,
+  "overview": [
+    [
+      570,
+      "香港中继",
+      "device"
+    ],
+    [
+      608,
+      "东京机",
+      "device"
+    ],
+    [
+      964,
+      "大阪机",
+      "device"
+    ],
+    [
+      977,
+      "首尔机",
+      "device"
+    ]
+  ],
+  "preflight": "pass",
+  "group": "main"
+}

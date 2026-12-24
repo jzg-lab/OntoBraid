@@ -1,0 +1,20 @@
+{
+  "design": "Offline harness control only. Dummy value, no model score.",
+  "workers": 3,
+  "arms": [
+    {
+      "name": "simulation",
+      "memory": "semantic",
+      "solver": "economy"
+    }
+  ],
+  "modules": [
+    "first.py",
+    "brief.py",
+    "scope.py",
+    "guide.py",
+    "calibrate.py",
+    "checked.py",
+    "economy.py"
+  ]
+}

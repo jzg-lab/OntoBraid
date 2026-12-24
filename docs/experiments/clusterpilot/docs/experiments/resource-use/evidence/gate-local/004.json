@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4004",
+  "task": "entry-4004",
+  "case": "gate",
+  "question": "准备迁移归档库，哪些项目要一起核对？请给出依据和还没查清的地方。只查，不改。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 123,
+        "total_tokens": 129,
+        "elapsed_ms": 145,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": false
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "skip",
+  "bytes": 482,
+  "elapsed_ms": 145,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 1,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 4,
+  "local": true
+}

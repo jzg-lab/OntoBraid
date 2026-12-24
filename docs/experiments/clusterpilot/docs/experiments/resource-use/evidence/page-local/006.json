@@ -1,0 +1,68 @@
+{
+  "task": "trial-4006-native-A-17",
+  "case": "native",
+  "group": "A",
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4006",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 317,
+        "total_tokens": 326,
+        "elapsed_ms": 127,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "find": "归档库迁移"
+      },
+      "reply": {
+        "objects": [],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 0.99
+    },
+    {
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 347,
+        "total_tokens": 376,
+        "elapsed_ms": 409,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "归档库迁移"
+          }
+        ],
+        "unknown": "未查清的具体内容",
+        "note": "简短说明依据和范围"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 2543,
+  "before": 1,
+  "after": 1,
+  "objects": {},
+  "links": {},
+  "tools": 1,
+  "scans": 8,
+  "elapsed_ms": 543,
+  "formats": [
+    "object",
+    "object"
+  ],
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "shape": "small",
+    "seed": 17,
+    "case": "native",
+    "json_mode": true
+  },
+  "experiment": "pages",
+  "index": 6,
+  "local": true
+}

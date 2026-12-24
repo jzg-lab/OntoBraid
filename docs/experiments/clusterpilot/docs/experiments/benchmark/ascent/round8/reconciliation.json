@@ -1,0 +1,38 @@
+[
+  {
+    "run": "rediscover-1",
+    "n": 7,
+    "sql": "99bd1c460a54d211d3053251ec8cb102d5dae02c4e962db139a0c716fdfe2469",
+    "result": "f308b8431aa2628996e0cc7101bf814cd166f6b44680f7b92028044c18188cb5",
+    "submitted": "f48ce8a119b9dd36c7a5210f4109aaf1c0a5e02ee05e9f714ab228e25e85be29",
+    "correct": true,
+    "diagnostic_seconds": 10,
+    "elapsed_ms": [
+      1324
+    ]
+  },
+  {
+    "run": "rediscover-2",
+    "n": 2,
+    "sql": "b10bef037943056ef3b8221877dd1746e747d3d2731947b9c8393cb5b98e0dff",
+    "result": "f308b8431aa2628996e0cc7101bf814cd166f6b44680f7b92028044c18188cb5",
+    "submitted": "f48ce8a119b9dd36c7a5210f4109aaf1c0a5e02ee05e9f714ab228e25e85be29",
+    "correct": true,
+    "diagnostic_seconds": 10,
+    "elapsed_ms": [
+      1493
+    ]
+  },
+  {
+    "run": "examples-0",
+    "n": 33,
+    "sql": "c4b1d32169ea891fd6139ee6cd6e9a1bdb60776213879d76716603b8e6381363",
+    "result": "f6fc2c7d690cd4dfcefd882c435fbf9207f69b0f92a2a07b9e49b42bfd982043",
+    "submitted": "f3d9d0340a54e0dc919ca22bdcacabf0f600970a6888dcf71c5df4272d763d31",
+    "correct": true,
+    "diagnostic_seconds": 10,
+    "elapsed_ms": [
+      3590
+    ]
+  }
+]

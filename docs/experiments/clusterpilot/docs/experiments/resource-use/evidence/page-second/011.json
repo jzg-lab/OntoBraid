@@ -1,0 +1,35 @@
+{
+  "task": "trial-5310-paged-A-212",
+  "case": "paged",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "5310",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 326,
+        "completion_tokens": 41,
+        "total_tokens": 367,
+        "elapsed_ms": 7932,
+        "served": "gpt-6.2-astra"
+      }
+    }
+  ],
+  "status": "format",
+  "bytes": 1237,
+  "before": 1,
+  "after": 1,
+  "objects": {},
+  "links": {},
+  "tools": 0,
+  "scans": 0,
+  "elapsed_ms": 7941,
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "shape": "deep",
+    "seed": 212,
+    "case": "paged"
+  },
+  "index": 11
+}

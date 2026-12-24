@@ -1,0 +1,219 @@
+{
+  "leader": "claude-code-sonnet-4.6",
+  "arms": {
+    "anchored": {
+      "n": 5,
+      "mean": 33.0,
+      "sem": 0.221108319,
+      "trace": 32.99908,
+      "correct": 182,
+      "before": 96,
+      "after": 86,
+      "queries": 283,
+      "successful_queries": 255,
+      "warm_one": 153,
+      "warm_one_correct": 147,
+      "runs": [
+        {
+          "index": 0,
+          "score": 33.6,
+          "trace": 33.599,
+          "correct": 37,
+          "before": 20,
+          "after": 17,
+          "queries": 63,
+          "successful_queries": 51,
+          "warm_one": 30,
+          "warm_one_correct": 30,
+          "elapsed_ms": 542714
+        },
+        {
+          "index": 1,
+          "score": 33.4666666667,
+          "trace": 33.4658,
+          "correct": 37,
+          "before": 19,
+          "after": 18,
+          "queries": 58,
+          "successful_queries": 53,
+          "warm_one": 29,
+          "warm_one_correct": 28,
+          "elapsed_ms": 490450
+        },
+        {
+          "index": 2,
+          "score": 32.7333333333,
+          "trace": 32.7325,
+          "correct": 36,
+          "before": 19,
+          "after": 17,
+          "queries": 53,
+          "successful_queries": 49,
+          "warm_one": 30,
+          "warm_one_correct": 28,
+          "elapsed_ms": 485184
+        },
+        {
+          "index": 3,
+          "score": 32.6666666667,
+          "trace": 32.6657,
+          "correct": 36,
+          "before": 19,
+          "after": 17,
+          "queries": 52,
+          "successful_queries": 50,
+          "warm_one": 32,
+          "warm_one_correct": 30,
+          "elapsed_ms": 424361
+        },
+        {
+          "index": 4,
+          "score": 32.5333333333,
+          "trace": 32.5324,
+          "correct": 36,
+          "before": 19,
+          "after": 17,
+          "queries": 57,
+          "successful_queries": 52,
+          "warm_one": 32,
+          "warm_one_correct": 31,
+          "elapsed_ms": 454366
+        }
+      ],
+      "accuracy": 0.91,
+      "sd": 0.494413,
+      "beats_target": true,
+      "by_question": {
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 5,
+        "5": 5,
+        "6": 5,
+        "7": 1,
+        "8": 5,
+        "9": 5,
+        "10": 5,
+        "11": 5,
+        "12": 5,
+        "13": 5,
+        "14": 5,
+        "15": 5,
+        "16": 5,
+        "17": 5,
+        "18": 5,
+        "19": 5,
+        "20": 5,
+        "101": 5,
+        "102": 5,
+        "103": 5,
+        "104": 5,
+        "105": 5,
+        "106": 5,
+        "107": 5,
+        "108": 5,
+        "109": 4,
+        "110": 5,
+        "111": 5,
+        "112": 0,
+        "113": 4,
+        "114": 5,
+        "115": 4,
+        "116": 5,
+        "117": 4,
+        "118": 5,
+        "119": 1,
+        "120": 4
+      },
+      "always_correct": 32,
+      "never_correct": 1,
+      "warm_count": 190,
+      "cold_correct": 10,
+      "sql_errors": 18,
+      "timeouts": 0,
+      "exceeded": 0,
+      "empty": 8,
+      "stops": {
+        "model": 8
+      },
+      "median_ms": 7020.5,
+      "sum_ms": 2397075,
+      "p95_ms": 45478,
+      "model_calls": 274,
+      "by_model": {
+        "0": 274
+      },
+      "by_role": {
+        "sql": 274
+      },
+      "errors": {
+        "JSONDecodeError": 11,
+        "TimeoutError": 5,
+        "incomplete": 2
+      },
+      "missing_usage": 5,
+      "prompt_tokens": 750138,
+      "completion_tokens": 88587,
+      "total_tokens": 838725,
+      "readback": {
+        "reviews": 200,
+        "concepts": 1238,
+        "cross_links": 2961,
+        "operations": 4815,
+        "actions": 10322,
+        "recalls": 532,
+        "notes": 192,
+        "marked": 10,
+        "replayed": 283,
+        "matched": 280,
+        "calibrated": 10,
+        "matched_submissions": 192,
+        "multiple_tables": 125,
+        "original_sql_timeout": 18,
+        "changed_error": 3,
+        "empty": 8
+      },
+      "checks": {
+        "ok": 253,
+        "guard": 1,
+        "invalid": 2
+      },
+      "rechecked": 0,
+      "extended_diagnostics": 0
+    }
+  },
+  "paired": {
+    "anchored vs leader": {
+      "n": 200,
+      "better": 61,
+      "worse": 5,
+      "common": 121,
+      "before": {
+        "n": 100,
+        "better": 20,
+        "worse": 0
+      },
+      "after": {
+        "n": 100,
+        "better": 41,
+        "worse": 5
+      },
+      "saved_on_common": 51,
+      "efficiency": 0.68,
+      "exclusive": 10.266667,
+      "delta": 10.946667,
+      "by_run": [
+        9.066667,
+        15.866667,
+        10.6,
+        9.4,
+        9.8
+      ],
+      "sem": 1.256344,
+      "descriptive_95": [
+        7.458497,
+        14.434836
+      ]
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "corrected": [],
+  "knowledge": {
+    "batches": 2,
+    "concepts": {
+      "4294967294": [
+        101,
+        102
+      ]
+    },
+    "current": 8,
+    "paired": true,
+    "superseded": [
+      {
+        "wiki": 4294967295
+      },
+      {
+        "attribute": [
+          102,
+          "已核"
+        ]
+      },
+      {
+        "link": 4294967292
+      }
+    ]
+  },
+  "review": {
+    "at": {
+      "policy": 1,
+      "revision": 6,
+      "subject": "reviewer"
+    },
+    "findings": [
+      {
+        "evidence": null,
+        "key": {
+          "object": 4294967293
+        },
+        "verdict": "missing_evidence"
+      },
+      {
+        "evidence": null,
+        "key": {
+          "object": 4294967294
+        },
+        "verdict": "missing_evidence"
+      },
+      {
+        "evidence": null,
+        "key": {
+          "wiki": 4294967295
+        },
+        "verdict": "superseded"
+      },
+      {
+        "evidence": null,
+        "key": {
+          "define": [
+            4294967294,
+            "已核"
+          ]
+        },
+        "verdict": "missing_evidence"
+      },
+      {
+        "evidence": null,
+        "key": {
+          "attribute": [
+            102,
+            "已核"
+          ]
+        },
+        "verdict": "superseded"
+      },
+      {
+        "evidence": null,
+        "key": {
+          "attribute": [
+            4294967295,
+            "色号"
+          ]
+        },
+        "verdict": "missing_evidence"
+      },
+      {
+        "evidence": null,
+        "key": {
+          "link": 4294967288
+        },
+        "verdict": "missing_evidence"
+      },
+      {
+        "evidence": null,
+        "key": {
+          "link": 4294967289
+        },
+        "verdict": "missing_evidence"
+      },
+      {
+        "evidence": null,
+        "key": {
+          "link": 4294967290
+        },
+        "verdict": "missing_evidence"
+      },
+      {
+        "evidence": null,
+        "key": {
+          "link": 4294967291
+        },
+        "verdict": "missing_evidence"
+      },
+      {
+        "evidence": null,
+        "key": {
+          "link": 4294967292
+        },
+        "verdict": "superseded"
+      }
+    ]
+  }
+}

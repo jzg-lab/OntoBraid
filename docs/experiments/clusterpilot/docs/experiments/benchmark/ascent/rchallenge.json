@@ -1,0 +1,21 @@
+{
+  "design": "Replicate round6/notes with the same configuration in five fresh runs. Do not mix with the primary confirmation.",
+  "workers": 5,
+  "arms": [
+    {
+      "name": "challenge",
+      "memory": "semantic",
+      "solver": "field_notes"
+    }
+  ],
+  "modules": [
+    "first.py",
+    "brief.py",
+    "scope.py",
+    "guide.py",
+    "calibrate.py",
+    "checked.py",
+    "field_notes.py",
+    "lean.py"
+  ]
+}

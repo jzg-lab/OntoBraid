@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-23",
+  "base": "5f07726e",
+  "environment": "disposable Linux aarch64, docker compose v5.1.4, no host mounts or port forwards",
+  "observations": [
+    {
+      "device": 90,
+      "source": "loaded systemd service units",
+      "total": 98,
+      "running": 13,
+      "inactive": 62,
+      "exited": 22,
+      "failed": 1
+    },
+    {
+      "device": 90,
+      "source": "studio-1",
+      "roles": {
+        "web": 2,
+        "worker": 1
+      },
+      "services_including_systemd": 100,
+      "instances": 101,
+      "running_services": 15
+    },
+    {
+      "device": 90,
+      "source": "rebuilt studio-1/web and independent studio-2/web",
+      "services_including_systemd": 101,
+      "instances": 102,
+      "running_services": 16
+    }
+  ],
+  "notes": [
+    "No live production target or actual deployed business service. Test containers ran a sleep program.",
+    "Counts are from the observed lab run. Later builds leave systemd business identity unset unless the operator separately supplies it.",
+    "The two historical rows are the unverified observations made before re-enrollment. No absence is a deletion."
+  ],
+  "task_order": [
+    "36ddfc6362a0915299b7540579c61c86",
+    "f78389f7b512a05c3a7afdcb5c16c564",
+    "7f103b2ad4fb3119e657f8ec9f5fb507",
+    "c3221a80f759a67bd0f8de056308c5e8"
+  ],
+  "tasks": {
+    "36ddfc6362a0915299b7540579c61c86": {
+      "actor": "registry",
+      "started": 1797998397,
+      "actions": 2,
+      "operations": 403,
+      "review": {
+        "missing_evidence": 102,
+        "consistent": 301
+      }
+    },
+    "f78389f7b512a05c3a7afdcb5c16c564": {
+      "actor": "owner",
+      "started": 1797998452,
+      "actions": 2,
+      "operations": 4,
+      "review": {
+        "consistent": 4
+      }
+    },
+    "7f103b2ad4fb3119e657f8ec9f5fb507": {
+      "actor": "registry",
+      "started": 1797998454,
+      "actions": 2,
+      "operations": 108,
+      "review": {
+        "consistent": 106,
+        "missing_evidence": 2
+      }
+    },
+    "c3221a80f759a67bd0f8de056308c5e8": {
+      "actor": "registry",
+      "started": 1797998576,
+      "actions": 2,
+      "operations": 105,
+      "review": {
+        "consistent": 104,
+        "missing_evidence": 1
+      }
+    }
+  },
+  "successor_compose": {
+    "10000": {
+      "scope": "studio-1",
+      "role": "web",
+      "current": true,
+      "projects": [
+        "客户相册"
+      ]
+    },
+    "10010": {
+      "scope": "studio-1",
+      "role": "worker",
+      "current": true,
+      "projects": [
+        "客户相册"
+      ]
+    },
+    "11020": {
+      "scope": "studio-2",
+      "role": "web",
+      "current": true,
+      "projects": []
+    },
+    "11000": {
+      "scope": "studio-1",
+      "role": "web",
+      "current": false,
+      "projects": []
+    },
+    "11010": {
+      "scope": "studio-2",
+      "role": "web",
+      "current": false,
+      "projects": []
+    }
+  },
+  "deterministic_fixture": {
+    "first_services": 4,
+    "first_instances": 5,
+    "confirmed_facts": 4,
+    "owner_actions": 2,
+    "after_restart": [
+      {
+        "scope": "studio-1",
+        "role": "web",
+        "instances": 3,
+        "projects": [
+          "客户相册"
+        ]
+      },
+      {
+        "scope": "studio-1",
+        "role": "worker",
+        "instances": 1,
+        "projects": [
+          "客户相册"
+        ]
+      },
+      {
+        "scope": "studio-2",
+        "role": "web",
+        "instances": 3,
+        "projects": []
+      }
+    ]
+  }
+}

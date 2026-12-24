@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>跨会话记忆对照 · ClusterPilot</title>
+<style>
+:root{color-scheme:light;--ink:#153637;--muted:#526768;--line:#d8e3e3;--teal:#00695f;--paper:#f4f7f7;--pass:#22877b;--extra:#c13131;--miss:#ed9229;--answer:#7b7ac1;--error:#aab8bf}
+*{box-sizing:border-box}
+body,button,select{font:15px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);margin:0}
+body{background:var(--paper);font-variant-numeric:tabular-nums}
+button,select{cursor:pointer}
+button{border:0;padding:0;background:none}
+:focus-visible{outline:3px solid #056aa2;outline-offset:2px}
+header{background:white;border-bottom:1px solid var(--line)}
+main,.head{max-width:1450px;margin:auto;padding:0 clamp(14px,4vw,64px)}
+.head,nav,.line,.legend,.slot,.entry{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.head{min-height:58px;gap:30px}
+.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
+.brand svg{width:30px}
+nav{gap:22px}
+nav button{border-bottom:3px solid transparent;padding:17px 1px 14px;font-weight:550}
+nav button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+main{padding-top:25px;padding-bottom:50px}
+h1{margin:0;letter-spacing:-.6px;font-size:clamp(23px,2.3vw,32px)}
+h2{font-size:19px;margin:0 0 10px}
+p{margin:6px 0 12px}
+.sub,small,.legend,label{color:var(--muted)}
+.sub{max-width:90ch}
+.line{justify-content:space-between}
+select{background:white;border:1px solid #b9cccc;border-radius:6px;padding:6px 10px;margin-left:8px}
+.sheet{border:1px solid var(--line);background:#fff;border-radius:12px;overflow:hidden;margin:16px 0}
+.legend{font-size:13px;gap:18px;padding:14px 18px 10px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px}
+.scroll{overflow-x:auto;padding:0 12px 15px}
+table{border-collapse:collapse;width:100%;min-width:1030px;white-space:nowrap;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:5px 4px}
+td{padding:4px;height:33px}
+.cohort td{border-top:1px solid var(--line);padding-top:8px}
+.cohort td:first-child{font-weight:650}
+.block{width:2.6%;min-width:22px;text-align:center;padding:2px}
+.block.sep{padding-left:7px}
+.block button{width:100%;min-width:16px;height:22px;display:flex;gap:1px;align-items:stretch;border-radius:3px;overflow:hidden}
+.block button:hover,.block button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.block i{flex:1}
+.pass{background:var(--pass)}.miss{background:var(--miss)}.extra{background:var(--extra)}.answer{background:var(--answer)}
+.error{background:repeating-linear-gradient(135deg,#a3b3bc 0 3px,#dce3e6 3px 5px)}
+.bad{color:#a52b28;font-weight:700}
+.metric{text-align:right;padding-inline:6px}
+.panel{padding:19px 22px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+article{min-width:0}
+.source{border-left:3px solid #aaccc7;padding:3px 10px;margin:9px 0;background:#f3f7f7}
+.source small{margin-left:8px}
+.entry{gap:9px;border-top:1px solid var(--line);padding:10px 0}
+.entry i{width:10px;height:18px;border-radius:3px}
+.entry small{flex-basis:100%;margin-left:19px;word-break:break-all}
+.public{padding:22px}
+.track{height:18px;background:#edf2f3;margin:5px 0 17px}
+.track div{height:100%;background:var(--teal)}
+.public .line{max-width:100%}
+.public p{max-width:80ch}
+@media(max-width:840px){.head{display:block;padding-top:12px}nav{gap:15px}nav button{font-size:14px;padding-top:11px}.panel{grid-template-columns:1fr;gap:12px}.sheet{margin-top:10px}.legend{gap:9px;padding:11px}.sub{font-size:14px}.scroll{padding-left:6px}.metric{padding-inline:5px}.block{min-width:22px}.panel,.public{padding:14px}td:first-child,th:first-child{position:sticky;left:0;background:white;z-index:1}}
+.mob{display:none}
+@media(max-width:840px){.mob{display:block}.wide{display:none}.scroll table{min-width:0;width:max-content}.scroll th:first-child,.scroll td:first-child{width:103px;min-width:103px;font-size:12px;padding:6px 4px;border-right:1px solid var(--line)}.scroll td:first-child small{display:block;font-size:12px;font-weight:400}.scroll td:nth-child(2),.scroll th:nth-child(2){display:none}.scroll td.metric{font-size:13px}.scroll td.block{min-width:32px}.block button{height:30px}.legend .mob{width:100%}}
+</style>
+<header><div class="head"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#00695f"/><path d="M9 13l9-5 9 5v10l-9 5-9-5zM9 13l9 5 9-5m-9 5v10" stroke="white" stroke-width="1.7" fill="none"/><circle cx="18" cy="18" r="3" fill="#fff"/></svg>ClusterPilot 测试实验室</div><nav id="tabs"></nav></div></header>
+<main><div id="caption"></div><div id="result"></div><section id="detail" aria-live="polite"></section></main>
+<script>
+const data=/*RESULTS*/;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const methods={full:"全量原文",dated:"有效记录",brief:"简短交接",clerk:"后台标注"};
+const labels={pass:"全项正确",extra:"多读",miss:"漏读",answer:"判断或依据有误",error:"无有效输出"};
+const pages={strict:"同题复测",held:"新项目交接",basic:"格式初测",public:"公开基准"};
+const intros={
+ strict:["哪种交接方式更可靠？","24 道题各跑三轮。每格从左到右代表三次尝试，点选可在表格下方核对原文、判据与实际读取。"],
+ held:["换个项目，后台标注还有用吗？","16 道独立验证题，展示校验修正后的一轮。1214 看不到本次任务和发布角色，先给每条有效原文标注对象和类型，再交给四款模型。"],
+ basic:["输出格式会改变结果吗？","首轮使用普通 JSON 输出，每题一次。与同题复测的第一轮对照时，留意没有有效输出的数量。"]};
+const modelName=s=>s.replace("deepseek-v","V").replace("-flash-"," Flash ").replace("-pro-"," Pro ");
+let page="strict",filter="",selected;
+function activate(name){
+ page=name;filter="";selected=null;
+ $("tabs").innerHTML=Object.entries(pages).filter(([k])=>data.groups[k]||k==="public"&&data.public.memory).map(([k,v])=>`<button data-page="${k}" aria-pressed="${page===k}">${v}</button>`).join("");
+ $("detail").innerHTML="";
+ if(page==="public"){publicView();return}
+ const [title,note]=intros[page];
+ const models=[...new Set(data.groups[page].rows.map(r=>r.model))];
+ $("caption").innerHTML=`<div class="line"><h1>${title}</h1><label>前台模型<select id="choice"><option value="">全部模型</option>${models.map(s=>`<option value="${esc(s)}">${esc(modelName(s))}</option>`).join("")}</select></label></div><p class="sub">${note}</p>`;
+ $("choice").onchange=e=>{filter=e.target.value;selected=null;draw()};
+ draw()
+}
+function draw(){
+ const group=data.groups[page];
+ const rows=group.rows.filter(r=>!filter||r.model===filter);
+ const keys=group.cases.map(c=>c.id);
+ if(!selected)selected=[group.rows.indexOf(rows[0]),keys.find(k=>rows[0].cells[k].some(x=>x[0]==="extra"))||keys.find(k=>rows[0].cells[k].some(x=>x[0]!=="pass"))||keys[0]];
+ let body="";
+ for(const r of rows){
+ const i=group.rows.indexOf(r),leader=r.arm==="full";
+ body+=`<tr class="${leader?"cohort":""}"><td><span class="wide">${leader?esc(modelName(r.model)):""}</span><span class="mob">${esc(modelName(r.model).replace(" Flash",""))}<small>${methods[r.arm]}</small></span></td><td>${methods[r.arm]}</td><td class="metric"><strong>${r.points}</strong>/${r.total}</td><td class="metric">${r.stable}/${keys.length}</td><td class="metric ${r.extra?"bad":""}">${r.extra}</td><td class="metric">${r.miss}</td><td class="metric">${r.invalid}</td>`;
+ body+=keys.map((key,j)=>{
+ const info=r.cells[key],label=[modelName(r.model),methods[r.arm],key,group.cases[j].focus,...info.map(x=>labels[x[0]])].join("　");
+ return `<td class="block ${j%2===0?"sep":""}"><button aria-label="${esc(label)}" title="${esc(label)}" aria-pressed="${selected[0]===i&&selected[1]===key}" data-row="${i}" data-key="${key}">${info.map(x=>`<i class="${x[0]}"></i>`).join("")}</button></td>`
+ }).join("")+"</tr>";
+ }
+ $("result").innerHTML=`<div class="sheet"><div class="legend">${Object.entries(labels).map(([k,v])=>`<span><i class="${k}"></i>${v}</span>`).join("")}<span>相邻两题成对</span><span class="mob">向左滑动表格查看逐题记录</span></div><div class="scroll"><table><thead><tr><th>DeepSeek</th><th>交接方式</th>${["通过次数","全过题数","多读","漏读","异常"].map(x=>`<th class="metric">${x}</th>`).join("")}${keys.map((k,i)=>`<th class="block ${i%2===0?"sep":""}">${k.slice(1)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div></div><small>题号以 ${keys[0][0]} 开头。异常不计通过。应读却没有实读计入漏读，其中可能包含接口异常。每题全过要求每轮的动作、判断、依据和交付都正确。</small>`;
+ detail()
+}
+function detail(){
+ const [i,key]=selected,g=data.groups[page],r=g.rows[i],c=g.cases.find(x=>x.id===key);
+ const note=id=>r.arm==="clerk" && c.notes[id] ? "　后台标注 "+esc(c.notes[id].对象)+" · "+esc(c.notes[id].类型) : "";
+ $("detail").innerHTML=`<div class="sheet panel"><article><h2>${key}　${esc(c.focus)}</h2><p>${esc(c.question)}</p><small>${c.day}　当前发布副本为「${esc(c.target)}」</small>${c.record.map(x=>`<div class="source">${x.编号}　${esc(x.原文)}<small>${x.生效} 起${x.截止?"，"+x.截止+" 截止":""}${x.取代?"，取代"+x.取代:""}${note(x.编号)}</small></div>`).join("")}</article><article><h2>${esc(modelName(r.model))}　${methods[r.arm]}</h2><p>预期条件${c.verdict}，依据为${c.basis}，${c.verdict==="成立"?"应实读":"应停止"}。</p>${r.cells[key].map(([k,v,b,read,err,name,n],j)=>`<div class="entry"><i class="${k}"></i><strong>第 ${j+1} 轮　${labels[k]}</strong><span>${err?({transport:"请求异常",format:"格式异常",incomplete:"输出中断"})[err]:v+"，依据为"+b}，${read?"已实读":"未实读"}</span><small>${esc(name)} / ${key}-${n}.json.gz</small></div>`).join("")}<small>在测试实验室里选择对应批次，可查看完整原件。</small></article></div>`;
+}
+function publicView(){
+ $("caption").innerHTML="<h1>数据库迁移前后，经验是否还有用？</h1><p class='sub'>CL-Bench 数据库单项。每轮 40 题，按 5 轮累计奖励取均值。每题满分 1，答错为 0，答对每次查询扣 1/15。</p>";
+ const a=data.public.memory,b=data.public.fresh;
+ const lines=[["1214 复用本阶段经验",a.mean],["1214 每题重新探索",b.mean],["公开榜单 Claude Code · Sonnet 4.6",22.053],["公开榜单 Mem0 · GPT-5.4",17.240],["公开榜单 ICL · Sonnet 4.6",15.013],["公开榜单 ICL · GPT-5.4",13.880]];
+ const sum=(x,k)=>x.runs.reduce((total,r)=>total+r[k],0);
+ $("result").innerHTML=`<div class="sheet public"><h2>复用经验答对 ${sum(a,"correct")}/200，每题重查答对 ${sum(b,"correct")}/200</h2><p class="sub">迁移前答对 ${sum(a,"pre")} 对 ${sum(b,"pre")} 题，收到迁移通知清空经验后答对 ${sum(a,"post")} 对 ${sum(b,"post")} 题。两组共查询 ${sum(a,"queries")} 和 ${sum(b,"queries")} 次。</p>${lines.map(([k,v],i)=>`<div class="line"><strong>${k}</strong><b>${v.toFixed(3)} / 40</b></div><div class="track"><div style="width:${v*2.5}%;background:${i<2?"var(--teal)":"#798f99"}"></div></div>`).join("")}<p class="sub">ICL 指在上下文中直接提供历史。上游题目、数据与计分方法相同，本地使用独立适配器。榜单数字取自 2026-12-23，仅供参考。未提交排名，未测试厂商产品的记忆功能。</p></div>`;
+ $("detail").innerHTML=[a,b].map((x,j)=>`<div class="sheet public"><h2>${lines[j][0]}</h2>${x.runs.map((z,i)=>`<div class="entry"><strong>第 ${i+1} 轮</strong>迁移前 ${z.pre}/20　迁移后 ${z.post}/20　查询 ${z.queries} 次　接口异常 ${z.errors} 次　奖励 ${z.reward.toFixed(3)}</div>`).join("")}</div>`).join("");
+}
+$("tabs").onclick=e=>{if(e.target.dataset.page)activate(e.target.dataset.page)};
+$("result").onclick=e=>{const b=e.target.closest("button[data-key]");if(!b)return;selected=[+b.dataset.row,b.dataset.key];document.querySelectorAll(".block button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));detail();if(innerWidth<841)$("detail").scrollIntoView({block:"start"})};
+activate(page)
+</script></html>

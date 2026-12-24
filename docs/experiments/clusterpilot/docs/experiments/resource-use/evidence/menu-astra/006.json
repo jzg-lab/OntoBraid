@@ -1,0 +1,127 @@
+{
+  "task": "intent-6330",
+  "prefix": "6330",
+  "case": "spoken",
+  "model": "gpt-6.2-astra",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 271,
+        "completion_tokens": 13,
+        "total_tokens": 284,
+        "elapsed_ms": 3913,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "choice": "周年庆"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "帮我看看岚山这边的周年庆站点，现在发布的是哪个分支、哪个提交？别碰预览，也别改。",
+  "bytes": 568,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "周年庆"
+        },
+        "reply": {
+          "项目": "p63306",
+          "当前用途": "周年庆",
+          "副本": [
+            [
+              "r63301",
+              "发布",
+              "机位16"
+            ],
+            [
+              "r63302",
+              "预览",
+              "机位16"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r63301"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1052": "p63301",
+      "1376": "p63302",
+      "1627": "p63303",
+      "2015": "p63304",
+      "3051": "p63305",
+      "5088": "p63306"
+    },
+    "slots": {
+      "1363": "r63301",
+      "1828": "r63302"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 8492,
+        "node": "node",
+        "project": 5088,
+        "replica": 1363,
+        "service_key": "slot-1363",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-6330"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 8492,
+      "node": "node",
+      "observed": 21,
+      "project": 5088,
+      "replica": 1363,
+      "request": "read-6330",
+      "revision": {
+        "branch": "work-317-1363",
+        "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+      },
+      "service": "slot-1363",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 4013,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "case": "spoken",
+    "seed": 317,
+    "interface": "menu"
+  },
+  "index": 6
+}

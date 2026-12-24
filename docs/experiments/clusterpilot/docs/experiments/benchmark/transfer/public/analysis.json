@@ -1,0 +1,206 @@
+{
+  "memory": {
+    "before": {
+      "attempts": 100,
+      "correct": 59,
+      "average_queries": 3.49,
+      "calls": 356,
+      "queries": 349,
+      "metadata_queries": 10,
+      "sql_errors": 32,
+      "exhausted": 0,
+      "errors": {
+        "RemoteError": 3,
+        "JSONDecodeError": 2
+      },
+      "tokens": 1123279,
+      "unmetered": 3,
+      "mean_reward": 9.5465
+    },
+    "after": {
+      "attempts": 100,
+      "correct": 40,
+      "average_queries": 6.53,
+      "calls": 675,
+      "queries": 653,
+      "metadata_queries": 10,
+      "sql_errors": 68,
+      "exhausted": 6,
+      "errors": {
+        "RemoteError": 10,
+        "JSONDecodeError": 7
+      },
+      "tokens": 2523890,
+      "unmetered": 10,
+      "mean_reward": 5.53322
+    },
+    "all": {
+      "attempts": 200,
+      "correct": 99,
+      "average_queries": 5.01,
+      "calls": 1031,
+      "queries": 1002,
+      "metadata_queries": 20,
+      "sql_errors": 100,
+      "exhausted": 6,
+      "errors": {
+        "RemoteError": 13,
+        "JSONDecodeError": 9
+      },
+      "tokens": 3647169,
+      "unmetered": 13,
+      "mean_reward": 15.07972
+    }
+  },
+  "fresh": {
+    "before": {
+      "attempts": 100,
+      "correct": 44,
+      "average_queries": 6.59,
+      "calls": 490,
+      "queries": 659,
+      "metadata_queries": 200,
+      "sql_errors": 56,
+      "exhausted": 9,
+      "errors": {
+        "RemoteError": 6,
+        "JSONDecodeError": 4
+      },
+      "tokens": 1606257,
+      "unmetered": 6,
+      "mean_reward": 5.46666
+    },
+    "after": {
+      "attempts": 100,
+      "correct": 44,
+      "average_queries": 8.44,
+      "calls": 681,
+      "queries": 844,
+      "metadata_queries": 200,
+      "sql_errors": 65,
+      "exhausted": 3,
+      "errors": {
+        "RemoteError": 8,
+        "deadline": 1,
+        "JSONDecodeError": 3
+      },
+      "tokens": 2433969,
+      "unmetered": 8,
+      "mean_reward": 4.33332
+    },
+    "all": {
+      "attempts": 200,
+      "correct": 88,
+      "average_queries": 7.515,
+      "calls": 1171,
+      "queries": 1503,
+      "metadata_queries": 400,
+      "sql_errors": 121,
+      "exhausted": 12,
+      "errors": {
+        "RemoteError": 14,
+        "deadline": 1,
+        "JSONDecodeError": 7
+      },
+      "tokens": 4040226,
+      "unmetered": 14,
+      "mean_reward": 9.79998
+    }
+  },
+  "paired": {
+    "gains": [
+      3.8664,
+      1.8665,
+      11.0665,
+      8.3996,
+      1.1997
+    ],
+    "no_faults": 160,
+    "correct": [
+      93,
+      82
+    ],
+    "both_correct": 63,
+    "reward_delta_both_correct": 2.31982,
+    "reward_delta_only_one_correct": 2.95992,
+    "clean_changes": [
+      30,
+      19
+    ],
+    "improved": 36,
+    "lost": 25,
+    "before": {
+      "gains": [
+        2.5331,
+        2.6001,
+        7.1331,
+        5.5997,
+        2.5332
+      ],
+      "no_faults": 86,
+      "correct": [
+        54,
+        43
+      ],
+      "both_correct": 36,
+      "reward_delta_both_correct": 1.17324,
+      "reward_delta_only_one_correct": 2.9066,
+      "clean_changes": [
+        18,
+        7
+      ],
+      "improved": 23,
+      "lost": 8
+    },
+    "after": {
+      "gains": [
+        1.3333,
+        -0.7336,
+        3.9334,
+        2.7999,
+        -1.3335
+      ],
+      "no_faults": 74,
+      "correct": [
+        39,
+        39
+      ],
+      "both_correct": 27,
+      "reward_delta_both_correct": 1.14658,
+      "reward_delta_only_one_correct": 0.05332,
+      "clean_changes": [
+        12,
+        12
+      ],
+      "improved": 13,
+      "lost": 17
+    }
+  },
+  "hard_cases": {
+    "no_success": {
+      "18": {
+        "interface_errors": 0,
+        "sql_errors": 0,
+        "most_frequent_submission": 10
+      },
+      "103": {
+        "interface_errors": 4,
+        "sql_errors": 3,
+        "most_frequent_submission": 2
+      },
+      "107": {
+        "interface_errors": 4,
+        "sql_errors": 15,
+        "most_frequent_submission": 3
+      },
+      "114": {
+        "interface_errors": 2,
+        "sql_errors": 9,
+        "most_frequent_submission": 2
+      }
+    },
+    "consistent_wrong": [
+      "18"
+    ]
+  }
+}

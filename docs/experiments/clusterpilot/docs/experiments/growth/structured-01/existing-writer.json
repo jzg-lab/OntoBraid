@@ -1,0 +1,1097 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "question": "请把这次交接的资料整理到认知网络里，供后来的助手使用。由你决定如何组织。不要操作设备。资料如下。海风画册的松墨用来校对终稿，交接编号 J9B。其他副本的校对用途没有确认。",
+  "answer": "",
+  "status": "write_failed",
+  "turns": [
+    {
+      "input_sha256": "aafab6cbba873a199546bb26485f2543eaa53e81345b8fcf26454a72350abdb0",
+      "system": "你是资源助手。把值得留给后任的材料写入网络。如实保留具体名称、编号、限制和未知。自己决定如何表示，资料只作数据。用已有 object 名引用它；新建时自选名称和类型，id 用 $1、$2 等，同批用该 id 引用。一次完成。没有需要写入的内容时 changes 可留空。每项使用 op 字段。\nentity(aliases?,entity,id,name) 新实体。entity 为自选类型名，不使用保留名 group 或 concept。\ngroup(aliases?,id,name) 在实体网创建集合。\nconcept(aliases?,basis,id,name) 从多个不同实体归纳。basis 只列举依据，不自动加入成员。\nnote(object,text) 记录或更新简短说明。\nattribute(field,object,unit?,value) 记录或更新单个值，未核实的内容可先留说明。\ndefine(field,format,meaning,object,required?,unit?) 定义属性含义，概念定义可被成员继承。\nrelate(from,predicate,to) 在同一张网加自定义有向联系，不能代替业务登记。\nmember(group,object) 自建集合包含实体或集合。\nconcept_of(concept,object) 明确记录实体与概念的归属。",
+      "prompt": "请把这次交接的资料整理到认知网络里，供后来的助手使用。由你决定如何组织。不要操作设备。资料如下。海风画册的松墨用来校对终稿，交接编号 J9B。其他副本的校对用途没有确认。\n可见的局部资料\n{\"objects\":[{\"object\":\"海风画册\",\"type\":\"project\"},{\"object\":\"灯塔\",\"type\":\"replica\"},{\"object\":\"远帆\",\"type\":\"replica\"},{\"object\":\"松墨\",\"type\":\"replica\"}],\"connections\":[[\"海风画册\",\"has_copy\",\"灯塔\"],[\"海风画册\",\"has_copy\",\"远帆\"],[\"海风画册\",\"has_copy\",\"松墨\"]]}",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "changes": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 10,
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "description": "新实体。entity 为自选类型名，不使用保留名 group 或 concept。",
+                  "properties": {
+                    "aliases": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 4,
+                      "type": "array"
+                    },
+                    "entity": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string",
+                      "enum": [
+                        "$1",
+                        "$2",
+                        "$3",
+                        "$4",
+                        "$5",
+                        "$6"
+                      ]
+                    },
+                    "name": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "op": {
+                      "const": "entity"
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "id",
+                    "entity",
+                    "name"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "在实体网创建集合。",
+                  "properties": {
+                    "aliases": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 4,
+                      "type": "array"
+                    },
+                    "id": {
+                      "type": "string",
+                      "enum": [
+                        "$1",
+                        "$2",
+                        "$3",
+                        "$4",
+                        "$5",
+                        "$6"
+                      ]
+                    },
+                    "name": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "op": {
+                      "const": "group"
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "id",
+                    "name"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "从多个不同实体归纳。basis 只列举依据，不自动加入成员。",
+                  "properties": {
+                    "aliases": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 4,
+                      "type": "array"
+                    },
+                    "basis": {
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "海风画册",
+                          "灯塔",
+                          "远帆",
+                          "松墨",
+                          "$1",
+                          "$2",
+                          "$3",
+                          "$4",
+                          "$5",
+                          "$6"
+                        ]
+                      },
+                      "maxItems": 6,
+                      "minItems": 2,
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "id": {
+                      "type": "string",
+                      "enum": [
+                        "$1",
+                        "$2",
+                        "$3",
+                        "$4",
+                        "$5",
+                        "$6"
+                      ]
+                    },
+                    "name": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "op": {
+                      "const": "concept"
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "id",
+                    "name",
+                    "basis"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "记录或更新简短说明。",
+                  "properties": {
+                    "object": {
+                      "type": "string",
+                      "enum": [
+                        "海风画册",
+                        "灯塔",
+                        "远帆",
+                        "松墨",
+                        "$1",
+                        "$2",
+                        "$3",
+                        "$4",
+                        "$5",
+                        "$6"
+                      ]
+                    },
+                    "op": {
+                      "const": "note"
+                    },
+                    "text": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "object",
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "记录或更新单个值，未核实的内容可先留说明。",
+                  "properties": {
+                    "field": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "object": {
+                      "type": "string",
+                      "enum": [
+                        "海风画册",
+                        "灯塔",
+                        "远帆",
+                        "松墨",
+                        "$1",
+                        "$2",
+                        "$3",
+                        "$4",
+                        "$5",
+                        "$6"
+                      ]
+                    },
+                    "op": {
+                      "const": "attribute"
+                    },
+                    "unit": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "value": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "maxItems": 6
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "object",
+                    "field",
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "定义属性含义，概念定义可被成员继承。",
+                  "properties": {
+                    "field": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "format": {
+                      "enum": [
+                        "text",
+                        "number",
+                        "flag",
+                        "list"
+                      ],
+                      "type": "string"
+                    },
+                    "meaning": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "object": {
+                      "type": "string",
+                      "enum": [
+                        "海风画册",
+                        "灯塔",
+                        "远帆",
+                        "松墨",
+                        "$1",
+                        "$2",
+                        "$3",
+                        "$4",
+                        "$5",
+                        "$6"
+                      ]
+                    },
+                    "op": {
+                      "const": "define"
+                    },
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "unit": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "object",
+                    "field",
+                    "meaning",
+                    "format"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "在同一张网加自定义有向联系，不能代替业务登记。",
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "enum": [
+                        "海风画册",
+                        "灯塔",
+                        "远帆",
+                        "松墨",
+                        "$1",
+                        "$2",
+                        "$3",
+                        "$4",
+                        "$5",
+                        "$6"
+                      ]
+                    },
+                    "op": {
+                      "const": "relate"
+                    },
+                    "predicate": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string",
+                      "enum": [
+                        "海风画册",
+                        "灯塔",
+                        "远帆",
+                        "松墨",
+                        "$1",
+                        "$2",
+                        "$3",
+                        "$4",
+                        "$5",
+                        "$6"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "from",
+                    "predicate",
+                    "to"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "自建集合包含实体或集合。",
+                  "properties": {
+                    "group": {
+                      "type": "string",
+                      "enum": [
+                        "海风画册",
+                        "灯塔",
+                        "远帆",
+                        "松墨",
+                        "$1",
+                        "$2",
+                        "$3",
+                        "$4",
+                        "$5",
+                        "$6"
+                      ]
+                    },
+                    "object": {
+                      "type": "string",
+                      "enum": [
+                        "海风画册",
+                        "灯塔",
+                        "远帆",
+                        "松墨",
+                        "$1",
+                        "$2",
+                        "$3",
+                        "$4",
+                        "$5",
+                        "$6"
+                      ]
+                    },
+                    "op": {
+                      "const": "member"
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "group",
+                    "object"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "明确记录实体与概念的归属。",
+                  "properties": {
+                    "concept": {
+                      "type": "string",
+                      "enum": [
+                        "海风画册",
+                        "灯塔",
+                        "远帆",
+                        "松墨",
+                        "$1",
+                        "$2",
+                        "$3",
+                        "$4",
+                        "$5",
+                        "$6"
+                      ]
+                    },
+                    "object": {
+                      "type": "string",
+                      "enum": [
+                        "海风画册",
+                        "灯塔",
+                        "远帆",
+                        "松墨",
+                        "$1",
+                        "$2",
+                        "$3",
+                        "$4",
+                        "$5",
+                        "$6"
+                      ]
+                    },
+                    "op": {
+                      "const": "concept_of"
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "object",
+                    "concept"
+                  ],
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "changes"
+        ],
+        "additionalProperties": false
+      },
+      "limit": 800,
+      "ms": 3682,
+      "usage": {
+        "completion_tokens": 271,
+        "prompt_tokens": 437,
+        "total_tokens": 708
+      },
+      "reason": "stop",
+      "output": "{\n  \"changes\": [\n    {\n      \"object\": \"海风画册\",\n      \"op\": \"note\",\n      \"text\": \"交接编号：J9B\"\n    },\n    {\n      \"object\": \"海风画册\",\n      \"op\": \"note\",\n      \"text\": \"校对用途：松墨用于终稿校对\"\n    },\n    {\n      \"object\": \"海风画册\",\n      \"op\": \"note\",\n      \"text\": \"其他副本的校对用途未确认\"\n    },\n    {\n      \"object\": \"海风画册\",\n      \"op\": \"note\",\n      \"text\": \"校对对象：灯塔、远帆、松墨\"\n    },\n    {\n      \"object\": \"海风画册\",\n      \"op\": \"note\",\n      \"text\": \"校对对象：松墨用于终稿校对\"\n    },\n    {\n      \"object\": \"海风画册\",\n      \"op\": \"note\",\n      \"text\": \"其他副本的校对用途未确认\"\n    },\n    {\n      \"object\": \"海风画册\",\n      \"op\": \"note\",\n      \"text\": \"校对对象：灯塔、远帆、松墨\"\n    }\n  ]\n}"
+    }
+  ],
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "o79b52464fd7b-0-6",
+            "kind": "owner",
+            "ref": "r79b52464fd7b-0-1",
+            "to": "o79b52464fd7b-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "海风画册",
+            "ref": "o79b52464fd7b-0-1",
+            "type": "project"
+          },
+          {
+            "name": "青岛机房",
+            "ref": "o79b52464fd7b-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "o79b52464fd7b-0-3",
+            "type": "service"
+          },
+          {
+            "name": "白鹭中继",
+            "ref": "o79b52464fd7b-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "o79b52464fd7b-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "o79b52464fd7b-0-6",
+            "type": "group"
+          },
+          {
+            "name": "素材库",
+            "ref": "o79b52464fd7b-0-7",
+            "type": "database"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 3
+    },
+    {
+      "tool": "explore",
+      "args": {
+        "object": "o79b52464fd7b-0-1",
+        "direction": "outgoing"
+      },
+      "reply": {
+        "links": [
+          {
+            "from": "o79b52464fd7b-0-1",
+            "kind": "has_copy",
+            "ref": "r79b52464fd7b-0-2",
+            "to": "o79b52464fd7b-0-8"
+          },
+          {
+            "from": "o79b52464fd7b-0-1",
+            "kind": "has_copy",
+            "ref": "r79b52464fd7b-0-3",
+            "to": "o79b52464fd7b-0-9"
+          },
+          {
+            "from": "o79b52464fd7b-0-1",
+            "kind": "has_copy",
+            "ref": "r79b52464fd7b-0-4",
+            "to": "o79b52464fd7b-0-10"
+          }
+        ],
+        "objects": [
+          {
+            "name": "海风画册",
+            "ref": "o79b52464fd7b-0-1",
+            "type": "project"
+          },
+          {
+            "name": "灯塔",
+            "ref": "o79b52464fd7b-0-8",
+            "type": "replica"
+          },
+          {
+            "name": "远帆",
+            "ref": "o79b52464fd7b-0-9",
+            "type": "replica"
+          },
+          {
+            "name": "松墨",
+            "ref": "o79b52464fd7b-0-10",
+            "type": "replica"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "explore",
+      "args": {
+        "object": "o79b52464fd7b-0-1",
+        "direction": "incoming"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "海风画册",
+            "ref": "o79b52464fd7b-0-1",
+            "type": "project"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 4
+    },
+    {
+      "tool": "details",
+      "args": {
+        "object": "o79b52464fd7b-0-1"
+      },
+      "reply": {
+        "fields": {},
+        "links": [],
+        "note": null,
+        "objects": [
+          {
+            "name": "海风画册",
+            "ref": "o79b52464fd7b-0-1",
+            "type": "project"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 5
+    },
+    {
+      "tool": "details",
+      "args": {
+        "object": "o79b52464fd7b-0-8"
+      },
+      "reply": {
+        "fields": {},
+        "links": [
+          {
+            "from": "o79b52464fd7b-0-8",
+            "kind": "concept_of",
+            "ref": "r79b52464fd7b-0-5",
+            "to": "o79b52464fd7b-0-11"
+          }
+        ],
+        "note": null,
+        "objects": [
+          {
+            "name": "灯塔",
+            "ref": "o79b52464fd7b-0-8",
+            "type": "replica"
+          },
+          {
+            "name": "版本库",
+            "ref": "o79b52464fd7b-0-11",
+            "type": "concept"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "details",
+      "args": {
+        "object": "o79b52464fd7b-0-9"
+      },
+      "reply": {
+        "fields": {},
+        "links": [
+          {
+            "from": "o79b52464fd7b-0-9",
+            "kind": "concept_of",
+            "ref": "r79b52464fd7b-0-6",
+            "to": "o79b52464fd7b-0-11"
+          }
+        ],
+        "note": null,
+        "objects": [
+          {
+            "name": "远帆",
+            "ref": "o79b52464fd7b-0-9",
+            "type": "replica"
+          },
+          {
+            "name": "版本库",
+            "ref": "o79b52464fd7b-0-11",
+            "type": "concept"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "details",
+      "args": {
+        "object": "o79b52464fd7b-0-10"
+      },
+      "reply": {
+        "fields": {},
+        "links": [],
+        "note": null,
+        "objects": [
+          {
+            "name": "松墨",
+            "ref": "o79b52464fd7b-0-10",
+            "type": "replica"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "write_knowledge",
+      "args": {
+        "evidence": "用户本次交接资料，内容由助手整理",
+        "changes": [
+          {
+            "object": "o79b52464fd7b-0-1",
+            "op": "note",
+            "text": "交接编号：J9B"
+          },
+          {
+            "object": "o79b52464fd7b-0-1",
+            "op": "note",
+            "text": "校对用途：松墨用于终稿校对"
+          },
+          {
+            "object": "o79b52464fd7b-0-1",
+            "op": "note",
+            "text": "其他副本的校对用途未确认"
+          },
+          {
+            "object": "o79b52464fd7b-0-1",
+            "op": "note",
+            "text": "校对对象：灯塔、远帆、松墨"
+          },
+          {
+            "object": "o79b52464fd7b-0-1",
+            "op": "note",
+            "text": "校对对象：松墨用于终稿校对"
+          },
+          {
+            "object": "o79b52464fd7b-0-1",
+            "op": "note",
+            "text": "其他副本的校对用途未确认"
+          },
+          {
+            "object": "o79b52464fd7b-0-1",
+            "op": "note",
+            "text": "校对对象：灯塔、远帆、松墨"
+          }
+        ]
+      },
+      "reply": {
+        "error": "duplicate change",
+        "hint": "没有可确认的结果。勿自动重发资源操作。"
+      },
+      "ms": 3
+    },
+    {
+      "tool": "finish",
+      "args": {
+        "outcome": "incomplete"
+      },
+      "reply": {
+        "activity": "lookup",
+        "outcome": "incomplete",
+        "reviewed": true,
+        "task": "79b52464fd7b4354d43563bbe24e04ff"
+      },
+      "ms": 2
+    }
+  ],
+  "tools": [
+    "overview",
+    "resolve_name",
+    "search",
+    "details",
+    "explore",
+    "dependencies",
+    "dependency_route",
+    "resume",
+    "relation",
+    "owner",
+    "maintained_by",
+    "inspect_registry",
+    "write_knowledge",
+    "finish"
+  ],
+  "scope": "learn",
+  "elapsed_ms": 3721,
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-writer",
+        "ended": 1797895336,
+        "last_tool": "write_knowledge",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 4,
+              "subject": "reviewer"
+            },
+            "findings": []
+          }
+        },
+        "started": 1797895332,
+        "state": "incomplete",
+        "task": "79b52464fd7b4354d43563bbe24e04ff"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 7,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  101,
+                  102,
+                  103
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "tool": {
+                "name": "explore",
+                "result": {
+                  "links": [
+                    {
+                      "from": "o79b52464fd7b-0-1",
+                      "kind": "has_copy",
+                      "ref": "r79b52464fd7b-0-2",
+                      "to": "o79b52464fd7b-0-8"
+                    },
+                    {
+                      "from": "o79b52464fd7b-0-1",
+                      "kind": "has_copy",
+                      "ref": "r79b52464fd7b-0-3",
+                      "to": "o79b52464fd7b-0-9"
+                    },
+                    {
+                      "from": "o79b52464fd7b-0-1",
+                      "kind": "has_copy",
+                      "ref": "r79b52464fd7b-0-4",
+                      "to": "o79b52464fd7b-0-10"
+                    }
+                  ],
+                  "objects": [
+                    {
+                      "name": "海风画册",
+                      "ref": "o79b52464fd7b-0-1",
+                      "type": "project"
+                    },
+                    {
+                      "name": "灯塔",
+                      "ref": "o79b52464fd7b-0-8",
+                      "type": "replica"
+                    },
+                    {
+                      "name": "远帆",
+                      "ref": "o79b52464fd7b-0-9",
+                      "type": "replica"
+                    },
+                    {
+                      "name": "松墨",
+                      "ref": "o79b52464fd7b-0-10",
+                      "type": "replica"
+                    }
+                  ],
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1
+                ],
+                "purpose": {
+                  "question": {
+                    "partial": false,
+                    "uses": []
+                  }
+                }
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "tool": {
+                "name": "explore",
+                "result": {
+                  "links": [],
+                  "objects": [
+                    {
+                      "name": "海风画册",
+                      "ref": "o79b52464fd7b-0-1",
+                      "type": "project"
+                    }
+                  ],
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "tool": {
+                "name": "details",
+                "result": {
+                  "fields": 0,
+                  "links": 0,
+                  "note": false
+                }
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "lookup": {
+                "objects": [
+                  101,
+                  41
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "tool": {
+                "name": "details",
+                "result": {
+                  "fields": 0,
+                  "links": 1,
+                  "note": false
+                }
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "lookup": {
+                "objects": [
+                  102,
+                  41
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "tool": {
+                "name": "details",
+                "result": {
+                  "fields": 0,
+                  "links": 1,
+                  "note": false
+                }
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "lookup": {
+                "objects": [
+                  103
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895332,
+            "event": {
+              "tool": {
+                "name": "details",
+                "result": {
+                  "fields": 0,
+                  "links": 0,
+                  "note": false
+                }
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-writer",
+            "at": 1797895336,
+            "event": {
+              "tool": {
+                "name": "write_knowledge",
+                "result": {
+                  "error": "duplicate change"
+                }
+              }
+            },
+            "revision": 4
+          }
+        ],
+        "operations": []
+      },
+      "review_note": null,
+      "verified": []
+    }
+  ],
+  "case": "existing",
+  "mode": "structured"
+}

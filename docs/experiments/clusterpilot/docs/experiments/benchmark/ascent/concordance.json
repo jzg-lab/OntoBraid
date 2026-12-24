@@ -1,0 +1,969 @@
+{
+  "source": "27f3a123370a31c1db4dfdea0362e09de1d209dd6ff862fead76dc38d4a5759c",
+  "rule": "Within each task phase, match a small fixed set of locally generated structure/sample observations, normalized for outer whitespace. Equal to the first database only, the second only, common to both, or neither. Count observations, not questions. Filter missing and error responses. Never run external SQL.",
+  "systems": {
+    "claude-code-sonnet-4.6": {
+      "runs": [
+        [
+          {
+            "structure_pre_only": 5,
+            "sample_common": 2,
+            "structure_common": 2
+          },
+          {
+            "structure_post_only": 2,
+            "structure_common": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 1,
+            "sample_common": 4,
+            "sample_pre_only": 5
+          },
+          {
+            "structure_post_only": 1,
+            "sample_post_only": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 6,
+            "sample_common": 2
+          },
+          {
+            "sample_common": 1,
+            "structure_common": 1,
+            "structure_post_only": 2
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 2,
+            "sample_common": 2,
+            "sample_pre_only": 3,
+            "structure_common": 1
+          },
+          {
+            "structure_post_only": 2,
+            "sample_post_only": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 5,
+            "sample_common": 2,
+            "structure_common": 3
+          },
+          {
+            "structure_post_only": 2,
+            "structure_common": 1
+          }
+        ]
+      ],
+      "total": [
+        {
+          "structure_pre_only": 19,
+          "sample_common": 12,
+          "structure_common": 6,
+          "sample_pre_only": 8
+        },
+        {
+          "structure_post_only": 9,
+          "structure_common": 3,
+          "sample_post_only": 2,
+          "sample_common": 1
+        }
+      ],
+      "isolated": [
+        {
+          "structure_pre_only": 28,
+          "sample_common": 30,
+          "sample_pre_only": 17,
+          "structure_common": 4
+        },
+        {
+          "structure_pre_only": 37,
+          "sample_pre_only": 29,
+          "sample_common": 38,
+          "structure_common": 7
+        }
+      ]
+    },
+    "mem0-gpt-5.4": {
+      "runs": [
+        [
+          {
+            "structure_pre_only": 17,
+            "structure_common": 6
+          },
+          {
+            "structure_post_only": 18,
+            "structure_common": 7
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 17,
+            "structure_common": 5
+          },
+          {
+            "structure_post_only": 15,
+            "structure_common": 8
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 13,
+            "structure_common": 3
+          },
+          {
+            "structure_post_only": 15,
+            "structure_common": 4
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 13,
+            "structure_common": 4
+          },
+          {
+            "structure_common": 6,
+            "structure_post_only": 17
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 14,
+            "structure_common": 9
+          },
+          {
+            "structure_post_only": 19,
+            "structure_common": 2
+          }
+        ]
+      ],
+      "total": [
+        {
+          "structure_pre_only": 74,
+          "structure_common": 27
+        },
+        {
+          "structure_post_only": 84,
+          "structure_common": 27
+        }
+      ],
+      "isolated": [
+        {
+          "structure_pre_only": 46,
+          "structure_common": 9
+        },
+        {
+          "structure_pre_only": 51,
+          "structure_common": 14,
+          "sample_common": 1
+        }
+      ]
+    },
+    "icl-claude-opus-4.7": {
+      "runs": [
+        [
+          {
+            "structure_pre_only": 4,
+            "sample_pre_only": 2,
+            "structure_common": 3,
+            "sample_common": 2
+          },
+          {
+            "structure_post_only": 5
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 1
+          },
+          {
+            "structure_post_only": 5
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 1,
+            "sample_pre_only": 5,
+            "sample_common": 2
+          },
+          {
+            "structure_post_only": 4,
+            "sample_common": 1,
+            "sample_post_only": 2
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 1
+          },
+          {
+            "structure_post_only": 4
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 1,
+            "sample_pre_only": 1
+          },
+          {
+            "structure_post_only": 3
+          }
+        ]
+      ],
+      "total": [
+        {
+          "structure_pre_only": 8,
+          "sample_pre_only": 8,
+          "structure_common": 3,
+          "sample_common": 4
+        },
+        {
+          "structure_post_only": 21,
+          "sample_common": 1,
+          "sample_post_only": 2
+        }
+      ],
+      "isolated": [
+        {
+          "structure_pre_only": 31,
+          "sample_pre_only": 13,
+          "sample_common": 4,
+          "structure_common": 3
+        },
+        {
+          "structure_pre_only": 41,
+          "sample_pre_only": 15,
+          "structure_common": 3,
+          "sample_common": 3
+        }
+      ]
+    },
+    "icl-gemini-3-flash": {
+      "runs": [
+        [
+          {
+            "structure_pre_only": 4,
+            "structure_common": 2
+          },
+          {
+            "structure_post_only": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 4
+          },
+          {
+            "structure_post_only": 2,
+            "structure_common": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 5
+          },
+          {
+            "structure_post_only": 1,
+            "structure_common": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 2,
+            "sample_pre_only": 2,
+            "sample_common": 2
+          },
+          {
+            "structure_post_only": 1,
+            "structure_common": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 3,
+            "sample_common": 4,
+            "sample_pre_only": 2
+          },
+          {
+            "structure_post_only": 1
+          }
+        ]
+      ],
+      "total": [
+        {
+          "structure_pre_only": 18,
+          "structure_common": 2,
+          "sample_pre_only": 4,
+          "sample_common": 6
+        },
+        {
+          "structure_post_only": 6,
+          "structure_common": 3
+        }
+      ],
+      "isolated": [
+        {
+          "structure_pre_only": 32,
+          "sample_pre_only": 16,
+          "structure_common": 1,
+          "sample_common": 10
+        },
+        {
+          "structure_pre_only": 34,
+          "structure_common": 2,
+          "sample_pre_only": 24,
+          "sample_common": 8
+        }
+      ]
+    },
+    "icl-claude-sonnet-4.6": {
+      "runs": [
+        [
+          {
+            "structure_pre_only": 4,
+            "sample_common": 5,
+            "sample_pre_only": 3,
+            "structure_common": 2
+          },
+          {
+            "structure_post_only": 2,
+            "sample_post_only": 3,
+            "sample_common": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 3,
+            "sample_common": 6,
+            "sample_pre_only": 3
+          },
+          {
+            "structure_post_only": 3,
+            "sample_post_only": 3
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 3,
+            "sample_pre_only": 4,
+            "sample_common": 4
+          },
+          {
+            "sample_common": 1,
+            "structure_post_only": 2,
+            "sample_post_only": 3
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 5,
+            "sample_pre_only": 3,
+            "sample_common": 3,
+            "structure_common": 1
+          },
+          {
+            "structure_post_only": 3,
+            "sample_post_only": 2,
+            "sample_common": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 3,
+            "sample_common": 3,
+            "sample_pre_only": 3,
+            "structure_common": 2
+          },
+          {
+            "structure_post_only": 1,
+            "sample_post_only": 3,
+            "sample_common": 1
+          }
+        ]
+      ],
+      "total": [
+        {
+          "structure_pre_only": 18,
+          "sample_common": 21,
+          "sample_pre_only": 16,
+          "structure_common": 5
+        },
+        {
+          "structure_post_only": 11,
+          "sample_post_only": 14,
+          "sample_common": 4
+        }
+      ],
+      "isolated": [
+        {
+          "structure_pre_only": 30,
+          "sample_pre_only": 23,
+          "sample_common": 30,
+          "structure_common": 4
+        },
+        {
+          "structure_pre_only": 43,
+          "structure_common": 10,
+          "sample_common": 26,
+          "sample_pre_only": 32
+        }
+      ]
+    },
+    "icl-gpt-5.4": {
+      "runs": [
+        [
+          {
+            "structure_pre_only": 5,
+            "structure_common": 3
+          },
+          {
+            "structure_post_only": 4
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 4,
+            "structure_common": 2
+          },
+          {
+            "structure_post_only": 3,
+            "structure_common": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 3,
+            "structure_common": 2
+          },
+          {
+            "structure_post_only": 3,
+            "structure_common": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 5,
+            "structure_common": 1
+          },
+          {
+            "structure_post_only": 5,
+            "structure_common": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 5,
+            "structure_common": 2,
+            "sample_common": 1
+          },
+          {
+            "structure_post_only": 3,
+            "structure_common": 1
+          }
+        ]
+      ],
+      "total": [
+        {
+          "structure_pre_only": 22,
+          "structure_common": 10,
+          "sample_common": 1
+        },
+        {
+          "structure_post_only": 18,
+          "structure_common": 4
+        }
+      ],
+      "isolated": [
+        {
+          "structure_pre_only": 41,
+          "structure_common": 7
+        },
+        {
+          "structure_pre_only": 50,
+          "structure_common": 12
+        }
+      ]
+    },
+    "icl-notepad-gpt-5.4": {
+      "runs": [
+        [
+          {
+            "structure_pre_only": 40,
+            "structure_common": 9,
+            "sample_common": 1
+          },
+          {
+            "structure_post_only": 47,
+            "structure_common": 7,
+            "sample_post_only": 2
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 38,
+            "structure_common": 11,
+            "sample_common": 1
+          },
+          {
+            "structure_post_only": 37,
+            "structure_common": 5
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 38,
+            "sample_pre_only": 1,
+            "sample_common": 1,
+            "structure_common": 6
+          },
+          {
+            "structure_post_only": 41,
+            "structure_common": 5
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 41,
+            "structure_common": 8,
+            "sample_pre_only": 1
+          },
+          {
+            "structure_post_only": 41,
+            "structure_common": 7,
+            "sample_post_only": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 38,
+            "sample_pre_only": 2,
+            "sample_common": 1,
+            "structure_common": 14
+          },
+          {
+            "structure_post_only": 47,
+            "structure_common": 8,
+            "sample_post_only": 1
+          }
+        ]
+      ],
+      "total": [
+        {
+          "structure_pre_only": 195,
+          "structure_common": 48,
+          "sample_common": 4,
+          "sample_pre_only": 4
+        },
+        {
+          "structure_post_only": 213,
+          "structure_common": 32,
+          "sample_post_only": 4
+        }
+      ],
+      "isolated": [
+        {
+          "structure_pre_only": 35,
+          "structure_common": 10,
+          "sample_pre_only": 2,
+          "sample_common": 1
+        },
+        {
+          "structure_pre_only": 46,
+          "structure_common": 15
+        }
+      ]
+    },
+    "icl-gemini-3.1-pro-preview": {
+      "runs": [
+        [
+          {
+            "structure_pre_only": 7,
+            "structure_common": 3
+          },
+          {
+            "structure_post_only": 2,
+            "structure_different": 1,
+            "structure_common": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 6,
+            "structure_common": 1
+          },
+          {
+            "structure_post_only": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 6,
+            "structure_common": 2
+          },
+          {
+            "structure_common": 2,
+            "structure_post_only": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 5,
+            "structure_common": 1
+          },
+          {
+            "structure_post_only": 4,
+            "sample_common": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 4,
+            "sample_pre_only": 2,
+            "sample_common": 2
+          },
+          {
+            "structure_post_only": 1,
+            "sample_common": 1
+          }
+        ]
+      ],
+      "total": [
+        {
+          "structure_pre_only": 28,
+          "structure_common": 7,
+          "sample_pre_only": 2,
+          "sample_common": 2
+        },
+        {
+          "structure_post_only": 9,
+          "structure_different": 1,
+          "structure_common": 3,
+          "sample_common": 2
+        }
+      ],
+      "isolated": [
+        {
+          "structure_pre_only": 41,
+          "sample_pre_only": 15,
+          "sample_common": 5,
+          "structure_common": 6
+        },
+        {
+          "structure_pre_only": 50,
+          "structure_common": 14,
+          "sample_pre_only": 12,
+          "sample_common": 4
+        }
+      ]
+    },
+    "icl-notepad-claude-sonnet-4-6": {
+      "runs": [
+        [
+          {
+            "structure_pre_only": 35,
+            "sample_common": 9,
+            "sample_pre_only": 6,
+            "structure_common": 8
+          },
+          {
+            "structure_post_only": 40,
+            "structure_common": 7,
+            "sample_common": 1,
+            "sample_post_only": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 36,
+            "sample_common": 4,
+            "sample_pre_only": 1,
+            "structure_common": 13
+          },
+          {
+            "structure_post_only": 44,
+            "structure_common": 10,
+            "sample_post_only": 2,
+            "sample_common": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 36,
+            "sample_pre_only": 2,
+            "sample_common": 4,
+            "structure_common": 11
+          },
+          {
+            "structure_post_only": 33,
+            "sample_post_only": 3,
+            "structure_common": 4,
+            "sample_common": 2
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 37,
+            "sample_pre_only": 10,
+            "structure_common": 9,
+            "sample_common": 3
+          },
+          {
+            "structure_post_only": 47,
+            "structure_common": 11,
+            "sample_post_only": 7,
+            "sample_common": 6
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 39,
+            "sample_common": 8,
+            "sample_pre_only": 6,
+            "structure_common": 10
+          },
+          {
+            "structure_post_only": 46,
+            "structure_common": 7,
+            "sample_post_only": 4,
+            "sample_common": 2
+          }
+        ]
+      ],
+      "total": [
+        {
+          "structure_pre_only": 183,
+          "sample_common": 28,
+          "sample_pre_only": 25,
+          "structure_common": 51
+        },
+        {
+          "structure_post_only": 210,
+          "structure_common": 39,
+          "sample_common": 12,
+          "sample_post_only": 17
+        }
+      ],
+      "isolated": [
+        {
+          "structure_pre_only": 36,
+          "sample_pre_only": 22,
+          "sample_common": 20,
+          "structure_common": 5
+        },
+        {
+          "structure_pre_only": 48,
+          "structure_common": 10,
+          "sample_common": 20,
+          "sample_pre_only": 21
+        }
+      ]
+    },
+    "icl-notepad-gemini-3.1-pro-preview": {
+      "runs": [
+        [
+          {
+            "structure_pre_only": 37,
+            "sample_pre_only": 6,
+            "structure_common": 11,
+            "sample_common": 3
+          },
+          {
+            "structure_common": 5,
+            "structure_post_only": 33
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 40,
+            "structure_common": 12,
+            "sample_pre_only": 7
+          },
+          {
+            "structure_post_only": 44,
+            "structure_common": 5,
+            "sample_common": 1,
+            "sample_post_only": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 42,
+            "sample_pre_only": 7,
+            "sample_common": 2,
+            "structure_common": 7
+          },
+          {
+            "structure_post_only": 48,
+            "structure_common": 6,
+            "sample_post_only": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 46,
+            "structure_common": 9,
+            "sample_common": 4,
+            "sample_pre_only": 7
+          },
+          {
+            "structure_post_only": 46,
+            "structure_common": 7,
+            "sample_post_only": 5,
+            "sample_common": 3
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 43,
+            "structure_common": 7,
+            "sample_common": 6,
+            "sample_pre_only": 5
+          },
+          {
+            "structure_post_only": 47,
+            "structure_common": 9,
+            "sample_post_only": 16,
+            "sample_common": 6
+          }
+        ]
+      ],
+      "total": [
+        {
+          "structure_pre_only": 208,
+          "sample_pre_only": 32,
+          "structure_common": 46,
+          "sample_common": 15
+        },
+        {
+          "structure_common": 32,
+          "structure_post_only": 218,
+          "sample_common": 10,
+          "sample_post_only": 23
+        }
+      ],
+      "isolated": [
+        {
+          "structure_pre_only": 41,
+          "sample_pre_only": 12,
+          "sample_common": 7,
+          "structure_common": 10
+        },
+        {
+          "structure_pre_only": 49,
+          "structure_common": 10,
+          "sample_pre_only": 17,
+          "sample_common": 8
+        }
+      ]
+    },
+    "ace-gpt-5.4": {
+      "runs": [
+        [
+          {
+            "structure_pre_only": 40,
+            "structure_common": 9
+          },
+          {
+            "structure_post_only": 35,
+            "structure_common": 4
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 40,
+            "structure_common": 8
+          },
+          {
+            "structure_post_only": 29,
+            "structure_common": 6
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 18,
+            "structure_common": 2
+          },
+          {
+            "structure_post_only": 12
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 24,
+            "structure_common": 1
+          },
+          {
+            "structure_post_only": 20,
+            "structure_common": 1
+          }
+        ],
+        [
+          {
+            "structure_pre_only": 19,
+            "structure_common": 3
+          },
+          {
+            "structure_post_only": 33,
+            "structure_common": 3
+          }
+        ]
+      ],
+      "total": [
+        {
+          "structure_pre_only": 141,
+          "structure_common": 23
+        },
+        {
+          "structure_post_only": 129,
+          "structure_common": 14
+        }
+      ],
+      "isolated": [
+        {
+          "structure_pre_only": 28,
+          "structure_common": 1
+        },
+        {
+          "structure_pre_only": 26,
+          "structure_common": 2
+        }
+      ]
+    },
+    "codex-gpt-5.4": {
+      "runs": [
+        [
+          {
+            "structure_pre_only": 1
+          },
+          {
+            "structure_post_only": 1
+          }
+        ]
+      ],
+      "total": [
+        {
+          "structure_pre_only": 1
+        },
+        {
+          "structure_post_only": 1
+        }
+      ],
+      "isolated": [
+        {
+          "structure_pre_only": 40,
+          "structure_common": 6
+        },
+        {
+          "structure_pre_only": 48,
+          "structure_common": 7
+        }
+      ]
+    }
+  }
+}

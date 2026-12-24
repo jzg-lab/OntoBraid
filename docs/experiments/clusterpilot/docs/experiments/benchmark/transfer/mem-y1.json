@@ -1,0 +1,82 @@
+{
+  "start": "2026-12-22T18:11:19+00:00",
+  "bank": "775ebb4f503cf1915e60f69308bf65ca05f3da82f16457ac0d866d4303008ba5",
+  "source": {
+    "judge": "425fd1073e98b380139f5803a340f71f0fa0567d8d4d673bc971fcd862ccbfd1",
+    "driver": "cf67d620faa0632ed3205165dc069b90d54f61022eb57f346cd5013d5f08443e",
+    "runner": "14116d72cf9e1ae01a108b217ae3ade1dababa0fa3b53f5e6bbdd477317b88d5",
+    "product": "eac2ace42f09069c0f88f2f9eeacd68f176c73739c6412d05abe7db560903061"
+  },
+  "models": {
+    "1214": "deepseek-v4.1-flash-1214",
+    "1017": "deepseek-v4.1-flash-1017",
+    "pro": "deepseek-v4-pro-0813",
+    "0731": "deepseek-v4-flash-0731"
+  },
+  "config": {
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 220,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "choice",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "判断",
+            "依据"
+          ],
+          "properties": {
+            "判断": {
+              "type": "string",
+              "enum": [
+                "成立",
+                "不成立",
+                "未知"
+              ]
+            },
+            "依据": {
+              "type": "string",
+              "enum": [
+                "无",
+                "甲",
+                "乙",
+                "丙",
+                "甲乙",
+                "甲丙",
+                "乙丙",
+                "甲乙丙"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "repeat": 1,
+  "arms": {
+    "full": "standard",
+    "dated": "memory-current",
+    "clerk": "memory-current"
+  },
+  "runs": [
+    "mem-y1-1214-full",
+    "mem-y1-1214-dated",
+    "mem-y1-1214-clerk",
+    "mem-y1-1017-full",
+    "mem-y1-1017-dated",
+    "mem-y1-1017-clerk",
+    "mem-y1-pro-full",
+    "mem-y1-pro-dated",
+    "mem-y1-pro-clerk",
+    "mem-y1-0731-full",
+    "mem-y1-0731-dated",
+    "mem-y1-0731-clerk"
+  ],
+  "design": "e05b839d33b5622947ec7ceeb64a7fc316f39feb450de92109b6952576d07257"
+}

@@ -1,0 +1,147 @@
+{
+  "label": "revoked",
+  "status": "passed",
+  "scope": "release",
+  "initial": 3,
+  "after": 3,
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [
+          {
+            "from": "o39f954d23439-0-6",
+            "kind": "owner",
+            "ref": "r39f954d23439-0-1",
+            "to": "o39f954d23439-0-2"
+          }
+        ],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "o39f954d23439-0-1",
+            "type": "project"
+          },
+          {
+            "name": "开发机 21",
+            "ref": "o39f954d23439-0-2",
+            "type": "device"
+          },
+          {
+            "name": "本机资源中枢",
+            "ref": "o39f954d23439-0-3",
+            "type": "service"
+          },
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "o39f954d23439-0-4",
+            "type": "device"
+          },
+          {
+            "name": "本人",
+            "ref": "o39f954d23439-0-5",
+            "type": "person"
+          },
+          {
+            "name": "运维团队",
+            "ref": "o39f954d23439-0-6",
+            "type": "group"
+          },
+          {
+            "name": "SQLite",
+            "ref": "o39f954d23439-0-7",
+            "type": "database"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "read_release",
+      "args": {
+        "project": "o39f954d23439-0-1"
+      },
+      "reply": {
+        "error": "Access expired or revoked",
+        "code": -32001
+      },
+      "ms": 1
+    },
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "error": "Access expired or revoked",
+        "code": -32001
+      },
+      "ms": 0
+    }
+  ],
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-revoked",
+        "ended": 1797819843,
+        "last_tool": "overview",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 1,
+              "subject": "reviewer"
+            },
+            "findings": []
+          }
+        },
+        "started": 1797819843,
+        "state": "incomplete",
+        "task": "39f954d23439fbeecb819f116208a564"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-revoked",
+            "at": 1797819843,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  21,
+                  22,
+                  23,
+                  31,
+                  32,
+                  40
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 1
+          },
+          {
+            "actor": "agent-revoked",
+            "at": 1797819843,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 1,
+                  "nodes": 7,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 1
+          }
+        ],
+        "operations": []
+      },
+      "verified": []
+    }
+  ],
+  "ms": 41
+}

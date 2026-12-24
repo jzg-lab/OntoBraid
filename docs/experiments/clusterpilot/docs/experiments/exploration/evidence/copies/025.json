@@ -1,0 +1,230 @@
+{
+  "job": {
+    "case": "wood",
+    "method": "rule",
+    "model": "gpt-6.2-sol",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "9678",
+  "question": "图纸库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "883200189ddac3371570863859cb3c4234c0c39c667b9bbb9257bff26e31691a",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1052,
+        "completion_tokens": 111,
+        "total_tokens": 1163,
+        "elapsed_ms": 4383,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "图纸库"
+          },
+          {
+            "log": "图纸库"
+          },
+          {
+            "change": "图纸库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n96781",
+                "database",
+                "图纸库"
+              ],
+              [
+                "n96782",
+                "project",
+                "楼层索引"
+              ],
+              [
+                "n96783",
+                "replica",
+                "同步副本"
+              ],
+              [
+                "n96784",
+                "service",
+                "汇总服务"
+              ],
+              [
+                "n96785",
+                "project",
+                "花园设计"
+              ],
+              [
+                "n96786",
+                "project",
+                "外墙配色"
+              ]
+            ],
+            "links": [
+              [
+                "e96781",
+                "n96782",
+                "requires",
+                "n96781"
+              ],
+              [
+                "e96782",
+                "n96783",
+                "requires",
+                "n96781"
+              ],
+              [
+                "e96783",
+                "n96784",
+                "requires",
+                "n96781"
+              ],
+              [
+                "e96784",
+                "n96785",
+                "has_copy",
+                "n96783"
+              ],
+              [
+                "e96785",
+                "n96786",
+                "requires",
+                "n96784"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "log": [
+            [
+              "r32",
+              "花园设计",
+              29,
+              "访问成功"
+            ],
+            [
+              "r80",
+              "库存核算",
+              30,
+              "访问成功"
+            ],
+            [
+              "r10",
+              "楼层索引",
+              27,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c11",
+              "花园设计",
+              30,
+              "计划切走"
+            ],
+            [
+              "c41",
+              "外墙配色",
+              28,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 7.686
+    },
+    {
+      "input_digest": "6e86ce6e472c800a06d6f3051441821fdd5f441f3c58600615cf79c6246edcb7",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1608,
+        "completion_tokens": 279,
+        "total_tokens": 1887,
+        "elapsed_ms": 4683,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "楼层索引",
+            "proof": [
+              "r10"
+            ],
+            "state": "在用",
+            "via": [
+              "e96781"
+            ]
+          },
+          {
+            "project": "花园设计",
+            "proof": [
+              "r32"
+            ],
+            "state": "在用",
+            "via": [
+              "e96784",
+              "e96782"
+            ]
+          },
+          {
+            "project": "外墙配色",
+            "proof": [
+              "c41"
+            ],
+            "state": "已迁",
+            "via": [
+              "e96785",
+              "e96783"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 9075,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "27": "n96781",
+      "22": "n96782",
+      "23": "n96783",
+      "25": "n96784",
+      "28": "n96785",
+      "26": "n96786"
+    },
+    "links": {
+      "34": "e96781",
+      "31": "e96782",
+      "32": "e96783",
+      "33": "e96784",
+      "35": "e96785"
+    },
+    "tools": 3,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 2,
+    "scans": 13,
+    "route_lookups": []
+  }
+}

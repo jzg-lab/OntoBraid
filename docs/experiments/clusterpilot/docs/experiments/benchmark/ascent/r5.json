@@ -1,0 +1,30 @@
+{
+  "design": "Hold the Flash checked solver fixed. Isolate rediscovery, stage catalog only, and all prior successes in chronological order. Compare with semantic top 3 in round4/checked. The upstream controller still processes all 40 questions in order and migrates after 20. Reset between instances clears only system memory. Runs may face different service load, so confirm the chosen method afresh.",
+  "workers": 6,
+  "arms": [
+    {
+      "name": "cold",
+      "memory": "semantic",
+      "solver": "checked",
+      "reset": true
+    },
+    {
+      "name": "facts",
+      "memory": "catalog",
+      "solver": "checked"
+    },
+    {
+      "name": "history",
+      "memory": "all",
+      "solver": "checked"
+    }
+  ],
+  "modules": [
+    "first.py",
+    "brief.py",
+    "scope.py",
+    "guide.py",
+    "calibrate.py",
+    "checked.py"
+  ]
+}

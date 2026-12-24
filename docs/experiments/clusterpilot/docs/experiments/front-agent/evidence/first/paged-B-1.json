@@ -1,0 +1,280 @@
+{
+  "task": "trial-913-paged-B-1",
+  "case": "paged",
+  "group": "B",
+  "model": "gpt-6.2-sol",
+  "prefix": "913",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 82,
+        "total_tokens": 694,
+        "elapsed_ms": 4658,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n9131",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 1.62
+    },
+    {
+      "usage": {
+        "prompt_tokens": 680,
+        "completion_tokens": 65,
+        "total_tokens": 745,
+        "elapsed_ms": 3039,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "dependencies": "n9131",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n9131",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9132",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9133",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "links": [
+          [
+            "e9131",
+            "n9132",
+            "requires",
+            "n9131"
+          ],
+          [
+            "e9132",
+            "n9133",
+            "requires",
+            "n9131"
+          ]
+        ],
+        "truncated": true
+      },
+      "tool_ms": 1.9
+    },
+    {
+      "usage": {
+        "prompt_tokens": 846,
+        "completion_tokens": 58,
+        "total_tokens": 904,
+        "elapsed_ms": 3079,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "walk": "n9131",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n9131",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9132",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9133",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "links": [
+          [
+            "e9131",
+            "n9132",
+            "requires",
+            "n9131"
+          ],
+          [
+            "e9132",
+            "n9133",
+            "requires",
+            "n9131"
+          ]
+        ],
+        "truncated": true,
+        "next": "p9131"
+      },
+      "tool_ms": 1.43
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1023,
+        "completion_tokens": 19,
+        "total_tokens": 1042,
+        "elapsed_ms": 5194,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "more": "p9131"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n9134",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n9135",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [
+          [
+            "e9133",
+            "n9134",
+            "requires",
+            "n9131"
+          ],
+          [
+            "e9134",
+            "n9135",
+            "requires",
+            "n9131"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 2.52
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1163,
+        "completion_tokens": 97,
+        "total_tokens": 1260,
+        "elapsed_ms": 3874,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "walk": "n9134",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n9134",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n9136",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e9135",
+            "n9136",
+            "has_copy",
+            "n9134"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 1.29
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1289,
+        "completion_tokens": 110,
+        "total_tokens": 1399,
+        "elapsed_ms": 4487,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "walk": "n9135",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n9135",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 1.23
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1362,
+        "completion_tokens": 418,
+        "total_tokens": 1780,
+        "elapsed_ms": 6955,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "walk": "n9132",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n9132",
+            "project",
+            "春季画册"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 2.32
+    }
+  ],
+  "status": "ConnectionResetError",
+  "bytes": 16311,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n9131",
+    "21": "n9132",
+    "22": "n9133",
+    "24": "n9134",
+    "28": "n9135",
+    "25": "n9136"
+  },
+  "links": {
+    "31": "e9131",
+    "32": "e9132",
+    "34": "e9133",
+    "36": "e9134",
+    "33": "e9135"
+  },
+  "tools": 7,
+  "elapsed_ms": 80859
+}

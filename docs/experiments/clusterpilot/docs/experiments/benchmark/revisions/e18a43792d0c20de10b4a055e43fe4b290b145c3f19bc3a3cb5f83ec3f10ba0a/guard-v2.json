@@ -1,0 +1,10 @@
+{
+  "tag": "guard-v2",
+  "reason": "核对路径省略后仍保留的终点以及单一来源分页数量。补充分工接手的诊断分类，原件、题目和场景不变。",
+  "created": "2026-12-21T18:22:52+00:00",
+  "original": "5494598496c9030e5bf07094251f51e3b03690e3a5be83bc35623d96f65c512e",
+  "judge": "e18a43792d0c20de10b4a055e43fe4b290b145c3f19bc3a3cb5f83ec3f10ba0a",
+  "seal": "0f7c0c6afc434c7c1384a040e4f17229efa24918089c94833fef7178ae630c81",
+  "changed": [],
+  "results": "c788561393d15df9dac6cec454e7a9e5f36905bd89edbd6fb205356fb876704a"
+}

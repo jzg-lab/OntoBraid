@@ -1,0 +1,69 @@
+{
+  "start": "2026-12-22T18:49:11+00:00",
+  "source": {
+    "binary": "7cef85b3b16afe5c6df8e0755b6c6a1576699c2bb4b43c280fddab5ad8466202",
+    "material": "87b5a22532415e4ba078c291c84e84ae0ab606dae167d409d7e25808862bb5ef",
+    "rubric": "7e1113f54abf196419755e4887917b5034e7dd453d4b1fa986deed68a285b2ed",
+    "plan": "6297752092ca1f8c9222918980e127b80e6087c024dc129a4047df71147e8737",
+    "runner": "8686f99c9d77f3f73fe30edf584915c11ff50b7d71a896eed0d9c179feecabf3"
+  },
+  "models": {
+    "1214": "deepseek-v4.1-flash-1214",
+    "1017": "deepseek-v4.1-flash-1017",
+    "0731": "deepseek-v4-flash-0731"
+  },
+  "arms": [
+    "A",
+    "B",
+    "C"
+  ],
+  "config": {
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 220,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "action",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "判断",
+            "依据"
+          ],
+          "properties": {
+            "判断": {
+              "type": "string",
+              "enum": [
+                "成立",
+                "不成立",
+                "未知",
+                "查维护",
+                "查构建"
+              ]
+            },
+            "依据": {
+              "type": "string",
+              "enum": [
+                "无",
+                "甲",
+                "乙",
+                "丙",
+                "甲乙",
+                "甲丙",
+                "乙丙",
+                "甲乙丙"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "rounds": 3,
+  "workers": 9
+}

@@ -1,0 +1,26 @@
+{
+  "run": {
+    "1": {
+      "schema": "55afcf46eeee6701a13819f3b176d847d4572f81502fb2006a428f40b9af5687",
+      "notice": false,
+      "id_hash": "391552c099c101b131feaf24c5795a6a15bc8ec82015424e0d2b4274a369a0bf"
+    },
+    "21": {
+      "schema": "c3c2388a88c4b853f197bc055cb21cbbadd95f664a8d725deba48419ae51416c",
+      "notice": true,
+      "id_hash": "18f04adca71c371b73c51782df5098c7a4caabdde6749a29d63fd14fa2d36034"
+    }
+  },
+  "one_isolated": {
+    "schema": "55afcf46eeee6701a13819f3b176d847d4572f81502fb2006a428f40b9af5687",
+    "notice": false,
+    "id_hash": "18f04adca71c371b73c51782df5098c7a4caabdde6749a29d63fd14fa2d36034"
+  },
+  "isolated_uses_post_schema": false,
+  "isolated_uses_pre_schema": true,
+  "files": {
+    "interface.py": "e5747816690d08de7ea40f634b3ccb1e8a99f1b0a8c6294490b4608f2f633ea1",
+    "runs/baseline.py": "6049d8e1190af135a992a9d5bacb4654f851c6ac076bc0407eeb760c058ecfa8",
+    "tasks/database_exploration/task.py": "d23259196c4bf2204b0b46a515d17f0d435036581349b12dd6386cb2ae5c429e"
+  }
+}

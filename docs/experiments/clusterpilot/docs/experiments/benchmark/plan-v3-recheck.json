@@ -1,0 +1,73 @@
+{
+  "declared": "2026-12-21T18:49:21+00:00",
+  "reason": "运行项目测试和演示后，Cargo 重建了部分底层依赖。原版的两组二进制不同，不能跨构建直接比较。保留首测，按同一新构建重新取标准组和去预设组，并重跑全量基线。",
+  "sources": {
+    "judge": "e18a43792d0c20de10b4a055e43fe4b290b145c3f19bc3a3cb5f83ec3f10ba0a",
+    "driver": "abfb42d5db8fb0c95c0d31214e7cca02563ea1a92d970a38e12f7b6091bee101",
+    "runner": "b22ad21498f36e6fc7be6a08711edfff12a7e059ca6c5c908459eda216daaa4d",
+    "product": "14c1b181fb561099ea3113b2f63d5034a03747f2f49d4f9ca2abfdb117694065"
+  },
+  "bank": "593424a5c3024087ac6e1dcf63656bb8e7cb54d01822d6697811a1d8a9e7bd5a",
+  "boundaries": {
+    "earlier": [
+      "current-v3",
+      "front-v3",
+      "neutral-v3"
+    ],
+    "later": [
+      "options-v3",
+      "reverse-v3"
+    ]
+  },
+  "binary": {
+    "pilot": "bc416f70d0f07b5ccac2d28a61db960bd905ca8190040b827902675d9c06fb5f"
+  },
+  "dependencies": {
+    "ui/package-lock.json": "867e888c77a5b40d6a2afaceab66a452886176e5862efabbee101b0f9c34e3af",
+    "pi/governance/package-lock.json": "7fa74c2aebf5be0ed8d9fa3bceece321ec8a076e71fb0c5cd8e6ab29ea936db6",
+    "pi/governance/package.json": "d10f498359a9437f481739bc6fb4b32213384777b2244a0d48296c6082e8597f",
+    "node-rs/src/projects.rs": "b0f19588865cdcbc9f4ace2387f19fb4919b84e2b84e89fb69403b7b6432ed50"
+  },
+  "repeat": 3,
+  "scheduled": {
+    "reference-v3": [
+      "full",
+      "standard"
+    ],
+    "control-v3": [
+      "agent",
+      "standard"
+    ],
+    "plain-v3": [
+      "agent",
+      "neutral"
+    ]
+  },
+  "same_build_contrasts": [
+    [
+      "front-v3",
+      "neutral-v3"
+    ],
+    [
+      "control-v3",
+      "plain-v3"
+    ],
+    [
+      "control-v3",
+      "options-v3"
+    ],
+    [
+      "control-v3",
+      "reverse-v3"
+    ],
+    [
+      "plain-v3",
+      "options-v3"
+    ],
+    [
+      "options-v3",
+      "reverse-v3"
+    ]
+  ],
+  "novelty": "全部复验。不使用新的留出标签，不改变题库和实验变量。"
+}

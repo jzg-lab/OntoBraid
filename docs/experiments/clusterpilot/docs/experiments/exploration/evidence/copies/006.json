@@ -1,0 +1,287 @@
+{
+  "job": {
+    "case": "tour",
+    "method": "paths",
+    "model": "gpt-6.2-astra",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "9203",
+  "question": "行程库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "d60955bfe9f529e1b6160795869ec665ed51d7b856b86fd7b24c543a82b4171c",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 111,
+        "total_tokens": 1114,
+        "elapsed_ms": 5046,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "行程库"
+          },
+          {
+            "log": "行程库"
+          },
+          {
+            "change": "行程库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n92031",
+                "database",
+                "行程库"
+              ],
+              [
+                "n92032",
+                "project",
+                "酒店核单"
+              ],
+              [
+                "n92033",
+                "service",
+                "汇总服务"
+              ],
+              [
+                "n92034",
+                "replica",
+                "同步副本"
+              ],
+              [
+                "n92035",
+                "project",
+                "一日游"
+              ],
+              [
+                "n92036",
+                "project",
+                "接送安排"
+              ]
+            ],
+            "links": [
+              [
+                "e92031",
+                "n92032",
+                "requires",
+                "n92031"
+              ],
+              [
+                "e92032",
+                "n92033",
+                "requires",
+                "n92031"
+              ],
+              [
+                "e92033",
+                "n92034",
+                "requires",
+                "n92033"
+              ],
+              [
+                "e92034",
+                "n92035",
+                "requires",
+                "n92033"
+              ],
+              [
+                "e92035",
+                "n92036",
+                "has_copy",
+                "n92034"
+              ]
+            ],
+            "truncated": false
+          },
+          "登记项目路径": [
+            {
+              "project": "酒店核单",
+              "via": [
+                "e92031"
+              ]
+            },
+            {
+              "project": "一日游",
+              "via": [
+                "e92034",
+                "e92032"
+              ]
+            },
+            {
+              "project": "接送安排",
+              "via": [
+                "e92035",
+                "e92033",
+                "e92032"
+              ]
+            }
+          ]
+        },
+        {
+          "log": [
+            [
+              "r80",
+              "制服采购",
+              30,
+              "访问成功"
+            ],
+            [
+              "r10",
+              "酒店核单",
+              27,
+              "访问成功"
+            ],
+            [
+              "r32",
+              "接送安排",
+              20,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c41",
+              "一日游",
+              28,
+              "完成切走"
+            ],
+            [
+              "c11",
+              "接送安排",
+              30,
+              "计划切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 13.41
+    },
+    {
+      "input_digest": "935a48cf5f4d45c03e169d83de29d151cfec1feded59535b70bfb89e89817506",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1648,
+        "completion_tokens": 32,
+        "total_tokens": 1680,
+        "elapsed_ms": 3060,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "snapshot": "接送安排"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "routes": {
+            "接送安排": [
+              "s26",
+              30,
+              "生效",
+              "新库"
+            ]
+          }
+        }
+      ],
+      "tool_ms": 0.518
+    },
+    {
+      "input_digest": "2ba55217a0bd939c0e8752b81a21c0eb85b490937d7c8c6a89a59c60382eb904",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1729,
+        "completion_tokens": 178,
+        "total_tokens": 1907,
+        "elapsed_ms": 4449,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "酒店核单",
+            "proof": [
+              "r10"
+            ],
+            "state": "在用",
+            "via": [
+              "e92031"
+            ]
+          },
+          {
+            "project": "一日游",
+            "proof": [
+              "c41"
+            ],
+            "state": "已迁",
+            "via": [
+              "e92034",
+              "e92032"
+            ]
+          },
+          {
+            "project": "接送安排",
+            "proof": [
+              "s26"
+            ],
+            "state": "已迁",
+            "via": [
+              "e92035",
+              "e92033",
+              "e92032"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 12570,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "21": "n92031",
+      "22": "n92032",
+      "24": "n92033",
+      "23": "n92034",
+      "25": "n92035",
+      "27": "n92036"
+    },
+    "links": {
+      "33": "e92031",
+      "32": "e92032",
+      "31": "e92033",
+      "35": "e92034",
+      "34": "e92035"
+    },
+    "tools": 4,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 2,
+    "scans": 13,
+    "route_lookups": [
+      "接送安排"
+    ]
+  }
+}

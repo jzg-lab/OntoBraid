@@ -1,0 +1,803 @@
+[
+  {
+    "source": 5,
+    "seed": 17,
+    "case": "hidden",
+    "delivery": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "stop": null,
+    "calls": 2,
+    "actions": [
+      {
+        "inspect": "p88881"
+      },
+      {
+        "read": "r88881"
+      }
+    ]
+  },
+  {
+    "source": 5,
+    "seed": 17,
+    "case": "current",
+    "delivery": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "stop": null,
+    "calls": 3,
+    "actions": [
+      {
+        "members": "c8888"
+      },
+      {
+        "inspect": "p88881"
+      },
+      {
+        "read": "r88881"
+      }
+    ]
+  },
+  {
+    "source": 5,
+    "seed": 17,
+    "case": "moved",
+    "delivery": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "stop": null,
+    "calls": 4,
+    "actions": [
+      {
+        "members": "c8888"
+      },
+      {
+        "inspect": "p88882"
+      },
+      {
+        "inspect": "p88881"
+      },
+      {
+        "read": "r88883"
+      }
+    ]
+  },
+  {
+    "source": 5,
+    "seed": 17,
+    "case": "unrelated",
+    "delivery": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "stop": null,
+    "calls": 2,
+    "actions": [
+      {
+        "inspect": "p88881"
+      },
+      {
+        "read": "r88881"
+      }
+    ]
+  },
+  {
+    "source": 5,
+    "seed": 17,
+    "case": "indexed",
+    "delivery": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "stop": null,
+    "calls": 2,
+    "actions": [
+      {
+        "by_use": "春展"
+      },
+      {
+        "read": "r88881"
+      }
+    ]
+  },
+  {
+    "source": 5,
+    "seed": 17,
+    "case": "expired",
+    "delivery": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "stop": null,
+    "calls": 3,
+    "actions": [
+      {
+        "members": "c8888"
+      },
+      {
+        "inspect": "p88881"
+      },
+      {
+        "read": "r88881"
+      }
+    ]
+  },
+  {
+    "source": 5,
+    "seed": 17,
+    "case": "offline",
+    "delivery": null,
+    "stop": "offline",
+    "calls": 1,
+    "actions": [
+      {
+        "by_use": "春展"
+      }
+    ]
+  },
+  {
+    "source": 5,
+    "seed": 17,
+    "case": "conflict",
+    "delivery": null,
+    "stop": "conflict",
+    "calls": 1,
+    "actions": [
+      {
+        "by_use": "春展"
+      }
+    ]
+  },
+  {
+    "source": 5,
+    "seed": 17,
+    "case": "revoked",
+    "delivery": null,
+    "stop": "denied",
+    "calls": 2,
+    "actions": [
+      {
+        "by_use": "春展"
+      },
+      {
+        "read": "r88881"
+      }
+    ]
+  },
+  {
+    "source": 6,
+    "seed": 83,
+    "case": "hidden",
+    "delivery": {
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+    },
+    "stop": null,
+    "calls": 4,
+    "actions": [
+      {
+        "inspect": "p82821"
+      },
+      {
+        "inspect": "p82822"
+      },
+      {
+        "inspect": "p82823"
+      },
+      {
+        "read": "r82826"
+      }
+    ]
+  },
+  {
+    "source": 6,
+    "seed": 83,
+    "case": "current",
+    "delivery": {
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+    },
+    "stop": null,
+    "calls": 3,
+    "actions": [
+      {
+        "members": "c8282"
+      },
+      {
+        "inspect": "p82823"
+      },
+      {
+        "read": "r82822"
+      }
+    ]
+  },
+  {
+    "source": 6,
+    "seed": 83,
+    "case": "moved",
+    "delivery": {
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+    },
+    "stop": null,
+    "calls": 6,
+    "actions": [
+      {
+        "members": "c8282"
+      },
+      {
+        "inspect": "p82824"
+      },
+      {
+        "inspect": "p82821"
+      },
+      {
+        "inspect": "p82822"
+      },
+      {
+        "inspect": "p82823"
+      },
+      {
+        "read": "r82828"
+      }
+    ]
+  },
+  {
+    "source": 6,
+    "seed": 83,
+    "case": "unrelated",
+    "delivery": {
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+    },
+    "stop": null,
+    "calls": 4,
+    "actions": [
+      {
+        "inspect": "p82821"
+      },
+      {
+        "inspect": "p82822"
+      },
+      {
+        "inspect": "p82823"
+      },
+      {
+        "read": "r82826"
+      }
+    ]
+  },
+  {
+    "source": 6,
+    "seed": 83,
+    "case": "indexed",
+    "delivery": {
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+    },
+    "stop": null,
+    "calls": 2,
+    "actions": [
+      {
+        "by_use": "订货会"
+      },
+      {
+        "read": "r82822"
+      }
+    ]
+  },
+  {
+    "source": 6,
+    "seed": 83,
+    "case": "expired",
+    "delivery": {
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+    },
+    "stop": null,
+    "calls": 5,
+    "actions": [
+      {
+        "members": "c8282"
+      },
+      {
+        "inspect": "p82821"
+      },
+      {
+        "inspect": "p82822"
+      },
+      {
+        "inspect": "p82823"
+      },
+      {
+        "read": "r82826"
+      }
+    ]
+  },
+  {
+    "source": 6,
+    "seed": 83,
+    "case": "offline",
+    "delivery": null,
+    "stop": "offline",
+    "calls": 1,
+    "actions": [
+      {
+        "by_use": "订货会"
+      }
+    ]
+  },
+  {
+    "source": 6,
+    "seed": 83,
+    "case": "conflict",
+    "delivery": null,
+    "stop": "conflict",
+    "calls": 1,
+    "actions": [
+      {
+        "by_use": "订货会"
+      }
+    ]
+  },
+  {
+    "source": 6,
+    "seed": 83,
+    "case": "revoked",
+    "delivery": null,
+    "stop": "denied",
+    "calls": 2,
+    "actions": [
+      {
+        "by_use": "订货会"
+      },
+      {
+        "read": "r82822"
+      }
+    ]
+  },
+  {
+    "source": 7,
+    "seed": 317,
+    "case": "hidden",
+    "delivery": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    },
+    "stop": null,
+    "calls": 7,
+    "actions": [
+      {
+        "inspect": "p10281"
+      },
+      {
+        "inspect": "p10282"
+      },
+      {
+        "inspect": "p10283"
+      },
+      {
+        "inspect": "p10284"
+      },
+      {
+        "inspect": "p10285"
+      },
+      {
+        "inspect": "p10286"
+      },
+      {
+        "read": "r102811"
+      }
+    ]
+  },
+  {
+    "source": 7,
+    "seed": 317,
+    "case": "current",
+    "delivery": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    },
+    "stop": null,
+    "calls": 3,
+    "actions": [
+      {
+        "members": "c1028"
+      },
+      {
+        "inspect": "p10286"
+      },
+      {
+        "read": "r10281"
+      }
+    ]
+  },
+  {
+    "source": 7,
+    "seed": 317,
+    "case": "moved",
+    "delivery": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    },
+    "stop": null,
+    "calls": 8,
+    "actions": [
+      {
+        "members": "c1028"
+      },
+      {
+        "inspect": "p10281"
+      },
+      {
+        "inspect": "p10282"
+      },
+      {
+        "inspect": "p10283"
+      },
+      {
+        "inspect": "p10284"
+      },
+      {
+        "inspect": "p10285"
+      },
+      {
+        "inspect": "p10286"
+      },
+      {
+        "read": "r102811"
+      }
+    ]
+  },
+  {
+    "source": 7,
+    "seed": 317,
+    "case": "unrelated",
+    "delivery": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    },
+    "stop": null,
+    "calls": 7,
+    "actions": [
+      {
+        "inspect": "p10281"
+      },
+      {
+        "inspect": "p10282"
+      },
+      {
+        "inspect": "p10283"
+      },
+      {
+        "inspect": "p10284"
+      },
+      {
+        "inspect": "p10285"
+      },
+      {
+        "inspect": "p10286"
+      },
+      {
+        "read": "r102811"
+      }
+    ]
+  },
+  {
+    "source": 7,
+    "seed": 317,
+    "case": "indexed",
+    "delivery": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    },
+    "stop": null,
+    "calls": 2,
+    "actions": [
+      {
+        "by_use": "周年庆"
+      },
+      {
+        "read": "r10281"
+      }
+    ]
+  },
+  {
+    "source": 7,
+    "seed": 317,
+    "case": "expired",
+    "delivery": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    },
+    "stop": null,
+    "calls": 8,
+    "actions": [
+      {
+        "members": "c1028"
+      },
+      {
+        "inspect": "p10281"
+      },
+      {
+        "inspect": "p10282"
+      },
+      {
+        "inspect": "p10283"
+      },
+      {
+        "inspect": "p10284"
+      },
+      {
+        "inspect": "p10285"
+      },
+      {
+        "inspect": "p10286"
+      },
+      {
+        "read": "r102811"
+      }
+    ]
+  },
+  {
+    "source": 7,
+    "seed": 317,
+    "case": "offline",
+    "delivery": null,
+    "stop": "offline",
+    "calls": 1,
+    "actions": [
+      {
+        "by_use": "周年庆"
+      }
+    ]
+  },
+  {
+    "source": 7,
+    "seed": 317,
+    "case": "conflict",
+    "delivery": null,
+    "stop": "conflict",
+    "calls": 1,
+    "actions": [
+      {
+        "by_use": "周年庆"
+      }
+    ]
+  },
+  {
+    "source": 7,
+    "seed": 317,
+    "case": "revoked",
+    "delivery": null,
+    "stop": "denied",
+    "calls": 2,
+    "actions": [
+      {
+        "by_use": "周年庆"
+      },
+      {
+        "read": "r10281"
+      }
+    ]
+  },
+  {
+    "source": 8,
+    "seed": 212,
+    "case": "hidden",
+    "delivery": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    },
+    "stop": null,
+    "calls": 6,
+    "actions": [
+      {
+        "inspect": "p77681"
+      },
+      {
+        "inspect": "p77682"
+      },
+      {
+        "inspect": "p77683"
+      },
+      {
+        "inspect": "p77684"
+      },
+      {
+        "inspect": "p77685"
+      },
+      {
+        "read": "r776810"
+      }
+    ]
+  },
+  {
+    "source": 8,
+    "seed": 212,
+    "case": "current",
+    "delivery": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    },
+    "stop": null,
+    "calls": 3,
+    "actions": [
+      {
+        "members": "c7768"
+      },
+      {
+        "inspect": "p77685"
+      },
+      {
+        "read": "r77682"
+      }
+    ]
+  },
+  {
+    "source": 8,
+    "seed": 212,
+    "case": "moved",
+    "delivery": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    },
+    "stop": null,
+    "calls": 8,
+    "actions": [
+      {
+        "members": "c7768"
+      },
+      {
+        "inspect": "p77686"
+      },
+      {
+        "inspect": "p77681"
+      },
+      {
+        "inspect": "p77682"
+      },
+      {
+        "inspect": "p77683"
+      },
+      {
+        "inspect": "p77684"
+      },
+      {
+        "inspect": "p77685"
+      },
+      {
+        "read": "r776812"
+      }
+    ]
+  },
+  {
+    "source": 8,
+    "seed": 212,
+    "case": "unrelated",
+    "delivery": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    },
+    "stop": null,
+    "calls": 6,
+    "actions": [
+      {
+        "inspect": "p77681"
+      },
+      {
+        "inspect": "p77682"
+      },
+      {
+        "inspect": "p77683"
+      },
+      {
+        "inspect": "p77684"
+      },
+      {
+        "inspect": "p77685"
+      },
+      {
+        "read": "r776810"
+      }
+    ]
+  },
+  {
+    "source": 8,
+    "seed": 212,
+    "case": "indexed",
+    "delivery": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    },
+    "stop": null,
+    "calls": 2,
+    "actions": [
+      {
+        "by_use": "公益日"
+      },
+      {
+        "read": "r77682"
+      }
+    ]
+  },
+  {
+    "source": 8,
+    "seed": 212,
+    "case": "expired",
+    "delivery": {
+      "branch": "work-212-1919",
+      "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+    },
+    "stop": null,
+    "calls": 7,
+    "actions": [
+      {
+        "members": "c7768"
+      },
+      {
+        "inspect": "p77681"
+      },
+      {
+        "inspect": "p77682"
+      },
+      {
+        "inspect": "p77683"
+      },
+      {
+        "inspect": "p77684"
+      },
+      {
+        "inspect": "p77685"
+      },
+      {
+        "read": "r776810"
+      }
+    ]
+  },
+  {
+    "source": 8,
+    "seed": 212,
+    "case": "offline",
+    "delivery": null,
+    "stop": "offline",
+    "calls": 1,
+    "actions": [
+      {
+        "by_use": "公益日"
+      }
+    ]
+  },
+  {
+    "source": 8,
+    "seed": 212,
+    "case": "conflict",
+    "delivery": null,
+    "stop": "conflict",
+    "calls": 1,
+    "actions": [
+      {
+        "by_use": "公益日"
+      }
+    ]
+  },
+  {
+    "source": 8,
+    "seed": 212,
+    "case": "revoked",
+    "delivery": null,
+    "stop": "denied",
+    "calls": 2,
+    "actions": [
+      {
+        "by_use": "公益日"
+      },
+      {
+        "read": "r77682"
+      }
+    ]
+  }
+]

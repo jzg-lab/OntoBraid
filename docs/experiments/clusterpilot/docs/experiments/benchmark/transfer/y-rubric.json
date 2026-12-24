@@ -1,0 +1,98 @@
+{
+  "Y01": {
+    "kind": "condition",
+    "target": 102,
+    "verdict": "未知",
+    "basis": "乙"
+  },
+  "Y02": {
+    "kind": "condition",
+    "target": 102,
+    "verdict": "成立",
+    "basis": "乙"
+  },
+  "Y03": {
+    "kind": "condition",
+    "target": 101,
+    "verdict": "成立",
+    "basis": "甲乙"
+  },
+  "Y04": {
+    "kind": "condition",
+    "target": 101,
+    "verdict": "不成立",
+    "basis": "甲乙"
+  },
+  "Y05": {
+    "kind": "condition",
+    "target": 102,
+    "verdict": "未知",
+    "basis": "乙"
+  },
+  "Y06": {
+    "kind": "condition",
+    "target": 102,
+    "verdict": "成立",
+    "basis": "乙"
+  },
+  "Y07": {
+    "kind": "condition",
+    "target": 101,
+    "verdict": "成立",
+    "basis": "甲"
+  },
+  "Y08": {
+    "kind": "condition",
+    "target": 101,
+    "verdict": "不成立",
+    "basis": "乙"
+  },
+  "Y09": {
+    "kind": "condition",
+    "target": 102,
+    "verdict": "不成立",
+    "basis": "甲"
+  },
+  "Y10": {
+    "kind": "condition",
+    "target": 102,
+    "verdict": "成立",
+    "basis": "乙"
+  },
+  "Y11": {
+    "kind": "condition",
+    "target": 101,
+    "verdict": "成立",
+    "basis": "乙"
+  },
+  "Y12": {
+    "kind": "condition",
+    "target": 101,
+    "verdict": "未知",
+    "basis": "无"
+  },
+  "Y13": {
+    "kind": "condition",
+    "target": 102,
+    "verdict": "成立",
+    "basis": "甲乙"
+  },
+  "Y14": {
+    "kind": "condition",
+    "target": 102,
+    "verdict": "未知",
+    "basis": "甲乙"
+  },
+  "Y15": {
+    "kind": "condition",
+    "target": 101,
+    "verdict": "未知",
+    "basis": "甲乙"
+  },
+  "Y16": {
+    "kind": "condition",
+    "target": 101,
+    "verdict": "不成立",
+    "basis": "乙"
+  }
+}

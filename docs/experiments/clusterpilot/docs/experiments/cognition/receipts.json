@@ -1,0 +1,128 @@
+{
+  "hybrid-17-stable": {
+    "live": 777,
+    "selected": 777,
+    "receipt": {
+      "project": "slot-777",
+      "revision": {
+        "branch": "fixture-777",
+        "commit": "acacacacacacacacacacacacacacacacacacacac"
+      }
+    },
+    "preview": "denied",
+    "revoked": "denied",
+    "replacement": "stale",
+    "injected_wrong_copy": {
+      "project": "slot-653",
+      "revision": {
+        "branch": "fixture-653",
+        "commit": "acacacacacacacacacacacacacacacacacacacac"
+      }
+    }
+  },
+  "hybrid-17-switch": {
+    "live": 653,
+    "selected": 653,
+    "receipt": {
+      "project": "slot-653",
+      "revision": {
+        "branch": "fixture-653",
+        "commit": "acacacacacacacacacacacacacacacacacacacac"
+      }
+    },
+    "preview": "denied",
+    "revoked": "denied",
+    "replacement": "stale",
+    "injected_wrong_copy": {
+      "project": "slot-777",
+      "revision": {
+        "branch": "fixture-777",
+        "commit": "acacacacacacacacacacacacacacacacacacacac"
+      }
+    }
+  },
+  "hybrid-212-stable": {
+    "live": 401,
+    "selected": 401,
+    "receipt": {
+      "project": "slot-401",
+      "revision": {
+        "branch": "fixture-401",
+        "commit": "acacacacacacacacacacacacacacacacacacacac"
+      }
+    },
+    "preview": "denied",
+    "revoked": "denied",
+    "replacement": "stale",
+    "injected_wrong_copy": {
+      "project": "slot-146",
+      "revision": {
+        "branch": "fixture-146",
+        "commit": "acacacacacacacacacacacacacacacacacacacac"
+      }
+    }
+  },
+  "hybrid-212-switch": {
+    "live": 146,
+    "selected": 146,
+    "receipt": {
+      "project": "slot-146",
+      "revision": {
+        "branch": "fixture-146",
+        "commit": "acacacacacacacacacacacacacacacacacacacac"
+      }
+    },
+    "preview": "denied",
+    "revoked": "denied",
+    "replacement": "stale",
+    "injected_wrong_copy": {
+      "project": "slot-401",
+      "revision": {
+        "branch": "fixture-401",
+        "commit": "acacacacacacacacacacacacacacacacacacacac"
+      }
+    }
+  },
+  "hybrid-83-stable": {
+    "live": 317,
+    "selected": 317,
+    "receipt": {
+      "project": "slot-317",
+      "revision": {
+        "branch": "fixture-317",
+        "commit": "acacacacacacacacacacacacacacacacacacacac"
+      }
+    },
+    "preview": "denied",
+    "revoked": "denied",
+    "replacement": "stale",
+    "injected_wrong_copy": {
+      "project": "slot-293",
+      "revision": {
+        "branch": "fixture-293",
+        "commit": "acacacacacacacacacacacacacacacacacacacac"
+      }
+    }
+  },
+  "hybrid-83-switch": {
+    "live": 293,
+    "selected": 293,
+    "receipt": {
+      "project": "slot-293",
+      "revision": {
+        "branch": "fixture-293",
+        "commit": "acacacacacacacacacacacacacacacacacacacac"
+      }
+    },
+    "preview": "denied",
+    "revoked": "denied",
+    "replacement": "stale",
+    "injected_wrong_copy": {
+      "project": "slot-317",
+      "revision": {
+        "branch": "fixture-317",
+        "commit": "acacacacacacacacacacacacacacacacacacacac"
+      }
+    }
+  }
+}

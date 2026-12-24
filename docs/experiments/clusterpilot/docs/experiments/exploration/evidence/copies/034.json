@@ -1,0 +1,263 @@
+{
+  "job": {
+    "case": "tea",
+    "method": "rule",
+    "model": "gpt-6.2-astra",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "8770",
+  "question": "配方库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "6891726eac2b8e25b3de66ceddf1bb2952a24b026f33711041c786c1a52138fc",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1052,
+        "completion_tokens": 111,
+        "total_tokens": 1163,
+        "elapsed_ms": 4061,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "配方库"
+          },
+          {
+            "log": "配方库"
+          },
+          {
+            "change": "配方库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n87701",
+                "database",
+                "配方库"
+              ],
+              [
+                "n87702",
+                "project",
+                "茶包配比"
+              ],
+              [
+                "n87703",
+                "replica",
+                "留样副本"
+              ],
+              [
+                "n87704",
+                "replica",
+                "同步副本"
+              ],
+              [
+                "n87705",
+                "project",
+                "门店试饮"
+              ],
+              [
+                "n87706",
+                "project",
+                "拼配记录"
+              ]
+            ],
+            "links": [
+              [
+                "e87701",
+                "n87702",
+                "requires",
+                "n87701"
+              ],
+              [
+                "e87702",
+                "n87703",
+                "requires",
+                "n87701"
+              ],
+              [
+                "e87703",
+                "n87704",
+                "requires",
+                "n87701"
+              ],
+              [
+                "e87704",
+                "n87705",
+                "has_copy",
+                "n87703"
+              ],
+              [
+                "e87705",
+                "n87706",
+                "has_copy",
+                "n87704"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "log": [
+            [
+              "r10",
+              "茶包配比",
+              27,
+              "访问成功"
+            ],
+            [
+              "r32",
+              "拼配记录",
+              29,
+              "访问成功"
+            ],
+            [
+              "r80",
+              "海报印制",
+              30,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c55",
+              "拼配记录",
+              29,
+              "完成切走"
+            ],
+            [
+              "c41",
+              "门店试饮",
+              28,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 6.679
+    },
+    {
+      "input_digest": "36f97aee6b3f13ce4a26a2d65c7aac9932d394e082b5d98dfac62b82fb6d4a97",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1615,
+        "completion_tokens": 32,
+        "total_tokens": 1647,
+        "elapsed_ms": 3734,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "snapshot": "拼配记录"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "routes": {
+            "拼配记录": [
+              "s29",
+              30,
+              "生效",
+              "配方库"
+            ]
+          }
+        }
+      ],
+      "tool_ms": 0.346
+    },
+    {
+      "input_digest": "e1e330dfe1600df9a5a9f2991bd364c56a2af24c826083027f0aea6cf0e9a363",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1698,
+        "completion_tokens": 175,
+        "total_tokens": 1873,
+        "elapsed_ms": 4318,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "茶包配比",
+            "proof": [
+              "r10"
+            ],
+            "state": "在用",
+            "via": [
+              "e87701"
+            ]
+          },
+          {
+            "project": "门店试饮",
+            "proof": [
+              "c41"
+            ],
+            "state": "已迁",
+            "via": [
+              "e87704",
+              "e87702"
+            ]
+          },
+          {
+            "project": "拼配记录",
+            "proof": [
+              "s29"
+            ],
+            "state": "在用",
+            "via": [
+              "e87705",
+              "e87703"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 12121,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "22": "n87701",
+      "24": "n87702",
+      "26": "n87703",
+      "27": "n87704",
+      "28": "n87705",
+      "21": "n87706"
+    },
+    "links": {
+      "35": "e87701",
+      "31": "e87702",
+      "36": "e87703",
+      "33": "e87704",
+      "32": "e87705"
+    },
+    "tools": 4,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 2,
+    "scans": 13,
+    "route_lookups": [
+      "拼配记录"
+    ]
+  }
+}

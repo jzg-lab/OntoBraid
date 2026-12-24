@@ -1,0 +1,4 @@
+{
+  "resolve_name": "已知类型和完整名称时，核对可见对象的全名或完整别名，忽略大小写。查完才可判唯一，多个命中需澄清。命中不授予操作权限。",
+  "dependency_route": "核对 from 是否沿 requires、has_copy、hosted_on 依赖 to。改从另一端核对时，只切换 reverse，from 和 to 保持原值。connected 已证实，omitted 是省略跳数。no_path_in_scope 表示可见范围已查完且未见。两者均可作答。unknown 未查完，可换端，不能据此排除。"
+}

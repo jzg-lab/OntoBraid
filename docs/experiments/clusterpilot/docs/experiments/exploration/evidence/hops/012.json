@@ -1,0 +1,399 @@
+{
+  "job": {
+    "case": "restricted",
+    "method": "onehop",
+    "model": "gpt-6.2-astra",
+    "native": true
+  },
+  "prefix": "7288",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "231a727f982c83a0a1091ef5b331c5bf7c9cdc85afc34855d84e1ab68c48df79",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1209,
+        "completion_tokens": 32,
+        "total_tokens": 1241,
+        "elapsed_ms": 5247,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "find": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "near": {
+            "objects": [
+              [
+                "n72881",
+                "database",
+                "归档库"
+              ]
+            ],
+            "links": [],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 1.277
+    },
+    {
+      "input_digest": "858f6fb4638d59f3c06d726ad8abc2f944d6f0196f146668b2b733e84150da96",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1301,
+        "completion_tokens": 32,
+        "total_tokens": 1333,
+        "elapsed_ms": 3769,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "up": "n72881"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "near": {
+            "objects": [
+              [
+                "n72881",
+                "database",
+                "归档库"
+              ],
+              [
+                "n72882",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n72883",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n72884",
+                "service",
+                "格式转换"
+              ]
+            ],
+            "links": [
+              [
+                "e72881",
+                "n72882",
+                "requires",
+                "n72881"
+              ],
+              [
+                "e72882",
+                "n72883",
+                "requires",
+                "n72881"
+              ],
+              [
+                "e72883",
+                "n72884",
+                "requires",
+                "n72881"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 3.613
+    },
+    {
+      "input_digest": "0a9cdf6dff386711c68ccd7a06893f9c7ca8a91d434a1b841c388f825cbf1d33",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1529,
+        "completion_tokens": 32,
+        "total_tokens": 1561,
+        "elapsed_ms": 4298,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "up": "n72883"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "near": {
+            "objects": [
+              [
+                "n72883",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n72885",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e72884",
+                "n72885",
+                "has_copy",
+                "n72883"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 4.055
+    },
+    {
+      "input_digest": "044f547a7db53966c3c97006144c470d40f9aeb9c5ab01db87f09238e6e4bcd8",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1671,
+        "completion_tokens": 32,
+        "total_tokens": 1703,
+        "elapsed_ms": 3359,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "up": "n72884"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "near": {
+            "objects": [
+              [
+                "n72884",
+                "service",
+                "格式转换"
+              ]
+            ],
+            "links": [],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 1.561
+    },
+    {
+      "input_digest": "a917ef3143b855456bcedc207783a37bd1a1c6f22186b76c78ff66b9fd86d6d6",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1761,
+        "completion_tokens": 44,
+        "total_tokens": 1805,
+        "elapsed_ms": 3040,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "归档库",
+            "project": "春季画册"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.341
+    },
+    {
+      "input_digest": "e850bef8198215201a13239a25475207e2d0552eebef5a89061dabd2e1b95fb9",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1853,
+        "completion_tokens": 44,
+        "total_tokens": 1897,
+        "elapsed_ms": 4775,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "change": "归档库",
+            "project": "春季画册"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "change": [
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.369
+    },
+    {
+      "input_digest": "82b7057eb8a7fbc4c597ac8241a8c795b1b499fa0126058671fec7441ea2e590",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1947,
+        "completion_tokens": 44,
+        "total_tokens": 1991,
+        "elapsed_ms": 3629,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "归档库",
+            "project": "刊物排版"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.237
+    },
+    {
+      "input_digest": "a1914081c1b5292178b25d5277a4d612cfd34946ab3c54e99f7960072736ebe1",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 2039,
+        "completion_tokens": 44,
+        "total_tokens": 2083,
+        "elapsed_ms": 2771,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "change": "归档库",
+            "project": "刊物排版"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "change": [
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.385
+    },
+    {
+      "input_digest": "e9fe86fd11aaae44f260a1d00da407e7b7859318d32622f7e187d978c05baba3",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 2132,
+        "completion_tokens": 127,
+        "total_tokens": 2259,
+        "elapsed_ms": 4083,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "proof": [
+              "r61"
+            ],
+            "state": "在用",
+            "via": [
+              "e72881"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "proof": [
+              "c54"
+            ],
+            "state": "已迁",
+            "via": [
+              "e72884",
+              "e72882"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 34985,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n72881",
+      "21": "n72882",
+      "24": "n72883",
+      "28": "n72884",
+      "25": "n72885"
+    },
+    "links": {
+      "31": "e72881",
+      "34": "e72882",
+      "36": "e72883",
+      "33": "e72884"
+    },
+    "tools": 8,
+    "graph_reads": [
+      [
+        "search",
+        7
+      ],
+      [
+        "explore",
+        3
+      ],
+      [
+        "explore",
+        1
+      ],
+      [
+        "explore",
+        0
+      ]
+    ],
+    "tables": 4,
+    "scans": 11
+  }
+}

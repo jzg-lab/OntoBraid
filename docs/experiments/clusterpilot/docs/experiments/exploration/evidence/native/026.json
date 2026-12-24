@@ -1,0 +1,176 @@
+{
+  "job": {
+    "case": "ledger",
+    "method": "free",
+    "model": "gpt-6.2-astra",
+    "native": true
+  },
+  "prefix": "7477",
+  "question": "准备迁移账目库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "02c669d685e7880f42f75d7553a4b661113a036509acda94496799181c2a6ff5",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1279,
+        "completion_tokens": 32,
+        "total_tokens": 1311,
+        "elapsed_ms": 4537,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "bundle": "账目库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n74771",
+                "database",
+                "账目库"
+              ],
+              [
+                "n74772",
+                "project",
+                "原料批次"
+              ],
+              [
+                "n74773",
+                "service",
+                "对账"
+              ],
+              [
+                "n74774",
+                "project",
+                "外卖结算"
+              ]
+            ],
+            "links": [
+              [
+                "e74771",
+                "n74772",
+                "requires",
+                "n74771"
+              ],
+              [
+                "e74772",
+                "n74773",
+                "requires",
+                "n74771"
+              ],
+              [
+                "e74773",
+                "n74774",
+                "requires",
+                "n74773"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r33",
+              "外卖结算",
+              28,
+              "访问成功"
+            ],
+            [
+              "r41",
+              "原料批次",
+              21,
+              "访问成功"
+            ]
+          ],
+          "change": [
+            [
+              "c91",
+              "外卖结算",
+              28,
+              "完成切走"
+            ],
+            [
+              "c12",
+              "原料批次",
+              24,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 2.79
+    },
+    {
+      "input_digest": "62fabdce9174ff822d42108b95b60461accf8a8d49ab910d9c1ffc83b54ce40f",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1613,
+        "completion_tokens": 131,
+        "total_tokens": 1744,
+        "elapsed_ms": 3541,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "原料批次",
+            "proof": [
+              "c12"
+            ],
+            "state": "已迁",
+            "via": [
+              "e74771"
+            ]
+          },
+          {
+            "project": "外卖结算",
+            "proof": [
+              "r33",
+              "c91"
+            ],
+            "state": "未知",
+            "via": [
+              "e74773",
+              "e74772"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 8082,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "107": "n74771",
+      "104": "n74772",
+      "116": "n74773",
+      "108": "n74774"
+    },
+    "links": {
+      "203": "e74771",
+      "208": "e74772",
+      "206": "e74773"
+    },
+    "tools": 1,
+    "graph_reads": [
+      [
+        "search",
+        16
+      ],
+      [
+        "dependencies",
+        3
+      ]
+    ],
+    "tables": 2,
+    "scans": 19
+  }
+}

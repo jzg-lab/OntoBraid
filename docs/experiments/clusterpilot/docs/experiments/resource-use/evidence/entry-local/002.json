@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4002",
+  "task": "entry-4002",
+  "case": "names",
+  "question": "解释一下归档库的直接依赖和间接依赖有什么区别，不用读数据。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 114,
+        "total_tokens": 122,
+        "elapsed_ms": 174,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "归档库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 445,
+  "elapsed_ms": 174,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 20,
+    "shape": "deep"
+  },
+  "experiment": "entry",
+  "index": 2,
+  "local": true
+}

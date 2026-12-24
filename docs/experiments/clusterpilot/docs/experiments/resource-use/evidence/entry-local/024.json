@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4024",
+  "task": "entry-4024",
+  "case": "names",
+  "question": "库存库和归档库，帮我查其中一个的项目。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 108,
+        "total_tokens": 115,
+        "elapsed_ms": 164,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "库存库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 415,
+  "elapsed_ms": 164,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 14,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 24,
+  "local": true
+}

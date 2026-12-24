@@ -1,0 +1,241 @@
+{
+  "arms": {
+    "wide": {
+      "count": 120,
+      "correct": 106,
+      "queries": 137,
+      "empty": 2,
+      "model_calls": 122,
+      "total_tokens": 378183,
+      "missing_usage": 2,
+      "errors": {
+        "TimeoutError": 2,
+        "JSONDecodeError": 1
+      },
+      "before": {
+        "count": 60,
+        "correct": 55,
+        "queries": 69,
+        "empty": 1
+      },
+      "after": {
+        "count": 60,
+        "correct": 51,
+        "queries": 68,
+        "empty": 1
+      },
+      "runs": [
+        {
+          "count": 40,
+          "correct": 35,
+          "queries": 46,
+          "empty": 0
+        },
+        {
+          "count": 40,
+          "correct": 38,
+          "queries": 44,
+          "empty": 2
+        },
+        {
+          "count": 40,
+          "correct": 33,
+          "queries": 47,
+          "empty": 0
+        }
+      ],
+      "by_topic": {
+        "units": {
+          "count": 18,
+          "correct": 15,
+          "queries": 20,
+          "empty": 1
+        },
+        "dates": {
+          "count": 18,
+          "correct": 17,
+          "queries": 21,
+          "empty": 0
+        },
+        "scope": {
+          "count": 18,
+          "correct": 17,
+          "queries": 21,
+          "empty": 1
+        },
+        "join": {
+          "count": 18,
+          "correct": 16,
+          "queries": 18,
+          "empty": 0
+        },
+        "absence": {
+          "count": 18,
+          "correct": 16,
+          "queries": 18,
+          "empty": 0
+        },
+        "grain": {
+          "count": 18,
+          "correct": 15,
+          "queries": 27,
+          "empty": 0
+        },
+        "union": {
+          "count": 6,
+          "correct": 6,
+          "queries": 6,
+          "empty": 0
+        },
+        "comparison": {
+          "count": 6,
+          "correct": 4,
+          "queries": 6,
+          "empty": 0
+        }
+      }
+    },
+    "selected": {
+      "count": 120,
+      "correct": 119,
+      "queries": 137,
+      "empty": 1,
+      "model_calls": 121,
+      "total_tokens": 280098,
+      "missing_usage": 1,
+      "errors": {
+        "TimeoutError": 1,
+        "JSONDecodeError": 1
+      },
+      "before": {
+        "count": 60,
+        "correct": 60,
+        "queries": 69,
+        "empty": 0
+      },
+      "after": {
+        "count": 60,
+        "correct": 59,
+        "queries": 68,
+        "empty": 1
+      },
+      "runs": [
+        {
+          "count": 40,
+          "correct": 39,
+          "queries": 45,
+          "empty": 1
+        },
+        {
+          "count": 40,
+          "correct": 40,
+          "queries": 46,
+          "empty": 0
+        },
+        {
+          "count": 40,
+          "correct": 40,
+          "queries": 46,
+          "empty": 0
+        }
+      ],
+      "by_topic": {
+        "units": {
+          "count": 18,
+          "correct": 18,
+          "queries": 21,
+          "empty": 0
+        },
+        "dates": {
+          "count": 18,
+          "correct": 18,
+          "queries": 21,
+          "empty": 0
+        },
+        "scope": {
+          "count": 18,
+          "correct": 18,
+          "queries": 21,
+          "empty": 0
+        },
+        "join": {
+          "count": 18,
+          "correct": 18,
+          "queries": 18,
+          "empty": 0
+        },
+        "absence": {
+          "count": 18,
+          "correct": 17,
+          "queries": 17,
+          "empty": 1
+        },
+        "grain": {
+          "count": 18,
+          "correct": 18,
+          "queries": 27,
+          "empty": 0
+        },
+        "union": {
+          "count": 6,
+          "correct": 6,
+          "queries": 6,
+          "empty": 0
+        },
+        "comparison": {
+          "count": 6,
+          "correct": 6,
+          "queries": 6,
+          "empty": 0
+        }
+      }
+    }
+  },
+  "paired": {
+    "n": 120,
+    "improved": 14,
+    "regressed": 1
+  },
+  "by_topic": {
+    "units": {
+      "n": 18,
+      "improved": 3,
+      "regressed": 0
+    },
+    "dates": {
+      "n": 18,
+      "improved": 1,
+      "regressed": 0
+    },
+    "scope": {
+      "n": 18,
+      "improved": 1,
+      "regressed": 0
+    },
+    "join": {
+      "n": 18,
+      "improved": 2,
+      "regressed": 0
+    },
+    "absence": {
+      "n": 18,
+      "improved": 2,
+      "regressed": 1
+    },
+    "grain": {
+      "n": 18,
+      "improved": 3,
+      "regressed": 0
+    },
+    "union": {
+      "n": 6,
+      "improved": 0,
+      "regressed": 0
+    },
+    "comparison": {
+      "n": 6,
+      "improved": 2,
+      "regressed": 0
+    }
+  }
+}

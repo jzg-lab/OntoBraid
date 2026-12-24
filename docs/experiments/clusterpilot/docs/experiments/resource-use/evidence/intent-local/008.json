@@ -1,0 +1,38 @@
+{
+  "task": "intent-4008",
+  "prefix": "4008",
+  "case": "standard",
+  "model": "qwen2.5-1.5b-local",
+  "status": "outside_scope",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 131,
+        "total_tokens": 144,
+        "elapsed_ms": 202,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "branch": "公益日",
+        "commit": "完整提交号"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "只读核对帆影的「公益日」站点当前发布副本。只给分支名和完整提交号；核实不了就说原因。",
+  "bytes": 492,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 202,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "standard",
+    "seed": 212,
+    "interface": "intent"
+  },
+  "experiment": "intent",
+  "index": 8,
+  "local": true
+}

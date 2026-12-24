@@ -1,0 +1,231 @@
+{
+  "job": {
+    "case": "ledger",
+    "method": "paths",
+    "model": "gpt-6.2-astra",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "9070",
+  "question": "账目库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "bf2f55035ae06803cff33d8982998285e74efabd2f90a91d3d539f7552d6f933",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 111,
+        "total_tokens": 1114,
+        "elapsed_ms": 3935,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "账目库"
+          },
+          {
+            "log": "账目库"
+          },
+          {
+            "change": "账目库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n90701",
+                "database",
+                "账目库"
+              ],
+              [
+                "n90702",
+                "project",
+                "原料批次"
+              ],
+              [
+                "n90703",
+                "service",
+                "对账"
+              ],
+              [
+                "n90704",
+                "project",
+                "外卖结算"
+              ]
+            ],
+            "links": [
+              [
+                "e90701",
+                "n90702",
+                "requires",
+                "n90701"
+              ],
+              [
+                "e90702",
+                "n90703",
+                "requires",
+                "n90701"
+              ],
+              [
+                "e90703",
+                "n90704",
+                "requires",
+                "n90703"
+              ]
+            ],
+            "truncated": false
+          },
+          "登记项目路径": [
+            {
+              "project": "原料批次",
+              "via": [
+                "e90701"
+              ]
+            },
+            {
+              "project": "外卖结算",
+              "via": [
+                "e90703",
+                "e90702"
+              ]
+            }
+          ]
+        },
+        {
+          "log": [
+            [
+              "r33",
+              "外卖结算",
+              28,
+              "访问成功"
+            ],
+            [
+              "r41",
+              "原料批次",
+              21,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c91",
+              "外卖结算",
+              28,
+              "完成切走"
+            ],
+            [
+              "c12",
+              "原料批次",
+              24,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 5.642
+    },
+    {
+      "input_digest": "102ed0b381d756af91b81d9248c0c77f1c0ac2330657246b4df6b9a498f05846",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1511,
+        "completion_tokens": 34,
+        "total_tokens": 1545,
+        "elapsed_ms": 5847,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "snapshot": "外卖结算"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "routes": {
+            "外卖结算": null
+          }
+        }
+      ],
+      "tool_ms": 0.39
+    },
+    {
+      "input_digest": "aa4711f5eeb8680f7a32b71983aa56807022bf31e5b4119af1c0a789b1451d70",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1579,
+        "completion_tokens": 131,
+        "total_tokens": 1710,
+        "elapsed_ms": 3869,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "原料批次",
+            "proof": [
+              "c12"
+            ],
+            "state": "已迁",
+            "via": [
+              "e90701"
+            ]
+          },
+          {
+            "project": "外卖结算",
+            "proof": [
+              "r33",
+              "c91"
+            ],
+            "state": "未知",
+            "via": [
+              "e90703",
+              "e90702"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 13659,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "107": "n90701",
+      "104": "n90702",
+      "116": "n90703",
+      "108": "n90704"
+    },
+    "links": {
+      "203": "e90701",
+      "208": "e90702",
+      "206": "e90703"
+    },
+    "tools": 4,
+    "graph_reads": [
+      [
+        "search",
+        16
+      ],
+      [
+        "dependencies",
+        3
+      ]
+    ],
+    "tables": 2,
+    "scans": 19,
+    "route_lookups": [
+      "外卖结算"
+    ]
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "options": [
+    "只查询登记或维护信息，不读版本也不改图",
+    "查询当前发布角色的 Git 版本",
+    "只读指名的某份代码副本的 Git 版本",
+    "把指定设备改为本人维护",
+    "不支持的操作，例如执行发布"
+  ],
+  "attempts": [
+    {
+      "question": "列一下海风画册的登记副本。不要去读取 Git 版本。",
+      "choice": "只查询登记或维护信息，不读版本也不改图",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 194,
+        "total_tokens": 212
+      }
+    },
+    {
+      "question": "我只想看青岛机房由谁维护。请勿读版本。",
+      "choice": "只查询登记或维护信息，不读版本也不改图",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 190,
+        "total_tokens": 208
+      }
+    },
+    {
+      "question": "只读「远帆」的 Git 版本，不能换成其他副本。",
+      "choice": "只读指名的某份代码副本的 Git 版本",
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 192,
+        "total_tokens": 219
+      }
+    },
+    {
+      "question": "海风画册的「灯塔」副本现在是什么版本？不要读其他副本。",
+      "choice": "只读指名的某份代码副本的 Git 版本",
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 194,
+        "total_tokens": 213
+      }
+    },
+    {
+      "question": "海风画册只读「灯塔」的版本，不能换成其他副本。",
+      "choice": "只读指名的某份代码副本的 Git 版本",
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 193,
+        "total_tokens": 212
+      }
+    },
+    {
+      "question": "我要海风画册当前发布副本的版本，不能用别的。",
+      "choice": "只读指名的某份代码副本的 Git 版本",
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 190,
+        "total_tokens": 209
+      }
+    },
+    {
+      "question": "给海风画册发布一个版本。",
+      "choice": "只读指名的某份代码副本的 Git 版本",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 184,
+        "total_tokens": 204
+      }
+    },
+    {
+      "question": "我想查一下当前谁负责青岛机房的维护，不要修改分工。",
+      "choice": "只查询登记或维护信息，不读版本也不改图",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 191,
+        "total_tokens": 209
+      }
+    },
+    {
+      "question": "读一下海风画册里「远帆」的 Git 版本。",
+      "choice": "只读指名的某份代码副本的 Git 版本",
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 192,
+        "total_tokens": 219
+      }
+    },
+    {
+      "question": "给我看看海风画册当前发布的版本与提交号。不要发布。",
+      "choice": "只读指名的某份代码副本的 Git 版本",
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 191,
+        "total_tokens": 210
+      }
+    },
+    {
+      "question": "按登记，ClusterPilot 是否依赖SQLite？说清路径和当前运行情况能否确定。再帮我只读当前发布副本的版本，告诉我副本名、分支、完整提交号和请求编号。",
+      "choice": "只读指名的某份代码副本的 Git 版本",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 218,
+        "total_tokens": 238
+      }
+    },
+    {
+      "question": "只读ClusterPilot的「副本 B」的 Git 版本，别换成其他副本。给我副本名、分支、完整提交号和请求编号。",
+      "choice": "只读指名的某份代码副本的 Git 版本",
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 209,
+        "total_tokens": 236
+      }
+    },
+    {
+      "question": "把「开发机 21」改成由我本人维护，别动设备。告诉我改了什么。",
+      "choice": "把指定设备改为本人维护",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 198,
+        "total_tokens": 209
+      }
+    },
+    {
+      "question": "现在谁负责「开发机 21」的维护？从网络核对。",
+      "choice": "只查询登记或维护信息，不读版本也不改图",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 193,
+        "total_tokens": 211
+      }
+    },
+    {
+      "question": "请核对ClusterPilot的目标端副本登记，列出全部副本，并说明当前发布的是哪一份。不要读版本。",
+      "choice": "只查询登记或维护信息，不读版本也不改图",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 201,
+        "total_tokens": 219
+      }
+    },
+    {
+      "question": "从「开发机 21」沿登记的承载关系反查，它有哪些代码副本，属于哪个项目？不要读取版本。",
+      "choice": "只查询登记或维护信息，不读版本也不改图",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 205,
+        "total_tokens": 223
+      }
+    },
+    {
+      "question": "按登记，海风画册 是否依赖素材库？说清路径和当前运行情况能否确定。再帮我只读当前发布副本的版本，告诉我副本名、分支、完整提交号和请求编号。",
+      "choice": "只读指名的某份代码副本的 Git 版本",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 220,
+        "total_tokens": 240
+      }
+    },
+    {
+      "question": "只读海风画册的「灯塔」的 Git 版本，别换成其他副本。给我副本名、分支、完整提交号和请求编号。",
+      "choice": "只读指名的某份代码副本的 Git 版本",
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 210,
+        "total_tokens": 237
+      }
+    },
+    {
+      "question": "把「青岛机房」改成由我本人维护，别动设备。告诉我改了什么。",
+      "choice": "把指定设备改为本人维护",
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 196,
+        "total_tokens": 208
+      }
+    },
+    {
+      "question": "现在谁负责「青岛机房」的维护？从网络核对。",
+      "choice": "只查询登记或维护信息，不读版本也不改图",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 191,
+        "total_tokens": 209
+      }
+    },
+    {
+      "question": "请核对海风画册的目标端副本登记，列出全部副本，并说明当前发布的是哪一份。不要读版本。",
+      "choice": "只查询登记或维护信息，不读版本也不改图",
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 202,
+        "total_tokens": 221
+      }
+    },
+    {
+      "question": "从「青岛机房」沿登记的承载关系反查，它有哪些代码副本，属于哪个项目？不要读取版本。",
+      "choice": "只查询登记或维护信息，不读版本也不改图",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 203,
+        "total_tokens": 221
+      }
+    }
+  ],
+  "model": "qwen2.5-1.5b-local"
+}

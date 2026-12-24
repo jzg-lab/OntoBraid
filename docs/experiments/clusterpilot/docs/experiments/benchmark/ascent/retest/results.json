@@ -1,0 +1,125 @@
+{
+  "arms": {
+    "anchored": {
+      "parts": [
+        {
+          "total": 60,
+          "explicit": 9,
+          "empty": 0,
+          "correct": 60,
+          "explicit_correct": 9,
+          "requested": 9,
+          "unrequested": 0,
+          "wrong_unrequested": 0,
+          "queries": 69,
+          "identified": 9,
+          "labels": 9
+        },
+        {
+          "total": 60,
+          "explicit": 9,
+          "empty": 0,
+          "correct": 53,
+          "explicit_correct": 9,
+          "requested": 9,
+          "unrequested": 6,
+          "wrong_unrequested": 5,
+          "queries": 69,
+          "identified": 9,
+          "labels": 9
+        }
+      ],
+      "runs": [
+        [
+          20,
+          19
+        ],
+        [
+          20,
+          17
+        ],
+        [
+          20,
+          17
+        ]
+      ],
+      "model_calls": 127,
+      "total_tokens": 256416,
+      "missing_usage": 0,
+      "errors": {
+        "JSONDecodeError": 7
+      },
+      "total": 120,
+      "correct": 113,
+      "empty": 0,
+      "queries": 138
+    },
+    "consistent": {
+      "parts": [
+        {
+          "total": 60,
+          "explicit": 9,
+          "empty": 1,
+          "correct": 59,
+          "explicit_correct": 9,
+          "requested": 9,
+          "unrequested": 0,
+          "wrong_unrequested": 0,
+          "queries": 69,
+          "identified": 9,
+          "labels": 9
+        },
+        {
+          "total": 60,
+          "explicit": 9,
+          "empty": 1,
+          "correct": 55,
+          "explicit_correct": 9,
+          "requested": 9,
+          "unrequested": 0,
+          "wrong_unrequested": 0,
+          "queries": 68,
+          "identified": 9,
+          "labels": 9
+        }
+      ],
+      "runs": [
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          16
+        ],
+        [
+          20,
+          19
+        ]
+      ],
+      "model_calls": 125,
+      "total_tokens": 243637,
+      "missing_usage": 1,
+      "errors": {
+        "JSONDecodeError": 5,
+        "TimeoutError": 1
+      },
+      "total": 120,
+      "correct": 114,
+      "empty": 2,
+      "queries": 137
+    }
+  },
+  "paired": [
+    {
+      "n": 60,
+      "improved": 0,
+      "regressed": 1
+    },
+    {
+      "n": 60,
+      "improved": 5,
+      "regressed": 3
+    }
+  ]
+}

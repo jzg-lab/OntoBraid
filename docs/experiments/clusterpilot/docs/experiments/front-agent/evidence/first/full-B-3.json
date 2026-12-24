@@ -1,0 +1,135 @@
+{
+  "task": "trial-764-full-B-3",
+  "case": "full",
+  "group": "B",
+  "model": "gpt-6.2-sol",
+  "prefix": "764",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 109,
+        "total_tokens": 721,
+        "elapsed_ms": 3755,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n7641",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 4.43
+    },
+    {
+      "usage": {
+        "prompt_tokens": 680,
+        "completion_tokens": 85,
+        "total_tokens": 765,
+        "elapsed_ms": 2946,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "dependencies": "n7641",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n7641",
+            "database",
+            "归档库"
+          ],
+          [
+            "n7642",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n7643",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n7644",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n7645",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n7646",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e7641",
+            "n7642",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7642",
+            "n7643",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7643",
+            "n7644",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7644",
+            "n7645",
+            "requires",
+            "n7641"
+          ],
+          [
+            "e7645",
+            "n7646",
+            "has_copy",
+            "n7644"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 1.22
+    }
+  ],
+  "status": "timeout",
+  "bytes": 4805,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n7641",
+    "21": "n7642",
+    "22": "n7643",
+    "24": "n7644",
+    "28": "n7645",
+    "25": "n7646"
+  },
+  "links": {
+    "31": "e7641",
+    "32": "e7642",
+    "34": "e7643",
+    "36": "e7644",
+    "33": "e7645"
+  },
+  "tools": 2,
+  "elapsed_ms": 72434
+}

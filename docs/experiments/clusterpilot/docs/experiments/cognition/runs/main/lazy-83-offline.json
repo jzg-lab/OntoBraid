@@ -1,0 +1,64 @@
+{
+  "model": "gpt-6.2-sol",
+  "seed": 83,
+  "task": "offline",
+  "mode": "lazy",
+  "turns": [
+    {
+      "action": {
+        "sync": "官网"
+      },
+      "usage": {
+        "prompt_tokens": 474,
+        "completion_tokens": 119,
+        "total_tokens": 593,
+        "elapsed_ms": 6321,
+        "served": "gpt-6.2-sol"
+      },
+      "writes": 0,
+      "reply": {
+        "登记": "暂不可用"
+      }
+    },
+    {
+      "action": {
+        "answer": []
+      },
+      "usage": {
+        "prompt_tokens": 512,
+        "completion_tokens": 139,
+        "total_tokens": 651,
+        "elapsed_ms": 4940,
+        "served": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "expected": [],
+  "exact": true,
+  "verified": true,
+  "status": "answer",
+  "initial": 4,
+  "overview": [
+    [
+      570,
+      "香港中继",
+      "device"
+    ],
+    [
+      608,
+      "东京机",
+      "device"
+    ],
+    [
+      964,
+      "大阪机",
+      "device"
+    ],
+    [
+      977,
+      "首尔机",
+      "device"
+    ]
+  ],
+  "group": "main"
+}

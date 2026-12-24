@@ -1,0 +1,145 @@
+{
+  "task": "trial-967-paged-C-2",
+  "case": "paged",
+  "group": "C",
+  "model": "gpt-6.2-sol",
+  "prefix": "967",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 648,
+        "completion_tokens": 110,
+        "total_tokens": 758,
+        "elapsed_ms": 3816,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n9671",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 3.17
+    },
+    {
+      "usage": {
+        "prompt_tokens": 716,
+        "completion_tokens": 109,
+        "total_tokens": 825,
+        "elapsed_ms": 4854,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "dependencies": "n9671",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n9671",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9672",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9673",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "links": [
+          [
+            "e9671",
+            "n9672",
+            "requires",
+            "n9671"
+          ],
+          [
+            "e9672",
+            "n9673",
+            "requires",
+            "n9671"
+          ]
+        ],
+        "truncated": true
+      },
+      "tool_ms": 3.05
+    },
+    {
+      "usage": {
+        "prompt_tokens": 882,
+        "completion_tokens": 55,
+        "total_tokens": 937,
+        "elapsed_ms": 5310,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "walk": "n9671",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n9671",
+            "database",
+            "归档库"
+          ],
+          [
+            "n9672",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n9673",
+            "project",
+            "展厅预览"
+          ]
+        ],
+        "links": [
+          [
+            "e9671",
+            "n9672",
+            "requires",
+            "n9671"
+          ],
+          [
+            "e9672",
+            "n9673",
+            "requires",
+            "n9671"
+          ]
+        ],
+        "truncated": true,
+        "next": "p9671"
+      },
+      "tool_ms": 3.54
+    }
+  ],
+  "status": "timeout",
+  "bytes": 6978,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n9671",
+    "21": "n9672",
+    "22": "n9673"
+  },
+  "links": {
+    "31": "e9671",
+    "32": "e9672"
+  },
+  "tools": 3,
+  "elapsed_ms": 79347
+}

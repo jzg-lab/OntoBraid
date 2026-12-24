@@ -1,0 +1,104 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4013",
+  "task": "entry-4013",
+  "case": "names",
+  "question": "账目库要维护，列出要一同检查的项目。只读。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 112,
+        "total_tokens": 120,
+        "elapsed_ms": 175,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "账目库"
+      }
+    }
+  ],
+  "tools": 2,
+  "status": "complete",
+  "bytes": 421,
+  "plan": {
+    "status": "complete",
+    "tools": 2,
+    "scans": 75,
+    "page_sizes": [
+      3
+    ],
+    "result": {
+      "complete_in_scope": true,
+      "answer": [
+        {
+          "project": "原料批次",
+          "via": [
+            "e40132"
+          ]
+        },
+        {
+          "project": "外卖结算",
+          "via": [
+            "e40133",
+            "e40131"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "e40131",
+          "n40132",
+          "requires",
+          "n40131"
+        ],
+        [
+          "e40132",
+          "n40133",
+          "requires",
+          "n40131"
+        ],
+        [
+          "e40133",
+          "n40134",
+          "requires",
+          "n40132"
+        ]
+      ],
+      "objects": [
+        [
+          "n40131",
+          "database",
+          "账目库"
+        ],
+        [
+          "n40132",
+          "service",
+          "对账"
+        ],
+        [
+          "n40133",
+          "project",
+          "原料批次"
+        ],
+        [
+          "n40134",
+          "project",
+          "外卖结算"
+        ]
+      ],
+      "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+      "note": "每个项目列一条可见登记路径。"
+    }
+  },
+  "elapsed_ms": 220,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 11,
+    "shape": "busy"
+  },
+  "experiment": "entry",
+  "index": 13,
+  "local": true
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "run": "brief-3",
+    "n": 31,
+    "sql": "fb59593459fd832879a8c543b5e5f8c27e3f90ccc4cc2675bbdbe88a6241174f",
+    "result": "468873919e463b970938fb0d2fdaa7baeb286062f7ceda5ccf51e00d4eb31c8c",
+    "submitted": "6a92e9a493d064416456e5f7b0cea6642f90fa16dbc0c2cfce8ff2c6a2f032eb",
+    "correct": false,
+    "diagnostic_seconds": 10,
+    "elapsed_ms": [
+      6750
+    ]
+  },
+  {
+    "run": "scope-2",
+    "n": 12,
+    "sql": "86e50c22dfe9d9d5981b9023720060951b386e190016c8a2fa61819420b714be",
+    "result": "d5214c4bf37c3d8b18da671907b8221618df0253eb70e619069ca169b13dc18f",
+    "submitted": "6f8f349216adc47cfd723001f3dfbfc11179e1b36c31ce51c85056026f3d85b9",
+    "correct": true,
+    "diagnostic_seconds": 90,
+    "elapsed_ms": [
+      10001,
+      17595
+    ]
+  }
+]

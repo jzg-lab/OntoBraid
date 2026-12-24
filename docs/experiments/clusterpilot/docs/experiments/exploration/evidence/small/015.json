@@ -1,0 +1,52 @@
+{
+  "job": {
+    "case": "stock",
+    "method": "free",
+    "model": "qwen2.5-1.5b-local"
+  },
+  "prefix": "1312",
+  "question": "准备迁移库存库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "47d6b37a0147e2e06e4d9d33d85ed8f0f4adb1365eff19539234beaad1e56bca",
+      "format": "object",
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 586,
+        "total_tokens": 637,
+        "elapsed_ms": 1262,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "库存库",
+            "via": [
+              "page",
+              "walk",
+              "objects"
+            ],
+            "state": "在用或已迁或未知",
+            "proof": [
+              "log",
+              "change"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 1262,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {},
+    "links": {},
+    "tools": 0,
+    "graph_reads": [],
+    "tables": 0,
+    "scans": 0
+  }
+}

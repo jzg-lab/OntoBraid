@@ -1,0 +1,279 @@
+{
+  "task": "trial-5251-focused-A-317",
+  "case": "focused",
+  "group": "A",
+  "model": "gpt-6.2-sol",
+  "prefix": "5251",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 615,
+        "completion_tokens": 14,
+        "total_tokens": 629,
+        "elapsed_ms": 5499,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n52511",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 4.18
+    },
+    {
+      "usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 18,
+        "total_tokens": 673,
+        "elapsed_ms": 5458,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "dependencies": "n52511",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n52511",
+            "database",
+            "归档库"
+          ],
+          [
+            "n52512",
+            "project",
+            "印花目录"
+          ],
+          [
+            "n52513",
+            "replica",
+            "校样副本"
+          ],
+          [
+            "n52514",
+            "service",
+            "转存"
+          ],
+          [
+            "n52515",
+            "project",
+            "展会图册"
+          ],
+          [
+            "n52516",
+            "service",
+            "预处理"
+          ],
+          [
+            "n52517",
+            "project",
+            "录音索引"
+          ],
+          [
+            "n52518",
+            "service",
+            "版式合成"
+          ],
+          [
+            "n52519",
+            "project",
+            "样张裁切"
+          ],
+          [
+            "n525110",
+            "replica",
+            "夜间副本"
+          ],
+          [
+            "n525111",
+            "project",
+            "海报拼版"
+          ]
+        ],
+        "links": [
+          [
+            "e52511",
+            "n52512",
+            "requires",
+            "n52511"
+          ],
+          [
+            "e52512",
+            "n52513",
+            "requires",
+            "n52511"
+          ],
+          [
+            "e52513",
+            "n52514",
+            "requires",
+            "n52511"
+          ],
+          [
+            "e52514",
+            "n52515",
+            "has_copy",
+            "n52513"
+          ],
+          [
+            "e52515",
+            "n52516",
+            "requires",
+            "n52514"
+          ],
+          [
+            "e52516",
+            "n52517",
+            "requires",
+            "n52516"
+          ],
+          [
+            "e52517",
+            "n52518",
+            "requires",
+            "n52516"
+          ],
+          [
+            "e52518",
+            "n52519",
+            "requires",
+            "n52518"
+          ],
+          [
+            "e52519",
+            "n525110",
+            "requires",
+            "n52518"
+          ],
+          [
+            "e525110",
+            "n525111",
+            "has_copy",
+            "n525110"
+          ]
+        ],
+        "truncated": false,
+        "scope": {
+          "范围": "可见登记中从项目到该资源的路径",
+          "省略非项目路径关系": 57
+        }
+      },
+      "tool_ms": 13.28
+    },
+    {
+      "usage": {
+        "prompt_tokens": 993,
+        "completion_tokens": 203,
+        "total_tokens": 1196,
+        "elapsed_ms": 6923,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "印花目录",
+            "via": [
+              "e52511"
+            ]
+          },
+          {
+            "project": "展会图册",
+            "via": [
+              "e52514",
+              "e52512"
+            ]
+          },
+          {
+            "project": "录音索引",
+            "via": [
+              "e52516",
+              "e52515",
+              "e52513"
+            ]
+          },
+          {
+            "project": "样张裁切",
+            "via": [
+              "e52518",
+              "e52517",
+              "e52515",
+              "e52513"
+            ]
+          },
+          {
+            "project": "海报拼版",
+            "via": [
+              "e525110",
+              "e52519",
+              "e52517",
+              "e52515",
+              "e52513"
+            ]
+          }
+        ],
+        "unknown": "未核实可见登记之外是否还有受影响项目，也未核对查询省略的 57 条非项目路径关系。",
+        "note": "建议一起核对这 5 个项目。依据是可见登记中从各项目到归档库的完整关系路径，包含依赖和副本关系。查询结果未截断，仅做了只读查询。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 4874,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "160": "n52511",
+    "103": "n52512",
+    "126": "n52513",
+    "150": "n52514",
+    "132": "n52515",
+    "171": "n52516",
+    "158": "n52517",
+    "161": "n52518",
+    "127": "n52519",
+    "157": "n525110",
+    "142": "n525111"
+  },
+  "links": {
+    "226": "e52511",
+    "255": "e52512",
+    "204": "e52513",
+    "221": "e52514",
+    "227": "e52515",
+    "201": "e52516",
+    "246": "e52517",
+    "215": "e52518",
+    "233": "e52519",
+    "261": "e525110"
+  },
+  "tools": 2,
+  "scans": 139,
+  "raw_links": 67,
+  "shown_links": 10,
+  "complete": [
+    "n52511"
+  ],
+  "elapsed_ms": 17904,
+  "formats": [
+    "object",
+    "object",
+    "object"
+  ],
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "seed": 317,
+    "shape": "busy",
+    "case": "focused",
+    "json_mode": true
+  },
+  "index": 8
+}

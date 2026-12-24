@@ -1,0 +1,36 @@
+{
+  "task": "intent-1683",
+  "prefix": "1683",
+  "case": "defer",
+  "model": "gpt-6.2-sol",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 258,
+        "completion_tokens": 13,
+        "total_tokens": 271,
+        "elapsed_ms": 4561,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "choice": "不执行"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "明天才需要查青柚春展的发布版本，今天别查。",
+  "bytes": 511,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 4561,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "case": "defer",
+    "seed": 17,
+    "interface": "menu"
+  },
+  "index": 12
+}

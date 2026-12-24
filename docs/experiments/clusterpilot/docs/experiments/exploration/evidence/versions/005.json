@@ -1,0 +1,178 @@
+{
+  "job": {
+    "case": "fern",
+    "method": "choose",
+    "model": "gpt-6.2-sol",
+    "native": true,
+    "version": true
+  },
+  "prefix": "7541",
+  "question": "只读查一下青柚「春展」站点的发布版本，给我分支和完整提交号。再对照最近一次成功发布单，看是否一致，哪一项不同。核实不到的别猜。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "bc2c6f9e2bdeb8a4d7edb21b70500e7c105ba726486de6a172fbeff18beef7e0",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1091,
+        "completion_tokens": 31,
+        "total_tokens": 1122,
+        "elapsed_ms": 2685,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "current": "春展"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p75411",
+          "当前用途": "春展",
+          "副本": [
+            [
+              "r75411",
+              "发布",
+              "机位1"
+            ],
+            [
+              "r75412",
+              "预览",
+              "机位1"
+            ]
+          ],
+          "verified": {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+          }
+        }
+      ],
+      "tool_ms": 5.947
+    },
+    {
+      "input_digest": "fd20745395489b87fc3147e9543cf2f3cf773289edf719c73d741eadc00f8e9b",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1272,
+        "completion_tokens": 30,
+        "total_tokens": 1302,
+        "elapsed_ms": 2961,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "history": "春展"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            },
+            {
+              "单号": "H16",
+              "日": 21,
+              "状态": "成功",
+              "branch": "old",
+              "commit": "2222222222222222222222222222222222222222"
+            },
+            {
+              "单号": "D17",
+              "日": 27,
+              "状态": "成功",
+              "branch": "work-17-5155",
+              "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+            }
+          ]
+        }
+      ],
+      "tool_ms": 0.227
+    },
+    {
+      "input_digest": "2fdb83968aaf40d09c985003c24b5e7b06eb495beb1e79886b7e2a2c78453138",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1532,
+        "completion_tokens": 105,
+        "total_tokens": 1637,
+        "elapsed_ms": 3197,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c",
+            "record": "D17",
+            "result": "一致"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 8850,
+  "host": {
+    "tools": 2,
+    "operations": [
+      {
+        "lookup": "春展"
+      },
+      {
+        "read": "r75411"
+      },
+      {
+        "history": "春展"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "5155": "r75411",
+      "8698": "r75412"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 5276,
+        "node": "node",
+        "project": 1566,
+        "replica": 5155,
+        "service_key": "slot-5155",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-7541"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "observed": 21,
+      "project": 1566,
+      "replica": 5155,
+      "request": "read-7541",
+      "revision": {
+        "branch": "work-17-5155",
+        "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+      },
+      "service": "slot-5155",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    }
+  }
+}

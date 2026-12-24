@@ -1,0 +1,176 @@
+{
+  "label": "builder-unknown",
+  "status": "passed",
+  "scope": "builder",
+  "initial": 4,
+  "after": 4,
+  "trace": [
+    {
+      "tool": "overview",
+      "args": {},
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "ClusterPilot",
+            "ref": "o00647ac7ec53-0-1",
+            "type": "project"
+          },
+          {
+            "name": "香港中继（隔离登记）",
+            "ref": "o00647ac7ec53-0-2",
+            "type": "device"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "record_builder",
+      "args": {
+        "project": "o00647ac7ec53-0-1",
+        "device": "o00647ac7ec53-0-2"
+      },
+      "reply": {
+        "references_expired": true,
+        "revision": 5,
+        "written": true
+      },
+      "ms": 1
+    },
+    {
+      "tool": "finish",
+      "args": {
+        "outcome": "complete"
+      },
+      "reply": {
+        "outcome": "completed",
+        "reviewed": true,
+        "task": "00647ac7ec536a4f3ab77c5b3e5aa90e"
+      },
+      "ms": 1
+    }
+  ],
+  "tasks": [
+    {
+      "entry": {
+        "actor": "agent-builder-unknown",
+        "ended": 1797819846,
+        "last_tool": "record_builder",
+        "review": {
+          "corrected": [],
+          "review": {
+            "at": {
+              "policy": 1,
+              "revision": 5,
+              "subject": "reviewer"
+            },
+            "findings": [
+              {
+                "evidence": null,
+                "key": {
+                  "link": 52
+                },
+                "verdict": "missing_evidence"
+              }
+            ]
+          }
+        },
+        "started": 1797819846,
+        "state": "completed",
+        "task": "00647ac7ec536a4f3ab77c5b3e5aa90e"
+      },
+      "log": {
+        "actions": [
+          {
+            "actor": "agent-builder-unknown",
+            "at": 1797819846,
+            "event": {
+              "lookup": {
+                "objects": [
+                  1,
+                  23
+                ],
+                "purpose": "browse"
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-builder-unknown",
+            "at": 1797819846,
+            "event": {
+              "tool": {
+                "name": "overview",
+                "result": {
+                  "decision": null,
+                  "edges": 0,
+                  "nodes": 2,
+                  "truncated": false
+                }
+              }
+            },
+            "revision": 4
+          },
+          {
+            "actor": "agent-builder-unknown",
+            "at": 1797819846,
+            "event": {
+              "commit": {
+                "confirmed": false,
+                "evidence": "前台登记 · 构建职责，待核对服务登记",
+                "keys": [
+                  {
+                    "link": 52
+                  }
+                ]
+              }
+            },
+            "revision": 5
+          },
+          {
+            "actor": "agent-builder-unknown",
+            "at": 1797819846,
+            "event": {
+              "tool": {
+                "name": "record_builder",
+                "result": {
+                  "references_expired": true,
+                  "revision": 5,
+                  "written": true
+                }
+              }
+            },
+            "revision": 5
+          }
+        ],
+        "operations": [
+          {
+            "actor": "agent-builder-unknown",
+            "at": 1797819846,
+            "delta": {
+              "after": {
+                "evidence": "前台登记 · 构建职责，待核对服务登记",
+                "fact": {
+                  "id": 52,
+                  "kind": "builds",
+                  "source": 23,
+                  "target": 1,
+                  "type": "link",
+                  "until": null
+                },
+                "observed": 1797819846,
+                "revision": 5
+              },
+              "before": null
+            },
+            "revision": 5
+          }
+        ]
+      },
+      "verified": []
+    }
+  ],
+  "ms": 55
+}

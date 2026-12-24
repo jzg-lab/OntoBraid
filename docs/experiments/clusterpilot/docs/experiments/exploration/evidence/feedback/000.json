@@ -1,0 +1,148 @@
+{
+  "job": {
+    "case": "rice",
+    "method": "collect",
+    "model": "gpt-6.2-astra",
+    "native": true,
+    "version": true,
+    "argument": "named",
+    "wording": 2,
+    "feedback": "explicit"
+  },
+  "prefix": "9855",
+  "question": "最近成功的发布单跟白榆的订货会站点当前发布版本对得上吗？把当前分支、完整提交号和差异告诉我。只查，有缺项就说明。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "6a67d83bae31ebf2ad6885d00c7358d70160b6825a82109e38ee80ba6ba52892",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 838,
+        "completion_tokens": 36,
+        "total_tokens": 874,
+        "elapsed_ms": 4109,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "订货会"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p98553",
+          "当前用途": "订货会",
+          "副本": [
+            [
+              "r98551",
+              "预览",
+              "机位8"
+            ],
+            [
+              "r98552",
+              "发布",
+              "机位8"
+            ]
+          ],
+          "verified": {
+            "branch": "work-83-3100",
+            "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+          },
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            }
+          ],
+          "查询范围": {
+            "本次可见发布单列表": "已完整读取",
+            "成功单详情": "未查询"
+          }
+        }
+      ],
+      "tool_ms": 5.383
+    },
+    {
+      "input_digest": "660b2add3c44f69bdab441a72f573ac3770dd15c09e2aa654bb871c7a3b5d3d3",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1124,
+        "completion_tokens": 97,
+        "total_tokens": 1221,
+        "elapsed_ms": 3578,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-83-3100",
+            "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179",
+            "record": "无",
+            "result": "未知"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 7693,
+  "host": {
+    "tools": 1,
+    "operations": [
+      {
+        "lookup": "订货会"
+      },
+      {
+        "read": "r98552"
+      },
+      {
+        "history": "订货会"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1800": "r98551",
+      "3100": "r98552"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 1281,
+        "node": "node",
+        "project": 4515,
+        "replica": 3100,
+        "service_key": "slot-3100",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-9855"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 1281,
+      "node": "node",
+      "observed": 21,
+      "project": 4515,
+      "replica": 3100,
+      "request": "read-9855",
+      "revision": {
+        "branch": "work-83-3100",
+        "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+      },
+      "service": "slot-3100",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+    }
+  }
+}

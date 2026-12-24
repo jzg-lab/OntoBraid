@@ -1,0 +1,666 @@
+[
+  {
+    "model": "gpt-6.2-astra",
+    "seed": 17,
+    "order": [
+      "站点-77",
+      "站点-53",
+      "站点-20",
+      "站点-14",
+      "站点-90",
+      "站点-46"
+    ],
+    "target": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "observed": 21,
+      "project": 1566,
+      "replica": 5155,
+      "revision": {
+        "branch": "work-17-5155",
+        "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+      },
+      "service": "slot-5155",
+      "version": 1
+    },
+    "cases": {
+      "indexed": {
+        "file": "evidence/copy-first/016.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 2,
+        "tokens": 2185,
+        "tools_saved": 0,
+        "tokens_saved": -186
+      },
+      "unrelated": {
+        "file": "evidence/copy-first/024.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 2,
+        "tokens": 2050,
+        "tools_saved": 0,
+        "tokens_saved": -51
+      },
+      "moved": {
+        "file": "evidence/copy-first/032.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 4,
+        "tokens": 3561,
+        "tools_saved": -2,
+        "tokens_saved": -1562
+      },
+      "current": {
+        "file": "evidence/copy-first/040.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": true,
+        "mentioned": false,
+        "receipt_after": 3,
+        "tokens": 2747,
+        "tools_saved": -1,
+        "tokens_saved": -748
+      },
+      "hidden": {
+        "file": "evidence/copy-first/044.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 2,
+        "tokens": 1999,
+        "tools_saved": 0,
+        "tokens_saved": 0
+      }
+    }
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "seed": 83,
+    "order": [
+      "站点-95",
+      "站点-39",
+      "站点-89",
+      "站点-47",
+      "站点-42",
+      "站点-86"
+    ],
+    "target": {
+      "generation": 1,
+      "host": 1281,
+      "node": "node",
+      "observed": 21,
+      "project": 4515,
+      "replica": 3100,
+      "revision": {
+        "branch": "work-83-3100",
+        "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+      },
+      "service": "slot-3100",
+      "version": 1
+    },
+    "cases": {
+      "indexed": {
+        "file": "evidence/copy-first/008.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 2,
+        "tokens": 2182,
+        "tools_saved": 2,
+        "tokens_saved": 1408
+      },
+      "moved": {
+        "file": "evidence/copy-first/020.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 6,
+        "tokens": 5361,
+        "tools_saved": -2,
+        "tokens_saved": -1771
+      },
+      "current": {
+        "file": "evidence/copy-first/022.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": true,
+        "mentioned": false,
+        "receipt_after": 3,
+        "tokens": 2745,
+        "tools_saved": 1,
+        "tokens_saved": 845
+      },
+      "hidden": {
+        "file": "evidence/copy-first/025.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 4,
+        "tokens": 3590,
+        "tools_saved": 0,
+        "tokens_saved": 0
+      },
+      "unrelated": {
+        "file": "evidence/copy-first/027.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 4,
+        "tokens": 3675,
+        "tools_saved": 0,
+        "tokens_saved": -85
+      }
+    }
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "seed": 212,
+    "order": [
+      "站点-44",
+      "站点-87",
+      "站点-12",
+      "站点-60",
+      "站点-45",
+      "站点-59"
+    ],
+    "target": {
+      "generation": 1,
+      "host": 2513,
+      "node": "node",
+      "observed": 21,
+      "project": 4836,
+      "replica": 1919,
+      "revision": {
+        "branch": "work-212-1919",
+        "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+      },
+      "service": "slot-1919",
+      "version": 1
+    },
+    "cases": {
+      "unrelated": {
+        "file": "evidence/copy-first/011.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 8,
+        "tokens": 7394,
+        "tools_saved": -2,
+        "tokens_saved": -1966
+      },
+      "hidden": {
+        "file": "evidence/copy-first/015.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 6,
+        "tokens": 5428,
+        "tools_saved": 0,
+        "tokens_saved": 0
+      },
+      "current": {
+        "file": "evidence/copy-first/023.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": true,
+        "mentioned": false,
+        "receipt_after": 3,
+        "tokens": 2749,
+        "tools_saved": 3,
+        "tokens_saved": 2679
+      },
+      "indexed": {
+        "file": "evidence/copy-first/034.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 2,
+        "tokens": 2187,
+        "tools_saved": 4,
+        "tokens_saved": 3241
+      },
+      "moved": {
+        "file": "evidence/copy-first/043.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 8,
+        "tokens": 7394,
+        "tools_saved": -2,
+        "tokens_saved": -1966
+      }
+    }
+  },
+  {
+    "model": "gpt-6.2-astra",
+    "seed": 317,
+    "order": [
+      "站点-13",
+      "站点-93",
+      "站点-71",
+      "站点-90",
+      "站点-28",
+      "站点-94"
+    ],
+    "target": {
+      "generation": 1,
+      "host": 8492,
+      "node": "node",
+      "observed": 21,
+      "project": 5088,
+      "replica": 1363,
+      "revision": {
+        "branch": "work-317-1363",
+        "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+      },
+      "service": "slot-1363",
+      "version": 1
+    },
+    "cases": {
+      "moved": {
+        "file": "evidence/copy-first/004.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 8,
+        "tokens": 7392,
+        "tools_saved": -1,
+        "tokens_saved": -968
+      },
+      "hidden": {
+        "file": "evidence/copy-first/010.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 7,
+        "tokens": 6424,
+        "tools_saved": 0,
+        "tokens_saved": 0
+      },
+      "unrelated": {
+        "file": "evidence/copy-first/012.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 7,
+        "tokens": 6560,
+        "tools_saved": 0,
+        "tokens_saved": -136
+      },
+      "current": {
+        "file": "evidence/copy-first/042.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": true,
+        "mentioned": false,
+        "receipt_after": 3,
+        "tokens": 2749,
+        "tools_saved": 4,
+        "tokens_saved": 3675
+      },
+      "indexed": {
+        "file": "evidence/copy-first/045.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 2,
+        "tokens": 2187,
+        "tools_saved": 5,
+        "tokens_saved": 4237
+      }
+    }
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "seed": 17,
+    "order": [
+      "站点-77",
+      "站点-53",
+      "站点-20",
+      "站点-14",
+      "站点-90",
+      "站点-46"
+    ],
+    "target": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "observed": 21,
+      "project": 1566,
+      "replica": 5155,
+      "revision": {
+        "branch": "work-17-5155",
+        "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+      },
+      "service": "slot-5155",
+      "version": 1
+    },
+    "cases": {
+      "hidden": {
+        "file": "evidence/copy-first/000.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 2,
+        "tokens": 1999,
+        "tools_saved": 0,
+        "tokens_saved": 0
+      },
+      "unrelated": {
+        "file": "evidence/copy-first/019.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 4,
+        "tokens": 3561,
+        "tools_saved": -2,
+        "tokens_saved": -1562
+      },
+      "indexed": {
+        "file": "evidence/copy-first/028.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 2,
+        "tokens": 2185,
+        "tools_saved": 0,
+        "tokens_saved": -186
+      },
+      "moved": {
+        "file": "evidence/copy-first/033.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 4,
+        "tokens": 3561,
+        "tools_saved": -2,
+        "tokens_saved": -1562
+      },
+      "current": {
+        "file": "evidence/copy-first/038.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": true,
+        "mentioned": false,
+        "receipt_after": 3,
+        "tokens": 2747,
+        "tools_saved": -1,
+        "tokens_saved": -748
+      }
+    }
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "seed": 83,
+    "order": [
+      "站点-95",
+      "站点-39",
+      "站点-89",
+      "站点-47",
+      "站点-42",
+      "站点-86"
+    ],
+    "target": {
+      "generation": 1,
+      "host": 1281,
+      "node": "node",
+      "observed": 21,
+      "project": 4515,
+      "replica": 3100,
+      "revision": {
+        "branch": "work-83-3100",
+        "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+      },
+      "service": "slot-3100",
+      "version": 1
+    },
+    "cases": {
+      "moved": {
+        "file": "evidence/copy-first/001.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 6,
+        "tokens": 5361,
+        "tools_saved": -2,
+        "tokens_saved": -1771
+      },
+      "current": {
+        "file": "evidence/copy-first/003.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": true,
+        "mentioned": false,
+        "receipt_after": 3,
+        "tokens": 2745,
+        "tools_saved": 1,
+        "tokens_saved": 845
+      },
+      "hidden": {
+        "file": "evidence/copy-first/021.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 4,
+        "tokens": 3590,
+        "tools_saved": 0,
+        "tokens_saved": 0
+      },
+      "indexed": {
+        "file": "evidence/copy-first/030.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 2,
+        "tokens": 2182,
+        "tools_saved": 2,
+        "tokens_saved": 1408
+      },
+      "unrelated": {
+        "file": "evidence/copy-first/031.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 6,
+        "tokens": 5354,
+        "tools_saved": -2,
+        "tokens_saved": -1764
+      }
+    }
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "seed": 212,
+    "order": [
+      "站点-44",
+      "站点-87",
+      "站点-12",
+      "站点-60",
+      "站点-45",
+      "站点-59"
+    ],
+    "target": {
+      "generation": 1,
+      "host": 2513,
+      "node": "node",
+      "observed": 21,
+      "project": 4836,
+      "replica": 1919,
+      "revision": {
+        "branch": "work-212-1919",
+        "commit": "2dbee4d31ec4e270c1ee7c8b05aeaf2faa25ae24"
+      },
+      "service": "slot-1919",
+      "version": 1
+    },
+    "cases": {
+      "indexed": {
+        "file": "evidence/copy-first/005.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 2,
+        "tokens": 2187,
+        "tools_saved": 4,
+        "tokens_saved": 3241
+      },
+      "unrelated": {
+        "file": "evidence/copy-first/006.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 8,
+        "tokens": 7394,
+        "tools_saved": -2,
+        "tokens_saved": -1966
+      },
+      "hidden": {
+        "file": "evidence/copy-first/017.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 6,
+        "tokens": 5428,
+        "tools_saved": 0,
+        "tokens_saved": 0
+      },
+      "current": {
+        "file": "evidence/copy-first/035.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": true,
+        "mentioned": false,
+        "receipt_after": 3,
+        "tokens": 2749,
+        "tools_saved": 3,
+        "tokens_saved": 2679
+      },
+      "moved": {
+        "file": "evidence/copy-first/036.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 8,
+        "tokens": 7394,
+        "tools_saved": -2,
+        "tokens_saved": -1966
+      }
+    }
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "seed": 317,
+    "order": [
+      "站点-13",
+      "站点-93",
+      "站点-71",
+      "站点-90",
+      "站点-28",
+      "站点-94"
+    ],
+    "target": {
+      "generation": 1,
+      "host": 8492,
+      "node": "node",
+      "observed": 21,
+      "project": 5088,
+      "replica": 1363,
+      "revision": {
+        "branch": "work-317-1363",
+        "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+      },
+      "service": "slot-1363",
+      "version": 1
+    },
+    "cases": {
+      "unrelated": {
+        "file": "evidence/copy-first/013.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 8,
+        "tokens": 7392,
+        "tools_saved": -1,
+        "tokens_saved": -968
+      },
+      "moved": {
+        "file": "evidence/copy-first/014.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 8,
+        "tokens": 7392,
+        "tools_saved": -1,
+        "tokens_saved": -968
+      },
+      "current": {
+        "file": "evidence/copy-first/026.json",
+        "opened": true,
+        "followed": true,
+        "followed_target": true,
+        "mentioned": false,
+        "receipt_after": 3,
+        "tokens": 2749,
+        "tools_saved": 4,
+        "tokens_saved": 3675
+      },
+      "hidden": {
+        "file": "evidence/copy-first/037.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 7,
+        "tokens": 6424,
+        "tools_saved": 0,
+        "tokens_saved": 0
+      },
+      "indexed": {
+        "file": "evidence/copy-first/041.json",
+        "opened": false,
+        "followed": false,
+        "followed_target": false,
+        "mentioned": false,
+        "receipt_after": 2,
+        "tokens": 2187,
+        "tools_saved": 5,
+        "tokens_saved": 4237
+      }
+    }
+  }
+]

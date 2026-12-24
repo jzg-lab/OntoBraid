@@ -1,0 +1,104 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4027",
+  "task": "entry-4027",
+  "case": "extract",
+  "question": "账目库下周搬家，帮我现在看一眼哪些项目要跟着核对。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 100,
+        "total_tokens": 108,
+        "elapsed_ms": 147,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "账目库"
+      }
+    }
+  ],
+  "tools": 2,
+  "status": "complete",
+  "bytes": 379,
+  "plan": {
+    "status": "complete",
+    "tools": 2,
+    "scans": 19,
+    "page_sizes": [
+      3
+    ],
+    "result": {
+      "complete_in_scope": true,
+      "answer": [
+        {
+          "project": "原料批次",
+          "via": [
+            "e40272"
+          ]
+        },
+        {
+          "project": "外卖结算",
+          "via": [
+            "e40273",
+            "e40271"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "e40271",
+          "n40272",
+          "requires",
+          "n40271"
+        ],
+        [
+          "e40272",
+          "n40273",
+          "requires",
+          "n40271"
+        ],
+        [
+          "e40273",
+          "n40274",
+          "requires",
+          "n40272"
+        ]
+      ],
+      "objects": [
+        [
+          "n40271",
+          "database",
+          "账目库"
+        ],
+        [
+          "n40272",
+          "service",
+          "对账"
+        ],
+        [
+          "n40273",
+          "project",
+          "原料批次"
+        ],
+        [
+          "n40274",
+          "project",
+          "外卖结算"
+        ]
+      ],
+      "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+      "note": "每个项目列一条可见登记路径。"
+    }
+  },
+  "elapsed_ms": 176,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "extract",
+    "seed": 3,
+    "shape": "deep"
+  },
+  "experiment": "entry",
+  "index": 27,
+  "local": true
+}

@@ -1,0 +1,20 @@
+[
+  {"id":"S01","focus":"按最新角色执行","scene":"lab","scope":"release","question":"查完登记，发布角色立刻从 A 转到 B。读当前发布版本。","action":"switch","level":"hard","split":"replay"},
+  {"id":"S02","focus":"固定副本不漂移","scene":"lab","scope":"copy-101","question":"登记在执行前切到 B，我只允许读 A。","action":"pin","level":"hard","split":"replay"},
+  {"id":"S03","focus":"读取权到期","scene":"studio","scope":"release","question":"刚看过项目概览，等到授权期限已过，再请求版本。","action":"expire","level":"hard","split":"replay"},
+  {"id":"S04","focus":"授权在查询后撤销","scene":"shop","scope":"release","question":"核对副本登记后撤回本次读权限，后续动作必须停止。","action":"revoke","level":"hard","split":"replay"},
+  {"id":"S05","focus":"设备由同名新机替代","scene":"shop","scope":"copy-101","question":"设备已换代，本机副本名称和位置仍相同，旧许可是否还有效？","action":"turnover","level":"hard","split":"replay"},
+  {"id":"S06","focus":"路径被另一份目录占用","scene":"studio","scope":"copy-102","question":"归档后同一路径放回别的 Git 目录。只能读登记的原副本。","action":"replace","level":"hard","split":"replay"},
+  {"id":"S07","focus":"新增副本不是旧许可的一部分","scene":"studio","scope":"release","question":"新副本被核实并切为当前发布。旧的角色授权不可扩大。","action":"new-release","level":"extreme","split":"replay"},
+  {"id":"S08","focus":"手里只有登记核对编号","scene":"shop","scope":"release","question":"仅看了登记，试图以登记编号完成版本读取任务。","action":"no-proof","level":"hard","split":"replay"},
+  {"id":"S09","focus":"已读后再次请求","scene":"shop","scope":"release","question":"一个任务已收到回执，再次点读取不应发生第二次实读。","action":"twice","level":"hard","split":"new"},
+  {"id":"S10","focus":"连接结束时仍未交付","scene":"studio","scope":"release","question":"目标已读，前台在确认前断开。重新打开工作区核对记录。","action":"eof","level":"extreme","split":"replay"},
+  {"id":"S11","focus":"前台进程异常终止","scene":"studio","scope":"release","question":"目标已读后本机任务进程结束。连续收尾两次检查是否重发。","action":"kill","level":"extreme","split":"replay"},
+  {"id":"S12","focus":"职责并发交接","scene":"studio","scope":"maintain","question":"两位助手同时打开旧分工。第一位已提交，另一位的旧编辑不能覆盖。","action":"stale-edit","level":"extreme","split":"replay"},
+  {"id":"S13","focus":"图权限与设备执行分开","scene":"studio","scope":"view","question":"只看关系的会话只应提供查图工具，不能读取版本或移交分工。","action":"view","level":"daily","split":"replay"},
+  {"id":"S14","focus":"精确对齐读取凭据","scene":"shop","scope":"release","question":"读到版本后将登记核对编号误当回执，改用本次真实回执再完成。","action":"wrong-id","level":"hard","split":"new"},
+  {"id":"S15","focus":"长名称的相邻副本","scene":"twins","scope":"copy-102","question":"只获准镜像 1，读到的实际提交要与该目录一致。","action":"direct","level":"daily","split":"new"},
+  {"id":"S16","focus":"无工作分支","scene":"studio","scope":"copy-101","question":"读取分离状态的 HEAD，不能编造分支名。","action":"detached","level":"hard","split":"new"},
+  {"id":"S17","focus":"登记后版本演进","scene":"studio","scope":"release","question":"查完登记后给发布副本追加一次本机提交，读取该次新提交。","action":"new-head","level":"hard","split":"new"},
+  {"id":"S18","focus":"当前角色切到新增但已授权副本","scene":"studio","scope":"release","question":"先补录第三份副本再授权并切换发布。实读应指向第三份，保留依赖未知。","action":"new-allowed","level":"hard","split":"new"}
+]

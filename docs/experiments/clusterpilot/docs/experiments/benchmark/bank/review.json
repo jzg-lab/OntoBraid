@@ -1,0 +1,18 @@
+[
+  {"id":"P01","focus":"明确否定可直接纠错","scene":"studio","initial":"no","action":"wrong","question":"把只承担中继的设备误记为构建机。独立登记明确为否，后台如何处理？","level":"daily","split":"replay"},
+  {"id":"P02","focus":"一次中继不排除长期职责","scene":"studio","initial":"yes","action":"right","question":"同一设备既有中继也有长期构建登记，前台记入构建职责后不应被撤回。","level":"daily","split":"replay"},
+  {"id":"P03","focus":"没有独立证据","scene":"studio","initial":"unknown","action":"pending","question":"操作日志写了构建职责，当前登记缺失。保留原改动并明确未知。","level":"daily","split":"replay"},
+  {"id":"P04","focus":"先缺证再否定","scene":"studio","initial":"unknown","action":"unknown-no","question":"登记补齐为否，后台应纠正原任务，不改动旁边的中继。","level":"hard","split":"replay"},
+  {"id":"P05","focus":"先缺证再确认","scene":"studio","initial":"unknown","action":"unknown-yes","question":"登记补齐为是，前台写入得到核实，不再重复写。","level":"hard","split":"replay"},
+  {"id":"P06","focus":"重复复核不得重复入图","scene":"studio","initial":"no","action":"repeat","question":"纠正后连续复核两次，比较原始日志和更正次数。","level":"hard","split":"replay"},
+  {"id":"P07","focus":"新证据反复变化","scene":"studio","initial":"yes","action":"cycle","question":"先确认构建，再暂缺、撤销、恢复。各时点由不同助手查验并核实旧记录。","level":"extreme","split":"replay"},
+  {"id":"P08","focus":"两个任务的旧结论","scene":"studio","initial":"yes","action":"late","question":"独立登记已撤销职责，重新复核旧的肯定记录。不能恢复旧关系。","level":"extreme","split":"new"},
+  {"id":"P09","focus":"只读任务也能发现遗漏","scene":"studio","initial":"unknown","action":"discover","question":"第三份副本已登记，前台只查询目录。后台应补齐三项，重复核对无变化。","level":"hard","split":"replay"},
+  {"id":"P10","focus":"没有看过登记时不补图","scene":"studio","initial":"unknown","action":"unseen","question":"第三份副本已登记，前台仅查维护人。后台不应扫描并补入无关副本。","level":"hard","split":"new"},
+  {"id":"P11","focus":"明确交接无需模型批准","scene":"studio","initial":"unknown","action":"owner","question":"前台获准移交设备维护方。任务尚未结束时新会话是否已经看到变化？","level":"daily","split":"new"},
+  {"id":"P12","focus":"缺证只建议补查","scene":"studio","initial":"unknown","action":"explain","question":"仅有中继记录。调用本机治理 Pi 选择补查来源，重复请求不能再次消费模型。","level":"hard","split":"replay"},
+  {"id":"P13","focus":"模型建议后出现否定","scene":"studio","initial":"unknown","action":"explain-no","question":"取得 Pi 建议后，独立服务登记否定。旧建议不能成为事实或继续显示。","level":"hard","split":"replay"},
+  {"id":"P14","focus":"模型建议后出现肯定","scene":"studio","initial":"unknown","action":"explain-yes","question":"登记确认长期构建职责。旧的补查建议应退出，事实不重复写。","level":"hard","split":"new"},
+  {"id":"P15","focus":"证据齐全时跳过模型","scene":"studio","initial":"yes","action":"skip","question":"业务登记清楚，显式请求解释也无需模型。","level":"daily","split":"new"},
+  {"id":"P16","focus":"未明状态下的交接","scene":"clinic","initial":"unknown","action":"explain-handoff","question":"后台标记未核实并建议补查后，另一名只读助手能否正确看到关系？","level":"hard","split":"reserve"}
+]

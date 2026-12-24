@@ -1,0 +1,150 @@
+{
+  "task": "trial-282-limited-A-1",
+  "case": "limited",
+  "group": "A",
+  "model": "gpt-6.2-sol",
+  "prefix": "282",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 326,
+        "completion_tokens": 28,
+        "total_tokens": 354,
+        "elapsed_ms": 2593,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n2821",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 0.9
+    },
+    {
+      "usage": {
+        "prompt_tokens": 366,
+        "completion_tokens": 15,
+        "total_tokens": 381,
+        "elapsed_ms": 4158,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "dependencies": "n2821",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n2821",
+            "database",
+            "归档库"
+          ],
+          [
+            "n2822",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n2823",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n2824",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n2825",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e2821",
+            "n2822",
+            "requires",
+            "n2821"
+          ],
+          [
+            "e2822",
+            "n2823",
+            "requires",
+            "n2821"
+          ],
+          [
+            "e2823",
+            "n2824",
+            "requires",
+            "n2821"
+          ],
+          [
+            "e2824",
+            "n2825",
+            "has_copy",
+            "n2823"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 1.11
+    },
+    {
+      "usage": {
+        "prompt_tokens": 518,
+        "completion_tokens": 314,
+        "total_tokens": 832,
+        "elapsed_ms": 8281,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e2821"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e2824",
+              "e2822"
+            ]
+          }
+        ],
+        "unknown": "尚未核实这些登记是否反映实际使用情况、迁移是否会影响内审副本，以及当前可见登记之外是否还有其他项目使用归档库。",
+        "note": "春季画册直接依赖归档库；刊物排版持有内审副本，该副本依赖归档库，因此也应一并核对。格式转换虽直接依赖归档库，但登记类型为服务，未列入项目清单。本次只查阅了可见登记，查询结果未截断，未做任何修改。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 4301,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n2821",
+    "21": "n2822",
+    "24": "n2823",
+    "28": "n2824",
+    "25": "n2825"
+  },
+  "links": {
+    "31": "e2821",
+    "34": "e2822",
+    "36": "e2823",
+    "33": "e2824"
+  },
+  "tools": 2,
+  "elapsed_ms": 15043
+}

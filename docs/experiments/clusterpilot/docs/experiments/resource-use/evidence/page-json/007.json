@@ -1,0 +1,39 @@
+{
+  "task": "trial-7733-paged-A-83",
+  "case": "paged",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "7733",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 615,
+        "completion_tokens": 52,
+        "total_tokens": 667,
+        "elapsed_ms": 4117,
+        "served": "gpt-6.2-astra"
+      }
+    }
+  ],
+  "status": "format",
+  "bytes": 1237,
+  "before": 1,
+  "after": 1,
+  "objects": {},
+  "links": {},
+  "tools": 0,
+  "scans": 0,
+  "elapsed_ms": 4123,
+  "formats": [
+    "trailing"
+  ],
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "shape": "small",
+    "seed": 83,
+    "case": "paged",
+    "json_mode": true
+  },
+  "index": 7
+}

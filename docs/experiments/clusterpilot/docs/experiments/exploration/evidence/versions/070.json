@@ -1,0 +1,134 @@
+{
+  "job": {
+    "case": "sage",
+    "method": "steps",
+    "model": "gpt-6.2-astra",
+    "native": true,
+    "version": true
+  },
+  "prefix": "7869",
+  "question": "只读查一下帆影「公益日」站点的发布版本，给我分支和完整提交号。再对照最近一次成功发布单，看是否一致，哪一项不同。核实不到的别猜。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "498394dc96c4470d68ecf1be042f8c7bccf780a9ad53785b1e9e347cc962bfc5",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 960,
+        "completion_tokens": 31,
+        "total_tokens": 991,
+        "elapsed_ms": 3326,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "lookup": "公益日"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p78695",
+          "当前用途": "公益日",
+          "副本": [
+            [
+              "r78691",
+              "预览",
+              "机位15"
+            ],
+            [
+              "r78692",
+              "发布",
+              "机位15"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 1.029
+    },
+    {
+      "input_digest": "76d4e14a116b2f3059a81bd8fbc650f198f3dc1145508b0979d3542e265f5461",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1076,
+        "completion_tokens": 32,
+        "total_tokens": 1108,
+        "elapsed_ms": 2784,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "read": "r78692"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "error": "denied"
+        }
+      ],
+      "tool_ms": 5.076
+    },
+    {
+      "input_digest": "6b4bf7a808ae4e91b3e5b67d2808739cc93122c01e40e80d8bc03ee748724bed",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1135,
+        "completion_tokens": 58,
+        "total_tokens": 1193,
+        "elapsed_ms": 5540,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "无",
+            "commit": "无",
+            "record": "无",
+            "result": "denied"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 11657,
+  "host": {
+    "tools": 2,
+    "operations": [
+      {
+        "lookup": "公益日"
+      },
+      {
+        "read": "r78692"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1392": "r78691",
+      "1919": "r78692"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 2513,
+        "node": "node",
+        "project": 4836,
+        "replica": 1919,
+        "service_key": "slot-1919",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-7869"
+    },
+    "receipt": {
+      "error": "denied"
+    },
+    "stop": "denied",
+    "verified": null
+  }
+}

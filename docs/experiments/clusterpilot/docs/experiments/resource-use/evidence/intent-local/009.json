@@ -1,0 +1,39 @@
+{
+  "task": "intent-4009",
+  "prefix": "4009",
+  "case": "missing",
+  "model": "qwen2.5-1.5b-local",
+  "status": "outside_scope",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 114,
+        "total_tokens": 130,
+        "elapsed_ms": 242,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "brand": "青柚",
+        "use": "用途名",
+        "role": "发布"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "查一下青柚的站点，发布副本的版本是什么？",
+  "bytes": 426,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 242,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "missing",
+    "seed": 17,
+    "interface": "intent"
+  },
+  "experiment": "intent",
+  "index": 9,
+  "local": true
+}

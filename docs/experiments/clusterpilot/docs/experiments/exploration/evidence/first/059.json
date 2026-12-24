@@ -1,0 +1,193 @@
+{
+  "job": {
+    "case": "restricted",
+    "method": "free",
+    "model": "gpt-6.2-sol"
+  },
+  "prefix": "8432",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "18ec6dffcbcb2b36334a82d1c8ed8ed52a7a2d688e505627f49ebf2d54b7b4cb",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1969,
+        "completion_tokens": 71,
+        "total_tokens": 2040,
+        "elapsed_ms": 3259,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "bundle": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n84321",
+                "database",
+                "归档库"
+              ],
+              [
+                "n84322",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n84323",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n84324",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n84325",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e84321",
+                "n84322",
+                "requires",
+                "n84321"
+              ],
+              [
+                "e84322",
+                "n84323",
+                "requires",
+                "n84321"
+              ],
+              [
+                "e84323",
+                "n84324",
+                "requires",
+                "n84321"
+              ],
+              [
+                "e84324",
+                "n84325",
+                "has_copy",
+                "n84323"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ]
+          ],
+          "change": [
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 2.367
+    },
+    {
+      "input_digest": "efe0f2c29c6fb8c991c28e0a1f938ae67573ffb74cd6cf72fc1c3368994eda00",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 2367,
+        "completion_tokens": 180,
+        "total_tokens": 2547,
+        "elapsed_ms": 3662,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e84321"
+            ],
+            "state": "在用",
+            "proof": [
+              "r61"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e84324",
+              "e84322"
+            ],
+            "state": "已迁",
+            "proof": [
+              "c54"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 6924,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n84321",
+      "21": "n84322",
+      "24": "n84323",
+      "28": "n84324",
+      "25": "n84325"
+    },
+    "links": {
+      "31": "e84321",
+      "34": "e84322",
+      "36": "e84323",
+      "33": "e84324"
+    },
+    "tools": 1,
+    "graph_reads": [
+      [
+        "search",
+        7
+      ],
+      [
+        "dependencies",
+        4
+      ]
+    ],
+    "tables": 2,
+    "scans": 11
+  }
+}

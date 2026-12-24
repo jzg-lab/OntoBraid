@@ -1,0 +1,37 @@
+{
+  "task": "intent-4007",
+  "prefix": "4007",
+  "case": "defer",
+  "model": "qwen2.5-1.5b-local",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 121,
+        "total_tokens": 127,
+        "elapsed_ms": 120,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "skip": true
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "帆影公益日的预览，别给我发布副本的版本。只读查一下。",
+  "bytes": 444,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 120,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "defer",
+    "seed": 212,
+    "interface": "holdout"
+  },
+  "experiment": "holdout",
+  "index": 7,
+  "local": true
+}

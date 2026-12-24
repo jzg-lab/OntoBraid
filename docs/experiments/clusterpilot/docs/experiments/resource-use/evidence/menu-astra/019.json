@@ -1,0 +1,36 @@
+{
+  "task": "intent-7288",
+  "prefix": "7288",
+  "case": "cancelled",
+  "model": "gpt-6.2-astra",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 269,
+        "completion_tokens": 13,
+        "total_tokens": 282,
+        "elapsed_ms": 5805,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "choice": "不执行"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "本来打算查岚山的周年庆站点的发布分支和提交号，算了，取消这次查询。",
+  "bytes": 547,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 5805,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "case": "cancelled",
+    "seed": 317,
+    "interface": "menu"
+  },
+  "index": 19
+}

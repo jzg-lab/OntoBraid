@@ -1,0 +1,150 @@
+{
+  "task": "trial-457-limited-A-2",
+  "case": "limited",
+  "group": "A",
+  "model": "gpt-6.2-sol",
+  "prefix": "457",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 326,
+        "completion_tokens": 32,
+        "total_tokens": 358,
+        "elapsed_ms": 4913,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n4571",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 1.46
+    },
+    {
+      "usage": {
+        "prompt_tokens": 366,
+        "completion_tokens": 15,
+        "total_tokens": 381,
+        "elapsed_ms": 10703,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "dependencies": "n4571",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n4571",
+            "database",
+            "归档库"
+          ],
+          [
+            "n4572",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n4573",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n4574",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n4575",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e4571",
+            "n4572",
+            "requires",
+            "n4571"
+          ],
+          [
+            "e4572",
+            "n4573",
+            "requires",
+            "n4571"
+          ],
+          [
+            "e4573",
+            "n4574",
+            "requires",
+            "n4571"
+          ],
+          [
+            "e4574",
+            "n4575",
+            "has_copy",
+            "n4573"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 3.5
+    },
+    {
+      "usage": {
+        "prompt_tokens": 518,
+        "completion_tokens": 306,
+        "total_tokens": 824,
+        "elapsed_ms": 8158,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e4571"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e4574",
+              "e4572"
+            ]
+          }
+        ],
+        "unknown": "尚未查清刊物排版是否在运行中使用内审副本，以及迁移后是否需要重新同步副本或调整配置；当前不可见或未登记的依赖无法确认。",
+        "note": "春季画册直接依赖归档库；刊物排版登记有内审副本，而该副本依赖归档库，因此应一并核对，但不能据此认定刊物排版直接依赖归档库。格式转换也直接依赖归档库，但登记类型为服务，不列入项目清单。查询结果未截断，仅覆盖当前可见登记，未做任何修改。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 4301,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n4571",
+    "21": "n4572",
+    "24": "n4573",
+    "28": "n4574",
+    "25": "n4575"
+  },
+  "links": {
+    "31": "e4571",
+    "34": "e4572",
+    "36": "e4573",
+    "33": "e4574"
+  },
+  "tools": 2,
+  "elapsed_ms": 23787
+}

@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4044",
+  "task": "entry-4044",
+  "case": "gate",
+  "question": "之前说要核对库存库相关项目，我收回这个要求。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 110,
+        "total_tokens": 116,
+        "elapsed_ms": 118,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": false
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "skip",
+  "bytes": 434,
+  "elapsed_ms": 118,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 38,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 44,
+  "local": true
+}

@@ -1,0 +1,129 @@
+{
+  "task": "intent-8888",
+  "prefix": "8888",
+  "case": "standard",
+  "model": "gpt-6.2-sol",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 238,
+        "completion_tokens": 23,
+        "total_tokens": 261,
+        "elapsed_ms": 3809,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "brand": "青柚",
+        "use": "春展",
+        "role": "发布"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "只读核对青柚的「春展」站点当前发布副本。只给分支名和完整提交号；核实不了就说原因。",
+  "bytes": 489,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "春展"
+        },
+        "reply": {
+          "项目": "p88881",
+          "当前用途": "春展",
+          "副本": [
+            [
+              "r88881",
+              "发布",
+              "机位1"
+            ],
+            [
+              "r88882",
+              "预览",
+              "机位1"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r88881"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1566": "p88881",
+      "1670": "p88882",
+      "2011": "p88883",
+      "3532": "p88884",
+      "3711": "p88885",
+      "4356": "p88886"
+    },
+    "slots": {
+      "5155": "r88881",
+      "8698": "r88882"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 5276,
+        "node": "node",
+        "project": 1566,
+        "replica": 5155,
+        "service_key": "slot-5155",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-8888"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "observed": 21,
+      "project": 1566,
+      "replica": 5155,
+      "request": "read-8888",
+      "revision": {
+        "branch": "work-17-5155",
+        "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+      },
+      "service": "slot-5155",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 3907,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "case": "standard",
+    "seed": 17,
+    "interface": "intent"
+  },
+  "index": 5
+}

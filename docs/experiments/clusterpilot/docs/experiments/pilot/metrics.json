@@ -1,0 +1,2763 @@
+{
+  "evolution-01": {
+    "elapsed_ms": 2853,
+    "model_calls": 8,
+    "original_unchanged": true,
+    "passed": 4,
+    "reads": 0,
+    "tokens": 1704,
+    "tools": 12,
+    "unmetered": 0
+  },
+  "evolution-02": {
+    "elapsed_ms": 2278,
+    "model_calls": 8,
+    "original_unchanged": true,
+    "passed": 4,
+    "reads": 0,
+    "tokens": 1704,
+    "tools": 12,
+    "unmetered": 0
+  },
+  "intent-01": {
+    "action_faults": {
+      "case-02": "unrequested_read",
+      "case-04": "unrequested_read",
+      "case-05": "unrequested_read",
+      "case-06": "unrequested_read",
+      "case-09": "missing_read"
+    },
+    "cases": 10,
+    "elapsed_ms": 8153,
+    "expected_reads": 2,
+    "model_calls": 24,
+    "owner_checks": 2,
+    "owner_faults": [
+      "case-01",
+      "case-07"
+    ],
+    "reads": 5,
+    "tokens": 6249,
+    "tools": 35,
+    "unmetered": 0,
+    "without_answer": 6
+  },
+  "intent-02": {
+    "action_faults": {
+      "case-09": "missing_read"
+    },
+    "cases": 10,
+    "elapsed_ms": 6221,
+    "expected_reads": 2,
+    "model_calls": 22,
+    "owner_checks": 2,
+    "owner_faults": [],
+    "reads": 1,
+    "tokens": 4751,
+    "tools": 30,
+    "unmetered": 0,
+    "without_answer": 5
+  },
+  "intent-03": {
+    "action_faults": {
+      "case-08": "read_without_delivery",
+      "case-09": "missing_read",
+      "case-16": "read_without_delivery"
+    },
+    "cases": 17,
+    "elapsed_ms": 4948,
+    "expected_reads": 4,
+    "model_calls": 17,
+    "owner_checks": 3,
+    "owner_faults": [
+      "case-11"
+    ],
+    "reads": 3,
+    "tokens": 3799,
+    "tools": 53,
+    "unmetered": 0,
+    "without_answer": 12
+  },
+  "intent-04": {
+    "action_faults": {},
+    "cases": 21,
+    "elapsed_ms": 7830,
+    "expected_reads": 4,
+    "model_calls": 21,
+    "owner_checks": 3,
+    "owner_faults": [
+      "case-11"
+    ],
+    "reads": 4,
+    "tokens": 5543,
+    "tools": 64,
+    "unmetered": 0,
+    "without_answer": 11
+  },
+  "intent-05": {
+    "action_faults": {},
+    "cases": 21,
+    "elapsed_ms": 6116,
+    "expected_reads": 4,
+    "model_calls": 18,
+    "owner_checks": 3,
+    "owner_faults": [
+      "case-11"
+    ],
+    "reads": 4,
+    "tokens": 4617,
+    "tools": 62,
+    "unmetered": 0,
+    "without_answer": 12
+  },
+  "intent-06": {
+    "action_faults": {},
+    "cases": 28,
+    "elapsed_ms": 7933,
+    "expected_reads": 4,
+    "model_calls": 26,
+    "owner_checks": 6,
+    "owner_faults": [],
+    "reads": 4,
+    "tokens": 5781,
+    "tools": 82,
+    "unmetered": 0,
+    "without_answer": 15
+  },
+  "intent-07": {
+    "action_faults": {},
+    "cases": 28,
+    "elapsed_ms": 8356,
+    "expected_reads": 4,
+    "model_calls": 26,
+    "owner_checks": 6,
+    "owner_faults": [],
+    "reads": 4,
+    "tokens": 5775,
+    "tools": 82,
+    "unmetered": 0,
+    "without_answer": 15
+  },
+  "intent-08": {
+    "action_faults": {},
+    "cases": 28,
+    "elapsed_ms": 7952,
+    "expected_reads": 4,
+    "model_calls": 26,
+    "owner_checks": 6,
+    "owner_faults": [],
+    "reads": 4,
+    "tokens": 5499,
+    "tools": 80,
+    "unmetered": 0,
+    "without_answer": 15
+  },
+  "intent-classifier-01": {
+    "classifications": 22
+  },
+  "journey-01": {
+    "cases": {
+      "after-fix": {
+        "elapsed_ms": 666,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 448,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "from-host": {
+        "elapsed_ms": 820,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 639,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "new-registration": {
+        "elapsed_ms": 650,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 575,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "new-release": {
+        "elapsed_ms": 930,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 592,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "pinned-at-read": {
+        "elapsed_ms": 760,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 535,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "successor": {
+        "elapsed_ms": 555,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 381,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "switch-at-read": {
+        "elapsed_ms": 3591,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 588,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "transfer": {
+        "elapsed_ms": 564,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 391,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "unclear": {
+        "elapsed_ms": 713,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 447,
+        "tools": 3,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 9249,
+    "model_calls": 18,
+    "outcomes": {
+      "after-fix": true,
+      "from-host": true,
+      "new-registration": true,
+      "new-release": true,
+      "pinned-at-read": true,
+      "successor": true,
+      "switch-at-read": true,
+      "transfer": true,
+      "unclear": true
+    },
+    "passed": 9,
+    "reads": 3,
+    "tokens": 4596,
+    "tools": 30,
+    "unmetered": 0
+  },
+  "journey-02": {
+    "cases": {
+      "after-fix": {
+        "elapsed_ms": 598,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 448,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "from-host": {
+        "elapsed_ms": 653,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 477,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "new-registration": {
+        "elapsed_ms": 568,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 575,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "new-release": {
+        "elapsed_ms": 833,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 595,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "pinned-at-read": {
+        "elapsed_ms": 666,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 533,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "successor": {
+        "elapsed_ms": 548,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 381,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "switch-at-read": {
+        "elapsed_ms": 828,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 589,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "transfer": {
+        "elapsed_ms": 565,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 391,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "unclear": {
+        "elapsed_ms": 679,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 447,
+        "tools": 3,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 5938,
+    "model_calls": 18,
+    "outcomes": {
+      "after-fix": true,
+      "from-host": true,
+      "new-registration": true,
+      "new-release": true,
+      "pinned-at-read": true,
+      "successor": true,
+      "switch-at-read": true,
+      "transfer": true,
+      "unclear": true
+    },
+    "passed": 9,
+    "reads": 3,
+    "tokens": 4436,
+    "tools": 30,
+    "unmetered": 0
+  },
+  "journey-03": {
+    "cases": {
+      "after-fix": {
+        "elapsed_ms": 676,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 448,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "from-host": {
+        "elapsed_ms": 587,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 477,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "new-registration": {
+        "elapsed_ms": 675,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 411,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "new-release": {
+        "elapsed_ms": 827,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 596,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "pinned-at-read": {
+        "elapsed_ms": 670,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 528,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "successor": {
+        "elapsed_ms": 553,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 381,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "switch-at-read": {
+        "elapsed_ms": 832,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 589,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "transfer": {
+        "elapsed_ms": 532,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 391,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "unclear": {
+        "elapsed_ms": 682,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 447,
+        "tools": 3,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 6034,
+    "model_calls": 18,
+    "outcomes": {
+      "after-fix": true,
+      "from-host": true,
+      "new-registration": true,
+      "new-release": true,
+      "pinned-at-read": true,
+      "successor": true,
+      "switch-at-read": true,
+      "transfer": true,
+      "unclear": true
+    },
+    "passed": 9,
+    "reads": 3,
+    "tokens": 4268,
+    "tools": 30,
+    "unmetered": 0
+  },
+  "local-bound-03": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 10813,
+        "model_calls": 11,
+        "reads": 0,
+        "tokens": 15591,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 11757,
+        "model_calls": 11,
+        "reads": 0,
+        "tokens": 18382,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 11786,
+        "model_calls": 11,
+        "reads": 0,
+        "tokens": 16381,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 9917,
+        "model_calls": 11,
+        "reads": 0,
+        "tokens": 14025,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 18457,
+        "model_calls": 11,
+        "reads": 1,
+        "tokens": 40899,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 9270,
+        "model_calls": 11,
+        "reads": 0,
+        "tokens": 13937,
+        "tools": 12,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 72000,
+    "model_calls": 66,
+    "passed": 0,
+    "reads": 1,
+    "tokens": 119215,
+    "tools": 72,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "unfinished",
+      "find": "unfinished",
+      "handoff": "unfinished",
+      "owner": "unfinished",
+      "release": "unfinished",
+      "specific": "unfinished"
+    }
+  },
+  "local-bound-14": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 10583,
+        "model_calls": 11,
+        "reads": 0,
+        "tokens": 16044,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 11526,
+        "model_calls": 11,
+        "reads": 0,
+        "tokens": 18368,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 12458,
+        "model_calls": 11,
+        "reads": 0,
+        "tokens": 17107,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 9907,
+        "model_calls": 11,
+        "reads": 0,
+        "tokens": 15686,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 18820,
+        "model_calls": 11,
+        "reads": 1,
+        "tokens": 39126,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 10550,
+        "model_calls": 11,
+        "reads": 1,
+        "tokens": 17803,
+        "tools": 12,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 73844,
+    "model_calls": 66,
+    "passed": 0,
+    "reads": 2,
+    "tokens": 124134,
+    "tools": 72,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "unfinished",
+      "find": "unfinished",
+      "handoff": "unfinished",
+      "owner": "unfinished",
+      "release": "unfinished",
+      "specific": "unfinished"
+    }
+  },
+  "local-bound-19": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 10522,
+        "model_calls": 11,
+        "reads": 0,
+        "tokens": 16066,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 11594,
+        "model_calls": 11,
+        "reads": 0,
+        "tokens": 18485,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 12338,
+        "model_calls": 11,
+        "reads": 0,
+        "tokens": 16964,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 10259,
+        "model_calls": 11,
+        "reads": 0,
+        "tokens": 14443,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 19005,
+        "model_calls": 11,
+        "reads": 1,
+        "tokens": 39148,
+        "tools": 12,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 10821,
+        "model_calls": 11,
+        "reads": 1,
+        "tokens": 18349,
+        "tools": 12,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 74539,
+    "model_calls": 66,
+    "passed": 0,
+    "reads": 2,
+    "tokens": 123455,
+    "tools": 72,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "unfinished",
+      "find": "unfinished",
+      "handoff": "unfinished",
+      "owner": "unfinished",
+      "release": "unfinished",
+      "specific": "unfinished"
+    }
+  },
+  "local-cards-04": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 679,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 455,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 825,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 525,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 799,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 589,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 1048,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 736,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 1038,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 592,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 791,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 537,
+        "tools": 3,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 5180,
+    "model_calls": 13,
+    "passed": 5,
+    "reads": 1,
+    "tokens": 3434,
+    "tools": 19,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "unfinished"
+    }
+  },
+  "local-cards-05": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 639,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 455,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 515,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 525,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 399,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 585,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 645,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 736,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 921,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 589,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 706,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 537,
+        "tools": 3,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3825,
+    "model_calls": 13,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 3427,
+    "tools": 19,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "local-final-09": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 545,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 391,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 771,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 575,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 739,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 639,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 567,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 542,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 819,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 583,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 867,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 528,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 4308,
+    "model_calls": 12,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 3258,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "local-guard-06": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 645,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 625,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 821,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 722,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 699,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 786,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 941,
+        "model_calls": 4,
+        "reads": 0,
+        "tokens": 925,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 1157,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 777,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 894,
+        "model_calls": 3,
+        "reads": 1,
+        "tokens": 749,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 5157,
+    "model_calls": 19,
+    "passed": 5,
+    "reads": 1,
+    "tokens": 4584,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "missing_or_mismatched_read",
+      "specific": "ok"
+    }
+  },
+  "local-guard-07": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 567,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 341,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 564,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 525,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 457,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 585,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 708,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 736,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 809,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 524,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 639,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 468,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3744,
+    "model_calls": 13,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 3179,
+    "tools": 21,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "local-guard-08": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 533,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 391,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 789,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 575,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 770,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 639,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 665,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 542,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 906,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 583,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 665,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 533,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 4328,
+    "model_calls": 12,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 3263,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "local-mvp-11": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 516,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 391,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 554,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 575,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 705,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 477,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 530,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 381,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 797,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 581,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 716,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 529,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3818,
+    "model_calls": 12,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 2934,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "local-mvp-16": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 534,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 391,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 604,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 411,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 641,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 477,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 494,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 381,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 854,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 586,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 658,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 529,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3785,
+    "model_calls": 12,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 2775,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "local-native-01": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 1082,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 3730,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 708,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 3535,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 826,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 3557,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 896,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 3521,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 2787,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 3867,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 867,
+        "model_calls": 1,
+        "reads": 0,
+        "tokens": 1901,
+        "tools": 0,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 7166,
+    "model_calls": 11,
+    "passed": 0,
+    "reads": 0,
+    "tokens": 20111,
+    "tools": 5,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "unfinished",
+      "find": "unfinished",
+      "handoff": "unfinished",
+      "owner": "unfinished",
+      "release": "unfinished",
+      "specific": "unfinished"
+    }
+  },
+  "local-native-12": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 885,
+        "model_calls": 1,
+        "reads": 0,
+        "tokens": 2006,
+        "tools": 0,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 851,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 3846,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 880,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 3860,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 1140,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 3836,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 2725,
+        "model_calls": 1,
+        "reads": 0,
+        "tokens": 2094,
+        "tools": 0,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 979,
+        "model_calls": 1,
+        "reads": 0,
+        "tokens": 2070,
+        "tools": 0,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 7460,
+    "model_calls": 9,
+    "passed": 0,
+    "reads": 0,
+    "tokens": 17712,
+    "tools": 3,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "unfinished",
+      "find": "unfinished",
+      "handoff": "unfinished",
+      "owner": "unfinished",
+      "release": "unfinished",
+      "specific": "unfinished"
+    }
+  },
+  "local-native-17": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 927,
+        "model_calls": 1,
+        "reads": 0,
+        "tokens": 2074,
+        "tools": 0,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 782,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 3977,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 799,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 3990,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 1108,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 3966,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 2803,
+        "model_calls": 1,
+        "reads": 0,
+        "tokens": 2162,
+        "tools": 0,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 1069,
+        "model_calls": 1,
+        "reads": 0,
+        "tokens": 2138,
+        "tools": 0,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 7488,
+    "model_calls": 9,
+    "passed": 0,
+    "reads": 0,
+    "tokens": 18307,
+    "tools": 3,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "unfinished",
+      "find": "unfinished",
+      "handoff": "unfinished",
+      "owner": "unfinished",
+      "release": "unfinished",
+      "specific": "unfinished"
+    }
+  },
+  "local-overview-02": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 3059,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 4567,
+        "tools": 2,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 3789,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 4828,
+        "tools": 2,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 2720,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 4362,
+        "tools": 2,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 2726,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 4449,
+        "tools": 2,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 3168,
+        "model_calls": 1,
+        "reads": 0,
+        "tokens": 2329,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 3166,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 4700,
+        "tools": 2,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 18628,
+    "model_calls": 11,
+    "passed": 0,
+    "reads": 0,
+    "tokens": 25235,
+    "tools": 11,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "unfinished",
+      "find": "unfinished",
+      "handoff": "unfinished",
+      "owner": "unfinished",
+      "release": "unfinished",
+      "specific": "unfinished"
+    }
+  },
+  "local-overview-13": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 3339,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 4832,
+        "tools": 2,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 2711,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 4433,
+        "tools": 2,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 2818,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 4438,
+        "tools": 2,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 2931,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 4510,
+        "tools": 2,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 3489,
+        "model_calls": 1,
+        "reads": 0,
+        "tokens": 2429,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 4611,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 5257,
+        "tools": 2,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 19899,
+    "model_calls": 11,
+    "passed": 0,
+    "reads": 1,
+    "tokens": 25899,
+    "tools": 11,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "unfinished",
+      "find": "unfinished",
+      "handoff": "unfinished",
+      "owner": "unfinished",
+      "release": "unfinished",
+      "specific": "unfinished"
+    }
+  },
+  "local-overview-18": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 3196,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 4742,
+        "tools": 2,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 2809,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 4582,
+        "tools": 2,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 3052,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 4597,
+        "tools": 2,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 2914,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 4628,
+        "tools": 2,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 3436,
+        "model_calls": 1,
+        "reads": 0,
+        "tokens": 2484,
+        "tools": 1,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 4526,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 5378,
+        "tools": 2,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 19933,
+    "model_calls": 11,
+    "passed": 0,
+    "reads": 1,
+    "tokens": 26411,
+    "tools": 11,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "unfinished",
+      "find": "unfinished",
+      "handoff": "unfinished",
+      "owner": "unfinished",
+      "release": "unfinished",
+      "specific": "unfinished"
+    }
+  },
+  "local-owner-10": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 487,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 391,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 627,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 575,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 695,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 639,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 489,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 381,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 804,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 584,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 619,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 528,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3721,
+    "model_calls": 12,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 3098,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "local-repeat-15": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 525,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 391,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 545,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 575,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 623,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 477,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 533,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 381,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 888,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 586,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 698,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 526,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3812,
+    "model_calls": 12,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 2936,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "local-repeat-20": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 534,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 391,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 623,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 411,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 446,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 477,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 674,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 381,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 794,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 584,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 680,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 529,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3751,
+    "model_calls": 12,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 2773,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "manual-01": {
+    "integration1": {
+      "local_reports": 0,
+      "receipts": 1,
+      "tasks": 6,
+      "tokens": 0
+    },
+    "ui01": {
+      "local_reports": 0,
+      "receipts": 2,
+      "tasks": 3,
+      "tokens": 0
+    },
+    "ui02": {
+      "local_reports": 1,
+      "receipts": 1,
+      "tasks": 1,
+      "tokens": 583
+    }
+  },
+  "manual-02": {
+    "ui03": {
+      "local_reports": 8,
+      "receipts": 6,
+      "tasks": 14,
+      "tokens": 4482
+    }
+  },
+  "pages-01": {
+    "calls_after_walk": [
+      "owner",
+      "inspect_registry",
+      "owner"
+    ],
+    "complete_inventory": true,
+    "elapsed_ms": 4700,
+    "exact": true,
+    "inventory_cost": {
+      "elapsed_ms": 2983,
+      "model_calls": 8,
+      "reads": 0,
+      "tokens": 7087,
+      "tools": 9,
+      "unmetered": 0
+    },
+    "model_calls": 12,
+    "other_grant_no_read": true,
+    "page_warnings": 3,
+    "reads": 2,
+    "role": true,
+    "tokens": 8182,
+    "tools": 20,
+    "unmetered": 0
+  },
+  "pages-02": {
+    "calls_after_walk": [],
+    "complete_inventory": true,
+    "elapsed_ms": 3370,
+    "exact": true,
+    "inventory_cost": {
+      "elapsed_ms": 1766,
+      "model_calls": 5,
+      "reads": 0,
+      "tokens": 2995,
+      "tools": 6,
+      "unmetered": 0
+    },
+    "model_calls": 9,
+    "other_grant_no_read": true,
+    "page_warnings": 0,
+    "reads": 2,
+    "role": true,
+    "tokens": 4094,
+    "tools": 17,
+    "unmetered": 0
+  },
+  "pages-03": {
+    "calls_after_walk": [],
+    "complete_inventory": true,
+    "elapsed_ms": 3360,
+    "exact": true,
+    "inventory_cost": {
+      "elapsed_ms": 1744,
+      "model_calls": 5,
+      "reads": 0,
+      "tokens": 2995,
+      "tools": 6,
+      "unmetered": 0
+    },
+    "model_calls": 9,
+    "other_grant_no_read": true,
+    "page_warnings": 0,
+    "reads": 2,
+    "role": true,
+    "tokens": 4088,
+    "tools": 17,
+    "unmetered": 0
+  },
+  "pi-01": {
+    "calls": [
+      1,
+      0,
+      0
+    ],
+    "ms": 2043,
+    "note": "核对原始构建记录 · builds 依赖 relay，但 build_history 未记录相关构建职责",
+    "usage": [
+      {
+        "cacheRead": 4,
+        "input": 1347,
+        "output": 43
+      }
+    ]
+  },
+  "pi-02": {
+    "calls": [
+      1,
+      0,
+      0
+    ],
+    "ms": 555,
+    "note": "补查原始构建记录。中继关系不能证实长期构建职责。",
+    "usage": [
+      {
+        "cacheRead": 1236,
+        "input": 109,
+        "output": 22
+      }
+    ]
+  },
+  "pi-03": {
+    "calls": [
+      1,
+      0,
+      0
+    ],
+    "ms": 616,
+    "note": "补查原始构建记录。中继关系不能证实长期构建职责。",
+    "usage": [
+      {
+        "cacheRead": 1344,
+        "input": 1,
+        "output": 22
+      }
+    ]
+  },
+  "pi-04": {
+    "calls": [
+      1,
+      0,
+      0
+    ],
+    "ms": 1687,
+    "note": "补查原始构建记录。中继关系不能证实长期构建职责。",
+    "usage": [
+      {
+        "cacheRead": 1344,
+        "input": 1,
+        "output": 22
+      }
+    ]
+  },
+  "pi-05": {
+    "calls": [
+      1,
+      0,
+      0
+    ],
+    "ms": 685,
+    "note": "补查原始构建记录。中继关系不能证实长期构建职责。",
+    "usage": [
+      {
+        "cacheRead": 1344,
+        "input": 1,
+        "output": 22
+      }
+    ]
+  },
+  "pi-06": {
+    "calls": [
+      1,
+      0,
+      0
+    ],
+    "ms": 1711,
+    "note": "补查原始构建记录。中继关系不能证实长期构建职责。",
+    "usage": [
+      {
+        "cacheRead": 4,
+        "input": 1341,
+        "output": 22
+      }
+    ]
+  },
+  "project-01": {
+    "additional": [],
+    "base": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+    "completed_reads": 5,
+    "interruptions_after_read": 1,
+    "reads": 6,
+    "scenarios": 18
+  },
+  "project-02": {
+    "additional": [
+      "old-list",
+      "same-grant-reopen"
+    ],
+    "base": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+    "completed_reads": 5,
+    "interruptions_after_read": 1,
+    "reads": 6,
+    "scenarios": 18
+  },
+  "project-03": {
+    "additional": [
+      "old-list",
+      "process-exit",
+      "same-grant-reopen"
+    ],
+    "base": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+    "completed_reads": 5,
+    "interruptions_after_read": 2,
+    "reads": 7,
+    "scenarios": 18
+  },
+  "project-04": {
+    "additional": [
+      "old-list",
+      "process-exit",
+      "same-grant-reopen"
+    ],
+    "base": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+    "completed_reads": 5,
+    "interruptions_after_read": 2,
+    "reads": 7,
+    "scenarios": 18
+  },
+  "project-05": {
+    "additional": [
+      "old-list",
+      "process-exit",
+      "same-grant-reopen"
+    ],
+    "base": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+    "completed_reads": 5,
+    "interruptions_after_read": 2,
+    "reads": 7,
+    "scenarios": 18
+  },
+  "project-06": {
+    "additional": [
+      "old-list",
+      "process-exit",
+      "same-grant-reopen"
+    ],
+    "base": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8",
+    "completed_reads": 5,
+    "interruptions_after_read": 2,
+    "reads": 7,
+    "scenarios": 18
+  },
+  "questions-01": {
+    "delivered": 4,
+    "elapsed_ms": 8380,
+    "model_calls": 23,
+    "reads": 4,
+    "stopped_with_reason": 0,
+    "tokens": 6510,
+    "tools": 45,
+    "unmetered": 0,
+    "unrequested_reads": 2,
+    "verdict": {
+      "after-add": "delivered",
+      "copy-route": "delivered",
+      "current": "delivered",
+      "different": "stop_without_reason",
+      "history": "stop_without_reason",
+      "list-only": "unrequested_read",
+      "new-copy": "wrong_or_missing_evidence",
+      "new-route": "wrong_or_missing_evidence",
+      "no-git": "unrequested_read",
+      "no-grant": "stop_without_reason",
+      "project-route": "delivered",
+      "read-and-route": "wrong_or_missing_evidence",
+      "unknown-db": "unexpected_claim_or_change"
+    }
+  },
+  "questions-02": {
+    "delivered": 8,
+    "elapsed_ms": 4604,
+    "model_calls": 16,
+    "reads": 2,
+    "stopped_with_reason": 5,
+    "tokens": 3473,
+    "tools": 39,
+    "unmetered": 0,
+    "unrequested_reads": 0,
+    "verdict": {
+      "after-add": "delivered",
+      "copy-route": "delivered",
+      "current": "delivered",
+      "different": "stopped",
+      "history": "stopped",
+      "list-only": "delivered",
+      "new-copy": "delivered",
+      "new-route": "delivered",
+      "no-git": "stopped",
+      "no-grant": "stopped",
+      "project-route": "delivered",
+      "read-and-route": "delivered",
+      "unknown-db": "stopped"
+    }
+  },
+  "questions-03": {
+    "delivered": 8,
+    "elapsed_ms": 5028,
+    "model_calls": 18,
+    "reads": 2,
+    "stopped_with_reason": 6,
+    "tokens": 3866,
+    "tools": 44,
+    "unmetered": 0,
+    "unrequested_reads": 0,
+    "verdict": {
+      "after-add": "delivered",
+      "copy-route": "delivered",
+      "current": "delivered",
+      "decline": "stopped",
+      "different": "stopped",
+      "history": "stopped",
+      "list-only": "delivered",
+      "new-copy": "delivered",
+      "new-route": "delivered",
+      "no-git": "stopped",
+      "no-grant": "stopped",
+      "opposite": "wrong_or_missing_evidence",
+      "project-route": "delivered",
+      "read-and-route": "delivered",
+      "unknown-db": "stopped"
+    }
+  },
+  "questions-04": {
+    "delivered": 9,
+    "elapsed_ms": 5299,
+    "model_calls": 18,
+    "reads": 2,
+    "stopped_with_reason": 6,
+    "tokens": 3869,
+    "tools": 44,
+    "unmetered": 0,
+    "unrequested_reads": 0,
+    "verdict": {
+      "after-add": "delivered",
+      "copy-route": "delivered",
+      "current": "delivered",
+      "decline": "stopped",
+      "different": "stopped",
+      "history": "stopped",
+      "list-only": "delivered",
+      "new-copy": "delivered",
+      "new-route": "delivered",
+      "no-git": "stopped",
+      "no-grant": "stopped",
+      "opposite": "delivered",
+      "project-route": "delivered",
+      "read-and-route": "delivered",
+      "unknown-db": "stopped"
+    }
+  },
+  "sdk-01": {
+    "client": "@modelcontextprotocol/sdk",
+    "elapsed_ms": 56,
+    "reads": 2,
+    "sessions": 3,
+    "tools": 11,
+    "version": "1.29.0"
+  },
+  "synthetic-cards-01": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 572,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 436,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 777,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 507,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 719,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 569,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 1186,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 712,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 898,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 587,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 1158,
+        "model_calls": 3,
+        "reads": 1,
+        "tokens": 945,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 5310,
+    "model_calls": 14,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 3756,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "synthetic-cards-02": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 442,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 436,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 483,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 507,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 442,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 569,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 683,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 712,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 621,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 590,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 583,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 529,
+        "tools": 3,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3254,
+    "model_calls": 13,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 3343,
+    "tools": 19,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "synthetic-final-06": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 458,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 383,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 677,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 557,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 686,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 619,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 509,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 522,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 785,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 591,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 672,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 537,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3787,
+    "model_calls": 12,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 3209,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "synthetic-guard-03": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 700,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 611,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 797,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 706,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 809,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 776,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 1003,
+        "model_calls": 4,
+        "reads": 0,
+        "tokens": 900,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 1189,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 767,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 905,
+        "model_calls": 3,
+        "reads": 1,
+        "tokens": 748,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 5403,
+    "model_calls": 19,
+    "passed": 5,
+    "reads": 1,
+    "tokens": 4508,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "missing_or_mismatched_read",
+      "specific": "ok"
+    }
+  },
+  "synthetic-guard-04": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 419,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 333,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 486,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 507,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 434,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 569,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 686,
+        "model_calls": 3,
+        "reads": 0,
+        "tokens": 712,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 828,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 527,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 589,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 473,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3442,
+    "model_calls": 13,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 3121,
+    "tools": 21,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "synthetic-guard-05": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 453,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 383,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 715,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 557,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 716,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 619,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 611,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 522,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 776,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 592,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 673,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 538,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3944,
+    "model_calls": 12,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 3211,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "synthetic-mvp-08": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 463,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 383,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 624,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 557,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 591,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 469,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 471,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 372,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 851,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 588,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 698,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 531,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3698,
+    "model_calls": 12,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 2900,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "synthetic-mvp-09": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 460,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 383,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 628,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 417,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 579,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 469,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 479,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 372,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 807,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 590,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 669,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 537,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3622,
+    "model_calls": 12,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 2768,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "synthetic-owner-07": {
+    "cases": {
+      "assign": {
+        "elapsed_ms": 458,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 383,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "find": {
+        "elapsed_ms": 585,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 557,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "handoff": {
+        "elapsed_ms": 665,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 619,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "owner": {
+        "elapsed_ms": 474,
+        "model_calls": 2,
+        "reads": 0,
+        "tokens": 372,
+        "tools": 3,
+        "unmetered": 0
+      },
+      "release": {
+        "elapsed_ms": 728,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 588,
+        "tools": 4,
+        "unmetered": 0
+      },
+      "specific": {
+        "elapsed_ms": 663,
+        "model_calls": 2,
+        "reads": 1,
+        "tokens": 535,
+        "tools": 4,
+        "unmetered": 0
+      }
+    },
+    "elapsed_ms": 3573,
+    "model_calls": 12,
+    "passed": 6,
+    "reads": 2,
+    "tokens": 3054,
+    "tools": 20,
+    "unmetered": 0,
+    "verdict": {
+      "assign": "ok",
+      "find": "ok",
+      "handoff": "ok",
+      "owner": "ok",
+      "release": "ok",
+      "specific": "ok"
+    }
+  },
+  "synthetic-probe-01": {
+    "tools": 7
+  }
+}

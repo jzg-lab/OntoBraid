@@ -1,0 +1,41 @@
+{
+  "notes": {
+    "positions": 200,
+    "same_request": 200,
+    "different_request": 0,
+    "original_request_verified": 200,
+    "files": [
+      "6dcf177a426ec32c87ee4f0d458e1daf471e2dd04baa1ae039f356ffa2582b8f",
+      "32993878516e085f671e8371663a5f613dd9ff1db3f40f94fcacd1f1aaa9c0e9",
+      "a1847d7809f4593d999a1cb13874958db9125846cfaeb6054909be01ce834039",
+      "a15a2fcc4bf07ea6b0f2a8bdf959da40df0e1073d3ab3315c0da6d26c8d5f8ed",
+      "b74aaf3ffb317ac5ffeacfbe20c5eb24a1d471186105586e7b657aa8874af148"
+    ]
+  },
+  "challenge": {
+    "positions": 200,
+    "same_request": 200,
+    "different_request": 0,
+    "original_request_verified": 200,
+    "files": [
+      "0d6d4c1c483739bdb8d45873b773abbd6a0ffa6e1cfb059ee15ab5553cbd2545",
+      "246513c2487d1e300111da91d1fc9404215bcc9576b57fe14ca880a4970a7c7f",
+      "dabe99f5beb0981b97b87ad268a614c93b0135aed0f2c66b6c8dc7404273abd5",
+      "65e56bbe5e7f4a591ce9f9ed8ed1d384177f0bcb4d7c6fc97da75979c2ae3310",
+      "052d22f8cedf2cfcc870252de03db5210e2abb47a53d94673890338faa9a5baf"
+    ]
+  },
+  "anchored": {
+    "positions": 200,
+    "same_request": 200,
+    "different_request": 0,
+    "original_request_verified": 200,
+    "files": [
+      "f12dce7541459fe308e2a1d55e5493f9682a46ee0758bac9f049c7c1d4a4d6b2",
+      "0b577f67c5a9a17aceeeac596a5859744a556b0aeb23e83f8b792a7faeec0965",
+      "a7a5bf9b9c0186dcf22cc7fd496fbd8eaa0e0be6d2dc20ab2dcd9fa97ad76f2a",
+      "590dc69a3d8d0a67459be9985b3cdb1446ef5d1d1489444ba30e666ba9dbb80d",
+      "cd822fa418c19e252338789b63e9ce9268117fae90522acaa547792f5dca6c3e"
+    ]
+  }
+}

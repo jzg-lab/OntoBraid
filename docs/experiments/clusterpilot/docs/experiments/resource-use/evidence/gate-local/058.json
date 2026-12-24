@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4058",
+  "task": "entry-4058",
+  "case": "gate",
+  "question": "先拟个怎么核查账目库的方案给我过目，别开始查。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 113,
+        "total_tokens": 119,
+        "elapsed_ms": 115,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": false
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "skip",
+  "bytes": 437,
+  "elapsed_ms": 115,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 22,
+    "shape": "deep"
+  },
+  "experiment": "entry",
+  "index": 58,
+  "local": true
+}

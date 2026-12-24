@@ -1,0 +1,36 @@
+{
+  "task": "intent-9415",
+  "prefix": "9415",
+  "case": "defer",
+  "model": "gpt-6.2-astra",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 263,
+        "completion_tokens": 13,
+        "total_tokens": 276,
+        "elapsed_ms": 2564,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "choice": "不执行"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "帆影公益日的预览，别给我发布副本的版本。只读查一下。",
+  "bytes": 526,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 2564,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "case": "defer",
+    "seed": 212,
+    "interface": "menu"
+  },
+  "index": 18
+}

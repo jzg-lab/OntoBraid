@@ -1,0 +1,31 @@
+{
+  "design": "Transfer test with identical measured scope, semantic examples, zero-row static checks and up to two model calls per response. First Flash with the original instructions. Then prioritize grouped joins and define the population precisely, with Flash or Pro. Inputs to the compiler are DDL-derived names and types only. Every statement against a task database is charged. Do not choose individual best runs or ignore model errors.",
+  "workers": 8,
+  "arms": [
+    {
+      "name": "checked",
+      "memory": "semantic",
+      "solver": "checked"
+    },
+    {
+      "name": "fast",
+      "memory": "semantic",
+      "solver": "economy"
+    },
+    {
+      "name": "pro",
+      "memory": "semantic",
+      "solver": "pro"
+    }
+  ],
+  "modules": [
+    "first.py",
+    "brief.py",
+    "scope.py",
+    "guide.py",
+    "calibrate.py",
+    "checked.py",
+    "economy.py",
+    "pro.py"
+  ]
+}

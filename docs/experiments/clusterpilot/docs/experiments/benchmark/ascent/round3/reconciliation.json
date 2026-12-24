@@ -1,0 +1,14 @@
+[
+  {
+    "run": "guide-4",
+    "n": 13,
+    "sql": "d20f17833cced1661dea8a1bde722dd4bee42b96cbeccc666296e8bd4e9c88a0",
+    "result": "a59647bc6c9882fd767017b3c1389e43295370960e48f80564e05cec8b14ae31",
+    "submitted": "16522468b17d5af6df90b05f6f6b8a1258ecb7b824dab04bfc63e1ed623558c7",
+    "correct": false,
+    "diagnostic_seconds": 10,
+    "elapsed_ms": [
+      867
+    ]
+  }
+]

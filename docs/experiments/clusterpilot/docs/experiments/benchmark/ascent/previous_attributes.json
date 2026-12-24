@@ -1,0 +1,150 @@
+{
+  "notes": [
+    {
+      "index": 0,
+      "stage": 0,
+      "total": 20,
+      "explicit": 3,
+      "empty": 0,
+      "correct": 20,
+      "explicit_correct": 3,
+      "requested": 3,
+      "unrequested": 0,
+      "wrong_unrequested": 0
+    },
+    {
+      "index": 0,
+      "stage": 1,
+      "total": 20,
+      "explicit": 3,
+      "empty": 0,
+      "correct": 3,
+      "explicit_correct": 0,
+      "requested": 3,
+      "unrequested": 0,
+      "wrong_unrequested": 0
+    },
+    {
+      "index": 1,
+      "stage": 0,
+      "total": 20,
+      "explicit": 3,
+      "empty": 0,
+      "correct": 20,
+      "explicit_correct": 3,
+      "requested": 3,
+      "unrequested": 0,
+      "wrong_unrequested": 0
+    },
+    {
+      "index": 1,
+      "stage": 1,
+      "total": 20,
+      "explicit": 3,
+      "empty": 0,
+      "correct": 1,
+      "explicit_correct": 0,
+      "requested": 3,
+      "unrequested": 0,
+      "wrong_unrequested": 0
+    },
+    {
+      "index": 2,
+      "stage": 0,
+      "total": 20,
+      "explicit": 3,
+      "empty": 0,
+      "correct": 20,
+      "explicit_correct": 3,
+      "requested": 3,
+      "unrequested": 0,
+      "wrong_unrequested": 0
+    },
+    {
+      "index": 2,
+      "stage": 1,
+      "total": 20,
+      "explicit": 3,
+      "empty": 0,
+      "correct": 1,
+      "explicit_correct": 0,
+      "requested": 3,
+      "unrequested": 0,
+      "wrong_unrequested": 0
+    }
+  ],
+  "anchored": [
+    {
+      "index": 0,
+      "stage": 0,
+      "total": 20,
+      "explicit": 3,
+      "empty": 1,
+      "correct": 19,
+      "explicit_correct": 2,
+      "requested": 2,
+      "unrequested": 0,
+      "wrong_unrequested": 0
+    },
+    {
+      "index": 0,
+      "stage": 1,
+      "total": 20,
+      "explicit": 3,
+      "empty": 4,
+      "correct": 11,
+      "explicit_correct": 3,
+      "requested": 3,
+      "unrequested": 5,
+      "wrong_unrequested": 5
+    },
+    {
+      "index": 1,
+      "stage": 0,
+      "total": 20,
+      "explicit": 3,
+      "empty": 0,
+      "correct": 20,
+      "explicit_correct": 3,
+      "requested": 3,
+      "unrequested": 0,
+      "wrong_unrequested": 0
+    },
+    {
+      "index": 1,
+      "stage": 1,
+      "total": 20,
+      "explicit": 3,
+      "empty": 0,
+      "correct": 19,
+      "explicit_correct": 3,
+      "requested": 3,
+      "unrequested": 1,
+      "wrong_unrequested": 1
+    },
+    {
+      "index": 2,
+      "stage": 0,
+      "total": 20,
+      "explicit": 3,
+      "empty": 0,
+      "correct": 20,
+      "explicit_correct": 3,
+      "requested": 3,
+      "unrequested": 0,
+      "wrong_unrequested": 0
+    },
+    {
+      "index": 2,
+      "stage": 1,
+      "total": 20,
+      "explicit": 3,
+      "empty": 1,
+      "correct": 14,
+      "explicit_correct": 3,
+      "requested": 3,
+      "unrequested": 6,
+      "wrong_unrequested": 5
+    }
+  ]
+}

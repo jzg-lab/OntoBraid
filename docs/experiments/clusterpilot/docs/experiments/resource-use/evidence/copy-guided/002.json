@@ -1,0 +1,281 @@
+{
+  "task": "copy-4002",
+  "model": "qwen2.5-1.5b-local",
+  "case": "moved",
+  "prefix": "4002",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 361,
+        "total_tokens": 372,
+        "elapsed_ms": 270,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1285,
+      "action": {
+        "inspect": "p40021"
+      },
+      "reply": {
+        "项目": "p40021",
+        "当前用途": "春展",
+        "副本": [
+          [
+            "r40021",
+            "发布",
+            "机位6"
+          ],
+          [
+            "r40022",
+            "预览",
+            "机位6"
+          ]
+        ]
+      },
+      "tool_ms": 0.88
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 428,
+        "total_tokens": 439,
+        "elapsed_ms": 210,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1419,
+      "action": {
+        "read": "r40021"
+      },
+      "reply": {
+        "error": "outside_request"
+      },
+      "tool_ms": 0.01
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 454,
+        "total_tokens": 465,
+        "elapsed_ms": 167,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1463,
+      "action": {
+        "read": "r40022"
+      },
+      "reply": {
+        "error": "outside_request"
+      },
+      "tool_ms": 0.0
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 480,
+        "total_tokens": 491,
+        "elapsed_ms": 175,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1507,
+      "action": {
+        "inspect": "p40022"
+      },
+      "reply": {
+        "项目": "p40022",
+        "当前用途": "公益日",
+        "副本": [
+          [
+            "r40023",
+            "发布",
+            "机位7"
+          ],
+          [
+            "r40024",
+            "预览",
+            "机位7"
+          ]
+        ]
+      },
+      "tool_ms": 0.86
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 547,
+        "total_tokens": 558,
+        "elapsed_ms": 205,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1644,
+      "action": {
+        "read": "r40023"
+      },
+      "reply": {
+        "error": "outside_request"
+      },
+      "tool_ms": 0.01
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 573,
+        "total_tokens": 584,
+        "elapsed_ms": 161,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1688,
+      "action": {
+        "read": "r40024"
+      },
+      "reply": {
+        "error": "outside_request"
+      },
+      "tool_ms": 0.0
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 599,
+        "total_tokens": 610,
+        "elapsed_ms": 160,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1732,
+      "action": {
+        "inspect": "p40024"
+      },
+      "reply": {
+        "项目": "p40024",
+        "当前用途": "招募",
+        "副本": [
+          [
+            "r40025",
+            "发布",
+            "机位9"
+          ],
+          [
+            "r40026",
+            "预览",
+            "机位9"
+          ]
+        ]
+      },
+      "tool_ms": 0.73
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 665,
+        "total_tokens": 676,
+        "elapsed_ms": 217,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1866,
+      "action": {
+        "read": "r40025"
+      },
+      "reply": {
+        "error": "outside_request"
+      },
+      "tool_ms": 0.0
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 691,
+        "total_tokens": 702,
+        "elapsed_ms": 168,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1910,
+      "action": {
+        "read": "r40026"
+      }
+    }
+  ],
+  "status": "limit",
+  "formats": [
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object"
+  ],
+  "bytes": 14514,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p40021",
+        "站点-95"
+      ],
+      [
+        "p40022",
+        "站点-39"
+      ],
+      [
+        "p40023",
+        "站点-89"
+      ],
+      [
+        "p40024",
+        "站点-47"
+      ],
+      [
+        "p40025",
+        "站点-42"
+      ],
+      [
+        "p40026",
+        "站点-86"
+      ]
+    ],
+    "可选分类": [
+      "c4002",
+      "白榆·订货会入口"
+    ]
+  },
+  "elapsed_ms": 1734,
+  "projects": {
+    "1287": "p40021",
+    "2007": "p40022",
+    "4515": "p40023",
+    "4661": "p40024",
+    "4870": "p40025",
+    "5581": "p40026"
+  },
+  "slots": {
+    "2200": "r40021",
+    "8766": "r40022",
+    "2729": "r40023",
+    "3231": "r40024",
+    "1619": "r40025",
+    "3576": "r40026"
+  },
+  "graph_calls": 11,
+  "scans": 18,
+  "registry_reads": 3,
+  "tools": 8,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "seed": 83,
+    "case": "moved",
+    "guided": true
+  },
+  "experiment": "copies",
+  "index": 2,
+  "local": true
+}

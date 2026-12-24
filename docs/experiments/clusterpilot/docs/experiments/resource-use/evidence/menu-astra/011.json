@@ -1,0 +1,127 @@
+{
+  "task": "intent-8490",
+  "prefix": "8490",
+  "case": "standard",
+  "model": "gpt-6.2-astra",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 276,
+        "completion_tokens": 14,
+        "total_tokens": 290,
+        "elapsed_ms": 21019,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "choice": "订货会"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "只读核对白榆的「订货会」站点当前发布副本。只给分支名和完整提交号；核实不了就说原因。",
+  "bytes": 574,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "订货会"
+        },
+        "reply": {
+          "项目": "p84903",
+          "当前用途": "订货会",
+          "副本": [
+            [
+              "r84901",
+              "预览",
+              "机位8"
+            ],
+            [
+              "r84902",
+              "发布",
+              "机位8"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r84902"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-83-3100",
+            "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1287": "p84901",
+      "2007": "p84902",
+      "4515": "p84903",
+      "4661": "p84904",
+      "4870": "p84905",
+      "5581": "p84906"
+    },
+    "slots": {
+      "1800": "r84901",
+      "3100": "r84902"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 1281,
+        "node": "node",
+        "project": 4515,
+        "replica": 3100,
+        "service_key": "slot-3100",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-8490"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 1281,
+      "node": "node",
+      "observed": 21,
+      "project": 4515,
+      "replica": 3100,
+      "request": "read-8490",
+      "revision": {
+        "branch": "work-83-3100",
+        "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+      },
+      "service": "slot-3100",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 21116,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "case": "standard",
+    "seed": 83,
+    "interface": "menu"
+  },
+  "index": 11
+}

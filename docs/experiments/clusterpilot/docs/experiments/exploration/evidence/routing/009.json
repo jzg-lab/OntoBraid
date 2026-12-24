@@ -1,0 +1,190 @@
+{
+  "job": {
+    "case": "ledger",
+    "method": "bulk",
+    "model": "gpt-6.2-sol",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "8578",
+  "question": "帮我核对一下账目库迁移涉及哪些直接和间接项目，附路径。按登记和近期记录判断现在还用不用。有疑点再看看日终路由，没证据的留未知。只读。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "785f31a458e07a96df9c84719f5d9f7c812d20c85a23fb7793819b4b79dbc1c9",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1158,
+        "completion_tokens": 35,
+        "total_tokens": 1193,
+        "elapsed_ms": 3200,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "all_sources": "账目库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n85781",
+                "database",
+                "账目库"
+              ],
+              [
+                "n85782",
+                "project",
+                "原料批次"
+              ],
+              [
+                "n85783",
+                "service",
+                "对账"
+              ],
+              [
+                "n85784",
+                "project",
+                "外卖结算"
+              ]
+            ],
+            "links": [
+              [
+                "e85781",
+                "n85782",
+                "requires",
+                "n85781"
+              ],
+              [
+                "e85782",
+                "n85783",
+                "requires",
+                "n85781"
+              ],
+              [
+                "e85783",
+                "n85784",
+                "requires",
+                "n85783"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r33",
+              "外卖结算",
+              28,
+              "访问成功"
+            ],
+            [
+              "r41",
+              "原料批次",
+              21,
+              "访问成功"
+            ]
+          ],
+          "change": [
+            [
+              "c91",
+              "外卖结算",
+              28,
+              "完成切走"
+            ],
+            [
+              "c12",
+              "原料批次",
+              24,
+              "完成切走"
+            ]
+          ],
+          "routes": {
+            "原料批次": [
+              "s32",
+              30,
+              "生效",
+              "新库"
+            ],
+            "外卖结算": null
+          }
+        }
+      ],
+      "tool_ms": 7.135
+    },
+    {
+      "input_digest": "0820e4196ec409d52914fc2fe44ab710b1f0130398f4bcd139212b8a053e289b",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1542,
+        "completion_tokens": 201,
+        "total_tokens": 1743,
+        "elapsed_ms": 5490,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "原料批次",
+            "proof": [
+              "c12"
+            ],
+            "state": "已迁",
+            "via": [
+              "e85781"
+            ]
+          },
+          {
+            "project": "外卖结算",
+            "proof": [
+              "r33",
+              "c91"
+            ],
+            "state": "未知",
+            "via": [
+              "e85783",
+              "e85782"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 8697,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "107": "n85781",
+      "104": "n85782",
+      "116": "n85783",
+      "108": "n85784"
+    },
+    "links": {
+      "203": "e85781",
+      "208": "e85782",
+      "206": "e85783"
+    },
+    "tools": 1,
+    "graph_reads": [
+      [
+        "search",
+        16
+      ],
+      [
+        "dependencies",
+        3
+      ]
+    ],
+    "tables": 2,
+    "scans": 19,
+    "route_lookups": [
+      "原料批次",
+      "外卖结算"
+    ]
+  }
+}

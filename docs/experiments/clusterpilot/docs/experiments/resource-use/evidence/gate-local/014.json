@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4014",
+  "task": "entry-4014",
+  "case": "gate",
+  "question": "只看库存库部署在哪台机器上，项目清单不需要。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 109,
+        "total_tokens": 115,
+        "elapsed_ms": 138,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": false
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "skip",
+  "bytes": 434,
+  "elapsed_ms": 138,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 19,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 14,
+  "local": true
+}

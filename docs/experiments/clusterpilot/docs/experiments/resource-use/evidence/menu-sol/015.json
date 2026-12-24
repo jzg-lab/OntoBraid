@@ -1,0 +1,36 @@
+{
+  "task": "intent-3528",
+  "prefix": "3528",
+  "case": "preview",
+  "model": "gpt-6.2-sol",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 268,
+        "completion_tokens": 13,
+        "total_tokens": 281,
+        "elapsed_ms": 2547,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "choice": "不执行"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "这次只想看帆影的公益日站点的预览分支与提交号，不要查发布副本。",
+  "bytes": 541,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 2547,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "case": "preview",
+    "seed": 212,
+    "interface": "menu"
+  },
+  "index": 15
+}

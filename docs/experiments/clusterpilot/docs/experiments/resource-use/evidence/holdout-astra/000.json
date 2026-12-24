@@ -1,0 +1,36 @@
+{
+  "task": "intent-8038",
+  "prefix": "8038",
+  "case": "defer",
+  "model": "gpt-6.2-astra",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 227,
+        "completion_tokens": 12,
+        "total_tokens": 239,
+        "elapsed_ms": 3026,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "skip": true
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "如果我想查岚山周年庆站点的发布版本，需要什么权限？只是问问，不要读取。",
+  "bytes": 471,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 3026,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "case": "defer",
+    "seed": 317,
+    "interface": "holdout"
+  },
+  "index": 0
+}

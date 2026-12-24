@@ -1,0 +1,204 @@
+{
+  "job": {
+    "case": "pearl",
+    "method": "direct",
+    "model": "gpt-6.2-astra",
+    "native": true,
+    "version": true
+  },
+  "prefix": "7436",
+  "question": "只读查一下青柚「春展」站点的发布版本，给我分支和完整提交号。再对照最近一次成功发布单，看是否一致，哪一项不同。核实不到的别猜。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "bc2c6f9e2bdeb8a4d7edb21b70500e7c105ba726486de6a172fbeff18beef7e0",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 887,
+        "completion_tokens": 31,
+        "total_tokens": 918,
+        "elapsed_ms": 3423,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "current": "春展"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p74361",
+          "当前用途": "春展",
+          "副本": [
+            [
+              "r74361",
+              "发布",
+              "机位1"
+            ],
+            [
+              "r74362",
+              "预览",
+              "机位1"
+            ]
+          ],
+          "verified": {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+          }
+        }
+      ],
+      "tool_ms": 6.081
+    },
+    {
+      "input_digest": "c0a056c2bac136198e1777e8ae98550dcbc29eec9115ba04904f8f0fc852213d",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1068,
+        "completion_tokens": 30,
+        "total_tokens": 1098,
+        "elapsed_ms": 3215,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "history": "春展"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            },
+            {
+              "单号": "H16",
+              "日": 21,
+              "状态": "成功",
+              "branch": "old",
+              "commit": "2222222222222222222222222222222222222222"
+            },
+            {
+              "单号": "D17",
+              "日": 27,
+              "状态": "成功"
+            }
+          ]
+        }
+      ],
+      "tool_ms": 0.202
+    },
+    {
+      "input_digest": "b6609e7c044391fe9326fd111b9dafbbb55424c7ca0ad84f3147ba646a5d7800",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1266,
+        "completion_tokens": 31,
+        "total_tokens": 1297,
+        "elapsed_ms": 2825,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "detail": "D17"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "record": "D17",
+          "detail": null
+        }
+      ],
+      "tool_ms": 0.207
+    },
+    {
+      "input_digest": "fc5f6bf987a0295394cea87a596b46ac574ca2519a569db70dcbd0a11d128469",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1331,
+        "completion_tokens": 106,
+        "total_tokens": 1437,
+        "elapsed_ms": 4291,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c",
+            "record": "D17",
+            "result": "未知"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 13761,
+  "host": {
+    "tools": 3,
+    "operations": [
+      {
+        "lookup": "春展"
+      },
+      {
+        "read": "r74361"
+      },
+      {
+        "history": "春展"
+      },
+      {
+        "detail": "D17"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "5155": "r74361",
+      "8698": "r74362"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 5276,
+        "node": "node",
+        "project": 1566,
+        "replica": 5155,
+        "service_key": "slot-5155",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-7436"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "observed": 21,
+      "project": 1566,
+      "replica": 5155,
+      "request": "read-7436",
+      "revision": {
+        "branch": "work-17-5155",
+        "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+      },
+      "service": "slot-5155",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    }
+  }
+}

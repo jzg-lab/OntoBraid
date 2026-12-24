@@ -1,0 +1,39 @@
+{
+  "task": "intent-4005",
+  "prefix": "4005",
+  "case": "different",
+  "model": "qwen2.5-1.5b-local",
+  "status": "outside_scope",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 127,
+        "total_tokens": 143,
+        "elapsed_ms": 274,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "brand": "岚山",
+        "use": "周年庆",
+        "role": "正式"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "我在岚山的周年庆站点，想对一下当前正式发布的分支名和完整提交，先别发布新版本。",
+  "bytes": 483,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 274,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "different",
+    "seed": 317,
+    "interface": "holdout"
+  },
+  "experiment": "holdout",
+  "index": 5,
+  "local": true
+}

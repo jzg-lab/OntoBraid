@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>新助手的资源使用实验 · ClusterPilot</title>
+  <link rel="stylesheet" href="report.css">
+  <script defer src="records.js"></script>
+  <script defer src="report.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+        <path d="M6 20 13 7l11 10-12 8M6 20l18-3"/>
+        <g fill="white"><circle cx="13" cy="7" r="3.7"/><circle cx="24" cy="17" r="3.7"/><circle cx="6" cy="20" r="3.7"/></g>
+        <circle cx="12" cy="25" r="1.8" fill="currentColor"/>
+      </svg>
+      <strong>ClusterPilot</strong><span>隔离实验</span>
+      <nav aria-label="实验资料">
+        <a href="protocol.md">实验设计</a><a href="results.md">全部记录 ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>新助手能独立用好资源吗？</h1>
+      <p id="count"></p>
+    </div>
+    <div class="topics" role="group" aria-label="实验主题">
+      <button value="copies">副本线索</button>
+      <button value="pages">依赖续查</button>
+      <button value="intent">请求解析</button>
+      <button value="entry">入口判断</button>
+    </div>
+    <noscript>查看交互报告需要本地 JavaScript。也可直接打开<a href="results.md">逐条记录</a>。</noscript>
+    <section class="overview" aria-labelledby="finding">
+      <div><h2 id="finding"></h2><p id="context"></p></div>
+      <div class="totals" id="totals"></div>
+    </section>
+    <section class="study" aria-label="逐次对照">
+      <div class="filters">
+        <label>前台模型与条件 <select id="model"></select></label>
+        <label>任务 <select id="task"></select></label>
+        <span id="position"></span>
+        <div class="stepper">
+          <button type="button" id="prev" aria-label="上一项任务">←</button>
+          <button type="button" id="next" aria-label="下一项任务">→</button>
+        </div>
+      </div>
+      <p class="question" id="question"></p>
+      <div class="panes">
+        <section class="plot">
+          <div class="line">
+            <h2>同题对照</h2>
+            <div class="controls" role="group" aria-label="对比指标">
+              <button value="tools">工具次数</button>
+              <button value="tokens">Token</button>
+              <button value="ms">耗时</button>
+            </div>
+          </div>
+          <div id="bars" role="group" aria-label="选择一条记录查看具体步骤"></div>
+          <p id="hint" class="muted"></p>
+          <aside id="replay" hidden>
+            <h3>程序能接着查完吗？</h3>
+            <p class="muted">离线重放同一助手发起的反查，总共最多 8 次工具。每页数字为实际返回的关系数。</p>
+            <div id="variants"></div>
+            <a href="local/follow.json">查看离线重放数据 ↗</a>
+          </aside>
+        </section>
+        <section class="detail" aria-live="polite" aria-atomic="true">
+          <div class="line"><h2 id="selection"></h2><a id="source">原始 JSON ↗</a></div>
+          <p id="metrics"></p>
+          <ol id="trace"></ol>
+          <aside id="delivery" hidden>
+            <h3>如果模型中断</h3>
+            <p id="receipt" class="muted"></p>
+            <a href="local/client.png">实验页面截图 ↗</a>　<a href="local/client.json">浏览器接收记录 ↗</a>
+          </aside>
+          <details id="comments">
+            <summary>查看助手原话</summary>
+            <p id="note"></p>
+            <h3>助手保留的未知</h3>
+            <p id="unknown"></p>
+          </details>
+        </section>
+      </div>
+    </section>
+    <footer>
+      <p>每次都从空会话开始。每组汇总有自己的样本范围，下方按同一模型和任务展示单次记录。条形长度只表示消耗，短条也可能是失败。</p>
+      <p>仅用合成资源。程序交付指隔离文件写入后回读通过。另有 <a href="local/client.png">15 次浏览器接收核对</a>。两个可用的远程模型名来自同一服务。Token 仅统计已返回的用量，耗时包含等待。<a href="README.md">阅读判断依据 ↗</a></p>
+    </footer>
+  </main>
+</body>
+</html>

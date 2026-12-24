@@ -1,0 +1,229 @@
+{
+  "model": "gpt-6.2-sol",
+  "seed": 212,
+  "task": "switch",
+  "mode": "lazy",
+  "turns": [
+    {
+      "action": {
+        "near": [
+          142,
+          505,
+          723,
+          822
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5338,
+        "completion_tokens": 31,
+        "total_tokens": 5369,
+        "elapsed_ms": 4753,
+        "served": "gpt-6.2-sol"
+      },
+      "reply": {
+        "142": {
+          "关系": [],
+          "用途": {}
+        },
+        "505": {
+          "关系": [],
+          "用途": {}
+        },
+        "723": {
+          "关系": [],
+          "用途": {}
+        },
+        "822": {
+          "关系": [],
+          "用途": {}
+        }
+      }
+    },
+    {
+      "action": {
+        "sync": "首尔机"
+      },
+      "usage": {
+        "prompt_tokens": 5400,
+        "completion_tokens": 38,
+        "total_tokens": 5438,
+        "elapsed_ms": 3089,
+        "served": "gpt-6.2-sol"
+      },
+      "writes": 20,
+      "reply": {
+        "当前登记完整范围": "首尔机",
+        "项目": [
+          [
+            "结算服务",
+            407
+          ],
+          [
+            "图片库",
+            259
+          ]
+        ]
+      }
+    },
+    {
+      "action": {
+        "near": [
+          407,
+          259
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 5443,
+        "completion_tokens": 81,
+        "total_tokens": 5524,
+        "elapsed_ms": 6081,
+        "served": "gpt-6.2-sol"
+      },
+      "reply": {
+        "407": {
+          "关系": [
+            [
+              407,
+              "has_copy",
+              634,
+              "副本634"
+            ],
+            [
+              407,
+              "has_copy",
+              879,
+              "副本879"
+            ],
+            [
+              407,
+              "relay",
+              822,
+              "香港中继"
+            ]
+          ],
+          "用途": {
+            "634": "预览",
+            "879": "发布"
+          }
+        },
+        "259": {
+          "关系": [
+            [
+              259,
+              "has_copy",
+              192,
+              "副本192"
+            ],
+            [
+              259,
+              "has_copy",
+              532,
+              "副本532"
+            ],
+            [
+              259,
+              "relay",
+              822,
+              "香港中继"
+            ]
+          ],
+          "用途": {
+            "192": "发布",
+            "532": "预览"
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "sync": "东京机"
+      },
+      "usage": {
+        "prompt_tokens": 5565,
+        "completion_tokens": 42,
+        "total_tokens": 5607,
+        "elapsed_ms": 4980,
+        "served": "gpt-6.2-sol"
+      },
+      "writes": 20,
+      "reply": {
+        "当前登记完整范围": "东京机",
+        "项目": [
+          [
+            "官网",
+            697
+          ],
+          [
+            "分析台",
+            671
+          ]
+        ]
+      }
+    },
+    {
+      "action": {
+        "sync": "官网"
+      },
+      "usage": {
+        "prompt_tokens": 5604,
+        "completion_tokens": 26,
+        "total_tokens": 5630,
+        "elapsed_ms": 3578,
+        "served": "gpt-6.2-sol"
+      },
+      "writes": 2,
+      "reply": {
+        "当前登记完整范围": "官网",
+        "项目": [
+          [
+            "官网",
+            697
+          ]
+        ]
+      }
+    },
+    {
+      "action": {
+        "answer": []
+      },
+      "usage": {
+        "prompt_tokens": 5635,
+        "completion_tokens": 59,
+        "total_tokens": 5694,
+        "elapsed_ms": 31988,
+        "served": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "expected": [
+    146
+  ],
+  "exact": false,
+  "verified": false,
+  "status": "answer",
+  "initial": 4,
+  "overview": [
+    [
+      142,
+      "首尔机",
+      "device"
+    ],
+    [
+      505,
+      "东京机",
+      "device"
+    ],
+    [
+      723,
+      "大阪机",
+      "device"
+    ],
+    [
+      822,
+      "香港中继",
+      "device"
+    ]
+  ],
+  "preflight": "none",
+  "group": "main"
+}

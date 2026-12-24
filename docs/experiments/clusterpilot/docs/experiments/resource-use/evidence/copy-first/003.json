@@ -1,0 +1,200 @@
+{
+  "task": "copy-3032",
+  "model": "gpt-6.2-sol",
+  "case": "current",
+  "prefix": "3032",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 603,
+        "completion_tokens": 14,
+        "total_tokens": 617,
+        "elapsed_ms": 2531,
+        "served": "gpt-6.2-sol"
+      },
+      "bytes": 1285,
+      "action": {
+        "members": "c3032"
+      },
+      "reply": {
+        "归类成员": [
+          "p30323"
+        ]
+      },
+      "tool_ms": 0.27
+    },
+    {
+      "usage": {
+        "prompt_tokens": 630,
+        "completion_tokens": 14,
+        "total_tokens": 644,
+        "elapsed_ms": 2567,
+        "served": "gpt-6.2-sol"
+      },
+      "bytes": 1331,
+      "action": {
+        "inspect": "p30323"
+      },
+      "reply": {
+        "项目": "p30323",
+        "当前用途": "订货会",
+        "副本": [
+          [
+            "r30321",
+            "预览",
+            "机位8"
+          ],
+          [
+            "r30322",
+            "发布",
+            "机位8"
+          ]
+        ]
+      },
+      "tool_ms": 3.36
+    },
+    {
+      "usage": {
+        "prompt_tokens": 688,
+        "completion_tokens": 14,
+        "total_tokens": 702,
+        "elapsed_ms": 10614,
+        "served": "gpt-6.2-sol"
+      },
+      "bytes": 1468,
+      "action": {
+        "read": "r30322"
+      },
+      "reply": {
+        "verified": {
+          "branch": "work-83-3100",
+          "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+        }
+      },
+      "tool_ms": 11.22
+    },
+    {
+      "usage": {
+        "prompt_tokens": 740,
+        "completion_tokens": 42,
+        "total_tokens": 782,
+        "elapsed_ms": 5758,
+        "served": "gpt-6.2-sol"
+      },
+      "bytes": 1575,
+      "action": {
+        "answer": {
+          "branch": "work-83-3100",
+          "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object",
+    "object",
+    "object"
+  ],
+  "bytes": 5659,
+  "delivery_ms": 15727,
+  "entry": {
+    "站点": [
+      [
+        "p30321",
+        "站点-95"
+      ],
+      [
+        "p30322",
+        "站点-39"
+      ],
+      [
+        "p30323",
+        "站点-89"
+      ],
+      [
+        "p30324",
+        "站点-47"
+      ],
+      [
+        "p30325",
+        "站点-42"
+      ],
+      [
+        "p30326",
+        "站点-86"
+      ]
+    ],
+    "可选分类": [
+      "c3032",
+      "白榆·订货会入口"
+    ]
+  },
+  "delivery_turn": 3,
+  "elapsed_ms": 21486,
+  "projects": {
+    "1287": "p30321",
+    "2007": "p30322",
+    "4515": "p30323",
+    "4661": "p30324",
+    "4870": "p30325",
+    "5581": "p30326"
+  },
+  "slots": {
+    "1800": "r30321",
+    "3100": "r30322"
+  },
+  "graph_calls": 6,
+  "scans": 11,
+  "registry_reads": 1,
+  "tools": 3,
+  "ticket": {
+    "registration": {
+      "generation": 1,
+      "host": 1281,
+      "node": "node",
+      "project": 4515,
+      "replica": 3100,
+      "service_key": "slot-3100",
+      "until": 45,
+      "version": 1
+    },
+    "until": 45,
+    "request": "read-3032"
+  },
+  "receipt": {
+    "generation": 1,
+    "host": 1281,
+    "node": "node",
+    "observed": 21,
+    "project": 4515,
+    "replica": 3100,
+    "request": "read-3032",
+    "revision": {
+      "branch": "work-83-3100",
+      "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+    },
+    "service": "slot-3100",
+    "version": 1
+  },
+  "delivery": {
+    "branch": "work-83-3100",
+    "commit": "fa40074ff609246dd8cd9aa901434b0b85a21179"
+  },
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {
+      "981": 1
+    }
+  },
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "seed": 83,
+    "case": "current"
+  },
+  "index": 3
+}

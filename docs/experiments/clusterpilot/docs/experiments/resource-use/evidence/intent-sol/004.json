@@ -1,0 +1,129 @@
+{
+  "task": "intent-3024",
+  "prefix": "3024",
+  "case": "spoken",
+  "model": "gpt-6.2-sol",
+  "status": "returned",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 233,
+        "completion_tokens": 23,
+        "total_tokens": 256,
+        "elapsed_ms": 2625,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "brand": "青柚",
+        "use": "春展",
+        "role": "发布"
+      }
+    }
+  ],
+  "tools": 2,
+  "question": "帮我看看青柚这边的春展站点，现在发布的是哪个分支、哪个提交？别碰预览，也别改。",
+  "bytes": 483,
+  "plan": {
+    "trace": [
+      {
+        "action": {
+          "by_use": "春展"
+        },
+        "reply": {
+          "项目": "p30241",
+          "当前用途": "春展",
+          "副本": [
+            [
+              "r30241",
+              "发布",
+              "机位1"
+            ],
+            [
+              "r30242",
+              "预览",
+              "机位1"
+            ]
+          ]
+        }
+      },
+      {
+        "action": {
+          "read": "r30241"
+        },
+        "reply": {
+          "verified": {
+            "branch": "work-17-5155",
+            "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "1566": "p30241",
+      "1670": "p30242",
+      "2011": "p30243",
+      "3532": "p30244",
+      "3711": "p30245",
+      "4356": "p30246"
+    },
+    "slots": {
+      "5155": "r30241",
+      "8698": "r30242"
+    },
+    "graph_calls": 4,
+    "scans": 10,
+    "registry_reads": 1,
+    "tools": 2,
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 5276,
+        "node": "node",
+        "project": 1566,
+        "replica": 5155,
+        "service_key": "slot-5155",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-3024"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "observed": 21,
+      "project": 1566,
+      "replica": 5155,
+      "request": "read-3024",
+      "revision": {
+        "branch": "work-17-5155",
+        "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+      },
+      "service": "slot-5155",
+      "version": 1
+    },
+    "delivery": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "stop": null,
+    "concept_usage": {
+      "questions": 1,
+      "unknown": [],
+      "used": {}
+    }
+  },
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 2721,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "case": "spoken",
+    "seed": 17,
+    "interface": "intent"
+  },
+  "index": 4
+}

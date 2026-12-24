@@ -1,0 +1,151 @@
+{
+  "protocol_sha": "60194c936af5d63de63334a277b4df003577a4ce06bb2dfef102ae87c6048154",
+  "winner": "history",
+  "methods": [
+    {
+      "tag": "round5",
+      "arm": {
+        "name": "history",
+        "memory": "all",
+        "solver": "checked"
+      },
+      "reported_tokens": 816078,
+      "missing": 1,
+      "rollouts": [
+        "4a18f571b0d7cf4e04132893d988da5d035ff3122e236f70a2e592d2224e4600",
+        "26228beb7621beb4cf18da24bfddcf445fbd5a66e0d3706a4a11139c3c41beac",
+        "49598418ae89a732c16e66d56efcf3c0bc85575e7b81bdf365ddb951367a6b16",
+        "c156f1069545c354a202bc9a74c5a9c767fb7c3a5e9a85a2413984ed90f0c20b",
+        "eba1101b7c6a2ae4492dcd41b4b6b17d2ce0e55fa9f3e1b03712c9d81471db9f"
+      ],
+      "eligible": true,
+      "n": 5,
+      "mean": 32.44,
+      "sem": 0.761460585,
+      "trace": 32.43908,
+      "correct": 178,
+      "before": 95,
+      "after": 83,
+      "queries": 274,
+      "successful_queries": 237,
+      "warm_one": 164,
+      "warm_one_correct": 149
+    },
+    {
+      "tag": "round4",
+      "arm": {
+        "name": "checked",
+        "memory": "semantic",
+        "solver": "checked"
+      },
+      "reported_tokens": 727679,
+      "missing": 2,
+      "rollouts": [
+        "423d124cd200fe37c7199be401c22673bd042853b2251f8291e280c0b1fb394e",
+        "170489e11996f9f2a79aaae274c121048b7afa0420ed66becc1e28c3f1c11e33",
+        "dd0a4b00c77b785ad92eacc6ec93619e41de52ebfc4d693c4d6930d07f82a052",
+        "6c45ebe2403dc47573fcc82b93b6ff75e597d865fae0c95a0094f9bfb2593ab9",
+        "2a99b032e2f37d933213138d673f33ee183d46a7f2b7ca44567f5018e215f930"
+      ],
+      "eligible": true,
+      "n": 5,
+      "mean": 32.12,
+      "sem": 0.657064177,
+      "trace": 32.11916,
+      "correct": 177,
+      "before": 93,
+      "after": 84,
+      "queries": 285,
+      "successful_queries": 246,
+      "warm_one": 151,
+      "warm_one_correct": 140
+    },
+    {
+      "tag": "round5",
+      "arm": {
+        "name": "facts",
+        "memory": "catalog",
+        "solver": "checked"
+      },
+      "reported_tokens": 739720,
+      "missing": 2,
+      "rollouts": [
+        "5cec8dddc2708d2d149ca6d6b84cb5e9c015288fe5d0d4d880fa57ae0cdf8d54",
+        "82feaee0f44e2890328e9373c58dcfdd4a881f9ee7e6a8c18728a33a17e21736",
+        "479cea96f65b93b4e13c9f8d7f54b6c17da9a58a4a7aaa821c964a7ae0f2faee",
+        "4a28ff2b323c3138753169ea9981d2d0b48ad37c0854c71290621d984ca35f25",
+        "5d6b3e2e0a27e7ea15580a21b627d28438244eaf8a383dd4489d5b33e5483646"
+      ],
+      "eligible": true,
+      "n": 5,
+      "mean": 30.92,
+      "sem": 0.653333333,
+      "trace": 30.9191,
+      "correct": 172,
+      "before": 89,
+      "after": 83,
+      "queries": 317,
+      "successful_queries": 261,
+      "warm_one": 154,
+      "warm_one_correct": 138
+    },
+    {
+      "tag": "round4",
+      "arm": {
+        "name": "pro",
+        "memory": "semantic",
+        "solver": "pro"
+      },
+      "reported_tokens": 595843,
+      "missing": 2,
+      "rollouts": [
+        "d397a8cbea5eee4def019352f9e638dc8011437774ef465916780585e7647dfe",
+        "b39db1a39fe2853dbaede9021895045c432a3b930421d50a0f8dbe95c695e64f",
+        "4d26850db71da838a8040c55fae0ea7ffec875598279c62b179d397f0ca62d90",
+        "2d50b49c9ad849cd0ca0fe0962ed05da04bc3aa7fa1941c932a646a30e08b702",
+        "a4f0b28815b382e5a0a3d1e5ac1ce99f8c8441d1258c73c386c744c26165a8bf"
+      ],
+      "eligible": true,
+      "n": 5,
+      "mean": 30.68,
+      "sem": 1.383297188,
+      "trace": 30.67902,
+      "correct": 168,
+      "before": 84,
+      "after": 84,
+      "queries": 277,
+      "successful_queries": 219,
+      "warm_one": 170,
+      "warm_one_correct": 147
+    },
+    {
+      "tag": "round4",
+      "arm": {
+        "name": "fast",
+        "memory": "semantic",
+        "solver": "economy"
+      },
+      "reported_tokens": 797765,
+      "missing": 4,
+      "rollouts": [
+        "a1279b62d816033dee102fbefd79d40099b1d4711141132a684c89c2e95c17f1",
+        "1d8069cf368d201578b4a55e4321b95bc50776fc2c4f57794cd8cf46fe90f27a",
+        "3a77d56e889feb8c994b43ba36b13adaf6879522379e6409b16c9ecd2e009bf4",
+        "6e87e7682d5bd58b3413ac320f4de22c7b752d5ee05b931081f10ce62337dd51",
+        "d7ac553ad854f0ad802e2105767475dd09343866de5199778472e8273e0d7672"
+      ],
+      "eligible": true,
+      "n": 5,
+      "mean": 30.413333333,
+      "sem": 0.704714284,
+      "trace": 30.41242,
+      "correct": 167,
+      "before": 88,
+      "after": 79,
+      "queries": 283,
+      "successful_queries": 224,
+      "warm_one": 160,
+      "warm_one_correct": 140
+    }
+  ]
+}

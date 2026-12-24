@@ -1,0 +1,30 @@
+{
+  "task": "trial-8366-bulk-A-83",
+  "case": "bulk",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "8366",
+  "turns": [],
+  "status": "timeout",
+  "bytes": 1237,
+  "before": 1,
+  "after": 1,
+  "objects": {},
+  "links": {},
+  "tools": 0,
+  "scans": 0,
+  "raw_links": 0,
+  "shown_links": 0,
+  "complete": [],
+  "elapsed_ms": 65086,
+  "formats": [],
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "seed": 83,
+    "shape": "busy",
+    "case": "bulk",
+    "json_mode": true
+  },
+  "index": 3
+}

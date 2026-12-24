@@ -1,0 +1,89 @@
+{
+  "experiment": "round7",
+  "plan_sha": "11e526281568c116116276b6162ace8fa992c0b0e69968e9a73f34b38078f562",
+  "minimum_exclusive": {
+    "correct": 184,
+    "mean": 33.48
+  },
+  "candidates": [
+    {
+      "tag": "round7",
+      "arm": {
+        "name": "pro0813",
+        "memory": "semantic",
+        "solver": "pro0813"
+      },
+      "rollouts": [
+        "f10c37f0c8b6861bc6dc51291d8e3b0119f99e9195ef2541c51e1326c0deb1cb",
+        "c7a39eee45b5cad20e0f45dfb2948f271516c533d63c9fadf78c16baafcde3e4",
+        "7d7c514500aaaedbb64b89499516941551f78322ed7186e816751e4469d6c682",
+        "767cbd240f59c1000a2096f864587145f89ff52148dcbd461fbe097bb0a49bda",
+        "5ce33adbfe256a4c5dc13d9a3c737ec556293f436e6c6713e5eb19187c1b1acf"
+      ],
+      "n": 5,
+      "mean": 32.12,
+      "sem": 0.652652707,
+      "trace": 32.11896,
+      "correct": 175,
+      "before": 85,
+      "after": 90,
+      "queries": 247,
+      "successful_queries": 216,
+      "warm_one": 175,
+      "warm_one_correct": 156
+    },
+    {
+      "tag": "round7",
+      "arm": {
+        "name": "flash1017",
+        "memory": "semantic",
+        "solver": "flash1017"
+      },
+      "rollouts": [
+        "86a7d4c8cb480f8602ced3c34d89dbb421d72a6b3ed25bec4659abbaa8b65688",
+        "6428e1fc6bb2aa673b955f63f16bec81bf82e4a15baea7fe463519db28f702e3",
+        "f05617f7398d3762f6965ef0811788bb6bfde278b5e8cf0a150cf7d3b4e506df",
+        "6576cf88bdca10ff10320777147a1e0657a4a25d95538c34d1e66b860069976f",
+        "cee8159528b28334cdfd26a2481154eaffcb2100faab17a627807d09c189b08b"
+      ],
+      "n": 5,
+      "mean": 33.106666667,
+      "sem": 0.916660606,
+      "trace": 33.10564,
+      "correct": 181,
+      "before": 92,
+      "after": 89,
+      "queries": 266,
+      "successful_queries": 232,
+      "warm_one": 167,
+      "warm_one_correct": 157
+    },
+    {
+      "tag": "round7",
+      "arm": {
+        "name": "flash0731",
+        "memory": "semantic",
+        "solver": "flash0731"
+      },
+      "rollouts": [
+        "eda4574f04321d48bae245587f087bce657fe57d0b7324868d5fad6cfabad6c4",
+        "83e81fd72e919df023a8f9c9736862577712c147883d3391169fd5f00c4cdb06",
+        "f87c88ca2f191c1506a62c65bf17e867da2ebf79b55bf54befa5d96aaba73ab0",
+        "9e6b07540208f87eebf8489c1ced91e07f6bb7e32a58f746d6e819c220be770b",
+        "e126a78a1176f68ab3dbf71a87111b5044eaf9c0bff8c161eca8347b7a00e5bf"
+      ],
+      "n": 5,
+      "mean": 29.8,
+      "sem": 0.486712327,
+      "trace": 29.79904,
+      "correct": 163,
+      "before": 87,
+      "after": 76,
+      "queries": 246,
+      "successful_queries": 210,
+      "warm_one": 158,
+      "warm_one_correct": 144
+    }
+  ],
+  "winner": null
+}

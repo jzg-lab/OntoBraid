@@ -1,0 +1,112 @@
+{
+  "job": {
+    "case": "sage",
+    "method": "collect",
+    "model": "gpt-6.2-astra",
+    "version": true,
+    "native": true,
+    "argument": "named"
+  },
+  "prefix": "2566",
+  "question": "看看帆影公益日站点现在的发布版本，告诉我分支、完整提交号。再对一下最近成功的发布单，差在哪里？只读，核实不了就直说。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "9eb6466e792ca9ab319556ce8d16fbab2b2703c06b384ebb9fed42830d233f1c",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 836,
+        "completion_tokens": 34,
+        "total_tokens": 870,
+        "elapsed_ms": 3293,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "collect": "公益日"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p25665",
+          "当前用途": "公益日",
+          "副本": [
+            [
+              "r25661",
+              "预览",
+              "机位15"
+            ],
+            [
+              "r25662",
+              "发布",
+              "机位15"
+            ]
+          ],
+          "error": "denied"
+        }
+      ],
+      "tool_ms": 12.565
+    },
+    {
+      "input_digest": "7f4f2ce110d15965c31b4e1c5d679a3da5d3b15705e14af98b7549d64181fdc3",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 964,
+        "completion_tokens": 58,
+        "total_tokens": 1022,
+        "elapsed_ms": 4122,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "无",
+            "commit": "无",
+            "record": "无",
+            "result": "denied"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 7428,
+  "host": {
+    "tools": 1,
+    "operations": [
+      {
+        "lookup": "公益日"
+      },
+      {
+        "read": "r25662"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1392": "r25661",
+      "1919": "r25662"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 2513,
+        "node": "node",
+        "project": 4836,
+        "replica": 1919,
+        "service_key": "slot-1919",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-2566"
+    },
+    "receipt": {
+      "error": "denied"
+    },
+    "stop": "denied",
+    "verified": null
+  }
+}

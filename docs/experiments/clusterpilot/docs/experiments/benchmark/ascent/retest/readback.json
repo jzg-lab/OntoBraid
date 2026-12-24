@@ -1,0 +1,190 @@
+{
+  "anchored-0": {
+    "reviews": 40,
+    "concepts": 118,
+    "cross_links": 530,
+    "operations": 776,
+    "actions": 1983,
+    "recalls": 108,
+    "notes": 40,
+    "marked": 1,
+    "replayed": 46,
+    "matched": 46,
+    "calibrated": 2,
+    "matched_submissions": 40,
+    "multiple_tables": 23,
+    "facet_mentions": 7,
+    "facet_wrong": 1,
+    "scopes": [
+      {
+        "agreement": true,
+        "supported": 3,
+        "identified": 3,
+        "expected": 3
+      },
+      {
+        "agreement": false,
+        "supported": 3,
+        "identified": 3,
+        "expected": 3
+      }
+    ]
+  },
+  "consistent-0": {
+    "reviews": 40,
+    "concepts": 118,
+    "cross_links": 519,
+    "operations": 762,
+    "actions": 1952,
+    "recalls": 108,
+    "notes": 39,
+    "marked": 0,
+    "replayed": 46,
+    "matched": 46,
+    "calibrated": 2,
+    "matched_submissions": 39,
+    "multiple_tables": 21,
+    "empty": 1,
+    "facet_mentions": 6,
+    "facet_wrong": 0,
+    "scopes": [
+      {
+        "agreement": true,
+        "supported": 3,
+        "identified": 3,
+        "expected": 3
+      },
+      {
+        "agreement": false,
+        "supported": 3,
+        "identified": 3,
+        "expected": 3
+      }
+    ]
+  },
+  "anchored-1": {
+    "reviews": 40,
+    "concepts": 119,
+    "cross_links": 529,
+    "operations": 776,
+    "actions": 1979,
+    "recalls": 108,
+    "notes": 40,
+    "marked": 3,
+    "replayed": 46,
+    "matched": 46,
+    "calibrated": 2,
+    "facet_mentions": 7,
+    "facet_wrong": 1,
+    "matched_submissions": 40,
+    "multiple_tables": 24,
+    "scopes": [
+      {
+        "agreement": true,
+        "supported": 3,
+        "identified": 3,
+        "expected": 3
+      },
+      {
+        "agreement": false,
+        "supported": 3,
+        "identified": 3,
+        "expected": 3
+      }
+    ]
+  },
+  "consistent-1": {
+    "reviews": 40,
+    "concepts": 119,
+    "cross_links": 519,
+    "operations": 763,
+    "actions": 1967,
+    "recalls": 108,
+    "notes": 39,
+    "marked": 3,
+    "replayed": 45,
+    "matched": 45,
+    "calibrated": 2,
+    "facet_mentions": 6,
+    "facet_wrong": 0,
+    "matched_submissions": 39,
+    "multiple_tables": 22,
+    "empty": 1,
+    "scopes": [
+      {
+        "agreement": true,
+        "supported": 3,
+        "identified": 3,
+        "expected": 3
+      },
+      {
+        "agreement": false,
+        "supported": 3,
+        "identified": 3,
+        "expected": 3
+      }
+    ]
+  },
+  "anchored-2": {
+    "reviews": 40,
+    "concepts": 119,
+    "cross_links": 529,
+    "operations": 776,
+    "actions": 1984,
+    "recalls": 108,
+    "notes": 40,
+    "marked": 3,
+    "replayed": 46,
+    "matched": 46,
+    "calibrated": 2,
+    "matched_submissions": 40,
+    "facet_mentions": 10,
+    "facet_wrong": 3,
+    "multiple_tables": 23,
+    "scopes": [
+      {
+        "agreement": true,
+        "supported": 3,
+        "identified": 3,
+        "expected": 3
+      },
+      {
+        "agreement": false,
+        "supported": 3,
+        "identified": 3,
+        "expected": 3
+      }
+    ]
+  },
+  "consistent-2": {
+    "reviews": 40,
+    "concepts": 119,
+    "cross_links": 529,
+    "operations": 776,
+    "actions": 1984,
+    "recalls": 108,
+    "notes": 40,
+    "marked": 1,
+    "replayed": 46,
+    "matched": 46,
+    "calibrated": 2,
+    "matched_submissions": 40,
+    "facet_mentions": 6,
+    "facet_wrong": 0,
+    "multiple_tables": 22,
+    "scopes": [
+      {
+        "agreement": true,
+        "supported": 3,
+        "identified": 3,
+        "expected": 3
+      },
+      {
+        "agreement": false,
+        "supported": 3,
+        "identified": 3,
+        "expected": 3
+      }
+    ]
+  }
+}

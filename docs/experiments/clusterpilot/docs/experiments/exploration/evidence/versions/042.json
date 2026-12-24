@@ -1,0 +1,178 @@
+{
+  "job": {
+    "case": "wave",
+    "method": "direct",
+    "model": "gpt-6.2-astra",
+    "native": true,
+    "version": true
+  },
+  "prefix": "8391",
+  "question": "只读查一下岚山「周年庆」站点的发布版本，给我分支和完整提交号。再对照最近一次成功发布单，看是否一致，哪一项不同。核实不到的别猜。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "0ac055d73be829a12899b8b1cdff99acae4c594263387e85e9157720c636beb7",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 887,
+        "completion_tokens": 31,
+        "total_tokens": 918,
+        "elapsed_ms": 5377,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "current": "周年庆"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "项目": "p83916",
+          "当前用途": "周年庆",
+          "副本": [
+            [
+              "r83911",
+              "发布",
+              "机位16"
+            ],
+            [
+              "r83912",
+              "预览",
+              "机位16"
+            ]
+          ],
+          "verified": {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+          }
+        }
+      ],
+      "tool_ms": 6.099
+    },
+    {
+      "input_digest": "362e38d201a2a8cf6c079b1f78e806b1c1aa533b49a8344faad1d4889cb3b8a7",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1069,
+        "completion_tokens": 31,
+        "total_tokens": 1100,
+        "elapsed_ms": 3338,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "history": "周年庆"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "history": [
+            {
+              "单号": "F41",
+              "日": 30,
+              "状态": "失败",
+              "branch": "hold",
+              "commit": "8888888888888888888888888888888888888888"
+            },
+            {
+              "单号": "H16",
+              "日": 21,
+              "状态": "成功",
+              "branch": "old",
+              "commit": "2222222222222222222222222222222222222222"
+            },
+            {
+              "单号": "D317",
+              "日": 27,
+              "状态": "成功",
+              "branch": "work-317-1828",
+              "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf090"
+            }
+          ]
+        }
+      ],
+      "tool_ms": 0.258
+    },
+    {
+      "input_digest": "8776387fec06f86e90b082627d13000c413d1095441994a4a55fe767a7fbbe7c",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1331,
+        "completion_tokens": 109,
+        "total_tokens": 1440,
+        "elapsed_ms": 5170,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "branch": "work-317-1363",
+            "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093",
+            "record": "D317",
+            "result": "均不同"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 13891,
+  "host": {
+    "tools": 2,
+    "operations": [
+      {
+        "lookup": "周年庆"
+      },
+      {
+        "read": "r83911"
+      },
+      {
+        "history": "周年庆"
+      }
+    ],
+    "graph_calls": 4,
+    "scans": 10,
+    "registrations": 1,
+    "slots": {
+      "1363": "r83911",
+      "1828": "r83912"
+    },
+    "ticket": {
+      "registration": {
+        "generation": 1,
+        "host": 8492,
+        "node": "node",
+        "project": 5088,
+        "replica": 1363,
+        "service_key": "slot-1363",
+        "until": 45,
+        "version": 1
+      },
+      "until": 45,
+      "request": "read-8391"
+    },
+    "receipt": {
+      "generation": 1,
+      "host": 8492,
+      "node": "node",
+      "observed": 21,
+      "project": 5088,
+      "replica": 1363,
+      "request": "read-8391",
+      "revision": {
+        "branch": "work-317-1363",
+        "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+      },
+      "service": "slot-1363",
+      "version": 1
+    },
+    "stop": null,
+    "verified": {
+      "branch": "work-317-1363",
+      "commit": "e30945f07c0b9d1de2c5b6ef7174ca57884bf093"
+    }
+  }
+}

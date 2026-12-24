@@ -1,0 +1,269 @@
+{
+  "job": {
+    "case": "fish",
+    "method": "rule",
+    "model": "gpt-6.2-sol",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "1590",
+  "question": "水产库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "fb45be869a9262e9ecee70553ac15060b5491d4f1f5c6ca472d4b90fbddb15f4",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1052,
+        "completion_tokens": 111,
+        "total_tokens": 1163,
+        "elapsed_ms": 3672,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "水产库"
+          },
+          {
+            "log": "水产库"
+          },
+          {
+            "change": "水产库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n15901",
+                "database",
+                "水产库"
+              ],
+              [
+                "n15902",
+                "project",
+                "批发结算"
+              ],
+              [
+                "n15903",
+                "service",
+                "汇总服务"
+              ],
+              [
+                "n15904",
+                "project",
+                "冷柜盘点"
+              ],
+              [
+                "n15905",
+                "replica",
+                "同步副本"
+              ],
+              [
+                "n15906",
+                "project",
+                "码头收货"
+              ]
+            ],
+            "links": [
+              [
+                "e15901",
+                "n15902",
+                "requires",
+                "n15901"
+              ],
+              [
+                "e15902",
+                "n15903",
+                "requires",
+                "n15901"
+              ],
+              [
+                "e15903",
+                "n15904",
+                "requires",
+                "n15903"
+              ],
+              [
+                "e15904",
+                "n15905",
+                "requires",
+                "n15903"
+              ],
+              [
+                "e15905",
+                "n15906",
+                "has_copy",
+                "n15905"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "log": [
+            [
+              "r17",
+              "冷柜盘点",
+              29,
+              "访问成功"
+            ],
+            [
+              "r10",
+              "批发结算",
+              27,
+              "访问成功"
+            ],
+            [
+              "r32",
+              "码头收货",
+              20,
+              "访问成功"
+            ],
+            [
+              "r80",
+              "考勤汇总",
+              30,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c28",
+              "批发结算",
+              30,
+              "完成切走"
+            ],
+            [
+              "c11",
+              "码头收货",
+              30,
+              "计划切走"
+            ],
+            [
+              "c41",
+              "冷柜盘点",
+              28,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 5.78
+    },
+    {
+      "input_digest": "9aef06dac0298ce19b9c5ab09871162d43462ab88bf822ec6624aaaf91611303",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1664,
+        "completion_tokens": 34,
+        "total_tokens": 1698,
+        "elapsed_ms": 3515,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "ask": [
+          {
+            "snapshot": "码头收货"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "routes": {
+            "码头收货": null
+          }
+        }
+      ],
+      "tool_ms": 0.611
+    },
+    {
+      "input_digest": "900d58a01f5eaef25308eda9eabad346508df3a7a51add868f31b59d114c4b6f",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1732,
+        "completion_tokens": 272,
+        "total_tokens": 2004,
+        "elapsed_ms": 5414,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "批发结算",
+            "proof": [
+              "c28"
+            ],
+            "state": "已迁",
+            "via": [
+              "e15901"
+            ]
+          },
+          {
+            "project": "冷柜盘点",
+            "proof": [
+              "r17"
+            ],
+            "state": "在用",
+            "via": [
+              "e15903",
+              "e15902"
+            ]
+          },
+          {
+            "project": "码头收货",
+            "proof": [],
+            "state": "未知",
+            "via": [
+              "e15905",
+              "e15904",
+              "e15902"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 12609,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "26": "n15901",
+      "21": "n15902",
+      "23": "n15903",
+      "22": "n15904",
+      "24": "n15905",
+      "28": "n15906"
+    },
+    "links": {
+      "34": "e15901",
+      "36": "e15902",
+      "32": "e15903",
+      "35": "e15904",
+      "33": "e15905"
+    },
+    "tools": 4,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        5
+      ]
+    ],
+    "tables": 2,
+    "scans": 13,
+    "route_lookups": [
+      "码头收货"
+    ]
+  }
+}

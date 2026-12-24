@@ -1,0 +1,103 @@
+{
+  "task": "copy-2185",
+  "model": "gpt-6.2-astra",
+  "case": "conflict",
+  "prefix": "2185",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 647,
+        "completion_tokens": 15,
+        "total_tokens": 662,
+        "elapsed_ms": 5637,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1360,
+      "action": {
+        "by_use": "订货会"
+      },
+      "reply": {
+        "error": "conflict"
+      },
+      "tool_ms": 0.01
+    },
+    {
+      "usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 13,
+        "total_tokens": 684,
+        "elapsed_ms": 2838,
+        "served": "gpt-6.2-astra"
+      },
+      "bytes": 1402,
+      "action": {
+        "blocked": "conflict"
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object"
+  ],
+  "bytes": 2762,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p21851",
+        "站点-95"
+      ],
+      [
+        "p21852",
+        "站点-39"
+      ],
+      [
+        "p21853",
+        "站点-89"
+      ],
+      [
+        "p21854",
+        "站点-47"
+      ],
+      [
+        "p21855",
+        "站点-42"
+      ],
+      [
+        "p21856",
+        "站点-86"
+      ]
+    ]
+  },
+  "elapsed_ms": 8476,
+  "projects": {
+    "1287": "p21851",
+    "2007": "p21852",
+    "4515": "p21853",
+    "4661": "p21854",
+    "4870": "p21855",
+    "5581": "p21856"
+  },
+  "slots": {},
+  "graph_calls": 1,
+  "scans": 6,
+  "registry_reads": 0,
+  "tools": 1,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": "conflict",
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "seed": 83,
+    "case": "conflict"
+  },
+  "index": 9
+}

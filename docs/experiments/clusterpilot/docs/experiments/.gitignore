@@ -1,0 +1,7 @@
+target/
+scratch/
+.env*
+*.sqlite*
+__pycache__/
+.ruff_cache/
+.DS_Store

@@ -1,0 +1,185 @@
+{
+  "studio": {
+    "project": "海风画册",
+    "dependency": "素材库",
+    "host": "青岛机房",
+    "relay": "白鹭中继",
+    "copies": [
+      "灯塔",
+      "远帆"
+    ],
+    "release": 102
+  },
+  "lab": {
+    "project": "ClusterPilot",
+    "dependency": "SQLite",
+    "host": "开发机 21",
+    "relay": "香港中继（隔离登记）",
+    "copies": [
+      "副本 A",
+      "副本 B"
+    ],
+    "release": 101,
+    "pin": "f78f29217a45d5e57328bc1a13c4fc3acccfe5c8"
+  },
+  "shop": {
+    "project": "山茶订单",
+    "dependency": "库存总账",
+    "host": "东京机 21",
+    "relay": "港口转发机",
+    "copies": [
+      "盘点台",
+      "清算台",
+      "灰度台"
+    ],
+    "release": 103
+  },
+  "twins": {
+    "project": "北岸票务",
+    "dependency": "航次库",
+    "host": "检票台",
+    "relay": "检票台备",
+    "copies": [
+      "镜像 10",
+      "镜像 1",
+      "镜像 11",
+      "镜像 2"
+    ],
+    "release": 101
+  },
+  "words": {
+    "project": "山径",
+    "dependency": "遥测库",
+    "host": "苏州工坊",
+    "relay": "南区中继",
+    "copies": [
+      "云台备",
+      "云台",
+      "长风"
+    ],
+    "release": 101
+  },
+  "same": {
+    "project": "独立周刊",
+    "dependency": "图片库",
+    "host": "剪辑机",
+    "relay": "北端中继",
+    "copies": [
+      "线上包",
+      "待审包"
+    ],
+    "release": 101,
+    "same": true
+  },
+  "clinic": {
+    "project": "夜航排班",
+    "dependency": "工时簿",
+    "host": "值班机 03",
+    "relay": "北区转发",
+    "copies": [
+      "周中快照",
+      "月末快照"
+    ],
+    "release": 102
+  },
+  "press": {
+    "project": "南岛印务",
+    "dependency": "样张库",
+    "host": "厂区主机",
+    "relay": "印前转发",
+    "copies": [
+      "镜像 1",
+      "镜像 2",
+      "镜像 3",
+      "镜像 4",
+      "镜像 5",
+      "镜像 6",
+      "镜像 7",
+      "镜像 8",
+      "镜像 9",
+      "镜像 10",
+      "镜像 11",
+      "镜像 12",
+      "镜像 13",
+      "镜像 14",
+      "镜像 15",
+      "镜像 16",
+      "镜像 17",
+      "镜像 18",
+      "镜像 19",
+      "镜像 20",
+      "镜像 21",
+      "镜像 22",
+      "镜像 23",
+      "镜像 24",
+      "镜像 25",
+      "镜像 26",
+      "镜像 27",
+      "镜像 28",
+      "镜像 29",
+      "镜像 30",
+      "镜像 31",
+      "镜像 32"
+    ],
+    "release": 123
+  },
+  "shelf": {
+    "project": "山野书房",
+    "dependency": "书号库",
+    "host": "仓库机",
+    "relay": "夜班中继",
+    "copies": [
+      "分架 9",
+      "分架 8",
+      "分架 7",
+      "分架 6",
+      "分架 5",
+      "分架 4",
+      "分架 3",
+      "分架 2",
+      "分架 1"
+    ],
+    "release": 109
+  },
+  "small": {
+    "project": "七里分拣",
+    "dependency": "包裹库",
+    "host": "分拣机",
+    "relay": "中转机",
+    "copies": [
+      "装箱 1",
+      "装箱 2",
+      "装箱 3",
+      "装箱 4",
+      "装箱 5",
+      "装箱 6",
+      "装箱 7",
+      "装箱 8"
+    ],
+    "release": 108
+  },
+  "wood": {
+    "project": "梧桐仓配",
+    "dependency": "波次库",
+    "host": "发货机 07",
+    "relay": "川西转接",
+    "copies": ["打单包", "归档包"],
+    "release": 101
+  },
+  "port": {
+    "project": "朱鹭航运",
+    "dependency": "港务库",
+    "host": "岸桥机 12",
+    "relay": "码头中继",
+    "copies": ["西港包", "东港包", "南港包"],
+    "release": 103
+  },
+  "film": {
+    "project": "松林影像",
+    "dependency": "片单库",
+    "host": "剪辑机 08",
+    "relay": "湖畔中继",
+    "copies": ["原片包", "送审包", "放映包"],
+    "release": 103
+  }
+}

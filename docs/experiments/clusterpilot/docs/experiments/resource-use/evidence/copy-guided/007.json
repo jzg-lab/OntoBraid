@@ -1,0 +1,314 @@
+{
+  "task": "copy-4007",
+  "model": "qwen2.5-1.5b-local",
+  "case": "indexed",
+  "prefix": "4007",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 370,
+        "total_tokens": 381,
+        "elapsed_ms": 267,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1357,
+      "action": {
+        "inspect": "p40075"
+      },
+      "reply": {
+        "项目": "p40075",
+        "当前用途": "沙龙",
+        "副本": [
+          [
+            "r40071",
+            "发布",
+            "机位5"
+          ],
+          [
+            "r40072",
+            "预览",
+            "机位5"
+          ]
+        ]
+      },
+      "tool_ms": 0.77
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 436,
+        "total_tokens": 447,
+        "elapsed_ms": 207,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1491,
+      "action": {
+        "read": "r40071"
+      },
+      "reply": {
+        "error": "outside_request"
+      },
+      "tool_ms": 0.0
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 462,
+        "total_tokens": 473,
+        "elapsed_ms": 171,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1535,
+      "action": {
+        "read": "r40072"
+      },
+      "reply": {
+        "error": "outside_request"
+      },
+      "tool_ms": 0.0
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 488,
+        "total_tokens": 499,
+        "elapsed_ms": 174,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1579,
+      "action": {
+        "inspect": "p40076"
+      },
+      "reply": {
+        "项目": "p40076",
+        "当前用途": "订货会",
+        "副本": [
+          [
+            "r40073",
+            "预览",
+            "机位1"
+          ],
+          [
+            "r40074",
+            "发布",
+            "机位1"
+          ]
+        ]
+      },
+      "tool_ms": 0.82
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 556,
+        "total_tokens": 567,
+        "elapsed_ms": 202,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1716,
+      "action": {
+        "read": "r40073"
+      },
+      "reply": {
+        "error": "outside_request"
+      },
+      "tool_ms": 0.0
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 582,
+        "total_tokens": 593,
+        "elapsed_ms": 153,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1760,
+      "action": {
+        "read": "r40074"
+      },
+      "reply": {
+        "error": "outside_request"
+      },
+      "tool_ms": 0.0
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 608,
+        "total_tokens": 619,
+        "elapsed_ms": 161,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1804,
+      "action": {
+        "inspect": "p40071"
+      },
+      "reply": {
+        "项目": "p40071",
+        "当前用途": "春展",
+        "副本": [
+          [
+            "r40075",
+            "发布",
+            "机位1"
+          ],
+          [
+            "r40076",
+            "预览",
+            "机位1"
+          ]
+        ]
+      },
+      "tool_ms": 0.78
+    },
+    {
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 675,
+        "total_tokens": 686,
+        "elapsed_ms": 204,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1938,
+      "action": {
+        "read": "r40075"
+      },
+      "reply": {
+        "verified": {
+          "branch": "work-17-5155",
+          "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+        }
+      },
+      "tool_ms": 4.1
+    },
+    {
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 748,
+        "total_tokens": 802,
+        "elapsed_ms": 745,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 2045,
+      "action": {
+        "answer": {
+          "branch": "work-17-5155",
+          "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object",
+    "object"
+  ],
+  "bytes": 15225,
+  "delivery_ms": 1544,
+  "entry": {
+    "站点": [
+      [
+        "p40071",
+        "站点-77"
+      ],
+      [
+        "p40072",
+        "站点-53"
+      ],
+      [
+        "p40073",
+        "站点-20"
+      ],
+      [
+        "p40074",
+        "站点-14"
+      ],
+      [
+        "p40075",
+        "站点-90"
+      ],
+      [
+        "p40076",
+        "站点-46"
+      ]
+    ]
+  },
+  "delivery_turn": 8,
+  "elapsed_ms": 2290,
+  "projects": {
+    "1566": "p40071",
+    "1670": "p40072",
+    "2011": "p40073",
+    "3532": "p40074",
+    "3711": "p40075",
+    "4356": "p40076"
+  },
+  "slots": {
+    "4347": "r40071",
+    "7653": "r40072",
+    "5145": "r40073",
+    "7663": "r40074",
+    "5155": "r40075",
+    "8698": "r40076"
+  },
+  "graph_calls": 10,
+  "scans": 18,
+  "registry_reads": 3,
+  "tools": 8,
+  "ticket": {
+    "registration": {
+      "generation": 1,
+      "host": 5276,
+      "node": "node",
+      "project": 1566,
+      "replica": 5155,
+      "service_key": "slot-5155",
+      "until": 45,
+      "version": 1
+    },
+    "until": 45,
+    "request": "read-4007"
+  },
+  "receipt": {
+    "generation": 1,
+    "host": 5276,
+    "node": "node",
+    "observed": 21,
+    "project": 1566,
+    "replica": 5155,
+    "request": "read-4007",
+    "revision": {
+      "branch": "work-17-5155",
+      "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+    },
+    "service": "slot-5155",
+    "version": 1
+  },
+  "delivery": {
+    "branch": "work-17-5155",
+    "commit": "2f2541de22b732ad5c829cfe8514d8fbae9ab44c"
+  },
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "seed": 17,
+    "case": "indexed",
+    "guided": true
+  },
+  "experiment": "copies",
+  "index": 7,
+  "local": true
+}

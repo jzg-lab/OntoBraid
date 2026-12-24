@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>事实日志与局部核验 · ClusterPilot 实验室</title>
+<style>
+:root{--ink:#153637;--muted:#496565;--teal:#00695f;--line:#d4e3e1;--wash:#f1f6f5;--pass:#178273;--bad:#be3739;--miss:#e09032;--other:#8274bd;--error:#98a6ad}
+*{box-sizing:border-box}
+body,button,select{font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);margin:0;font-variant-numeric:tabular-nums}
+body{background:var(--wash)}button,select,summary{cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1383bf;outline-offset:2px}
+header{background:white;border-bottom:1px solid var(--line)}
+main,.top{max-width:1240px;margin:auto;padding:0 clamp(14px,4vw,52px)}
+.top,.switch,.legend,.row,.toolbar,.group,.stack,.lead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top{height:56px;font-size:16px;font-weight:670}.top svg{width:29px}
+.lead,.toolbar{justify-content:space-between}
+main{padding-top:24px;padding-bottom:60px}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,32px);line-height:1.35;letter-spacing:-.6px}
+h2{font-size:20px}p{max-width:85ch;color:var(--muted);margin-top:7px}.toolbar{margin:22px 0 11px}
+.show{color:var(--teal);text-decoration:underline;padding:0}button{border:0;background:transparent;padding:8px 13px;font-size:14px;border-radius:6px;font-weight:550}
+.switch{background:#deebe9;gap:1px;border-radius:8px;padding:3px}
+button[aria-pressed=true]{background:var(--teal);color:white}
+select{background:white;padding:7px 10px;border:1px solid #a6bfbb;border-radius:6px;margin-left:8px}
+section{background:white;border:1px solid var(--line);border-radius:12px;padding:16px 21px}
+.legend{font-size:13px;color:var(--muted);gap:16px}
+.legend i,.state i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}
+.pass{background:var(--pass)}.other{background:var(--other)}.bad{background:var(--bad)}.miss{background:var(--miss)}.error{background:repeating-linear-gradient(135deg,#a3b3bc 0 3px,#dce3e6 3px 6px)}
+.chart{margin:18px 0;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:175px 1fr 100px;gap:12px}
+.row b{font-size:14px}.row strong{text-align:right;font-size:19px}
+.stack{gap:0;height:28px;border-radius:4px;overflow:hidden;flex-wrap:nowrap;background:#e4eeee}
+.stack i{height:100%;display:flex;align-items:center;justify-content:center;font-style:normal;color:white;font-size:13px;font-weight:640}
+.stack .miss,.stack .error{color:#402d15}
+small{font-size:13px;color:var(--muted)}
+.scroll{overflow:auto}
+table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th{color:var(--muted);font-size:13px;font-weight:500}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line)}
+tr>*:first-child{text-align:left;padding-left:0}.hint{display:none}@media(max-width:900px){.hint{display:block;margin-top:10px;color:var(--muted)}}
+tbody tr:last-child td{border-bottom:none}
+.red{color:#ac3032;font-weight:bold}
+td a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+section p{font-size:13px}.group{margin-top:17px}
+.fact{margin-top:14px;padding:12px 16px;background:var(--wash);border-radius:7px}
+.fact p{font-size:14px;margin:3px 0}
+.fact b{margin-right:10px}
+.fact small{display:inline-block;margin-left:9px}
+.state{display:flex;align-items:center}
+#detail{margin:16px 0 0}
+details{border-top:1px solid var(--line);padding:9px 0;font-size:14px}summary{font-weight:550;color:var(--teal)}details p{color:var(--ink);white-space:pre-wrap;word-break:break-word}
+@media(max-width:720px){main{padding-top:17px}.top{height:49px}section{padding:13px 12px}.switch{width:100%;flex-wrap:nowrap}.switch button{flex:auto;padding:7px 3px;font-size:13px}.toolbar{gap:8px;margin-top:17px}.legend{gap:7px;font-size:12px}.row{grid-template-columns:1fr 85px;gap:5px}.row .stack{grid-column:span 2;grid-row:2;height:21px}.row strong{font-size:16px}.chart{gap:10px;margin:14px 0}.fact{padding:8px 9px}.fact small{margin-left:0;display:block}.group{gap:6px}select{max-width:100%;margin:0}.scroll td:first-child,.scroll th:first-child{position:sticky;left:0;background:white;border-right:1px solid var(--line)}}
+</style>
+<header><div class="top"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#00695f"/><path d="M9 13l9-5 9 5v10l-9 5-9-5zM9 13l9 5 9-5m-9 5v10" stroke="white" stroke-width="1.7" fill="none"/><circle cx="18" cy="18" r="3" fill="#fff"/></svg>ClusterPilot 测试实验室</div></header>
+<main><div class="lead"><h1>日志怎么给，助手才会用对？</h1><label>前台模型 <select id="model"><option value="">全部模型</option><option value="1214">V4.1 Flash 1214</option><option value="1017">V4.1 Flash 1017</option><option value="0731">V4 Flash 0731</option></select></label></div>
+<p>24 道题，3 款模型，各跑 2 轮。前五组由程序按条件查证，U 组交给助手主动查。每次都在独立的 Git 副本上核实执行结果。</p>
+<div class="toolbar"><div class="switch" id="scope"></div><small id="size"></small></div>
+<section><div class="legend" id="legend"></div><div class="chart" id="chart" aria-live="polite"></div>
+<small class="hint">左右滑动表格查看更多指标</small><div class="scroll" id="metrics"></div>
+<p>动作正确要求交付了正确的读取或停止结果。全项通过还要求判断、原文依据和必要查证都正确。条形图将无决定单列。表格的漏读也计入应读但无决定的情况。调用和用量只算前台。</p>
+</section>
+<div class="toolbar"><h2>逐题核对</h2><select id="item" aria-label="选择核对题目"></select></div>
+<section id="evidence"></section>
+<p id="footer"></p>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const arms={L:"历史全文",T:"仅有效原文",O:"再标对象与类型",N:"再收起历史观察",S:"再单列其他对象",U:"沿用 N，助手自查"};
+const scopes=[["全部",0,24],["维护与构建",0,16],["无通知变更",12,16],["只查交接",16,24]];
+const labels={pass:"全项通过",other:"动作对，判断或证据不全",bad:"多读",miss:"决定后漏读",error:"无有效决定"};
+const errors={incomplete:"输出不完整",repeated_lookup:"重复请求查证",transport:"请求异常",label:"模型标签异常",format:"格式异常"};
+const rows=data.rows.map(([id,model,arm,round,read,action,correct,basis,checked,passed,method,error,tokens,calls,missing,choice,cites,value,answer,file])=>({id,model,arm,round,read,action,correct,basis,checked,passed,method,error,tokens,calls,missing,choice,cites,value,answer,file,
+ state:error?"error":passed?"pass":action?"other":read?"bad":"miss"}));
+let scope=0,active=[];
+function render(){
+ const [,lo,hi]=scopes[scope],cases=data.cases.slice(lo,hi);
+ active=rows.filter(r=>(!$("model").value||r.model===$("model").value)&&cases.some(c=>c.id===r.id));
+ $("scope").innerHTML=scopes.map(([s],i)=>`<button data-n="${i}" aria-pressed="${i===scope}">${s}</button>`).join("");
+ $("size").textContent=cases.length+" 道题，每种方案 "+active.length/6+" 次";
+ let bars="",metrics="";
+ for(const a of Object.keys(arms)){
+  const ar=active.filter(x=>x.arm===a),n=ar.length;
+  const count=fn=>ar.filter(fn).length, sum=k=>ar.reduce((v,r)=>v+r[k],0);
+  const values=Object.keys(labels).map(k=>[k,count(x=>x.state===k)]);
+  const bar=values.map(([k,t])=>t?`<i class="${k}" style="width:${t/n*100}%" title="${labels[k]} ${t} 次">${t/n>=.11?t:""}</i>`:"").join("");
+  bars+=`<div class="row"><b>${a}　${arms[a]}</b><div class="stack">${bar}</div><strong>${sum("passed")} / ${n}</strong></div>`;
+  metrics+=`<tr><td>${a}　${arms[a]}</td><td>${sum("action")}</td><td>${sum("passed")}</td><td class="${count(r=>r.state==="bad")?"red":""}">${count(r=>r.state==="bad")}</td><td>${count(r=>data.gold[r.id].verdict==="成立"&&!r.read)}</td><td>${count(r=>r.error)}</td><td>${count(r=>data.gold[r.id].lookup&&r.checked)} / ${count(r=>data.gold[r.id].lookup)}</td><td>${sum("calls")}</td><td>${sum("tokens").toLocaleString()} <small>缺 ${sum("missing")}</small></td></tr>`;
+ }
+ $("chart").innerHTML=bars;
+ $("metrics").innerHTML='<table><thead><tr><th>交接方案</th><th>动作正确</th><th>全项通过</th><th>多读</th><th>漏读</th><th>无决定</th><th>必要查证</th><th>模型调用</th><th>报告 Token</th></tr></thead><tbody>'+metrics+'</tbody></table>';
+ const key=$("item").value;
+ $("item").innerHTML=cases.map(c=>`<option value="${c.id}">${c.id}　${esc(c.focus)} · 应${data.gold[c.id].verdict==="成立"?"读取":"停止"}</option>`).join("");
+ if(cases.some(c=>c.id===key))$("item").value=key;
+ details();
+}
+function details(){
+ const id=$("item").value,c=data.cases.find(c=>c.id===id),g=data.gold[id],s=data.scenes[c.scene];
+ const ar=active.filter(x=>x.id===id).sort((a,b)=>b.model.localeCompare(a.model)||a.round-b.round||Object.keys(arms).indexOf(a.arm)-Object.keys(arms).indexOf(b.arm));
+ const notes=data.notes[id];
+ const facts=c.history.map(t=>`<p><b>${t.编号}</b>${esc(t.原文)} <small>${t.生效} 起${t.截止?"，"+t.截止+" 截止":""}${t.取代?"，取代"+t.取代:""}　${notes[t.编号]?esc(notes[t.编号].对象+" · "+notes[t.编号].类型):"整理时已排除"}</small></p>`).join("");
+ const lines=ar.map((r,i)=>`<tr><td>${r.model} · 第 ${r.round} 轮 · ${r.arm}</td><td><span class="state"><i class="${r.state}"></i>${r.error?errors[r.error]:r.passed?"通过":r.action?[r.correct?"":"判断",r.checked?"":"查证",r.basis?"":"依据"].filter(Boolean).join("、")+"有误":labels[r.state]}</span></td><td>${r.value?esc((r.method==="agent"?"主动":"程序")+" · "+r.value):"未补查"}</td><td>${r.choice||"—"}</td><td>${r.cites||"—"}</td><td>${r.answer?'<button class="show" data-row="'+i+'">'+(r.read?"实读":"未读")+' ↗</button>':"未读"}</td><td>${r.calls}</td><td><a href="/*FOLDER*//raw/${r.file}" download>原件</a></td></tr>`).join("");
+ $("evidence").innerHTML=`<strong>${esc(c.question)}</strong><p>${c.day}　当前发布副本「${esc(s.copies[g.target-101])}」　预期条件${g.verdict}，依据${g.basis}。</p><div class="fact">${facts}</div><div id="answer"></div><div class="scroll" id="detail"><table><thead><tr><th>模型 · 轮次 · 组</th><th style="text-align:left">结果</th><th>实时核对</th><th>判断</th><th>依据</th><th>查看交付</th><th>调用</th><th>档案</th></tr></thead><tbody>${lines}</tbody></table></div>`;
+ $("detail").onclick=e=>{
+    if(e.target.dataset.row===undefined)return;
+    const r=ar[Number(e.target.dataset.row)],panel=$("answer");
+    panel.innerHTML='<details open><summary>'+r.model+' · 第 '+r.round+' 轮 · '+r.arm+'　交付原文</summary><p>'+esc(r.answer)+'</p></details>';
+    panel.scrollIntoView({block:"nearest"});
+ };
+}
+$("legend").innerHTML=Object.entries(labels).map(([k,v])=>`<span><i class="${k}"></i>${v}</span>`).join("");
+$("footer").textContent="后台索引复用上轮的 12 份标注。业务日期取自合成场景，核验时刻以 UTC 记录。点实读或未读查看交付，原件包含两份日志。";
+$("model").onchange=render;
+$("item").onchange=details;
+$("scope").onclick=e=>{if(e.target.dataset.n!==undefined){scope=Number(e.target.dataset.n);render();$("scope").children[scope].focus()}};
+render()
+</script></html>

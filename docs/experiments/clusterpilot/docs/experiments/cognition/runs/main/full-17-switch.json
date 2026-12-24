@@ -1,0 +1,147 @@
+{
+  "model": "gpt-6.2-sol",
+  "seed": 17,
+  "task": "switch",
+  "mode": "full",
+  "turns": [
+    {
+      "action": {
+        "sync": "官网"
+      },
+      "usage": {
+        "prompt_tokens": 559,
+        "completion_tokens": 55,
+        "total_tokens": 614,
+        "elapsed_ms": 2838,
+        "served": "gpt-6.2-sol"
+      },
+      "writes": 2,
+      "reply": {
+        "当前登记完整范围": "官网",
+        "项目": [
+          [
+            "官网",
+            474
+          ]
+        ]
+      }
+    },
+    {
+      "action": {
+        "near": [
+          474
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 131,
+        "total_tokens": 743,
+        "elapsed_ms": 4136,
+        "served": "gpt-6.2-sol"
+      },
+      "reply": {
+        "474": {
+          "关系": [
+            [
+              474,
+              "has_copy",
+              653,
+              "副本653"
+            ],
+            [
+              474,
+              "has_copy",
+              777,
+              "副本777"
+            ],
+            [
+              474,
+              "relay",
+              410,
+              "香港中继"
+            ]
+          ],
+          "用途": {
+            "777": "预览",
+            "653": "发布"
+          }
+        }
+      }
+    },
+    {
+      "action": {
+        "answer": [
+          653
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 728,
+        "completion_tokens": 165,
+        "total_tokens": 893,
+        "elapsed_ms": 5532,
+        "served": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "expected": [
+    653
+  ],
+  "exact": true,
+  "verified": true,
+  "status": "answer",
+  "initial": 64,
+  "overview": [
+    [
+      278,
+      "结算服务",
+      "project"
+    ],
+    [
+      396,
+      "文档站",
+      "project"
+    ],
+    [
+      410,
+      "香港中继",
+      "device"
+    ],
+    [
+      474,
+      "官网",
+      "project"
+    ],
+    [
+      524,
+      "大阪机",
+      "device"
+    ],
+    [
+      634,
+      "东京机",
+      "device"
+    ],
+    [
+      821,
+      "图片库",
+      "project"
+    ],
+    [
+      822,
+      "工单系统",
+      "project"
+    ],
+    [
+      884,
+      "分析台",
+      "project"
+    ],
+    [
+      926,
+      "首尔机",
+      "device"
+    ]
+  ],
+  "preflight": "pass",
+  "group": "main"
+}

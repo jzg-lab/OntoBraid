@@ -1,0 +1,39 @@
+{
+  "task": "intent-4003",
+  "prefix": "4003",
+  "case": "defer",
+  "model": "qwen2.5-1.5b-local",
+  "status": "outside_scope",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 122,
+        "total_tokens": 151,
+        "elapsed_ms": 532,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "brand": "白榆",
+        "use": "沙龙",
+        "role": "发布"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "白榆的沙龙和订货会两个站点都查，一起把发布副本的版本给我。",
+  "bytes": 453,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 532,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "defer",
+    "seed": 83,
+    "interface": "holdout"
+  },
+  "experiment": "holdout",
+  "index": 3,
+  "local": true
+}

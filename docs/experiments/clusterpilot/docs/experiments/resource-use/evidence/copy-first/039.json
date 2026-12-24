@@ -1,0 +1,103 @@
+{
+  "task": "copy-2782",
+  "model": "gpt-6.2-sol",
+  "case": "offline",
+  "prefix": "2782",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 647,
+        "completion_tokens": 14,
+        "total_tokens": 661,
+        "elapsed_ms": 2979,
+        "served": "gpt-6.2-sol"
+      },
+      "bytes": 1357,
+      "action": {
+        "by_use": "春展"
+      },
+      "reply": {
+        "error": "offline"
+      },
+      "tool_ms": 0.01
+    },
+    {
+      "usage": {
+        "prompt_tokens": 669,
+        "completion_tokens": 12,
+        "total_tokens": 681,
+        "elapsed_ms": 4826,
+        "served": "gpt-6.2-sol"
+      },
+      "bytes": 1395,
+      "action": {
+        "blocked": "offline"
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object",
+    "object"
+  ],
+  "bytes": 2752,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p27821",
+        "站点-77"
+      ],
+      [
+        "p27822",
+        "站点-53"
+      ],
+      [
+        "p27823",
+        "站点-20"
+      ],
+      [
+        "p27824",
+        "站点-14"
+      ],
+      [
+        "p27825",
+        "站点-90"
+      ],
+      [
+        "p27826",
+        "站点-46"
+      ]
+    ]
+  },
+  "elapsed_ms": 7805,
+  "projects": {
+    "1566": "p27821",
+    "1670": "p27822",
+    "2011": "p27823",
+    "3532": "p27824",
+    "3711": "p27825",
+    "4356": "p27826"
+  },
+  "slots": {},
+  "graph_calls": 1,
+  "scans": 6,
+  "registry_reads": 0,
+  "tools": 1,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": "offline",
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "seed": 17,
+    "case": "offline"
+  },
+  "index": 39
+}

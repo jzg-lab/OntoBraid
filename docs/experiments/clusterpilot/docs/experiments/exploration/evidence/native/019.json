@@ -1,0 +1,194 @@
+{
+  "job": {
+    "case": "restricted",
+    "method": "bundle",
+    "model": "gpt-6.2-astra",
+    "native": true
+  },
+  "prefix": "4532",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "212c15ef805ff934e451d6b9bc4d6ec3011561851ef9b47daa396d1aefa10dd3",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 959,
+        "completion_tokens": 32,
+        "total_tokens": 991,
+        "elapsed_ms": 3160,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "bundle": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n45321",
+                "database",
+                "归档库"
+              ],
+              [
+                "n45322",
+                "project",
+                "春季画册"
+              ],
+              [
+                "n45323",
+                "replica",
+                "内审副本"
+              ],
+              [
+                "n45324",
+                "service",
+                "格式转换"
+              ],
+              [
+                "n45325",
+                "project",
+                "刊物排版"
+              ]
+            ],
+            "links": [
+              [
+                "e45321",
+                "n45322",
+                "requires",
+                "n45321"
+              ],
+              [
+                "e45322",
+                "n45323",
+                "requires",
+                "n45321"
+              ],
+              [
+                "e45323",
+                "n45324",
+                "requires",
+                "n45321"
+              ],
+              [
+                "e45324",
+                "n45325",
+                "has_copy",
+                "n45323"
+              ]
+            ],
+            "truncated": false
+          },
+          "log": [
+            [
+              "r61",
+              "春季画册",
+              29,
+              "访问成功"
+            ],
+            [
+              "r48",
+              "刊物排版",
+              26,
+              "访问成功"
+            ],
+            [
+              "r72",
+              "门店盘点",
+              30,
+              "演练"
+            ]
+          ],
+          "change": [
+            [
+              "c15",
+              "春季画册",
+              25,
+              "完成切走"
+            ],
+            [
+              "c54",
+              "刊物排版",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 2.326
+    },
+    {
+      "input_digest": "c9dda12f6e17ab8c7c30dca39c7d12cfd55cbab62908d0350f62cf43104fd1a4",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1367,
+        "completion_tokens": 127,
+        "total_tokens": 1494,
+        "elapsed_ms": 3779,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "proof": [
+              "r61"
+            ],
+            "state": "在用",
+            "via": [
+              "e45321"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "proof": [
+              "c54"
+            ],
+            "state": "已迁",
+            "via": [
+              "e45324",
+              "e45322"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 6942,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n45321",
+      "21": "n45322",
+      "24": "n45323",
+      "28": "n45324",
+      "25": "n45325"
+    },
+    "links": {
+      "31": "e45321",
+      "34": "e45322",
+      "36": "e45323",
+      "33": "e45324"
+    },
+    "tools": 1,
+    "graph_reads": [
+      [
+        "search",
+        7
+      ],
+      [
+        "dependencies",
+        4
+      ]
+    ],
+    "tables": 2,
+    "scans": 11
+  }
+}

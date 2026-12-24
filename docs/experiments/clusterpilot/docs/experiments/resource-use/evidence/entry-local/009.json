@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4009",
+  "task": "entry-4009",
+  "case": "names",
+  "question": "如果要查账目库的依赖项目，需要什么权限？不用真的查。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 114,
+        "total_tokens": 122,
+        "elapsed_ms": 165,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "账目库"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 436,
+  "elapsed_ms": 165,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "names",
+    "seed": 13,
+    "shape": "deep"
+  },
+  "experiment": "entry",
+  "index": 9,
+  "local": true
+}

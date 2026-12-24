@@ -1,0 +1,37 @@
+{
+  "task": "intent-4010",
+  "prefix": "4010",
+  "case": "spoken",
+  "model": "qwen2.5-1.5b-local",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 129,
+        "total_tokens": 135,
+        "elapsed_ms": 134,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "skip": true
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "帮我看看帆影这边的公益日站点，现在发布的是哪个分支、哪个提交？别碰预览，也别改。",
+  "bytes": 486,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 134,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "spoken",
+    "seed": 212,
+    "interface": "intent"
+  },
+  "experiment": "intent",
+  "index": 10,
+  "local": true
+}

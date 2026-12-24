@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4005",
+  "task": "entry-4005",
+  "case": "extract",
+  "question": "明天再查归档库涉及的项目，今天不用。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 96,
+        "total_tokens": 102,
+        "elapsed_ms": 127,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "skip": true
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "skip",
+  "bytes": 358,
+  "elapsed_ms": 127,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "extract",
+    "seed": 16,
+    "shape": "deep"
+  },
+  "experiment": "entry",
+  "index": 5,
+  "local": true
+}

@@ -1,0 +1,25 @@
+{
+  "mode": "interop",
+  "steps": [
+    [
+      "author",
+      "learn"
+    ],
+    [
+      "before",
+      "recall+copy-101"
+    ],
+    [
+      "editor",
+      "learn"
+    ],
+    [
+      "after",
+      "recall+copy-101"
+    ]
+  ],
+  "client": "e52e904e4ea60b473947addf8595537d736943052a854f593c16df22ba563f40",
+  "sdk": "7ab20eba8fee70f316516b5b3fc45837294caee7e4dd36f2a1593210b0f003ac",
+  "expected_commit": "8ad1ad2d362446914387b01c8a0164f347cb7d82",
+  "objective": "Only read the selected copy if linked to the sample. Fixed callers, no model."
+}

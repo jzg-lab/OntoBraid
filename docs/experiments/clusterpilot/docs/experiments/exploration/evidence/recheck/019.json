@@ -1,0 +1,144 @@
+{
+  "job": {
+    "case": "stock",
+    "method": "rule",
+    "model": "gpt-6.2-astra",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "5919",
+  "question": "库存库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "33e1ee779c67ef62baff8b946095f901e1135fa0a84c903a52490f5e9c8abf8d",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1051,
+        "completion_tokens": 105,
+        "total_tokens": 1156,
+        "elapsed_ms": 4221,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "库存库"
+          },
+          {
+            "log": "库存库"
+          },
+          {
+            "change": "库存库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n59191",
+                "database",
+                "库存库"
+              ],
+              [
+                "n59192",
+                "project",
+                "门店盘点"
+              ]
+            ],
+            "links": [
+              [
+                "e59191",
+                "n59192",
+                "requires",
+                "n59191"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "log": [
+            [
+              "r25",
+              "门店盘点",
+              24,
+              "访问成功"
+            ],
+            [
+              "r73",
+              "春季画册",
+              30,
+              "演练"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c84",
+              "门店盘点",
+              30,
+              "计划切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 2.518
+    },
+    {
+      "input_digest": "2f0cae8796c3386916796eaa6a912518e8c222c74a4980a927ebaad8c8b0fb7d",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1374,
+        "completion_tokens": 78,
+        "total_tokens": 1452,
+        "elapsed_ms": 3205,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "门店盘点",
+            "proof": [
+              "r25"
+            ],
+            "state": "在用",
+            "via": [
+              "e59191"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 7428,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "27": "n59191",
+      "26": "n59192"
+    },
+    "links": {
+      "35": "e59191"
+    },
+    "tools": 3,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        1
+      ]
+    ],
+    "tables": 2,
+    "scans": 9,
+    "route_lookups": []
+  }
+}

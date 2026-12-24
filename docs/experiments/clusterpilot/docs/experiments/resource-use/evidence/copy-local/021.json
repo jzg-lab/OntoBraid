@@ -1,0 +1,93 @@
+{
+  "task": "copy-4021",
+  "model": "qwen2.5-1.5b-local",
+  "case": "current",
+  "prefix": "4021",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 359,
+        "total_tokens": 381,
+        "elapsed_ms": 397,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1285,
+      "action": {
+        "answer": {
+          "branch": "帆影·公益日入口",
+          "commit": "p40215"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object"
+  ],
+  "bytes": 1285,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p40211",
+        "站点-44"
+      ],
+      [
+        "p40212",
+        "站点-87"
+      ],
+      [
+        "p40213",
+        "站点-12"
+      ],
+      [
+        "p40214",
+        "站点-60"
+      ],
+      [
+        "p40215",
+        "站点-45"
+      ],
+      [
+        "p40216",
+        "站点-59"
+      ]
+    ],
+    "可选分类": [
+      "c4021",
+      "帆影·公益日入口"
+    ]
+  },
+  "elapsed_ms": 397,
+  "projects": {
+    "1226": "p40211",
+    "2105": "p40212",
+    "2435": "p40213",
+    "3520": "p40214",
+    "4836": "p40215",
+    "4915": "p40216"
+  },
+  "slots": {},
+  "graph_calls": 2,
+  "scans": 6,
+  "registry_reads": 0,
+  "tools": 0,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "seed": 212,
+    "case": "current"
+  },
+  "experiment": "copies",
+  "index": 21,
+  "local": true
+}

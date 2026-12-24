@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4030",
+  "task": "entry-4030",
+  "case": "gate",
+  "question": "现在只查库存库的项目关联情况，归档库明天再管。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 112,
+        "total_tokens": 118,
+        "elapsed_ms": 120,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": false
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "skip",
+  "bytes": 437,
+  "elapsed_ms": 120,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 34,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 30,
+  "local": true
+}

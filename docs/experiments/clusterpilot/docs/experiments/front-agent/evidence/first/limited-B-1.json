@@ -1,0 +1,212 @@
+{
+  "task": "trial-299-limited-B-1",
+  "case": "limited",
+  "group": "B",
+  "model": "gpt-6.2-sol",
+  "prefix": "299",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 75,
+        "total_tokens": 687,
+        "elapsed_ms": 3042,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n2991",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 1.3
+    },
+    {
+      "usage": {
+        "prompt_tokens": 680,
+        "completion_tokens": 80,
+        "total_tokens": 760,
+        "elapsed_ms": 4951,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "dependencies": "n2991",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n2991",
+            "database",
+            "归档库"
+          ],
+          [
+            "n2992",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n2993",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n2994",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n2995",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e2991",
+            "n2992",
+            "requires",
+            "n2991"
+          ],
+          [
+            "e2992",
+            "n2993",
+            "requires",
+            "n2991"
+          ],
+          [
+            "e2993",
+            "n2994",
+            "requires",
+            "n2991"
+          ],
+          [
+            "e2994",
+            "n2995",
+            "has_copy",
+            "n2993"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 2.4
+    },
+    {
+      "usage": {
+        "prompt_tokens": 938,
+        "completion_tokens": 160,
+        "total_tokens": 1098,
+        "elapsed_ms": 3815,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "walk": "n2994",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n2994",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 1.19
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1011,
+        "completion_tokens": 160,
+        "total_tokens": 1171,
+        "elapsed_ms": 3978,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "walk": "n2993",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n2993",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n2995",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e2994",
+            "n2995",
+            "has_copy",
+            "n2993"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 1.26
+    },
+    {
+      "usage": {
+        "prompt_tokens": 1137,
+        "completion_tokens": 532,
+        "total_tokens": 1669,
+        "elapsed_ms": 8918,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e2991"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e2994",
+              "e2992"
+            ]
+          }
+        ],
+        "unknown": "尚未查清“格式转换”是否存在未登记的项目使用方；当前可见登记没有其入边。登记也未说明“内审副本”是否需要随归档库迁移或同步调整。",
+        "note": "仅查询，未修改。春季画册直接依赖归档库；刊物排版持有内审副本，该副本依赖归档库，因此应一并核对，但不能视为刊物排版直接依赖归档库。格式转换也依赖归档库。以上仅覆盖本轮可见登记，查询结果均未截断。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 8904,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n2991",
+    "21": "n2992",
+    "24": "n2993",
+    "28": "n2994",
+    "25": "n2995"
+  },
+  "links": {
+    "31": "e2991",
+    "34": "e2992",
+    "36": "e2993",
+    "33": "e2994"
+  },
+  "tools": 4,
+  "elapsed_ms": 24721
+}

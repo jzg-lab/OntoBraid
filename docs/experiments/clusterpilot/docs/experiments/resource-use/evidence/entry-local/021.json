@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4021",
+  "task": "entry-4021",
+  "case": "extract",
+  "question": "只看库存库部署在哪台机器上，项目清单不需要。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 97,
+        "total_tokens": 109,
+        "elapsed_ms": 214,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "库存库部署在哪台机器上"
+      }
+    }
+  ],
+  "tools": 0,
+  "status": "outside_scope",
+  "bytes": 370,
+  "elapsed_ms": 214,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "extract",
+    "seed": 19,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 21,
+  "local": true
+}

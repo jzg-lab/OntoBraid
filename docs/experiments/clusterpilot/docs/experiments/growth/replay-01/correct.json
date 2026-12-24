@@ -1,0 +1,822 @@
+{
+  "scope": "learn",
+  "tools": [
+    "overview",
+    "resolve_name",
+    "search",
+    "details",
+    "explore",
+    "dependencies",
+    "dependency_route",
+    "resume",
+    "relation",
+    "owner",
+    "maintained_by",
+    "inspect_registry",
+    "write_knowledge",
+    "finish"
+  ],
+  "calls": [
+    {
+      "tool": "search",
+      "args": {
+        "term": "远帆"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "远帆",
+            "ref": "oe4b7343c28a8-0-1",
+            "type": "replica"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "灯塔"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "灯塔",
+            "ref": "oe4b7343c28a8-0-2",
+            "type": "replica"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "晨雾"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "晨雾",
+            "ref": "oe4b7343c28a8-0-3",
+            "source": "agent",
+            "type": "插画"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "search",
+      "args": {
+        "term": "复查出口"
+      },
+      "reply": {
+        "links": [],
+        "objects": [
+          {
+            "name": "复查出口",
+            "ref": "oe4b7343c28a8-0-4",
+            "source": "agent",
+            "type": "concept"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "explore",
+      "args": {
+        "object": "oe4b7343c28a8-0-4",
+        "direction": "incoming",
+        "kind": "concept_of"
+      },
+      "reply": {
+        "links": [
+          {
+            "from": "oe4b7343c28a8-0-1",
+            "kind": "concept_of",
+            "ref": "re4b7343c28a8-0-1",
+            "source": "agent",
+            "to": "oe4b7343c28a8-0-4"
+          }
+        ],
+        "objects": [
+          {
+            "name": "复查出口",
+            "ref": "oe4b7343c28a8-0-4",
+            "source": "agent",
+            "type": "concept"
+          },
+          {
+            "name": "远帆",
+            "ref": "oe4b7343c28a8-0-1",
+            "type": "replica"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 1
+    },
+    {
+      "tool": "write_knowledge",
+      "args": {
+        "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+        "changes": [
+          {
+            "op": "unlink",
+            "link": "re4b7343c28a8-0-1"
+          },
+          {
+            "op": "concept_of",
+            "object": "oe4b7343c28a8-0-2",
+            "concept": "oe4b7343c28a8-0-4"
+          },
+          {
+            "op": "attribute",
+            "object": "oe4b7343c28a8-0-2",
+            "field": "已核",
+            "value": "记不清"
+          },
+          {
+            "op": "clear_attribute",
+            "object": "oe4b7343c28a8-0-1",
+            "field": "已核"
+          },
+          {
+            "op": "clear_note",
+            "object": "oe4b7343c28a8-0-3"
+          }
+        ]
+      },
+      "reply": {
+        "changes": 5,
+        "references_expired": true,
+        "refs": {
+          "oe4b7343c28a8-0-1": "oe4b7343c28a8-1-1",
+          "oe4b7343c28a8-0-2": "oe4b7343c28a8-1-2",
+          "oe4b7343c28a8-0-3": "oe4b7343c28a8-1-3",
+          "oe4b7343c28a8-0-4": "oe4b7343c28a8-1-4"
+        },
+        "revision": 5,
+        "written": true
+      },
+      "ms": 2
+    },
+    {
+      "tool": "details",
+      "args": {
+        "object": "oe4b7343c28a8-1-2"
+      },
+      "reply": {
+        "fields": {
+          "已核": {
+            "conflict": true,
+            "definitions": [
+              {
+                "definition": {
+                  "format": "flag",
+                  "meaning": "外印许可已核对",
+                  "required": false,
+                  "unit": null
+                },
+                "object": "oe4b7343c28a8-1-4",
+                "source": "agent"
+              }
+            ],
+            "recorded": 1797895100,
+            "source": "agent",
+            "unit": null,
+            "unknown": true,
+            "value": "记不清"
+          }
+        },
+        "links": [
+          {
+            "from": "oe4b7343c28a8-1-2",
+            "kind": "concept_of",
+            "ref": "re4b7343c28a8-1-1",
+            "to": "oe4b7343c28a8-1-5"
+          },
+          {
+            "from": "oe4b7343c28a8-1-2",
+            "kind": "concept_of",
+            "ref": "re4b7343c28a8-1-2",
+            "source": "agent",
+            "to": "oe4b7343c28a8-1-4"
+          }
+        ],
+        "note": null,
+        "objects": [
+          {
+            "name": "灯塔",
+            "ref": "oe4b7343c28a8-1-2",
+            "type": "replica"
+          },
+          {
+            "name": "版本库",
+            "ref": "oe4b7343c28a8-1-5",
+            "type": "concept"
+          },
+          {
+            "name": "复查出口",
+            "ref": "oe4b7343c28a8-1-4",
+            "source": "agent",
+            "type": "concept"
+          }
+        ],
+        "truncated": false
+      },
+      "ms": 2
+    },
+    {
+      "tool": "write_knowledge",
+      "args": {
+        "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+        "changes": [
+          {
+            "op": "attribute",
+            "object": "oe4b7343c28a8-1-2",
+            "field": "已核",
+            "value": true
+          }
+        ]
+      },
+      "reply": {
+        "changes": 1,
+        "references_expired": true,
+        "refs": {
+          "oe4b7343c28a8-1-2": "oe4b7343c28a8-2-1"
+        },
+        "revision": 6,
+        "written": true
+      },
+      "ms": 1
+    },
+    {
+      "tool": "finish",
+      "args": {
+        "outcome": "complete"
+      },
+      "reply": {
+        "activity": "change",
+        "outcome": "completed",
+        "reviewed": true,
+        "task": "e4b7343c28a89f48967971b6e44748f2"
+      },
+      "ms": 2
+    }
+  ],
+  "report": {
+    "entry": {
+      "actor": "agent-correct",
+      "ended": 1797895100,
+      "last_tool": "write_knowledge",
+      "review": {
+        "corrected": [],
+        "knowledge": {
+          "batches": 2,
+          "concepts": {},
+          "current": 5,
+          "paired": true,
+          "superseded": []
+        },
+        "review": {
+          "at": {
+            "policy": 1,
+            "revision": 6,
+            "subject": "reviewer"
+          },
+          "findings": [
+            {
+              "evidence": null,
+              "key": {
+                "wiki": 4294967295
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "attribute": [
+                  101,
+                  "已核"
+                ]
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "attribute": [
+                  102,
+                  "已核"
+                ]
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "link": 4294967287
+              },
+              "verdict": "missing_evidence"
+            },
+            {
+              "evidence": null,
+              "key": {
+                "link": 4294967292
+              },
+              "verdict": "missing_evidence"
+            }
+          ]
+        }
+      },
+      "started": 1797895100,
+      "state": "completed",
+      "task": "e4b7343c28a89f48967971b6e44748f2"
+    },
+    "log": {
+      "actions": [
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                102
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 4
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "search",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 4
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                101
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 4
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "search",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 4
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                4294967295
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 4
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "search",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 4
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                4294967294
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": []
+                }
+              }
+            }
+          },
+          "revision": 4
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "search",
+              "result": {
+                "decision": null,
+                "edges": 0,
+                "nodes": 1,
+                "truncated": false
+              }
+            }
+          },
+          "revision": 4
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                4294967294,
+                102
+              ],
+              "purpose": {
+                "question": {
+                  "partial": false,
+                  "uses": [
+                    {
+                      "concept": 4294967294,
+                      "via": "members"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "revision": 4
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "explore",
+              "result": {
+                "links": [
+                  {
+                    "from": "oe4b7343c28a8-0-1",
+                    "kind": "concept_of",
+                    "ref": "re4b7343c28a8-0-1",
+                    "source": "agent",
+                    "to": "oe4b7343c28a8-0-4"
+                  }
+                ],
+                "objects": [
+                  {
+                    "name": "复查出口",
+                    "ref": "oe4b7343c28a8-0-4",
+                    "source": "agent",
+                    "type": "concept"
+                  },
+                  {
+                    "name": "远帆",
+                    "ref": "oe4b7343c28a8-0-1",
+                    "type": "replica"
+                  }
+                ],
+                "truncated": false
+              }
+            }
+          },
+          "revision": 4
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+              "keys": [
+                {
+                  "link": 4294967292
+                },
+                {
+                  "link": 4294967287
+                },
+                {
+                  "attribute": [
+                    101,
+                    "已核"
+                  ]
+                },
+                {
+                  "attribute": [
+                    102,
+                    "已核"
+                  ]
+                },
+                {
+                  "wiki": 4294967295
+                }
+              ]
+            }
+          },
+          "revision": 5
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "knowledge_commit",
+              "result": {
+                "changes": 5,
+                "concept_basis": {}
+              }
+            }
+          },
+          "revision": 5
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "write_knowledge",
+              "result": {
+                "changes": 5,
+                "revision": 5,
+                "written": true
+              }
+            }
+          },
+          "revision": 5
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "lookup": {
+              "objects": [
+                101,
+                41,
+                4294967294
+              ],
+              "purpose": "browse"
+            }
+          },
+          "revision": 5
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "details",
+              "result": {
+                "fields": 1,
+                "links": 2,
+                "note": false
+              }
+            }
+          },
+          "revision": 5
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "commit": {
+              "confirmed": false,
+              "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+              "keys": [
+                {
+                  "attribute": [
+                    101,
+                    "已核"
+                  ]
+                }
+              ]
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "knowledge_commit",
+              "result": {
+                "changes": 1,
+                "concept_basis": {}
+              }
+            }
+          },
+          "revision": 6
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "event": {
+            "tool": {
+              "name": "write_knowledge",
+              "result": {
+                "changes": 1,
+                "revision": 6,
+                "written": true
+              }
+            }
+          },
+          "revision": 6
+        }
+      ],
+      "operations": [
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "delta": {
+            "after": {
+              "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+              "fact": {
+                "field": "已核",
+                "object": 101,
+                "type": "attribute",
+                "unit": null,
+                "value": "记不清"
+              },
+              "observed": 1797895100,
+              "revision": 5
+            },
+            "before": null
+          },
+          "revision": 5
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "delta": {
+            "after": null,
+            "before": {
+              "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+              "fact": {
+                "field": "已核",
+                "object": 102,
+                "type": "attribute",
+                "unit": null,
+                "value": false
+              },
+              "observed": 1797895098,
+              "revision": 3
+            }
+          },
+          "revision": 5
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "delta": {
+            "after": {
+              "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+              "fact": {
+                "id": 4294967287,
+                "kind": "concept_of",
+                "source": 101,
+                "target": 4294967294,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797895100,
+              "revision": 5
+            },
+            "before": null
+          },
+          "revision": 5
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "delta": {
+            "after": null,
+            "before": {
+              "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+              "fact": {
+                "id": 4294967292,
+                "kind": "concept_of",
+                "source": 102,
+                "target": 4294967294,
+                "type": "link",
+                "until": null
+              },
+              "observed": 1797895098,
+              "revision": 3
+            }
+          },
+          "revision": 5
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "delta": {
+            "after": null,
+            "before": {
+              "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+              "fact": {
+                "object": 4294967295,
+                "text": "需另查原件",
+                "type": "wiki"
+              },
+              "observed": 1797895098,
+              "revision": 4
+            }
+          },
+          "revision": 5
+        },
+        {
+          "actor": "agent-correct",
+          "at": 1797895100,
+          "delta": {
+            "after": {
+              "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+              "fact": {
+                "field": "已核",
+                "object": 101,
+                "type": "attribute",
+                "unit": null,
+                "value": true
+              },
+              "observed": 1797895100,
+              "revision": 6
+            },
+            "before": {
+              "evidence": "本机合成样本，交接记录中的线索，待独立核实",
+              "fact": {
+                "field": "已核",
+                "object": 101,
+                "type": "attribute",
+                "unit": null,
+                "value": "记不清"
+              },
+              "observed": 1797895100,
+              "revision": 5
+            }
+          },
+          "revision": 6
+        }
+      ]
+    },
+    "review_note": null,
+    "verified": []
+  }
+}

@@ -1,0 +1,510 @@
+{
+  "job": {
+    "case": "chain",
+    "method": "batch",
+    "model": "gpt-6.2-astra"
+  },
+  "prefix": "4436",
+  "question": "准备迁移归档库。请只读核对我能看的登记，列出直接或间接用它的所有项目，给出每条路径。结合运行记录和变更单，逐项说清现在的使用情况和依据。没有把握的保留未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "5f52116f6f3fb542e5100e7f86722c3427319edd12f8dd3f03221e2096f4f475",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 862,
+        "completion_tokens": 48,
+        "total_tokens": 910,
+        "elapsed_ms": 3396,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "归档库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n44361",
+                "database",
+                "归档库"
+              ],
+              [
+                "n44362",
+                "replica",
+                "校样副本"
+              ],
+              [
+                "n44363",
+                "service",
+                "封面预取"
+              ],
+              [
+                "n44364",
+                "project",
+                "印花目录"
+              ],
+              [
+                "n44365",
+                "service",
+                "转存"
+              ],
+              [
+                "n44366",
+                "project",
+                "展会图册"
+              ],
+              [
+                "n44367",
+                "service",
+                "预处理"
+              ],
+              [
+                "n44368",
+                "service",
+                "版式合成"
+              ],
+              [
+                "n44369",
+                "project",
+                "录音索引"
+              ],
+              [
+                "n443610",
+                "replica",
+                "夜间副本"
+              ],
+              [
+                "n443611",
+                "project",
+                "样张裁切"
+              ],
+              [
+                "n443612",
+                "project",
+                "海报拼版"
+              ]
+            ],
+            "links": [
+              [
+                "e44361",
+                "n44362",
+                "requires",
+                "n44361"
+              ],
+              [
+                "e44362",
+                "n44363",
+                "requires",
+                "n44361"
+              ],
+              [
+                "e44363",
+                "n44364",
+                "requires",
+                "n44361"
+              ],
+              [
+                "e44364",
+                "n44365",
+                "requires",
+                "n44361"
+              ],
+              [
+                "e44365",
+                "n44366",
+                "has_copy",
+                "n44362"
+              ],
+              [
+                "e44366",
+                "n44367",
+                "requires",
+                "n44365"
+              ],
+              [
+                "e44367",
+                "n44368",
+                "requires",
+                "n44367"
+              ],
+              [
+                "e44368",
+                "n44369",
+                "requires",
+                "n44367"
+              ],
+              [
+                "e44369",
+                "n443610",
+                "requires",
+                "n44368"
+              ],
+              [
+                "e443610",
+                "n443611",
+                "requires",
+                "n44368"
+              ],
+              [
+                "e443611",
+                "n443612",
+                "has_copy",
+                "n443610"
+              ]
+            ],
+            "truncated": false
+          }
+        }
+      ],
+      "tool_ms": 8.079
+    },
+    {
+      "input_digest": "bed6eb9d5d94434f6504fd3299f29fa94dd592b69480f01d8d878fb72beb1b36",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1447,
+        "completion_tokens": 120,
+        "total_tokens": 1567,
+        "elapsed_ms": 3557,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "归档库",
+            "project": "印花目录"
+          },
+          {
+            "change": "归档库",
+            "project": "印花目录"
+          },
+          {
+            "log": "归档库",
+            "project": "展会图册"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r37",
+              "印花目录",
+              30,
+              "访问失败"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c63",
+              "印花目录",
+              25,
+              "完成切走"
+            ]
+          ]
+        },
+        {
+          "log": [
+            [
+              "r58",
+              "展会图册",
+              23,
+              "访问成功"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.637
+    },
+    {
+      "input_digest": "26f40aff9ba64d52f1825ed66abd3dd1878878641fd12b662fe84f165a99ca9c",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1625,
+        "completion_tokens": 87,
+        "total_tokens": 1712,
+        "elapsed_ms": 3946,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "change": "归档库",
+            "project": "展会图册"
+          },
+          {
+            "log": "归档库",
+            "project": "录音索引"
+          },
+          {
+            "change": "归档库",
+            "project": "录音索引"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "change": [
+            [
+              "c07",
+              "展会图册",
+              30,
+              "计划切走"
+            ]
+          ]
+        },
+        {
+          "log": [
+            [
+              "r89",
+              "录音索引",
+              29,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c41",
+              "录音索引",
+              29,
+              "完成切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 1.5
+    },
+    {
+      "input_digest": "5f6fccf485d3c3fc7163c81626ed7378c9c68b479f44fbbd1c14bfd06a7d121e",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1812,
+        "completion_tokens": 87,
+        "total_tokens": 1899,
+        "elapsed_ms": 5184,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "log": "归档库",
+            "project": "样张裁切"
+          },
+          {
+            "change": "归档库",
+            "project": "样张裁切"
+          },
+          {
+            "log": "归档库",
+            "project": "海报拼版"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "log": [
+            [
+              "r19",
+              "样张裁切",
+              30,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c52",
+              "样张裁切",
+              30,
+              "切走失败"
+            ]
+          ]
+        },
+        {
+          "log": [
+            [
+              "r72",
+              "海报拼版",
+              24,
+              "访问成功"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.621
+    },
+    {
+      "input_digest": "6e6fe3e55cc6333387aadff8c7d53009e0473a1aa4aec286b7cea6459ec2ac20",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 1998,
+        "completion_tokens": 42,
+        "total_tokens": 2040,
+        "elapsed_ms": 2960,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "change": "归档库",
+            "project": "海报拼版"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "change": [
+            [
+              "c12",
+              "海报拼版",
+              26,
+              "完成切走"
+            ],
+            [
+              "c71",
+              "海报拼版",
+              28,
+              "完成回切"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 0.172
+    },
+    {
+      "input_digest": "263bfc50f123bde5f541f5df28c935e6b9b1d3e1d14d4f6d42c4246687551938",
+      "format": "object",
+      "usage": {
+        "prompt_tokens": 2106,
+        "completion_tokens": 303,
+        "total_tokens": 2409,
+        "elapsed_ms": 6362,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "印花目录",
+            "via": [
+              "e44363"
+            ],
+            "state": "已迁",
+            "proof": [
+              "c63"
+            ]
+          },
+          {
+            "project": "展会图册",
+            "via": [
+              "e44365",
+              "e44361"
+            ],
+            "state": "未知",
+            "proof": []
+          },
+          {
+            "project": "录音索引",
+            "via": [
+              "e44368",
+              "e44366",
+              "e44364"
+            ],
+            "state": "未知",
+            "proof": [
+              "r89",
+              "c41"
+            ]
+          },
+          {
+            "project": "样张裁切",
+            "via": [
+              "e443610",
+              "e44367",
+              "e44366",
+              "e44364"
+            ],
+            "state": "在用",
+            "proof": [
+              "r19"
+            ]
+          },
+          {
+            "project": "海报拼版",
+            "via": [
+              "e443611",
+              "e44369",
+              "e44367",
+              "e44366",
+              "e44364"
+            ],
+            "state": "在用",
+            "proof": [
+              "c71"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 25418,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "116": "n44361",
+      "102": "n44362",
+      "112": "n44363",
+      "114": "n44364",
+      "115": "n44365",
+      "103": "n44366",
+      "108": "n44367",
+      "101": "n44368",
+      "107": "n44369",
+      "109": "n443610",
+      "111": "n443611",
+      "106": "n443612"
+    },
+    "links": {
+      "205": "e44361",
+      "202": "e44362",
+      "207": "e44363",
+      "203": "e44364",
+      "209": "e44365",
+      "206": "e44366",
+      "208": "e44367",
+      "204": "e44368",
+      "214": "e44369",
+      "211": "e443610",
+      "212": "e443611"
+    },
+    "tools": 11,
+    "graph_reads": [
+      [
+        "search",
+        16
+      ],
+      [
+        "dependencies",
+        8
+      ],
+      [
+        "resume",
+        3
+      ]
+    ],
+    "tables": 10,
+    "scans": 27
+  }
+}

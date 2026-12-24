@@ -1,0 +1,87 @@
+{
+  "model": "qwen2.5-1.5b-local",
+  "prefix": "4052",
+  "task": "entry-4052",
+  "case": "gate",
+  "question": "请核对所有用到库存库的项目，把依赖关系列出来。",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 112,
+        "total_tokens": 118,
+        "elapsed_ms": 114,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "run": true
+      }
+    },
+    {
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 112,
+        "total_tokens": 119,
+        "elapsed_ms": 130,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "name": "库存库"
+      }
+    }
+  ],
+  "tools": 2,
+  "status": "complete",
+  "bytes": 864,
+  "plan": {
+    "status": "complete",
+    "tools": 2,
+    "scans": 9,
+    "page_sizes": [
+      1
+    ],
+    "result": {
+      "complete_in_scope": true,
+      "answer": [
+        {
+          "project": "门店盘点",
+          "via": [
+            "e40521"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "e40521",
+          "n40522",
+          "requires",
+          "n40521"
+        ]
+      ],
+      "objects": [
+        [
+          "n40521",
+          "database",
+          "库存库"
+        ],
+        [
+          "n40522",
+          "project",
+          "门店盘点"
+        ]
+      ],
+      "unknown": "尚未核实当前运行、未登记或不可见的使用方，不能据此放行迁移。",
+      "note": "每个项目列一条可见登记路径。"
+    }
+  },
+  "elapsed_ms": 271,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "gate",
+    "seed": 2,
+    "shape": "small"
+  },
+  "experiment": "entry",
+  "index": 52,
+  "local": true
+}

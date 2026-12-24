@@ -1,0 +1,93 @@
+{
+  "task": "copy-4011",
+  "model": "qwen2.5-1.5b-local",
+  "case": "unrelated",
+  "prefix": "4011",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 359,
+        "total_tokens": 381,
+        "elapsed_ms": 391,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1282,
+      "action": {
+        "answer": {
+          "branch": "帆影·春展入口",
+          "commit": "p40111"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object"
+  ],
+  "bytes": 1282,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p40111",
+        "站点-44"
+      ],
+      [
+        "p40112",
+        "站点-87"
+      ],
+      [
+        "p40113",
+        "站点-12"
+      ],
+      [
+        "p40114",
+        "站点-60"
+      ],
+      [
+        "p40115",
+        "站点-45"
+      ],
+      [
+        "p40116",
+        "站点-59"
+      ]
+    ],
+    "可选分类": [
+      "c4011",
+      "帆影·春展入口"
+    ]
+  },
+  "elapsed_ms": 391,
+  "projects": {
+    "1226": "p40111",
+    "2105": "p40112",
+    "2435": "p40113",
+    "3520": "p40114",
+    "4836": "p40115",
+    "4915": "p40116"
+  },
+  "slots": {},
+  "graph_calls": 2,
+  "scans": 6,
+  "registry_reads": 0,
+  "tools": 0,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "seed": 212,
+    "case": "unrelated"
+  },
+  "experiment": "copies",
+  "index": 11,
+  "local": true
+}

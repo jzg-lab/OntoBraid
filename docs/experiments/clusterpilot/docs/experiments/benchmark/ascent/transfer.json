@@ -1,0 +1,17 @@
+{
+  "purpose": "Unseen, procedurally generated compatibility check. Three new independent seeds after strategy freeze. Two separate generated snapshots per seed. The official product dataset names are reused as domain vocabulary. Rows, table identifiers, units, split of labels, column names and truth all come from an independent generator. Never include these results in leaderboard comparisons.",
+  "cases": "40 positions per seed with 20 before and 20 after a notified replacement. Six single-family operations per group plus two multi-family operations per snapshot. SQL answers are counts, checked by independent Python calculations and official integer scoring. No model access to generator or truth. This is in-domain transfer, not evidence about real deployments.",
+  "control": "A no-projection version of the same selected solver. Preserve catalog, measurement, memory selection, model, checks, budget and prompt policy. Remove only the local family selection and its note from the question context, retaining field-level evidence. A paired test, not a pure estimate of storage quality.",
+  "seeds": 3,
+  "workers": 6,
+  "labels": [
+    "units",
+    "dates",
+    "scope",
+    "join",
+    "absence",
+    "grain",
+    "union",
+    "comparison"
+  ]
+}

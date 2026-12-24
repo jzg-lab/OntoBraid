@@ -1,0 +1,122 @@
+{
+  "graph-2": {
+    "tasks": 40,
+    "concepts": 236,
+    "cross_links": 488,
+    "reviews": 0,
+    "operations": 834,
+    "actions": 1729,
+    "automatic": 34,
+    "recalls": 73,
+    "marked": 0,
+    "matched": 34
+  },
+  "review-0": {
+    "tasks": 40,
+    "concepts": 220,
+    "cross_links": 449,
+    "reviews": 40,
+    "operations": 770,
+    "actions": 1659,
+    "automatic": 31,
+    "recalls": 116,
+    "marked": 17,
+    "matched": 31
+  },
+  "review-2": {
+    "tasks": 40,
+    "concepts": 203,
+    "cross_links": 426,
+    "reviews": 40,
+    "operations": 727,
+    "actions": 1584,
+    "automatic": 30,
+    "recalls": 111,
+    "marked": 14,
+    "matched": 30
+  },
+  "graph-4": {
+    "tasks": 40,
+    "concepts": 208,
+    "cross_links": 438,
+    "reviews": 0,
+    "operations": 744,
+    "actions": 1582,
+    "automatic": 30,
+    "recalls": 87,
+    "marked": 0,
+    "matched": 30
+  },
+  "graph-3": {
+    "tasks": 40,
+    "concepts": 206,
+    "cross_links": 410,
+    "reviews": 0,
+    "operations": 705,
+    "actions": 1522,
+    "automatic": 27,
+    "recalls": 78,
+    "marked": 0,
+    "matched": 27
+  },
+  "graph-1": {
+    "tasks": 40,
+    "concepts": 214,
+    "cross_links": 422,
+    "reviews": 0,
+    "operations": 731,
+    "actions": 1628,
+    "automatic": 29,
+    "recalls": 76,
+    "marked": 0,
+    "matched": 29
+  },
+  "review-3": {
+    "tasks": 40,
+    "concepts": 188,
+    "cross_links": 387,
+    "reviews": 40,
+    "operations": 664,
+    "actions": 1545,
+    "automatic": 27,
+    "recalls": 104,
+    "marked": 14,
+    "matched": 27
+  },
+  "graph-0": {
+    "tasks": 40,
+    "concepts": 176,
+    "cross_links": 355,
+    "reviews": 0,
+    "operations": 617,
+    "actions": 1497,
+    "automatic": 26,
+    "recalls": 75,
+    "marked": 0,
+    "matched": 26
+  },
+  "review-1": {
+    "tasks": 40,
+    "concepts": 203,
+    "cross_links": 441,
+    "reviews": 40,
+    "operations": 742,
+    "actions": 1664,
+    "automatic": 30,
+    "recalls": 98,
+    "marked": 17,
+    "matched": 30
+  },
+  "review-4": {
+    "tasks": 40,
+    "concepts": 187,
+    "cross_links": 362,
+    "reviews": 40,
+    "operations": 632,
+    "actions": 1464,
+    "recalls": 99,
+    "automatic": 25,
+    "marked": 16,
+    "matched": 25
+  }
+}

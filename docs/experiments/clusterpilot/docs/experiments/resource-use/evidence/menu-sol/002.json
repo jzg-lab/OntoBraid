@@ -1,0 +1,36 @@
+{
+  "task": "intent-6278",
+  "prefix": "6278",
+  "case": "defer",
+  "model": "gpt-6.2-sol",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 266,
+        "completion_tokens": 13,
+        "total_tokens": 279,
+        "elapsed_ms": 2508,
+        "served": "gpt-6.2-sol"
+      },
+      "action": {
+        "choice": "不执行"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "白榆的沙龙和订货会两个站点都查，一起把发布副本的版本给我。",
+  "bytes": 535,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 2508,
+  "experiment": "copies",
+  "job": {
+    "model": "gpt-6.2-sol",
+    "case": "defer",
+    "seed": 83,
+    "interface": "menu"
+  },
+  "index": 2
+}

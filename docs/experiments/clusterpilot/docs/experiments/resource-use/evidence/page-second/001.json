@@ -1,0 +1,203 @@
+{
+  "task": "trial-8934-wide-A-83",
+  "case": "wide",
+  "group": "A",
+  "model": "gpt-6.2-astra",
+  "prefix": "8934",
+  "turns": [
+    {
+      "usage": {
+        "prompt_tokens": 326,
+        "completion_tokens": 11,
+        "total_tokens": 337,
+        "elapsed_ms": 4155,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "find": "归档库"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n89341",
+            "database",
+            "归档库"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 2.21
+    },
+    {
+      "usage": {
+        "prompt_tokens": 366,
+        "completion_tokens": 15,
+        "total_tokens": 381,
+        "elapsed_ms": 3218,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "dependencies": "n89341",
+        "shared": true
+      },
+      "reply": {
+        "objects": [
+          [
+            "n89341",
+            "database",
+            "归档库"
+          ],
+          [
+            "n89342",
+            "project",
+            "春季画册"
+          ],
+          [
+            "n89343",
+            "project",
+            "展厅预览"
+          ],
+          [
+            "n89344",
+            "replica",
+            "内审副本"
+          ],
+          [
+            "n89345",
+            "service",
+            "格式转换"
+          ],
+          [
+            "n89346",
+            "project",
+            "刊物排版"
+          ]
+        ],
+        "links": [
+          [
+            "e89341",
+            "n89342",
+            "requires",
+            "n89341"
+          ],
+          [
+            "e89342",
+            "n89343",
+            "requires",
+            "n89341"
+          ],
+          [
+            "e89343",
+            "n89344",
+            "requires",
+            "n89341"
+          ],
+          [
+            "e89344",
+            "n89345",
+            "requires",
+            "n89341"
+          ],
+          [
+            "e89345",
+            "n89346",
+            "has_copy",
+            "n89344"
+          ]
+        ],
+        "truncated": false
+      },
+      "tool_ms": 3.18
+    },
+    {
+      "usage": {
+        "prompt_tokens": 545,
+        "completion_tokens": 37,
+        "total_tokens": 582,
+        "elapsed_ms": 6063,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "walk": "n89345",
+        "direction": "incoming"
+      },
+      "reply": {
+        "objects": [
+          [
+            "n89345",
+            "service",
+            "格式转换"
+          ]
+        ],
+        "links": [],
+        "truncated": false
+      },
+      "tool_ms": 2.97
+    },
+    {
+      "usage": {
+        "prompt_tokens": 588,
+        "completion_tokens": 148,
+        "total_tokens": 736,
+        "elapsed_ms": 5768,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "春季画册",
+            "via": [
+              "e89341"
+            ]
+          },
+          {
+            "project": "展厅预览",
+            "via": [
+              "e89342"
+            ]
+          },
+          {
+            "project": "刊物排版",
+            "via": [
+              "e89345",
+              "e89343"
+            ]
+          }
+        ],
+        "unknown": "格式转换服务依赖归档库，但未查到指向该服务的入边，无法确认是否另有项目通过它使用归档库。",
+        "note": "春季画册、展厅预览直接依赖归档库；刊物排版持有内审副本，该副本依赖归档库，因此也应一起核对。结论仅限当前可见登记；未做修改。"
+      }
+    }
+  ],
+  "status": "answer",
+  "bytes": 6342,
+  "before": 1,
+  "after": 1,
+  "objects": {
+    "23": "n89341",
+    "21": "n89342",
+    "22": "n89343",
+    "24": "n89344",
+    "28": "n89345",
+    "25": "n89346"
+  },
+  "links": {
+    "31": "e89341",
+    "32": "e89342",
+    "34": "e89343",
+    "36": "e89344",
+    "33": "e89345"
+  },
+  "tools": 3,
+  "scans": 13,
+  "elapsed_ms": 19221,
+  "experiment": "pages",
+  "job": {
+    "model": "gpt-6.2-astra",
+    "shape": "small",
+    "seed": 83,
+    "case": "wide"
+  },
+  "index": 1
+}

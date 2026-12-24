@@ -1,0 +1,37 @@
+{
+  "task": "intent-4003",
+  "prefix": "4003",
+  "case": "missing",
+  "model": "qwen2.5-1.5b-local",
+  "status": "skip",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 134,
+        "total_tokens": 149,
+        "elapsed_ms": 278,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "action": {
+        "choice": "不执行"
+      }
+    }
+  ],
+  "tools": 0,
+  "question": "查一下青柚的站点，发布副本的版本是什么？",
+  "bytes": 508,
+  "formats": [
+    "object"
+  ],
+  "elapsed_ms": 278,
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "case": "missing",
+    "seed": 17,
+    "interface": "menu"
+  },
+  "experiment": "menu",
+  "index": 3,
+  "local": true
+}

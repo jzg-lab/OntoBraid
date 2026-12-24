@@ -1,0 +1,193 @@
+{
+  "job": {
+    "case": "show",
+    "method": "raw",
+    "model": "gpt-6.2-astra",
+    "routing": true,
+    "native": true
+  },
+  "prefix": "6959",
+  "question": "展品库要搬家了，帮我把涉及的项目找全。每个项目怎么连过来的，现在还用不用，依据是什么？只读，能核实的尽量核实，拿不准的说未知。",
+  "status": "answer",
+  "turns": [
+    {
+      "input_digest": "6abd15ee77687a6fbb724a9721758f2193aa41cc608ff017651378eefaeebd04",
+      "format": "functions",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 111,
+        "total_tokens": 1114,
+        "elapsed_ms": 4374,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "ask": [
+          {
+            "graph": "展品库"
+          },
+          {
+            "log": "展品库"
+          },
+          {
+            "change": "展品库"
+          }
+        ]
+      },
+      "reply": [
+        {
+          "graph": {
+            "objects": [
+              [
+                "n69591",
+                "database",
+                "展品库"
+              ],
+              [
+                "n69592",
+                "service",
+                "汇总服务"
+              ],
+              [
+                "n69593",
+                "project",
+                "导览手册"
+              ],
+              [
+                "n69594",
+                "project",
+                "展位排期"
+              ]
+            ],
+            "links": [
+              [
+                "e69591",
+                "n69592",
+                "requires",
+                "n69591"
+              ],
+              [
+                "e69592",
+                "n69593",
+                "requires",
+                "n69591"
+              ],
+              [
+                "e69593",
+                "n69594",
+                "requires",
+                "n69592"
+              ]
+            ],
+            "truncated": false
+          }
+        },
+        {
+          "log": [
+            [
+              "r10",
+              "导览手册",
+              27,
+              "访问成功"
+            ],
+            [
+              "r32",
+              "新闻转载",
+              20,
+              "访问成功"
+            ],
+            [
+              "r80",
+              "进场核验",
+              30,
+              "访问成功"
+            ]
+          ]
+        },
+        {
+          "change": [
+            [
+              "c41",
+              "展位排期",
+              28,
+              "完成切走"
+            ],
+            [
+              "c11",
+              "新闻转载",
+              30,
+              "计划切走"
+            ]
+          ]
+        }
+      ],
+      "tool_ms": 2.5
+    },
+    {
+      "input_digest": "6106fd63533c2e547325d01849fca542aede920076e82283045bb18a68d0e81e",
+      "format": "report",
+      "usage": {
+        "prompt_tokens": 1466,
+        "completion_tokens": 180,
+        "total_tokens": 1646,
+        "elapsed_ms": 4807,
+        "served": "gpt-6.2-astra"
+      },
+      "action": {
+        "answer": [
+          {
+            "project": "导览手册",
+            "proof": [
+              "r10"
+            ],
+            "state": "在用",
+            "via": [
+              "e69592"
+            ]
+          },
+          {
+            "project": "展位排期",
+            "proof": [
+              "c41"
+            ],
+            "state": "已迁",
+            "via": [
+              "e69593",
+              "e69591"
+            ]
+          }
+        ],
+        "outside": "未知"
+      }
+    }
+  ],
+  "elapsed_ms": 9184,
+  "host": {
+    "before": 1,
+    "after": 1,
+    "objects": {
+      "23": "n69591",
+      "25": "n69592",
+      "28": "n69593",
+      "22": "n69594"
+    },
+    "links": {
+      "32": "e69591",
+      "35": "e69592",
+      "34": "e69593"
+    },
+    "tools": 3,
+    "graph_reads": [
+      [
+        "search",
+        8
+      ],
+      [
+        "dependencies",
+        3
+      ]
+    ],
+    "tables": 2,
+    "scans": 11,
+    "route_lookups": []
+  }
+}

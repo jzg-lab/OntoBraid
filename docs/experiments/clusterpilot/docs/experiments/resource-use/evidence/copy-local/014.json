@@ -1,0 +1,93 @@
+{
+  "task": "copy-4014",
+  "model": "qwen2.5-1.5b-local",
+  "case": "unrelated",
+  "prefix": "4014",
+  "turns": [
+    {
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 359,
+        "total_tokens": 379,
+        "elapsed_ms": 396,
+        "served": "qwen2.5-1.5b-local"
+      },
+      "bytes": 1282,
+      "action": {
+        "answer": {
+          "branch": "站点-77",
+          "commit": "p40141"
+        }
+      }
+    }
+  ],
+  "status": "answer",
+  "formats": [
+    "object"
+  ],
+  "bytes": 1282,
+  "delivery_ms": null,
+  "entry": {
+    "站点": [
+      [
+        "p40141",
+        "站点-77"
+      ],
+      [
+        "p40142",
+        "站点-53"
+      ],
+      [
+        "p40143",
+        "站点-20"
+      ],
+      [
+        "p40144",
+        "站点-14"
+      ],
+      [
+        "p40145",
+        "站点-90"
+      ],
+      [
+        "p40146",
+        "站点-46"
+      ]
+    ],
+    "可选分类": [
+      "c4014",
+      "青柚·周年庆入口"
+    ]
+  },
+  "elapsed_ms": 396,
+  "projects": {
+    "1566": "p40141",
+    "1670": "p40142",
+    "2011": "p40143",
+    "3532": "p40144",
+    "3711": "p40145",
+    "4356": "p40146"
+  },
+  "slots": {},
+  "graph_calls": 2,
+  "scans": 6,
+  "registry_reads": 0,
+  "tools": 0,
+  "ticket": null,
+  "receipt": null,
+  "delivery": null,
+  "stop": null,
+  "concept_usage": {
+    "questions": 1,
+    "unknown": [],
+    "used": {}
+  },
+  "job": {
+    "model": "qwen2.5-1.5b-local",
+    "seed": 17,
+    "case": "unrelated"
+  },
+  "experiment": "copies",
+  "index": 14,
+  "local": true
+}
