@@ -2,7 +2,11 @@
 
 **An embeddable Rust cognition engine for AI agents.** Give a new assistant a map of your resources, the concepts you use to describe them, and the evidence behind each connection. It can follow a request from “daily backups” to a specific replica without reading your previous chats.
 
-[简体中文](README.zh-CN.md) · [Run the example](#run-the-example) · [Results](#benchmark-results) · [Verify the numbers](#verify-the-numbers) · [ClusterPilot](https://github.com/jzg-lab/ClusterPilot)
+[简体中文](README.zh-CN.md) · [Core](src/cognition/mod.rs) · [Studio](studio/README.md) · [Bench](bench/README.md) · [Research](research/README.md) · [Results](#benchmark-results) · [ClusterPilot](https://github.com/jzg-lab/ClusterPilot)
+
+[![OntoBraid Studio showing the links between a project, its replicas and their hosts](studio/figures/studio.png)](studio/README.md)
+
+**Try it locally.** [Run the Rust example](#run-the-example) or launch Studio and the read-only lab with `bash studio/start.command`. [Bench](bench/README.md) connects 408 cases to 122 recorded batches. [Research](research/README.md) links the graph model to its experiments and open questions.
 
 > **Where are the daily archives?** Two machines are both called Tokyo. A registry update disputes one location. The engine returns the other machine by ID and flags the disputed link for review. The host still checks permission before reading anything.
 

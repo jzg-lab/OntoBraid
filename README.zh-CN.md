@@ -2,7 +2,11 @@
 
 **可嵌入应用的本地 Rust 认知引擎。** 把现实中的对象、事实和抽象概念连接起来，让一个刚接入、没有旧聊天的助手也能从用户说的概念找到具体资源，核实当下的情况，再由宿主执行获准任务。跨会话记忆是其中一个用途。这个仓库面向接入引擎和复验结果的开发者。
 
-[English](README.md) · [四项阶段成果与固化版本](docs/experiments/README.md) · [五套测评与每项模型](docs/experiments/standings/README.md) · [拆分前后逐题复验](docs/experiments/host-split/README.md) · [原实验室与探索轨迹](docs/experiments/clusterpilot/README.md) · [产品实现](https://github.com/jzg-lab/ClusterPilot)
+[English](README.md) · [内核](src/cognition/mod.rs) · [双网工作台](studio/README.md) · [题库与轨迹](bench/README.md) · [研究与论文选题](research/README.md) · [阶段记录](docs/experiments/README.md) · [ClusterPilot](https://github.com/jzg-lab/ClusterPilot)
+
+[![OntoBraid Studio 中的素材库、项目副本与设备关系](studio/figures/studio.png)](studio/README.md)
+
+在仓库根目录运行 `bash studio/start.command`，即可打开合成样本和只读实验室。只想复查 408 道题与 122 个历史批次，可运行 `python3 -B bench/lab.py`。另见[五套公开测评](docs/experiments/standings/README.md)和[宿主拆分前后逐题复验](docs/experiments/host-split/README.md)。
 
 ## 连接信息带来了多少收益
 

@@ -1,0 +1,2 @@
+{"chain":{"first_us":483.792,"p50_us":448.792,"p95_us":553.625,"runs":101},"edges":20000,"hub":{"first_us":0.583,"p50_us":0.167,"p95_us":0.208,"runs":1001},"mode":"a","nodes":10001,"open_close":{"first_us":3461.083,"p50_us":3508.25,"p95_us":4154.334,"runs":31},"overlay":3,"reverse512":{"first_us":27.5,"p50_us":25.75,"p95_us":33.125,"runs":201},"update":{"first_us":2017.041,"p50_us":320.333,"p95_us":597.459,"runs":101}}
+{"bytes":1253,"mapped":false,"scoped_route":{"first_us":1764.959,"p50_us":1143.625,"p95_us":1766.333,"runs":101}}

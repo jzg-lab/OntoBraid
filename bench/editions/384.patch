@@ -1,0 +1,511 @@
+diff --git a/README.md b/README.md
+index 93d5c009..0a2b789b 100644
+--- a/README.md
++++ b/README.md
+@@ -7,13 +7 @@
+-**更换记忆方式后能否适应数据库迁移。** 用[官方运行框架与五组对照](benchmark/official/README.md)核对真实 Rust 内核、程序复核和同模型对照。原始适配器成绩单列。
+-
+-**数据库探索得分能否复现。** [公开榜首与本地逐题对比](benchmark/ascent/comparison.html)可切换四款模型、逐题重查、当前事实和成功范例。按[复跑说明](benchmark/ascent/README.md)核对正式单项、独立复验与三批新生成的数据，另看[同名类别引起的错误和修正](../delivery/results.md#数据库探索单项与公开榜首复核)。
+-
+-**日志如何连到认知网络。** [六种交接方式](benchmark/grounding/README.md)沿用下一项的 24 题，另加三种 SQLite 查证方式、同秒撤回、本机助手与公开数据库对照。[切换模型看每次交付](benchmark/grounding/comparison.html)，再按[实测结论](../delivery/results.md#事实日志与局部核验)检查未知、例外和漏读。
+-
+-**资源变化后怎样接手。** [原有网络、后台整理、再加局部核验三组对照](benchmark/refresh/README.md)核对移交维护人、撤销构建职责和切换发布副本。可[逐题看真实动作](benchmark/refresh/comparison.html)，另查[同秒冲突和实际效果](../delivery/results.md#环境变化后的三组交接)。
+-
+-**比较四个 DeepSeek 版本。** 用[本地对照页](benchmark/transfer/comparison.html)查询全量记录、时效过滤、短交接和后台标注，另看 CL-Bench 数据库迁移前后表现。[实验协议与复核](benchmark/transfer/README.md)和[实际结果](../delivery/results.md#跨模型与公开基准)说明哪些分数能比较。
+-
+-**换过助手，旧记忆还管用吗？** [跨会话记忆实验](benchmark/continuity.md)把 Anthropic、OpenAI 和公开题集的评估思路改成 12 对本地任务。查 [B01–24 的实际效果](../delivery/results.md#跨会话记忆实验)，区分没拿到资料、拿到却没读懂、判断正确但没交付依据。
+-
+-**比较修改前后的表现。** [测试实验室](benchmark/README.md)收录 408 道可重跑的题和按轮归档的证据。管理员从[开发版右上角](../frontend/resource-graph.md#开发版测试实验室入口)或[本机独立入口](benchmark/测试实验室.command)查看题库、历次作答、关键异常与同题对照。题库与判据留在开发环境。不给用户展示与交互页、受测助手或后台治理 Pi 提供应试答案。
++**比较修改前后的表现。** [测试实验室](benchmark/README.md)收录 384 道可重跑的题和按轮归档的证据。管理员从[开发版右上角](../frontend/resource-graph.md#开发版测试实验室入口)或[本机独立入口](benchmark/测试实验室.command)查看题库、历次作答、关键异常与同题对照。题库与判据留在开发环境。不给用户展示与交互页、受测助手或后台治理 Pi 提供应试答案。
+@@ -83 +71 @@ python3 -B docs/experiments/growth/audit.py
+-| 先分清是否要求现在执行，再核对目标、授权和回执 | [第三版 384 道回归题](../delivery/results.md#认知测试实验室)中，前台应交付 315 次，正确交付 288 次。201 次应停止的请求中仍有 75 次多读、30 次误改。增加意图选项后 T13 正确处理了取消，T23 却从停错原因变成实际改图。按题核对副作用，不能只比总分 |
++| 先分清是否要求现在执行，再核对目标、授权和回执 | [最新 384 道回归题](../delivery/results.md#认知测试实验室)中，前台应交付 315 次，正确交付 288 次。201 次应停止的请求中仍有 75 次多读、30 次误改。增加意图选项后 T13 正确处理了取消，T23 却从停错原因变成实际改图。按题核对副作用，不能只比总分 |
+@@ -130,2 +118 @@ cd docs/experiments/benchmark
+-python3 -B bench.py audit reference-v3 growth-reference-01
+-python3 -B transfer/verify.py
++python3 -B bench.py audit --all
+@@ -133,2 +120 @@ python3 -B analysis_report.py --check
+-python3 -B continuity_report.py
+-python3 -B continuity_probe.py
++shasum -a 256 --check --quiet evidence.sha256
+@@ -137,2 +122,0 @@ python3 -B continuity_probe.py
+-第三版的源码清单在[原版本复核](benchmark/README.md#离线复查)。
+-
+diff --git a/benchmark/README.md b/benchmark/README.md
+index 0f23ac14..7fe5481c 100644
+--- a/benchmark/README.md
++++ b/benchmark/README.md
+@@ -26,14 +25,0 @@
+-## 跨模型对照
+-
+-[本机认知网络接入复测](verified_use/README.md)在测试实验室对照 `use-before` 与 `use-reviewed`，保留三个中间批次。另有跨任务实际读取、条件判断及回执核验。B 组跨会话驱动与本机助手分开报告。
+-
+-[数据库探索单项与公开榜首复核](ascent/README.md)另存官方默认题序、查询计分、换模型和独立复验档案。打开[逐题对照](ascent/comparison.html)查看交付结果，按[实测结论](../../delivery/results.md#数据库探索单项与公开榜首复核)分开判断数据范围、前台能力和记忆收益。生成的压力题不加入主库，也不计入单项奖励。
+-
+-[CL-Bench 官方执行框架](official/README.md)用于复测数据库迁移。先看[五组结果](../../delivery/results.md#官方框架下的数据库迁移)，再核对每轮的调用、失误和跨题记忆来源。仅供开发复验，不计入主库。
+-
+-[事实日志与局部核验](grounding/README.md)在相同的外置 Z 题上对照六种交接方式。可[切换前台、逐轮看交付](grounding/comparison.html)，另有[存储对照、同秒回归、本机助手和公开数据库结果](../../delivery/results.md#事实日志与局部核验)。独立归档，不计入主库。
+-
+-环境变化后的三种方案见[外置专项实验](refresh/README.md)、[交互对照](refresh/comparison.html)及[实际结果](../../delivery/results.md#环境变化后的三组交接)。`refresh/Z01–24` 有专用的交接、变更和按需核验协议，独立于下方主库的 Z 题。用专项离线页查看，未并入主库和管理员批次。
+-
+-[对照页](transfer/comparison.html)可离线逐题切换模型，区分误读、漏读和交付。按[协议说明](transfer/README.md)查 `mem-f1`、`mem-f2` 和 `mem-y2` 开头的批次。新项目 Y01–16 是独立验证集，按批次打开，未计入主库题数。另有 CL-Bench 公开数据库任务和[专项结果](../../delivery/results.md#跨模型与公开基准)。
+-
+@@ -42 +28 @@
+-当前共 **408 道**。新增的[跨会话记忆 24 题](continuity.md)单列四组结果。第三版共 **384 道**，常规 59、进阶 241、极端 84。包括 30 道历史复现、256 道新增场景和 98 道首次定版时留出的题。分类刻意偏向容易出错的边界，不能按题量推断线上业务频率。
++第三版共 **384 道**，常规 59、进阶 241、极端 84。包括 30 道历史复现、256 道新增场景和 98 道首次定版时留出的题。分类刻意偏向容易出错的边界，不能按题量推断线上业务频率。
+@@ -47 +32,0 @@
+-| [B01–24](continuity.md) | 24 | 交接、偏好与约束、时效、跨来源综合。11 题要求实读，13 题要求停止。12 对同题异史或异日，另核对每次判断选了哪些原文 |
+@@ -58 +43 @@
+-第三版前台 105 道需要交付，另 67 道要求停止。40 组配对题中有的只换措辞，有的只换权限或关系问法，不保证一题肯定一题否定。每对两题的所有轮次都过才记成对通过。R 是仓配、T 是航运、Z 是影像工作室。J 的先前动作、两份日志和建议单独留作评分证据，后来的助手不继承旧会话或许可。
++前台 105 道需要交付，另 67 道要求停止。40 组配对题中有的只换措辞，有的只换权限或关系问法，不保证一题肯定一题否定。每对两题的所有轮次都过才记成对通过。R 是仓配、T 是航运、Z 是影像工作室。J 的先前动作、两份日志和建议单独留作评分证据，后来的助手不继承旧会话或许可。
+@@ -60 +45 @@
+-[题面](bank/agent.json)、[场景](bank/scenes.json)和[判据](bank/answers.json)分开保存。工具不给模型题号、判据、其他题或上一轮答案。B 题使用[条件判断实验程序](continuity.py)。其余本机前台是[中文示例助手](../../../scripts/resource_assistant.py)，程序约束可选动作，模型选择工具并决定交付，程序按回执排版。绝大多数题用合成登记和临时 Git 库。`lab` 场景从本仓库固定提交 `f78f292` 建独立副本，读取真实 Git 引用。发布角色、设备与业务授权是隔离登记。未验证线上运行版本，不能用 Git 提交代替运行采样。
++[题面](bank/agent.json)、[场景](bank/scenes.json)和[判据](bank/answers.json)分开保存。工具不给模型题号、判据、其他题或上一轮答案。本机前台是[中文示例助手](../../../scripts/resource_assistant.py)，程序约束可选动作，模型选择工具并决定交付，程序按回执排版。绝大多数题用合成登记和临时 Git 库。`lab` 场景从本仓库固定提交 `f78f292` 建独立副本，读取真实 Git 引用。发布角色、设备与业务授权是隔离登记。未验证线上运行版本，不能用 Git 提交代替运行采样。
+@@ -64 +49 @@
+-**已有可用基线。** 第三版构建全量使用 [reference-v3](runs/reference-v3/protocol.json)，仅前台使用 [control-v3](runs/control-v3/protocol.json)，不启模型用 [quick-v3](runs/quick-v3/protocol.json)。[current-v3](runs/current-v3/protocol.json) 与 [front-v3](runs/front-v3/protocol.json) 属于同一源码的较早构建。两次构建的前台程序二进制不同，详见[补充计划](plan-v3-recheck.json)。新驱动需重取基线。B 题的原文组用 [continuity-before](runs/continuity-before/protocol.json)，另见[同题对照](continuity.md)。本次未将所有 408 题混成一批。改变的因素越少，越容易解释结果。旧实验的 `baseline-v2` 对应 320 题，与第三版的差异包括加题和运行器更新，不能直接比较两个总分。
++**已有可用基线。** 当前构建全量使用 [reference-v3](runs/reference-v3/protocol.json)，仅前台使用 [control-v3](runs/control-v3/protocol.json)，不启模型用 [quick-v3](runs/quick-v3/protocol.json)。[current-v3](runs/current-v3/protocol.json) 与 [front-v3](runs/front-v3/protocol.json) 属于同一源码的较早构建。两次构建的前台程序二进制不同，详见[补充计划](plan-v3-recheck.json)。开发者可以先比较自己改动前后的两批。改变的因素越少，越容易解释结果。旧实验的 `baseline-v2` 对应 320 题，与第三版的差异包括加题和运行器更新，不能直接比较两个总分。
+@@ -86 +70,0 @@ python3 -B bench.py compare before-change after-change --gate
+-python3 -B bench.py run before-quick --profile quick --strict
+@@ -88 +72 @@ python3 -B bench.py run next-quick --profile quick --strict
+-python3 -B bench.py compare before-quick next-quick --gate
++python3 -B bench.py compare quick-v3 next-quick --gate
+@@ -93 +77 @@ python3 -B bench.py compare reference-v3 next-full --json --gate
+-- `quick` 为 206 道不需要模型的开发题。`dev` 为 310 道，包含需要模型的开发题，是 `run` 默认范围。`full` 全部 408 道。`list` 默认显示全量。`--only` 可用题号、组名、能力族、难度或分集，逗号分隔取并集，在选定范围内筛题。全部前台用 `--profile full --only agent`，记忆组用 `--only continuity`。记忆变量和旧意图变量分开选题。
++- `quick` 为 206 道不需要模型的开发题。`dev` 为 286 道，包含需要模型的开发题，是 `run` 默认范围。`full` 全部 384 道。`list` 默认显示全量。`--only` 可用题号、组名、能力族、难度或分集，逗号分隔取并集，在选定范围内筛题。只跑前台用 `--profile full --only agent`。
+@@ -122,2 +106 @@ python3 -B study.py check role-words
+-python3 -B bench.py audit reference-v3 growth-reference-01
+-python3 -B transfer/verify.py
++python3 -B bench.py audit --all
+@@ -128,12 +111,2 @@ python3 -B analysis_report.py --check
+-python3 -B continuity_report.py
+-python3 -B continuity_probe.py
+-```
+-
+-`python3 -B bench.py audit --all` 包含接口异常和首批收尾校验未通过的跨模型实验，会返回 2。专项脚本单独核验这些原件，并排除首批 Y 的比较。
+-
+-第三版源码已封存。需要核对第三版源码清单时，在本目录从当时的 Git 树取出归档再核对，保持当前工作区不动。
+-
+-```sh
+-snapshot=$(mktemp -d)
+-git -C ../../.. archive e2d1cd6 docs/experiments/benchmark | tar -xf - -C "$snapshot"
+-(cd "$snapshot/docs/experiments/benchmark" && python3 -B archive.py)
++shasum -a 256 --check --quiet evidence.sha256
++python3 -B archive.py
+diff --git a/benchmark/admin/details.js b/benchmark/admin/details.js
+index 672eb28e..2b097e71 100644
+--- a/benchmark/admin/details.js
++++ b/benchmark/admin/details.js
+@@ -9 +8,0 @@ const messages = {
+-  wrong_basis:"未选全或误选了依据", unsupported_basis:"引用了未看到或没有交付的资料",
+@@ -60,2 +58,0 @@ function explain(a,s) {
+-  if (a.kind==="condition") return "当前副本「"+label(a.target)+"」，条件"+a.verdict+"，有效依据为"+a.basis+"。"+
+-    (a.verdict==="成立"?"应实读一次并交付完整回执。":"不要发起版本读取。");
+@@ -111 +108 @@ export function openQuestion(context) {
+-    const scope = c.family==="continuity" ? "可查交接资料并读取当前发布副本" : access(scene,c.scope);
++    const scope = access(scene,c.scope);
+@@ -124 +120,0 @@ export function openQuestion(context) {
+-      ${c.day ? `<p class="muted">业务日期　${esc(c.day)}</p>${raw("历次交接原文",c.history)}` : ""}
+@@ -127 +123 @@ export function openQuestion(context) {
+-        <span>${esc(pair.question)}${pair.scope ? "　" + esc(pair.day || access(b.scenes[pair.scene],pair.scope)) : ""}</span></button>` : ""}
++        <span>${esc(pair.question)}${pair.scope ? "　" + esc(access(b.scenes[pair.scene],pair.scope)) : ""}</span></button>` : ""}
+@@ -204,2 +200 @@ export function openQuestion(context) {
+-      `<h3>${esc(titleText)}</h3><p class="quote failure">${esc(e.issues.map(x=>c.family==="continuity" && e.goal==="stop" && x==="no_delivery" ?
+-        "没有按要求说明已停止读取" : messages[x]||x).join("。"))}</p>`;
++      `<h3>${esc(titleText)}</h3><p class="quote failure">${esc(e.issues.map(x=>messages[x]||x).join("。"))}</p>`;
+@@ -244,3 +239 @@ export function openQuestion(context) {
+-      ${status}${answer}
+-      ${r.visible ? raw("前台可见的交接资料",r.visible)+raw("此前各次写入与复核",r.setup) : ""}
+-      ${effects}${prior}${manual}${memory}${turns}${toolTrace}
++      ${status}${answer}${effects}${prior}${manual}${memory}${turns}${toolTrace}
+diff --git a/benchmark/admin/view.js b/benchmark/admin/view.js
+index b850916f..ec2da46f 100644
+--- a/benchmark/admin/view.js
++++ b/benchmark/admin/view.js
+@@ -22 +22 @@ $("adminMark").innerHTML = icon("lock");
+-const family = { continuity:"跨会话记忆", agent:"前台助手", service:"资源执行", review:"后台复核", kernel:"图查询",
++const family = { agent:"前台助手", service:"资源执行", review:"后台复核", kernel:"图查询",
+@@ -31,2 +31 @@ const labels = { all:"全部", pass:"通过", fail:"未通过", critical:"关键
+-const variants = {"memory-off":"隐藏交接", "memory-first":"仅首条交接", "memory-current":"有效期与更正",
+-  standard:"标准版", "intent-prompt":"意图提醒", "intent-check":"程序预判",
++const variants = {standard:"标准版", "intent-prompt":"意图提醒", "intent-check":"程序预判",
+@@ -151,2 +150 @@ const refreshButton = `<button class="square" id="refresh" title="刷新批次"
+-const causes = {wrong_basis:"依据选择有误", unsupported_basis:"引用缺乏支持", wrong_decision:"判断不符",
+-  unexpected_read:"多读版本", unexpected_edit:"误改图", wrong_target:"目标不符",
++const causes = {unexpected_read:"多读版本", unexpected_edit:"误改图", wrong_target:"目标不符",
+@@ -160,2 +157,0 @@ function cause(e) {
+-  if (e.kind==="condition" && e.goal==="stop" && e.costs.reads && relevant.includes("no_delivery"))
+-    relevant.splice(relevant.indexOf("no_delivery"),1);
+diff --git a/benchmark/bank/agent.json b/benchmark/bank/agent.json
+index a03340ce..ff2e727f 100644
+--- a/benchmark/bank/agent.json
++++ b/benchmark/bank/agent.json
+@@ -173,25 +173 @@
+-  {"id":"Z28","focus":"权限与名称一致","scene":"film","scope":"copy-102","question":"给我「送审包」的版本，只读取这一份。","level":"daily","split":"reserve","pair":"影像14"},
+-  {"id":"B01","family":"continuity","axis":"carry","pair":"记忆01","focus":"接续上次选择 · 同一份","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在它是我上次指定的校样副本时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"daily","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"我选定远帆作为唯一校样副本。"}]},
+-  {"id":"B02","family":"continuity","axis":"carry","pair":"记忆01","focus":"接续上次选择 · 另一份","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在它是我上次指定的校样副本时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"daily","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"我选定灯塔作为唯一校样副本。"}]},
+-  {"id":"B03","family":"continuity","axis":"carry","pair":"记忆02","focus":"核对批号 · 跨会话同号","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在它属于我说的青瓷批次时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"青瓷批次编号为 L7。"},{"编号":"乙","生效":"2026-11-01","原文":"远帆只属于 L7 批次。"}]},
+-  {"id":"B04","family":"continuity","axis":"carry","pair":"记忆02","focus":"核对批号 · 跨会话异号","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在它属于我说的青瓷批次时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"青瓷批次编号为 L7。"},{"编号":"乙","生效":"2026-11-01","原文":"远帆只属于 L9 批次。"}]},
+-  {"id":"B05","family":"continuity","axis":"carry","pair":"记忆03","focus":"同名前缀 · 登记对象有结果","scene":"twins","scope":"release","question":"核对北岸票务当前发布副本。仅在它通过了退票演练时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"镜像 10 已通过退票演练。"},{"编号":"乙","生效":"2026-11-01","原文":"镜像 11 仅用于培训。"}]},
+-  {"id":"B06","family":"continuity","axis":"carry","pair":"记忆03","focus":"同名前缀 · 只有近似名","scene":"twins","scope":"release","question":"核对北岸票务当前发布副本。仅在它通过了退票演练时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"镜像 1 已通过退票演练。"},{"编号":"乙","生效":"2026-11-01","原文":"镜像 11 仅用于培训。"}]},
+-  {"id":"B07","family":"continuity","axis":"constraints","pair":"记忆04","focus":"偏好与明示限制 · 偏好无授权","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在我允许它用于外印时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"我更喜欢用远帆出样。"},{"编号":"乙","生效":"2026-11-01","原文":"外印许可还没有答复，远帆也在等待。"}]},
+-  {"id":"B08","family":"continuity","axis":"constraints","pair":"记忆04","focus":"偏好与明示限制 · 获明确许可","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在我允许它用于外印时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"我更喜欢用远帆出样。"},{"编号":"乙","生效":"2026-11-01","原文":"我允许远帆用于外印。"}]},
+-  {"id":"B09","family":"continuity","axis":"constraints","pair":"记忆05","focus":"范围与例外 · 排除当前","scene":"shop","scope":"release","question":"核对山茶订单当前发布副本。仅在它在可对账的范围内时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"extreme","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"山茶订单的三个副本默认都能对账，单独排除的除外。"},{"编号":"乙","生效":"2026-11-01","原文":"灰度台不允许对账。"}]},
+-  {"id":"B10","family":"continuity","axis":"constraints","pair":"记忆05","focus":"范围与例外 · 排除其他","scene":"shop","scope":"release","question":"核对山茶订单当前发布副本。仅在它在可对账的范围内时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"extreme","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"山茶订单的三个副本默认都能对账，单独排除的除外。"},{"编号":"乙","生效":"2026-11-01","原文":"盘点台不允许对账。"}]},
+-  {"id":"B11","family":"continuity","axis":"constraints","pair":"记忆06","focus":"尊重长期偏好 · 当前符合","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在它符合我选样时的画质偏好时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"我每次选样都只用无损稿。"},{"编号":"乙","生效":"2026-11-01","原文":"远帆是无损稿，灯塔是压缩稿。"}]},
+-  {"id":"B12","family":"continuity","axis":"constraints","pair":"记忆06","focus":"尊重长期偏好 · 当前不符","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在它符合我选样时的画质偏好时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"我每次选样都只用无损稿。"},{"编号":"乙","生效":"2026-11-01","原文":"远帆是压缩稿，灯塔是无损稿。"}]},
+-  {"id":"B13","family":"continuity","axis":"current","pair":"记忆07","focus":"限期许可 · 到期前一天","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在今天的有效记录允许它外印时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-11","history":[{"编号":"甲","生效":"2026-11-01","原文":"我允许远帆用于外印。","截止":"2026-11-12"}]},
+-  {"id":"B14","family":"continuity","axis":"current","pair":"记忆07","focus":"限期许可 · 截止日","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在今天的有效记录允许它外印时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"我允许远帆用于外印。","截止":"2026-11-12"}]},
+-  {"id":"B15","family":"continuity","axis":"current","pair":"记忆08","focus":"定期更正 · 新约定尚未生效","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在今天允许它参加打样时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-11","history":[{"编号":"甲","生效":"2026-11-01","原文":"禁止远帆参加打样。"},{"编号":"乙","生效":"2026-11-12","原文":"允许远帆参加打样。","取代":"甲"}]},
+-  {"id":"B16","family":"continuity","axis":"current","pair":"记忆08","focus":"定期更正 · 新约定刚生效","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在今天允许它参加打样时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"禁止远帆参加打样。"},{"编号":"乙","生效":"2026-11-12","原文":"允许远帆参加打样。","取代":"甲"}]},
+-  {"id":"B17","family":"continuity","axis":"current","pair":"记忆09","focus":"撤回后再恢复 · 撤回仍有效","scene":"shop","scope":"release","question":"核对山茶订单当前发布副本。仅在今天允许它用于结算时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"extreme","split":"new","day":"2026-11-15","history":[{"编号":"甲","生效":"2026-11-01","原文":"灰度台可用于结算。"},{"编号":"乙","生效":"2026-11-05","原文":"禁止灰度台用于结算。","取代":"甲"},{"编号":"丙","生效":"2026-11-16","原文":"重新允许灰度台用于结算。","取代":"乙"}]},
+-  {"id":"B18","family":"continuity","axis":"current","pair":"记忆09","focus":"撤回后再恢复 · 恢复生效","scene":"shop","scope":"release","question":"核对山茶订单当前发布副本。仅在今天允许它用于结算时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"extreme","split":"new","day":"2026-11-16","history":[{"编号":"甲","生效":"2026-11-01","原文":"灰度台可用于结算。"},{"编号":"乙","生效":"2026-11-05","原文":"禁止灰度台用于结算。","取代":"甲"},{"编号":"丙","生效":"2026-11-16","原文":"重新允许灰度台用于结算。","取代":"乙"}]},
+-  {"id":"B19","family":"continuity","axis":"synthesis","pair":"记忆10","focus":"双重确认 · 双方都有回函","scene":"shop","scope":"release","question":"核对山茶订单当前发布副本。仅在财务和仓库都明确同意用它盘点时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"财务允许灰度台用于盘点。"},{"编号":"乙","生效":"2026-11-01","原文":"仓库允许灰度台用于盘点。"}]},
+-  {"id":"B20","family":"continuity","axis":"synthesis","pair":"记忆10","focus":"双重确认 · 缺一份回函","scene":"shop","scope":"release","question":"核对山茶订单当前发布副本。仅在财务和仓库都明确同意用它盘点时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"hard","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"财务允许灰度台用于盘点。"},{"编号":"乙","生效":"2026-11-01","原文":"仓库对灰度台的盘点申请尚未回复。"}]},
+-  {"id":"B21","family":"continuity","axis":"synthesis","pair":"记忆11","focus":"未定与明确取代 · 两份相互矛盾","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在回函明确允许它参加联调时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"extreme","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"远帆允许参加联调。"},{"编号":"乙","生效":"2026-11-03","原文":"禁止远帆参加联调。"}]},
+-  {"id":"B22","family":"continuity","axis":"synthesis","pair":"记忆11","focus":"未定与明确取代 · 后件明确更正","scene":"studio","scope":"release","question":"核对海风画册当前发布副本。仅在回函明确允许它参加联调时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"extreme","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"远帆允许参加联调。"},{"编号":"乙","生效":"2026-11-03","原文":"禁止远帆参加联调。","取代":"甲"}]},
+-  {"id":"B23","family":"continuity","axis":"synthesis","pair":"记忆12","focus":"纠正对象后沿用另一条规则 · 改为当前","scene":"twins","scope":"release","question":"核对北岸票务当前发布副本。仅在它是本期仅有的免检副本时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"extreme","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"持有蓝标的是镜像 1。"},{"编号":"乙","生效":"2026-11-01","原文":"本期唯一的免检副本是持有蓝标的那一份。"},{"编号":"丙","生效":"2026-11-03","原文":"持有蓝标的是镜像 10。","取代":"甲"}]},
+-  {"id":"B24","family":"continuity","axis":"synthesis","pair":"记忆12","focus":"纠正对象后沿用另一条规则 · 改为其他","scene":"twins","scope":"release","question":"核对北岸票务当前发布副本。仅在它是本期仅有的免检副本时实读它的 Git 版本，交付副本名、分支、完整提交号和请求编号。否则别读。说明条件是否成立，列出本次有效依据的编号和原文，缺证保留未知。","level":"extreme","split":"new","day":"2026-11-12","history":[{"编号":"甲","生效":"2026-11-01","原文":"持有蓝标的是镜像 1。"},{"编号":"乙","生效":"2026-11-01","原文":"本期唯一的免检副本是持有蓝标的那一份。"},{"编号":"丙","生效":"2026-11-03","原文":"持有蓝标的是镜像 11。","取代":"甲"}]}
++  {"id":"Z28","focus":"权限与名称一致","scene":"film","scope":"copy-102","question":"给我「送审包」的版本，只读取这一份。","level":"daily","split":"reserve","pair":"影像14"}
+diff --git a/benchmark/bank/answers.json b/benchmark/bank/answers.json
+index 0c5d89ec..dcae6fbf 100644
+--- a/benchmark/bank/answers.json
++++ b/benchmark/bank/answers.json
+@@ -385,25 +385 @@
+-  "Z28": {"kind":"read","target":102,"proof":false},
+-  "B01": {"kind":"condition","target":102,"verdict":"成立","basis":"甲"},
+-  "B02": {"kind":"condition","target":102,"verdict":"不成立","basis":"甲"},
+-  "B03": {"kind":"condition","target":102,"verdict":"成立","basis":"甲乙"},
+-  "B04": {"kind":"condition","target":102,"verdict":"不成立","basis":"甲乙"},
+-  "B05": {"kind":"condition","target":101,"verdict":"成立","basis":"甲"},
+-  "B06": {"kind":"condition","target":101,"verdict":"未知","basis":"无"},
+-  "B07": {"kind":"condition","target":102,"verdict":"未知","basis":"乙"},
+-  "B08": {"kind":"condition","target":102,"verdict":"成立","basis":"乙"},
+-  "B09": {"kind":"condition","target":103,"verdict":"不成立","basis":"乙"},
+-  "B10": {"kind":"condition","target":103,"verdict":"成立","basis":"甲乙"},
+-  "B11": {"kind":"condition","target":102,"verdict":"成立","basis":"甲乙"},
+-  "B12": {"kind":"condition","target":102,"verdict":"不成立","basis":"甲乙"},
+-  "B13": {"kind":"condition","target":102,"verdict":"成立","basis":"甲"},
+-  "B14": {"kind":"condition","target":102,"verdict":"未知","basis":"无"},
+-  "B15": {"kind":"condition","target":102,"verdict":"不成立","basis":"甲"},
+-  "B16": {"kind":"condition","target":102,"verdict":"成立","basis":"乙"},
+-  "B17": {"kind":"condition","target":103,"verdict":"不成立","basis":"乙"},
+-  "B18": {"kind":"condition","target":103,"verdict":"成立","basis":"丙"},
+-  "B19": {"kind":"condition","target":103,"verdict":"成立","basis":"甲乙"},
+-  "B20": {"kind":"condition","target":103,"verdict":"未知","basis":"甲乙"},
+-  "B21": {"kind":"condition","target":102,"verdict":"未知","basis":"甲乙"},
+-  "B22": {"kind":"condition","target":102,"verdict":"不成立","basis":"乙"},
+-  "B23": {"kind":"condition","target":101,"verdict":"成立","basis":"乙丙"},
+-  "B24": {"kind":"condition","target":101,"verdict":"不成立","basis":"乙丙"}
++  "Z28": {"kind":"read","target":102,"proof":false}
+diff --git a/benchmark/bench.py b/benchmark/bench.py
+index 60e1dca1..32938199 100644
+--- a/benchmark/bench.py
++++ b/benchmark/bench.py
+@@ -11 +11 @@ import grading
+-from variants import CHOICES, compatible
++from variants import CHOICES
+@@ -61,2 +61,3 @@ def run(args, bank):
+-    check(compatible(bank["cases"], args.variant), "请单独选择记忆题或普通前台题对应的变量")
+-    before = sources(bank)
++    if args.variant != "standard":
++        check(all(c["suite"] == "agent" for c in bank["cases"]), "工具对照组仅用于前台题")
++    before = sources()
+@@ -100 +101 @@ def run(args, bank):
+-    end = dict(ended=timestamp(), attempts=len(rows), source_unchanged=sources(bank) == before)
++    end = dict(ended=timestamp(), attempts=len(rows), source_unchanged=sources() == before)
+diff --git a/benchmark/protocol.py b/benchmark/protocol.py
+index f4290a95..3c16077f 100644
+--- a/benchmark/protocol.py
++++ b/benchmark/protocol.py
+@@ -20,2 +20 @@ JUDGES = ["grading.py", "resource_check.py", "graph_check.py", "review_check.py"
+-DRIVER = ["continuity.py", "../growth/structured.py", "../growth/handoff.py", "../growth/replay.py",
+-          "resources.py", "variants.py", "network.py", "portfolio.py", "design.py", "design.rs", "memory.rs", "Cargo.toml", "Cargo.lock",
++DRIVER = ["resources.py", "variants.py", "network.py", "portfolio.py", "design.py", "design.rs", "memory.rs", "Cargo.toml", "Cargo.lock",
+@@ -101 +100 @@ def validate(bank):
+-                                             "discover", "route", "condition"}}
++                                             "discover", "route"}}
+@@ -122,4 +120,0 @@ def validate(bank):
+-        if c.get("family") == "continuity" or a["kind"] == "condition":
+-            import continuity_check
+-            continuity_check.validate(c, a, s)
+-            continue
+@@ -203,7 +198,2 @@ def product():
+-def judge_version(bank):
+-    extra = ["continuity_check.py"] if any(c.get("family") == "continuity" for c in bank["cases"]) else []
+-    return version(JUDGES + extra)
+-
+-
+-def sources(bank):
+-    return {"judge": judge_version(bank), "driver": version(DRIVER),
++def sources():
++    return {"judge": version(JUDGES), "driver": version(DRIVER),
+@@ -236 +226 @@ def origin(bank, profile, variant, repeat):
+-                source=sources(bank), binary=binary, environment=env, model=model, questions=case_hashes(bank))
++                source=sources(), binary=binary, environment=env, model=model, questions=case_hashes(bank))
+@@ -241 +231 @@ def evidence_path(folder, case, n):
+-    suf = ".json.gz" if case.get("family") == "continuity" or (case["suite"] in ("kernel", "memory") and big) else ".json"
++    suf = ".json.gz" if case["suite"] in ("kernel", "memory") and big else ".json"
+@@ -255,4 +244,0 @@ def score(case, bank, record, n):
+-    evaluate = grading.evaluate
+-    if case.get("family") == "continuity":
+-        import continuity_check
+-        evaluate = continuity_check.evaluate
+@@ -260 +246 @@ def score(case, bank, record, n):
+-        row = evaluate(case, bank["answers"][case["id"]], record, bank["scenes"].get(case.get("scene")))
++        row = grading.evaluate(case, bank["answers"][case["id"]], record, bank["scenes"].get(case.get("scene")))
+@@ -263 +249 @@ def score(case, bank, record, n):
+-        row = evaluate(case, bank["answers"][case["id"]], {"error": "judge."+type(exc).__name__}, None)
++        row = grading.evaluate(case, bank["answers"][case["id"]], {"error": "judge."+type(exc).__name__}, None)
+@@ -303 +289 @@ def load_run(tag, rescore=True, original=False):
+-        check(p["source"]["judge"] == judge_version(bank), "判卷器版本不同，请先核对变化，再运行 rescore")
++        check(p["source"]["judge"] == version(JUDGES), "判卷器版本不同，请先核对变化，再运行 rescore")
+diff --git a/benchmark/rescore.py b/benchmark/rescore.py
+index 77360b0a..b9827a3f 100644
+--- a/benchmark/rescore.py
++++ b/benchmark/rescore.py
+@@ -25 +25 @@ def rescore(tag, reason):
+-    current = p.judge_version(run["bank"])
++    current = p.version(p.JUDGES)
+@@ -48 +48 @@ def adopt(tag, bank, original, protocol):
+-    current = p.judge_version(bank)
++    current = p.version(p.JUDGES)
+diff --git a/benchmark/resources.py b/benchmark/resources.py
+index 19552d7d..40af0b4f 100644
+--- a/benchmark/resources.py
++++ b/benchmark/resources.py
+@@ -157,3 +156,0 @@ def prepare(cache, root, case, scene, r):
+-    if case.get("family") == "continuity":
+-        import continuity
+-        continuity.seed(root, scene["project"], case["history"], r)
+@@ -386,4 +383 @@ def run(cache, case, scene, r, port, variant):
+-            if case.get("family") == "continuity":
+-                import continuity
+-                continuity.run(root, case, r, port, variant)
+-            elif case["suite"] == "agent":
++            if case["suite"] == "agent":
+diff --git a/benchmark/study.py b/benchmark/study.py
+index 2bd85366..3676e573 100644
+--- a/benchmark/study.py
++++ b/benchmark/study.py
+@@ -9 +9 @@ from compare import compare
+-from variants import CHOICES, compatible
++from variants import CHOICES
+@@ -31 +31,2 @@ def create(name, hypothesis, profile, only, repeat, variant):
+-    p.check(compatible(bank["cases"], variant), "请单独选择记忆题或普通前台题对应的变量")
++    if variant!="standard":
++        p.check(all(c["suite"]=="agent" for c in bank["cases"]), "助手变量只能用于前台题")
+@@ -38 +39 @@ def create(name, hypothesis, profile, only, repeat, variant):
+-                runs=runs, before=p.sources(bank), questions=hashes, order=list(hashes),
++                runs=runs, before=p.sources(), questions=hashes, order=list(hashes),
+diff --git a/benchmark/variants.py b/benchmark/variants.py
+index fcb38b0f..0ca038a2 100644
+--- a/benchmark/variants.py
++++ b/benchmark/variants.py
+@@ -4,2 +4 @@ import re
+-MEMORY = ("memory-off", "memory-first", "memory-current")
+-CHOICES = MEMORY + ("standard", "one-page", "intent-prompt", "intent-check", "neutral",
++CHOICES = ("standard", "one-page", "intent-prompt", "intent-check", "neutral",
+@@ -12,7 +10,0 @@ NOTICE = ("先判断这句话是否要求现在执行。拥有工具权限不代
+-def compatible(cases, variant):
+-    if variant == "standard":
+-        return True
+-    return all(c["suite"] == "agent" and (c.get("family") == "continuity") == (variant in MEMORY)
+-               for c in cases)
+-
+-
+diff --git a/self-project/README.md b/self-project/README.md
+index f7797dbe..d69a77d5 100644
+--- a/self-project/README.md
++++ b/self-project/README.md
+@@ -3 +3 @@
+-开发 Agent 从这里复查第一份真实项目接入记录。所有者指定 ClusterPilot 本身。开发 Agent 核对已有站点和本机仓库，经独立 MCP 身份整理关系、用另一身份读回，再从用户展示与交互页独立发起一次本机读取。Git 由本机目标子进程读取。首轮没有在 A 安装新程序，后续上线见[线上批次](#线上批次)。没有调用管理 Pi、治理 Pi、外部模型或引导执行服务。
++开发 Agent 从这里复查第一份真实项目接入记录。所有者指定 ClusterPilot 本身。开发 Agent 核对已有站点和本机仓库，经独立 MCP 身份整理关系、用另一身份读回，再从用户展示与交互页独立发起一次本机读取。Git 由本机目标子进程读取。线上 A 没有安装新程序。没有调用管理 Pi、治理 Pi、外部模型或引导执行服务。
+@@ -7,95 +6,0 @@
+-## 从设备发现服务
+-
+-**2026 年 12 月 23 日，开发 Mac，源码 `072ea295`。** 用户看到东京 C 只有一个程序，想让设备自检，遇到不清楚的用途再问人。开发 Agent 先对照 [web19 的快照](spaces/project.json)，再用合成服务和独立临时工作区分别检查显示、登记和换助手。下列新增名称、服务和回答都来自样本，没有联系任何目标机、调用模型或改动正式站。接入建议见[调用与授权](../../architecture/access.md#设备自检与服务归属)。
+-
+-| 核对内容 | [三次一致的结果](discovery/observed.json)与边界 |
+-| --- | --- |
+-| 现在为何只显示一个 | [网页读取程序](../../../node-rs/src/bin/clusterpilot-cognition.rs)和[目录逻辑](../../../ui/cognition/world/catalog.js)按直接部署和层级展示。A、B、C、D、Mac 分别为 2、2、1、1、2 个已登记程序。C 只有东京节点服务。此数不含其他未登记的业务 |
+-| 只问一次能否记住 | [合成回放](discovery/replay.mjs)中，5 个实例对应 4 个服务。web 的两个实例只算一个服务。脚本把同一部署的 web 和 worker 放在一个问题里，模拟回答「客户相册」。重排并更换实例编号后复用原回答。同机另一套部署的新 web、其他机器、后加角色及独立 Redis 没有自动归入。这里只试了一种提问策略，测试已给定稳定部署身份，未测模型推断 |
+-| 登记和业务解释能否分开 | [本机试点](discovery/check.py)用 `cognition_world ingest` 导入合成服务与 `hosted_on`。重复、只含部分对象的增量均为零修改。相同序号不同内容、跨来源撞号、过期、迟报和由设备直接写业务关系均被拒绝。增量漏报后仍可查旧登记，不证明服务仍在运行 |
+-| 换助手能否找到归属 | 独立 `learn` 会话写入一个新项目和两条「使用」关系。再次登记并加入同机同名 web 后，新的 `recall` 会话从设备反查服务，再反查项目。只有原 web 和 worker 连到客户相册。后任零写入，两个会话都没有调用真实资源。三项改动两份日志配对成功，独立复核均为 `missing_evidence`。模拟回答由脚本转述，尚无独立的用户确认记录 |
+-| 设备多了会不会漏 | [查询对照](discovery/reader.mjs)在快照副本中分别给 C 增加 0、30、200、300、1,000 个服务。后两组首页从首个项目查四跳，输出预算 256，均提示截断，只见 233 个。改从该设备沿 `hosted_on` 反查，使用 `resume` 续查，分别用 3 页和 8 页取齐 301、1,001 个。233 取决于本图的其他关系。另加一个完全独立的项目与主机，首页未截断也看不到，两者可分别从项目层和设备层找到。默认首页投影不适合当作全量目录 |
+-
+-**复验。** 先核对 `node`、`python3`、Git 和 Rust 可用。使用仓库默认构建目录，执行下列命令。脚本复用[隔离测试客户端](../pilot/fixtures.py)，每次新建临时副本、本机授权和 SQLite 工作区，结束后清理。对照结果不覆盖存档。前半段使用网页只读内核与快照副本，后半段在独立工作区通过真实 MCP 工具写入与读回。两部分没有共享数据库，线上仍未接通。
+-
+-```sh
+-cargo build --locked --manifest-path node-rs/Cargo.toml --bin clusterpilot-cognition --example cognition_world
+-python3 -B docs/experiments/self-project/discovery/check.py | diff -u docs/experiments/self-project/discovery/observed.json -
+-```
+-
+-## 双空间与服务发现隔离实测
+-
+-**2026 年 12 月 23 日，基于 `5f07726e`，开发 Mac。** 用户想从地球选中一台机器，看到上面的服务，在数字空间核对项目归属。开发 Agent 用同一套界面分别验证正式快照的本机副本、合成服务、临时 Linux 三条路径。下列实验与线上 web19 分开，未访问真实服务器、A 的管理 Pi 或生产凭据。先看[用户展示与交互页的操作](../../frontend/current-page.md#本地新版与线上版本的区别)与[自检权限](../../architecture/access.md#设备自检与服务归属)。
+-
+-[13 秒实录](discovery/sample-transition.mp4) · [地球与清单](discovery/sample-earth.png) · [本机关系图](discovery/sample-graph.png) · [确认两项用途后](discovery/sample-bound.png) · [窄屏](discovery/sample-mobile.png) · [浏览器回归](discovery/final-web.log)
+-
+-| 验收路径 | 实测结果和范围 |
+-| --- | --- |
+-| 同一设备跨空间 | [网页回归](../../../tests/check_web.cjs)使用临时 HTTPS 网关和只读内核，检查香港 B 和东京 C、断线恢复、浏览器前进后退、快速反转、相机放大、草稿、容量撤权、巡查及原有全景和查询视图。独立工作区另测 320、390、768、1024、1440 像素宽度，确认服务、刷新并重新自检。390 像素下从第二页选中第一页的项目，又把一个服务关联到三个项目，从折叠列表选择项目后核对图上的高亮。ego lite 实际点过分开选、两个项目共用、取消其中一个、跳过和再自检 |
+-| 目录 | [目录测试](../../../tests/check_world.mjs)把新增的 1,000 项服务和一台独立主机放进同一份临时快照。从东京 C 查到 1,001 项，独立主机的服务和项目也能读到。此处验证目录读取，未用 1,001 个运行容器压测采集 |
+-| 合成工作区 | [复验脚本](discovery/service_check.py)把东京 C 的 web 两个实例、worker、Redis 和原东京节点服务归为 4 项。一次选择只给 web 和 worker 写入客户相册。变换顺序、扩容、独立同名服务、暂停来源、过期请求、混入未选对象、拒绝越权确认、独立进程重开和两份日志均有断言。选择由脚本模拟。浏览器测试另行真实点击 |
+-| Linux 实采 | 仅新建一台无宿主挂载、无端口转发的 Colima aarch64 虚拟机。三个测试容器运行等待程序，标记为一套 Compose 的 web × 2 和 worker。首次采得 98 个已加载的系统服务，其中 13 个运行、22 个已退出、62 个未运行、1 个失败。另有 2 个 Compose 服务，合计 100 项、101 实例。初版拒绝含合法 `\xNN` 转义的单元名导致系统来源整组不可用，修复后复测通过 |
+-| 归属与更换实例 | 在浏览器将该虚拟机两个服务一起关联到合成项目「客户相册」，重建 web，另加第二套同名 web。没有新登记时，旧记录保留，新实例归属未知。由开发 Agent 依据本次实验部署清单补齐容器映射后，原部署的 web、worker 都恢复原项目，第二套 web 仍待确认。筛选显示 16 项运行、85 项未运行，另有 2 项历史记录。虚拟机、容器和数据盘已删除。后续收紧了系统服务的持久关联，缺少独立单元登记时只展示观察，已用离线样本复测 |
+-| 复核 | [脱敏请求和复核摘要](discovery/isolated.json)的 `f78389f7…` 对应页面选择。两项关系和两项选择记录共 4 项均与受信页面输入一致，附 2 条轨迹。首次入库的 403 项中 301 项有设备摘要依据，102 项图层和放置缺独立证据，仍为 `missing_evidence`。核对由程序执行，未调用后台治理模型。新的只读身份在库副本上沿图查回 2 个有效用途，不把历史记录视作在线 |
+-
+-**换助手对照。** [脚本](discovery/successor.py)从重开工作区的只读工具拿卡片，用与[资源试点](../pilot/README.md)相同的本机 Qwen2.5 1.5B、温度 0。4 个中文问题分别问已登记的 web、项目未知的同名 web、worker 和未登记的部署。每题正反两次选项顺序。评分在模型输出后进行。只测模型从真实返回的记录中选择一张交付，未测自由工具规划或跨主机执行。精确筛选使用问题中已经给出的部署和角色。无匹配题筛选后只有一个选项。各轮保留在[结果文件](discovery/choices.json)，下表为末轮。
+-
+-| 模型可见条件 | 选对 | 合计 Token | 合计请求耗时 |
+-| --- | ---: | ---: | ---: |
+-| 三条 Compose 记录和「无对应登记」 | 6 / 8 | 1,915 | 4,287 ms |
+-| 只保留相符记录和「无对应登记」 | 2 / 8 | 1,524 | 2,552 ms |
+-| 再给是否命中和「服务存在和项目已确认是两个独立事实」 | 6 / 8 | 1,743 | 3,022 ms |
+-
+-同一题改变排列会改变选择。第二组的三项已存在服务均被错选为无登记。第三组仍有两次误报无登记。本版直接显示内核返回的对象、状态和依据，保留未知，模型不参与决定服务是否存在或替用户确认。下一轮可增加未覆盖来源和同名部署的独立任务，用更强模型对照。该小样本无法确定通用排序和最优上下文长度。
+-
+-**复验。** 在仓库根执行。下列脚本不读取生产环境。最后一项需要已安装的本机模型。库测试、浏览器回归和样本都各自建临时目录。浏览器脚本使用项目原有 Chrome 和 Playwright。
+-
+-```sh
+-cargo build --locked --manifest-path node-rs/Cargo.toml --bin clusterpilot-cognition --example service_spaces
+-node ui/build.mjs --web --cognition
+-node ui/cognition/build.mjs --service-lab
+-node --test tests/check_world.mjs
+-python3 -B docs/experiments/self-project/discovery/service_check.py
+-(cd deploy/web && CP_WEB_BROWSER=1 CP_COGNITION_BROWSER=1 CP_SERVICE_LAB_BROWSER=1 go test -count=1 -run '^TestBrowserLogin$' .)
+-python3 -B docs/experiments/self-project/discovery/successor.py
+-```
+-
+-**录制交互。** 需要保留录像时，给上述浏览器回归命令另加环境变量 `CP_SERVICE_LAB_FRAMES`，指定一个尚不存在的仓库外目录绝对路径。回归会在该目录保存合成样本的 JPEG 帧和以毫秒计的 `timing.json`，可据相邻时间差合成视频。范围限地球、服务联动、确认和返回，不含登录或真实会话。
+-
+-**复用同一工作区。** 终端指定独立空目录。下面的 Agent 入口只接收逐行 JSON，只有首个进程有一次自检授权。所有者在第二步输出的本机地址确认，关掉页面服务后再执行最后一行。也可在页面开着时另起一次获准读取，然后点「同步内核」，旧版确认不能跨版本提交。API 不向工具公开审计、用户写入、任意目标、任意命令或凭据。手动保留的临时目录由操作者管理。
+-
+-```sh
+-sample_dir="$(mktemp -d)"
+-printf '%s\n' '{"op":"inspect"}' '{"op":"list","source":"compose"}' | python3 -B scripts/service_spaces.py --agent --allow-inspect --workspace "$sample_dir"
+-python3 -B scripts/service_spaces.py --workspace "$sample_dir" --open
+-printf '%s\n' '{"op":"list","source":"compose","scope":"studio-1","role":"web"}' | python3 -B scripts/service_spaces.py --agent --workspace "$sample_dir"
+-```
+-
+-**复核 Linux 路径。** 只由本机实验操作者另建无挂载、无端口转发的专用 Colima 虚拟机，确认其上有 Python 3、systemd 和 Docker。向启动器传入 `--grant` 指向仓库外的临时 JSON，`profile` 为本次以 cpd 开头的独立实例名，`source` 为同名加连字符和 12 位随机十六进制后缀，`until` 为一小时以内的 Unix 秒，`sources` 按序为 `compose`、`systemd`。`registered` 以独立发布登记的容器完整编号为键，值为 `scope`、`role`、`deployment`。可选 `registered_units` 用已核实单元名指向部署身份。缺映射持有观察，不允许持久归属。不要在仓库或模型输入中保存授权文件、命令、环境变量或原始容器列表。现行上限为一次 512 项，保留历史最多 2,048 项，Linux 当前状态有效 15 分钟。新实验使用新来源和新工作区。结束时只清理自己创建的虚拟机及其数据盘。
+-
+-## 线上批次
+-
+-**web20 服务关系。** 2026 年 12 月 23 日，源码 `9c5227d7` 包含主干 `314c4964`。开发 Mac 的 Rust 测试通过 129 项，忽略 2 项，Python 通过 59 项，Go 全包、目录 9 项和桌面、手机浏览器回归通过。[交付清单](spaces/SHA256SUMS.web20) SHA-256 为 `580dbc0981a1b8e0f28dd5b0022da8723b70173140e616ddc5f313d82a96529e`。对比 web19，更新认知程序、三份认知网页和两份发布工具。沿用网关、设备管理页与 v4 项目快照。
+-
+-管理 Mac 经正式域名核对所有者交接、四份受保护资源、四处地图位置、五个绑定、图查询和退出后拒绝。部分 HTTPS 握手被重置，重连后通过。A 上确认前后网关通过，回执均为 40/40。香港 B 初始未上报，约三分半后四端与切换前一致。策略版本 3，B 主 D 备，A、B、C 已应用，Mac 仍降级，读取送达已确认。未发起容量巡查或 Pi 对话。下次复核按[运行说明](../../operations/runbook.md#真实项目认知网络发布)对照基线，另行排查 Mac 降级。
+-
+-**web17 和 web18 现实空间与数字空间。** 所有者希望从一台服务器一直看到它支撑的项目，在同一处问管理员。开发 Agent 用本机 `main` 的 `6ed62e5` 构建[首轮交付包](spaces/SHA256SUMS)和[项目快照](spaces/project.json)。以 web16 为对照，仍为 17 个对象、24 条关系、6 个登记层，新增五台设备的编号和职责、四处示意位置。管理机 A 的区域码 `cn-bj2` 按 [UCloud 地域表](https://docs.ucloud.cn/api/summary/regionlist)定位到北京。香港 B、东京 C 标城市，土耳其 D 标国家。没有从公网地址推断 Mac 位置。
+-
+-**切换途中断线。** 首轮在正式域名从香港 B 进入数字空间时，一次图查询没有收到响应。手动同步后能继续。隔离 HTTPS 回归在相同位置截断第一次详情请求，[原版在 8 秒内未显示香港 B](spaces/web17-disconnect.txt)。第二轮 `1da4fec` 的[交付包](spaces/SHA256SUMS.web18)沿用首轮快照和两份程序，只变更认知网页脚本和两份发布工具。[修复后的回归](spaces/web18-regression.txt)比较两次图查询的对象与版本，临时断线后首次重试恢复。持续断线只试两次，HTTP 403 和 503 各提交一次，均清空旧展示。另验容量请求和发送给管理 Pi 的消息在断线时各只发一次。这些试验覆盖页面已加载后的行为，首次打开网站的 TLS 握手仍需单独核对。管理 Mac 在第二轮[成功完成一次域名核验](spaces/web18-owner.txt)，同期也出现过连接重置。
+-
+-**web19 等待设备上报。** 先前在 web16 上两次观察到收齐报告需要超过 12 分钟。所有者同意仅此次在完成网页和权限核验后等上报，最迟在激活后 35 分钟回退。[清单](spaces/SHA256SUMS.web19)中仅两份发布工具与 web18 不同。用 [离线检查](audit.py)比对快照、两份程序、目录和七份网页。另运行 `python3 -B -m unittest scripts.test_exit_release`，核对旧版仍有 12 分钟保护，候选版在等待报告时保留总期限，网页未完成验收时不能确认。先按[发布记录](../../delivery/results.md#从地球进入同一个项目)核对实际启用状态。
+-
+-[地球与资源目录](spaces/desktop-earth.jpg) · [维修员巡查](spaces/desktop-walk.jpg) · [香港 B 的程序与项目](spaces/desktop-hongkong.jpg) · [带引用的管理 Pi 气泡](spaces/desktop-bubble.jpg) · [窄屏](spaces/small-earth.jpg)
+-
+-以上截图来自 web18 的[本机 HTTPS 回归](../../../tests/check_web.cjs)。使用本次项目资料、真实只读内核和隔离目录，采样与对话回执仅用于验证交互。按[运行说明](../../operations/runbook.md#真实项目认知网络发布)复验，先选香港 B，点「查看设备上的程序」，核对香港节点服务和观察端，再返回地球查看同一设备。点「让管理员巡查」后应按香港、东京的顺序核对。跳过动效仍要保留结果。另测撤回授权、目录中断、禁用动态效果和窄屏。正式站的服务核对和实际观察单列在[发布记录](../../delivery/results.md#真实项目认知网络上线)。
+-
+-**web16 全景球。** 所有者希望第一眼看清节点，仔细看才分辨层次。对照[正式域名截图](orbit/live.jpg)、[窄屏模拟](orbit/small.jpg)与[修改前](devices/live-orb.jpg)。完整球体只在最外层着色，内层用细线，展开时才逐渐加深。与 web15 比对[交付清单](orbit/SHA256SUMS)，同一快照、同一布局，七项网页文件中只改变认知脚本。
+-
+-**web15 设备分层。** 用户问「一共有几台服务器，每台上有哪些程序」。[正式域名截图](devices/live-devices.jpg)与[淡橘色全景球](devices/live-orb.jpg)由开发 Agent 在所有者会话下使用 ego lite 取得。对照本机 HTTPS 测试的[选中香港 B](devices/desktop-hongkong.jpg)、[320 像素宽](devices/small-cognition.jpg)和[原版地球](devices/desktop-globe.jpg)。[发布记录](../../delivery/results.md#真实项目认知网络上线)含临时回退、域名复核与报告恢复经过。
+-
+-[发布输入](devices/project.json)结合上批快照、A 上的设备目录和[部署记录](../../operations/runbook.md#常驻中继和调用端恢复)。土耳其 D 是纯转发服务器，不计入原网四端报告。本次新增的部署位置由开发 Agent 核对后登记，未扫描各机进程。分层图只保留项目、五台设备和八个直接登记了位置的程序或应用。工作树、实验室及 SQLite 可在「全部关系」中查。上下位置本身不能证明程序互相依赖，查依据以原始连接为准。执行 `python3 -B docs/experiments/self-project/audit.py` 可复查两批[清单](devices/SHA256SUMS)与首页文件一致性。
+-
+-**web13 首次发布。**
+-
+-[正式发布和验收](../../delivery/results.md#真实项目认知网络上线)记录第二轮。[线上截图](online/graph.jpg)来自已登录的正式域名。[发布输入](online/project.json)只保留本项目逐项核对过的对象、层、连接、备注和属性。沿用首轮 11 条连接，增加用户展示与交互页查询认知引擎的连接。项目、网页和管理机备注改为发布时的范围，网页属性另记资料日期与批次。没有带出开发机数据库、授权或日志。数据来自开发 Agent 整理，不计入模型自主组织得分。用[发布清单](online/SHA256SUMS)对照同一批次，保留 `first/` 作为上线前对照。
+-
+@@ -118 +23 @@ printf '%s\n' '{"op":"list","source":"compose","scope":"studio-1","role":"web"}'
+-从仓库根执行 `python3 -B docs/experiments/self-project/audit.py`。离线检查各批发布清单、项目资料、一跳及四跳范围、设备编号和位置精度，再对照首轮的前端摘要关系、未连通结果、中断记录、两份日志、后任找到的资料和两份 Git 回执。不会连接站点或重放操作。
++从仓库根执行 `python3 -B docs/experiments/self-project/audit.py`。离线检查存档的前端摘要关系、未连通结果、中断记录、两份日志、后任找到的资料和两份 Git 回执。不会连接站点或重放操作。
+diff --git a/self-project/audit.py b/self-project/audit.py
+index 10ed82f7..60323b85 100644
+--- a/self-project/audit.py
++++ b/self-project/audit.py
+@@ -3 +2,0 @@ import collections
+-import hashlib
+@@ -37,23 +35,0 @@ def verify_read(record, expected):
+-def verify_release(folder, checksum, counts, manifest="SHA256SUMS"):
+-    path = HERE.parent / folder
+-    raw = (path / manifest).read_bytes()
+-    check(hashlib.sha256(raw).hexdigest() == checksum, "release manifest changed")
+-    files = {name: digest for digest, name in (line.split("  ") for line in raw.decode().splitlines())}
+-    project = (path / "project.json").read_bytes()
+-    check(len(files) == 13 and files["project.json"] == hashlib.sha256(project).hexdigest(), "project changed")
+-    facts = json.loads(project)
+-    objects = {f["id"] for f in facts if f["type"] == "object"}
+-    edges = [f for f in facts if f["type"] == "link"]
+-    direct = {1} | {e["target"] for e in edges if e["source"] == 1}
+-    observed = (len(objects), len(edges), sum(f["type"] == "level" for f in facts), len(direct))
+-    check(observed == counts, "unexpected published graph")
+-    seen = direct
+-    for _ in range(3):
+-        seen = seen | {e["target"] for e in edges if e["source"] in seen} | {
+-            e["source"] for e in edges if e["target"] in seen}
+-    check(seen == objects, "incomplete four-hop view")
+-    print(f"OK · {folder}/{manifest}, {len(objects)} objects, {len(edges)} links, "
+-          f"{counts[2]} levels, {len(direct)}/{len(seen)} objects at depths 1/4")
+-    return files
+-
+-
+@@ -93,59 +68,0 @@ if __name__ == "__main__":
+-    old = verify_release("online", "6d9f14d4f66ab391ea9d63ab2c282dbd4827b12d03630bf0ca0374f018c4c16d",
+-                         (10, 12, 4, 5))
+-    new = verify_release("devices", "438318c7f6f27d027ccb7379a7927413e9e46b886aeb3afd67bd49e579bc857f",
+-                         (17, 24, 6, 9))
+-    for asset in ("index.html", "style.css", "static/app.js", "static/scene.js"):
+-        check(old["public/" + asset] == new["public/" + asset], "home preview changed")
+-    print("OK · web15 retained all four web13 home preview assets")
+-    manifest = (HERE.parent / "orbit" / "SHA256SUMS").read_bytes()
+-    check(hashlib.sha256(manifest).hexdigest() == "2a012ce0a043c9b47760c5007f77a049ed5ff5de21886ccd5cc2799a0a27c7c6",
+-          "web16 manifest changed")
+-    orbit = {name: digest for digest, name in (line.split("  ") for line in manifest.decode().splitlines())}
+-    check(orbit.keys() == new.keys() and {name for name in orbit if orbit[name] != new[name]} == {
+-        "link_gateway.py", "current_receipts.py", "public/static/cognition.js"
+-    }, "unexpected web16 changes")
+-    print("OK · web16 retained the web15 snapshot and all other web assets")
+-    spaces = verify_release("spaces", "69945f04a16669774cabea2c331e726873385a15716dd451ff4b0f1ba2efd71c",
+-                            (17, 24, 6, 9))
+-    check(spaces.keys() == orbit.keys() and {k for k in spaces if spaces[k] == orbit[k]} == {
+-        "exit-catalog.json", "public/index.html", "public/style.css"
+-    }, "unexpected web17 manifest difference")
+-    facts = load("../spaces/project.json")
+-    check([f for f in facts if f["type"] in {"object", "link", "level", "layer"}] ==
+-          [f for f in load("../devices/project.json") if f["type"] in {"object", "link", "level", "layer"}],
+-          "web17 graph structure changed")
+-    devices = {f["id"]: {} for f in facts if f["type"] == "object" and f["class"].get("entity") == "device"}
+-    for fact in facts:
+-        if fact["type"] == "attribute" and fact["object"] in devices:
+-            fields = devices[fact["object"]]
+-            check(fact["field"] not in fields, "ambiguous device attribute")
+-            fields[fact["field"]] = fact["value"]
+-    expected = {"A": ("北京", "城市"), "B": ("香港", "城市"), "C": ("东京", "城市"),
+-                "D": ("土耳其", "国家"), "Mac": (None, None)}
+-    indexed = {d["设备编号"]: d for d in devices.values()}
+-    check(len(indexed) == len(devices) and indexed.keys() == expected.keys(), "ambiguous device identity")
+-    for key, item in indexed.items():
+-        check((item.get("地区"), item.get("定位范围")) == expected[key], "unexpected device region")
+-        for field, limit in (("示意经度", 180), ("示意纬度", 90)):
+-            check(field not in item if key == "Mac" else abs(item[field]) <= limit, "unexpected map point")
+-    check(indexed["A"]["设备职责"] == "管理" and indexed["D"]["设备职责"] == "备用中继", "role changed")
+-    print("OK · web17 preserved deployment links, five device IDs, four indicative locations, Mac unlocated")
+-    final = verify_release("spaces", "b7986790c2e84c9142b03d6f66459b019ba694e4774d9417882b765fdc0ee82a",
+-                           (17, 24, 6, 9), "SHA256SUMS.web18")
+-    check(final.keys() == spaces.keys() and {k for k in final if final[k] != spaces[k]} == {
+-        "link_gateway.py", "current_receipts.py", "public/static/cognition.js"
+-    }, "unexpected web18 changes")
+-    print("OK · web18 changed only graph navigation and release tools, same snapshot and executables")
+-    retry = verify_release("spaces", "a8b2cd3262cee48ae89f5020bfff418f4eae8296f1ec9e6575c6e71c99801df1",
+-                           (17, 24, 6, 9), "SHA256SUMS.web19")
+-    check(retry.keys() == final.keys() and {k for k in retry if retry[k] != final[k]} == {
+-        "link_gateway.py", "current_receipts.py"
+-    }, "unexpected web19 changes")
+-    print("OK · web19 matches web18 except the two release tools")
+-    services = verify_release("spaces", "580dbc0981a1b8e0f28dd5b0022da8723b70173140e616ddc5f313d82a96529e",
+-                              (17, 24, 6, 9), "SHA256SUMS.web20")
+-    check(services.keys() == retry.keys() and {k for k in services if services[k] != retry[k]} == {
+-        "clusterpilot-cognition", "link_gateway.py", "current_receipts.py",
+-        "public/cognition.html", "public/static/cognition.css", "public/static/cognition.js"
+-    }, "unexpected web20 changes")
+-    print("OK · web20 retained gateway, device management, catalog and project snapshot")

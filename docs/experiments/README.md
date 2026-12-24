@@ -4,6 +4,10 @@
 
 [引擎入口](../../README.md) · [五套测评与模型](standings/README.md) · [完整对照页](standings/comparison.html) · [拆分前后同题复验](host-split/README.md) · [原实验室、轨迹与旧版本](clusterpilot/README.md) · [ClusterPilot 产品交接](https://github.com/jzg-lab/ClusterPilot/blob/main/docs/delivery/cognition-handoff.md)
 
+## 从实验进入引擎
+
+[Bench 统一入口](../../bench/README.md)同时读取旧实验室和独立宿主批次，可查题面、执行轨迹、判据与失败。[Studio](../../studio/README.md)直接连接本仓库的 Rust 库，可独立演练双网。[Research](../../research/README.md)维护双网设计、形式模型、选型资料与待验证问题。以下记录描述当时固化的版本。
+
 ## 四项阶段成果
 
 | 已经做到 | 怎么核对 | 适用边界 |
@@ -42,7 +46,7 @@
 
 ## 如何继续复验
 
-1. 运行[内核与示例](../../README.md#本地试用)，再按[当前路径复验](live-paths/reproduce.md)查版本与来源。早期探索依次见[跨任务对照](breadth/README.md)、[关系与有效事实](relations/README.md)、[接入宿主](live-paths/README.md)。
+1. 运行[内核与示例](../../README.zh-CN.md#本地试用)，再按[当前路径复验](live-paths/reproduce.md)查版本与来源。早期探索依次见[跨任务对照](breadth/README.md)、[关系与有效事实](relations/README.md)、[接入宿主](live-paths/README.md)。
 2. 按[五套测评复验](standings/reproduce.md)区分公开脱敏结果的离线复算、本机私有答卷重新判分与重新生成。使用[逐题数据](standings/results/)定位进退。交互 HTML 在本地浏览器打开，GitHub 在线先读对应的 Markdown。
 3. [历史实验室](clusterpilot/README.md)保留 109 批、15,735 次尝试。[独立宿主批次](host-split/README.md)另存 13 批、4,248 次尝试，含早期提取、治理对照和本轮重跑。两处合计 122 批、19,983 次尝试，包含作废、重复和失败，不代表独立题数。新实验在本目录下另建同级目录，注明预案、来源、模型、宿主版本、判据、逐次结果和复核命令。不要修改冻结副本。
 4. 只提交允许公开的材料。私有原文、受限题集、模型权重、临时凭据及未脱敏的本机缓存留在仓库外或被忽略的 `.local/`。产品端只记录采用的版本、权限边界、验收样本和可复验的结论。
