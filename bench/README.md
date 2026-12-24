@@ -2,6 +2,8 @@
 
 Inspect the question bank, a run, or an individual tool trace. The read-only viewer combines two archives without changing either version. The public benchmark studies use their own protocols and are listed below.
 
+[Graph checks and isolated trials](graph.md) · [Restore source versions and check coverage](editions/README.md) · [Experiment records](../docs/experiments/README.md)
+
 ## 用一个入口查看两组批次
 
 从 OntoBraid 根目录运行，Python 3.9+，不需要模型或生产凭据。启动后保留终端，按 Ctrl+C 结束。只做完整性检查时使用第一行。
@@ -11,7 +13,7 @@ python3 -B bench/lab.py --check
 python3 -B bench/lab.py
 ```
 
-也可从 [Studio](../studio/README.md) 的右上角进入。管理员只读查看器在本机提供题库、实验记录、测试结果和批次对比。历史页面保留原宿主的名称。不要把管理员入口、旧答案或验收条件交给被测助手。
+也可从 [Studio](../studio/README.md) 的右上角进入，或在 [ClusterPilot 开发工作区](../docs/experiments/clusterpilot/README.md#怎样查看)里显式开启相同的索引。管理员只读查看器在本机提供题库、实验记录、测试结果和批次对比。历史页面保留原宿主的名称。不要把管理员入口、旧答案或验收条件交给被测助手。
 
 | 记录 | 批次 | 尝试 | 先看什么 |
 | --- | ---: | ---: | --- |
@@ -40,7 +42,7 @@ Open `docs/experiments/standings/comparison.html` locally. [References](../docs/
 
 ## Restore the 384-case edition
 
-Run `bash bench/editions/restore.sh` from a Git clone. This reconstructs the earlier [ClusterPilot 59177591](https://github.com/jzg-lab/ClusterPilot/tree/59177591/docs/experiments) in a fresh temporary directory. It uses an isolated Git index, the frozen 408-case archive, a patch for 14 changed files and a compressed list of later additions to omit. It verifies tree `162562d58b6d97b15c15372b765bb3b102eb6856` before export. All 14,607 original files can be recovered. No second copy of the shared raw traces is needed. Old host-dependent runs still require their recorded host version.
+Run `bash bench/editions/restore.sh` from a Git clone. This reconstructs the earlier [ClusterPilot 59177591](https://github.com/jzg-lab/ClusterPilot/tree/59177591/docs/experiments) in a fresh temporary directory. It uses an isolated Git index, the frozen 408-case archive, a patch for 14 changed files and a compressed list of later additions to omit. It verifies tree `162562d58b6d97b15c15372b765bb3b102eb6856` before export. All 14,607 original files can be recovered. No second copy of the shared raw traces is needed. [Two historical host input sets](editions/README.md) support independent rescoring. Re-executing the host still requires the recorded environment.
 
 ## Storage probe
 

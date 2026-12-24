@@ -2,6 +2,8 @@
 
 This directory collects the design, mathematical model, prior work and experiments behind the engine. The documents below are working notes and evidence for future papers. No peer-reviewed publication is claimed.
 
+[从合成图到陌生项目的实验判据](../bench/graph.md) · [历史版本与原件](../bench/editions/README.md) · [宿主接入边界](../docs/embedding.md)
+
 ## 研究资料
 
 | 从哪个问题开始 | 资料 | 可以复核的内容 |

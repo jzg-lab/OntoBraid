@@ -2,6 +2,7 @@
 import argparse
 import os
 from pathlib import Path
+import signal
 import sys
 
 EXPERIMENTS = Path(__file__).resolve().parents[1] / "docs/experiments"
@@ -62,16 +63,21 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="verify both indexes without starting a server")
     mode.add_argument("--studio", action="store_true", help="read the temporary Studio URL from stdin")
+    mode.add_argument("--workspace", action="store_true", help="read a private host workspace URL from stdin")
     parser.add_argument("--no-open", action="store_true")
     args = parser.parse_args()
     protocol.RUNS = Archives(protocol.RUNS, EXPERIMENTS / "host-split/runs")
     if args.check:
         check()
-    elif args.studio:
+    elif args.studio or args.workspace:
         os.umask(0o077)
+        signal.signal(signal.SIGTERM, signal.default_int_handler)
+        signal.signal(signal.SIGHUP, signal.default_int_handler)
         try:
-            cognition_dev.launch(True, not args.no_open)
+            cognition_dev.launch(args.studio, not args.no_open)
         except KeyboardInterrupt:
             pass
+        except ValueError as error:
+            raise SystemExit(str(error))
     else:
         admin.serve(not args.no_open)

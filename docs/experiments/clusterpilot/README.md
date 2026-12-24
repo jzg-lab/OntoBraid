@@ -2,7 +2,7 @@
 
 本目录供开发者和实验管理员追溯早期设计、模型调用和失败记录。资料来自 [ClusterPilot `f37bbe76`](https://github.com/jzg-lab/ClusterPilot/tree/f37bbe76d1d82330fb8119b7dd771deafeebf1ab/docs/experiments)。当前引擎见[仓库入口](../../../README.md)，新对照从[阶段记录](../README.md)开始。
 
-提取、条件判断和宿主拆分阶段的另外 13 批轨迹在[独立宿主批次](../host-split/README.md)，用那里的只读入口查阅。
+提取、条件判断和宿主拆分阶段的另外 13 批轨迹在[独立宿主批次](../host-split/README.md)，可从[统一实验室](../../../bench/README.md)一并查阅。
 
 ## 先选入口
 
@@ -24,7 +24,7 @@ python3 -B docs/experiments/clusterpilot/docs/experiments/benchmark/admin.py
 
 在「批次对比」选 `use-before` 和 `use-reviewed` 看同题进退。查 `reference-v3` 与 `growth-reference-01` 时核对题目版本。先查实际目标、回执、误动作和漏交付，再比较开销。各批次有重复任务和不同判据，不将所有尝试合算成成功率。
 
-在 ClusterPilot 里同时查看工作区和实验室时，由开发者确认本仓库可信后，从 **ClusterPilot 根目录** 运行 `CLUSTERPILOT_BRAIN_ROOT="/absolute/trusted/OntoBraid" bash scripts/resource_pilot.sh`。该选项执行本仓库里的[开发启动程序](scripts/cognition_dev.py)。只对本次会话设置，管理入口与工作区分别验权。默认启动 ClusterPilot 不读取这里的代码或题库。一次性地址和启动文件不能交给助手。
+在 ClusterPilot 里同时查看工作区和实验室时，由开发者确认本仓库可信后，从 **ClusterPilot 根目录** 运行 `CLUSTERPILOT_BRAIN_ROOT="/absolute/trusted/OntoBraid" bash scripts/resource_pilot.sh`。该选项执行本仓库的[统一启动程序](../../../bench/lab.py)，可查两个目录的 122 个批次。上面的归档命令只打开最初的 109 批。只对本次会话设置，管理入口与工作区分别验权。默认启动 ClusterPilot 不加载本目录的归档服务或题库。一次性地址和启动文件不能交给助手。
 
 ## 迁移边界与复验
 
@@ -47,10 +47,10 @@ git rev-parse HEAD:docs/experiments/clusterpilot/docs/experiments
 )
 ```
 
-部分复算会逐文件检查当时的宿主代码。把本机已有、含 `550ec533` 和 `f37bbe76` 两个提交的 ClusterPilot Git 仓库路径交给[历史复验脚本](check-host.sh)。脚本只读指定 Git 对象，在临时目录组合版本化源码和冻结记录，结束后自动清理。无需切换工作树、调用模型或连接设备。此处使用当时的 Python 3.9.6。Python 3.12 对一项历史浮点标准差的末位舍入不同，会触发原校验器的严格比较。
+部分复算会逐文件检查当时的宿主代码。[历史复验脚本](check-host.sh)默认读取[内置历史快照](../../../bench/editions/README.md)，无需另取宿主仓库。也可传入含 `550ec533` 和 `f37bbe76` 的 ClusterPilot 仓库作独立对照。脚本只读指定 Git 对象，在临时目录组合版本化源码和冻结记录，结束后自动清理。无需切换工作树、调用模型或连接设备。此处使用当时的 Python 3.9.6。Python 3.12 对一项历史浮点标准差的末位舍入不同，会触发原校验器的严格比较。
 
 ```sh
-PYTHON39=/path/to/python3.9 bash docs/experiments/clusterpilot/check-host.sh /path/to/ClusterPilot
+PYTHON39=/path/to/python3.9 bash docs/experiments/clusterpilot/check-host.sh
 ```
 
 本次复核了四模型的 57 批、1,776 次 MCP 尝试、旧数据库的 400 个回复、58 项实验室测试、查法接入后的严格对照和日志重算。`comparison gate 1` 是原判据报告的未通过状态。脚本只验证记录和判定能否复现。没有重新生成模型回答。

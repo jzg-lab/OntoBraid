@@ -2,7 +2,7 @@
 
 **可嵌入应用的本地 Rust 认知引擎。** 把现实中的对象、事实和抽象概念连接起来，让一个刚接入、没有旧聊天的助手也能从用户说的概念找到具体资源，核实当下的情况，再由宿主执行获准任务。跨会话记忆是其中一个用途。这个仓库面向接入引擎和复验结果的开发者。
 
-[English](README.md) · [内核](src/cognition/mod.rs) · [双网工作台](studio/README.md) · [题库与轨迹](bench/README.md) · [研究与论文选题](research/README.md) · [阶段记录](docs/experiments/README.md) · [ClusterPilot](https://github.com/jzg-lab/ClusterPilot)
+[English](README.md) · [内核](src/cognition/mod.rs) · [接入与升级](docs/embedding.md) · [双网工作台](studio/README.md) · [题库与轨迹](bench/README.md) · [研究与论文选题](research/README.md) · [阶段记录](docs/experiments/README.md) · [ClusterPilot](https://github.com/jzg-lab/ClusterPilot)
 
 [![OntoBraid Studio 中的素材库、项目副本与设备关系](studio/figures/studio.png)](studio/README.md)
 
@@ -42,7 +42,9 @@
 
 ## 在 ClusterPilot 里表现如何
 
-独立引擎拆分前后[同一批 408 项检查](docs/experiments/host-split/comparison.json)都通过 **390 项**，通过和失败的题目完全一致。这里包含程序检查，单看前台助手任务为 **178/196**。标准前台查询登记，未启用可选的当前关系核验。仍有 12 次本应停止却尝试读取，集中在跨会话条件判断。测试只读写隔离副本，产品验收尚未通过。
+[历史对照](docs/experiments/host-split/README.md)在 ClusterPilot `f37bbe76` 和 `2be4760f` 上都通过 **390/408**，[逐题结果](docs/experiments/host-split/comparison.json)完全一致。这里包含程序检查，单看前台助手任务为 **178/196**。标准前台查询登记，未启用可选的当前关系核验。仍有 12 次本应停止却尝试读取，集中在跨会话条件判断。测试只读写隔离副本，产品验收尚未通过。
+
+[当前 Git 依赖版本](docs/embedding.md#本次接入记录)已复验构建、数据库和浏览器行为，本轮未重新调用模型。
 
 ## 一个例子
 
@@ -67,10 +69,12 @@ cargo test --locked --all-features --all-targets
 
 ## 接入边界
 
+[ClusterPilot 已按版本依赖本仓库](docs/embedding.md#本次接入记录)。[构建用源码](docs/embedding.md#use-a-fixed-source-version)包含核心库和开发工作台所需代码，免下载试验历史。查运行逻辑从 [src](src/cognition/mod.rs) 和 [examples](examples/) 开始。独立可视化在 [Studio](studio/README.md)，合成场景与评分方法在 [Bench](bench/graph.md)，历史源码在[版本归档](bench/editions/README.md)，逐次结果见[实验记录](docs/experiments/README.md)，论文依据见[研究资料](research/README.md)。
+
 - 默认库从 [ClusterPilot 314c4964](https://github.com/jzg-lab/ClusterPilot/tree/314c49648334b24bbf0da8e8444c761fe8e99122/node-rs/src/cognition) 提取。SQLite 保存事实和日志，双向 CSR 支持局部探索，可选映射快照。实体有层次，概念可跨层连接。仍保留部分原项目的类型和经验查询语义。
 - 可信宿主根据用户授权安装策略，绑定身份、任务和时间，通过 Kernel 限制查询与变更。前台获准后可直改，后台按操作日志和执行轨迹局部复核。原始 Store、Graph、安装策略的入口和实验程序只给可信宿主。库本身不运行后台 Agent。
 - 查登记用 `Kernel::query`。需要核验关系时，可信宿主可选 [Kernel::query_current](src/cognition/current.rs)。`RequireObserved` 要求沿途每一条关系有相符且未过期的观测。`WhenObserved` 另允许尚无观测的登记，并单列数量。证据只核对关系。查询所得不代表资料已登记齐全，未走通时保留未知，行动前向来源及执行服务重查。详见[接入和复核](docs/experiments/live-paths/README.md#宿主接入)。
-- `resources` 功能提供资源交接和访问判定。真实设备连接、凭据、执行与用户展示与交互页由 ClusterPilot 管理。这里没有部署服务，未发布软件包。
+- `resources` 功能提供资源交接、访问判定与宿主事务。真实设备连接、凭据、执行与用户展示与交互页由 ClusterPilot 管理。这里没有部署服务，未发布软件包。
 - [早期设想](docs/origins/README.md) 保留原有历史。继续采用“不同岗位长成不同专家”、重复不提高事实可信度、整理索引不能制造新事实、知识可随模型迁移的原则。早期的分仓和逐条人工审核设想不作为接入要求。
 
 ## 如何判断升级是否值得

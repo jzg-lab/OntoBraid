@@ -2,7 +2,7 @@
 
 **An embeddable Rust cognition engine for AI agents.** Give a new assistant a map of your resources, the concepts you use to describe them, and the evidence behind each connection. It can follow a request from “daily backups” to a specific replica without reading your previous chats.
 
-[简体中文](README.zh-CN.md) · [Core](src/cognition/mod.rs) · [Studio](studio/README.md) · [Bench](bench/README.md) · [Research](research/README.md) · [Results](#benchmark-results) · [ClusterPilot](https://github.com/jzg-lab/ClusterPilot)
+[简体中文](README.zh-CN.md) · [Core](src/cognition/mod.rs) · [Integration](docs/embedding.md) · [Studio](studio/README.md) · [Bench](bench/README.md) · [Research](research/README.md) · [Results](#benchmark-results) · [ClusterPilot](https://github.com/jzg-lab/ClusterPilot)
 
 [![OntoBraid Studio showing the links between a project, its replicas and their hosts](studio/figures/studio.png)](studio/README.md)
 
@@ -100,13 +100,22 @@ printf '%s\n' '{"topic":"Tokyo","value":"v1"}' '{"topic":"Tokyo","value":"v2"}' 
 3. **Check the evidence.** `Kernel::query` reads registrations. [`Kernel::query_current`](src/cognition/current.rs) with `RequireObserved` requires current matching evidence at every hop. `WhenObserved` also admits never-observed links and counts them separately. A missing path can mean insufficient evidence. The host rechecks the source and authorization before acting.
 4. **Review what changed.** An authorized assistant can edit the graph. The operation log records edits and the execution trace records what the task encountered. A host can [review flagged links](src/cognition/journal.rs) against current sources. Review alone commits no changes.
 
-The crate is available from source. The optional `resources` feature adds handoff and access checks. [ClusterPilot](https://github.com/jzg-lab/ClusterPilot) handles device connections, credentials, execution and the UI. The library starts no background agent.
+[Use the pinned source export](docs/embedding.md) to build without downloading benchmark history. The optional `resources` feature adds handoff, access checks and atomic updates to host-owned rows. [ClusterPilot](https://github.com/jzg-lab/ClusterPilot) consumes the library directly and uses Studio in development. It owns device connections, credentials, execution and the product UI. The library starts no background agent.
 
 ### Does the host still behave the same?
 
-In [paired ClusterPilot runs](docs/experiments/host-split/README.md), the same **390 of 408** checks passed before and after extraction. The suite combines program checks with local Qwen tasks. The assistant passed **178/196** tasks using the default registration query. The optional evidence policy was outside this comparison.
+The [historical ClusterPilot comparison](docs/experiments/host-split/README.md) covered revisions `f37bbe76` and `2be4760f`. Both passed the same **390 of 408** checks. The historical suite combined program checks with local Qwen tasks. The assistant passed **178/196** tasks using the default registration query. The optional evidence policy was outside this comparison. We checked builds, database behavior and browsers for the [current integration](docs/embedding.md#本次接入记录) without rerunning the model.
 
 **The main failure was conditional execution across sessions.** In 12 cases the assistant attempted a read when it should have stopped. These tests used isolated Git copies. The host acceptance threshold remains unmet. [Per-case comparison](docs/experiments/host-split/comparison.json)
+
+## Find the source and evidence
+
+| Task | Where to start |
+| --- | --- |
+| Develop the engine | [Core](src/cognition/mod.rs) · [Examples](examples/) · [Embedding and source versions](docs/embedding.md) |
+| Explore a graph in a browser | [Studio](studio/README.md) · [Shared views](studio/ui/cognition/) · [Loopback host](studio/src/server.rs) |
+| Reproduce an experiment | [Bench](bench/README.md) · [Graph scenarios](bench/graph.md) · [Historical source versions](bench/editions/README.md) |
+| Trace a result back to its assumptions | [Experiment records](docs/experiments/README.md) · [Research](research/README.md) · [Early drafts](docs/origins/README.md) |
 
 ## Verify the numbers
 

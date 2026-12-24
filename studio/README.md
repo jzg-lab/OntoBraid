@@ -39,6 +39,14 @@ work=$(mktemp -d)
 
 `serve 0` 单独启动临时演示。可在地址后加 `?view=studio`、`?view=concept` 或 `?view=atlas&layout=layers`。终端另有 `sample`、`read-tools`、`query`、`usage` 和 `patterns`。浏览器没有打开任意路径、连接设备、签发授权或调用模型的路由。
 
+## 旧版画面
+
+[36 份开发记录](../docs/experiments/clusterpilot/docs/frontend/figures/)保留了当时的 ClusterPilot 标题和样本。可依次看[双网映射](../docs/experiments/clusterpilot/docs/frontend/figures/cognition-mapping-2026-12-20.jpg)、[局部图模式](../docs/experiments/clusterpilot/docs/frontend/figures/cognition-patterns-2026-12-21.jpg)、[半球剖面](../docs/experiments/clusterpilot/docs/frontend/figures/cognition-atlas-cutaway-2026-12-22.jpg)和[小屏工作台](../docs/experiments/clusterpilot/docs/frontend/figures/cognition-studio-320-2026-12-22.jpg)。复查当时的代码见[版本归档](../bench/editions/README.md)。
+
+## Shared development code
+
+The [CLI and fixtures](src/lib.rs), [same-origin loopback bridge](src/server.rs), and [graph modules](ui/cognition/) live here. A development host can reuse the CLI with its own trusted UI directory and local worker. A custom loopback handler always requires a per-session key. The handler must also check the host grant before and after a call. Keep the embedding product’s authenticated transport in its own view adapter. See [the host boundary and version policy](../docs/embedding.md).
+
 ## Tests and scope
 
 ```sh
