@@ -2,11 +2,9 @@
 
 **可嵌入应用的本地 Rust 认知引擎。** 把现实中的对象、事实和抽象概念连接起来，让一个刚接入、没有旧聊天的助手也能从用户说的概念找到具体资源，核实当下的情况，再由宿主执行获准任务。跨会话记忆是其中一个用途。这个仓库面向接入引擎和复验结果的开发者。
 
-[English](README.md) · [内核](src/cognition/mod.rs) · [接入与升级](docs/embedding.md) · [双网工作台](studio/README.md) · [题库与轨迹](bench/README.md) · [研究与论文选题](research/README.md) · [阶段记录](docs/experiments/README.md) · [ClusterPilot](https://github.com/jzg-lab/ClusterPilot)
+[English](README.md) · [内核](src/cognition/mod.rs) · [接入与升级](docs/embedding.md) · [题库与轨迹](bench/README.md) · [研究与论文选题](research/README.md) · [阶段记录](docs/experiments/README.md) · [ClusterPilot](https://github.com/jzg-lab/ClusterPilot)
 
-[![OntoBraid Studio 中的素材库、项目副本与设备关系](studio/figures/studio.png)](studio/README.md)
-
-在仓库根目录运行 `bash studio/start.command`，即可打开合成样本和只读实验室。只想复查 408 道题与 122 个历史批次，可运行 `python3 -B bench/lab.py`。另见[五套公开测评](docs/experiments/standings/README.md)和[宿主拆分前后逐题复验](docs/experiments/host-split/README.md)。
+在本仓库运行 `bash bench/check.sh`，可独立复验内核、图样本和实验归档。用 `python3 -B bench/lab.py` 查看 408 道题与 122 个历史批次。另见[五套公开测评](docs/experiments/standings/README.md)和[宿主拆分前后逐题复验](docs/experiments/host-split/README.md)。
 
 ## 连接信息带来了多少收益
 
@@ -69,7 +67,7 @@ cargo test --locked --all-features --all-targets
 
 ## 接入边界
 
-[ClusterPilot 已按版本依赖本仓库](docs/embedding.md#本次接入记录)。[构建用源码](docs/embedding.md#use-a-fixed-source-version)包含核心库和开发工作台所需代码，免下载试验历史。查运行逻辑从 [src](src/cognition/mod.rs) 和 [examples](examples/) 开始。独立可视化在 [Studio](studio/README.md)，合成场景与评分方法在 [Bench](bench/graph.md)，历史源码在[版本归档](bench/editions/README.md)，逐次结果见[实验记录](docs/experiments/README.md)，论文依据见[研究资料](research/README.md)。
+[ClusterPilot 按版本接入内核](docs/embedding.md#本次接入记录)，在自己的仓库维护[完整工作区与可视化](https://github.com/jzg-lab/ClusterPilot/blob/main/docs/frontend/resource-graph.md)。其他应用也可单独[嵌入内核](docs/embedding.md#use-a-fixed-source-version)，自行决定展示和执行方式。查运行逻辑从 [src](src/cognition/mod.rs) 和 [examples](examples/) 开始。合成场景与评分方法在 [Bench](bench/graph.md)，历史源码在[版本归档](bench/editions/README.md)，逐次结果见[实验记录](docs/experiments/README.md)，论文依据见[研究资料](research/README.md)。
 
 - 默认库从 [ClusterPilot 314c4964](https://github.com/jzg-lab/ClusterPilot/tree/314c49648334b24bbf0da8e8444c761fe8e99122/node-rs/src/cognition) 提取。SQLite 保存事实和日志，双向 CSR 支持局部探索，可选映射快照。实体有层次，概念可跨层连接。仍保留部分原项目的类型和经验查询语义。
 - 可信宿主根据用户授权安装策略，绑定身份、任务和时间，通过 Kernel 限制查询与变更。前台获准后可直改，后台按操作日志和执行轨迹局部复核。原始 Store、Graph、安装策略的入口和实验程序只给可信宿主。库本身不运行后台 Agent。

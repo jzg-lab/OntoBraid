@@ -4,6 +4,12 @@ Inspect the question bank, a run, or an individual tool trace. The read-only vie
 
 [Graph checks and isolated trials](graph.md) · [Restore source versions and check coverage](editions/README.md) · [Experiment records](../docs/experiments/README.md)
 
+## Local regression
+
+From a Git checkout with Rust 1.89+, a C toolchain, Python 3.9+, Bash and `shasum`, run [the local checks](check.sh) with `bash bench/check.sh`. The first build needs Cargo dependencies. Use `CARGO_NET_OFFLINE=true bash bench/check.sh` once cached. No product checkout, npm, browser, credentials or model is required.
+
+The command tests both kernel feature sets, the formal examples and the recorded current-path output. It imports a fresh synthetic graph, reopens it and checks the two shared structures and eight references. It verifies the archive index, question editions, historical source bundle and the file boundary of the Git export from `HEAD`. Cargo tests use local changes. Commit the reviewed source before checking a new export. This command never calls a model or produces a new benchmark score.
+
 ## 用一个入口查看两组批次
 
 从 OntoBraid 根目录运行，Python 3.9+，不需要模型或生产凭据。启动后保留终端，按 Ctrl+C 结束。只做完整性检查时使用第一行。
@@ -13,7 +19,7 @@ python3 -B bench/lab.py --check
 python3 -B bench/lab.py
 ```
 
-也可从 [Studio](../studio/README.md) 的右上角进入，或在 [ClusterPilot 开发工作区](../docs/experiments/clusterpilot/README.md#怎样查看)里显式开启相同的索引。管理员只读查看器在本机提供题库、实验记录、测试结果和批次对比。历史页面保留原宿主的名称。不要把管理员入口、旧答案或验收条件交给被测助手。
+实验管理员在本机查看题库、实验记录、测试结果和批次对比。该入口仅供研究使用，不读取 ClusterPilot 的工作区、用户身份或资源权限。历史页面保留原宿主的名称。不要把管理员入口、旧答案或验收条件交给被测助手。
 
 | 记录 | 批次 | 尝试 | 先看什么 |
 | --- | ---: | ---: | --- |

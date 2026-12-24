@@ -24,7 +24,7 @@ python3 -B docs/experiments/clusterpilot/docs/experiments/benchmark/admin.py
 
 在「批次对比」选 `use-before` 和 `use-reviewed` 看同题进退。查 `reference-v3` 与 `growth-reference-01` 时核对题目版本。先查实际目标、回执、误动作和漏交付，再比较开销。各批次有重复任务和不同判据，不将所有尝试合算成成功率。
 
-在 ClusterPilot 里同时查看工作区和实验室时，由开发者确认本仓库可信后，从 **ClusterPilot 根目录** 运行 `CLUSTERPILOT_BRAIN_ROOT="/absolute/trusted/OntoBraid" bash scripts/resource_pilot.sh`。该选项执行本仓库的[统一启动程序](../../../bench/lab.py)，可查两个目录的 122 个批次。上面的归档命令只打开最初的 109 批。只对本次会话设置，管理入口与工作区分别验权。默认启动 ClusterPilot 不加载本目录的归档服务或题库。一次性地址和启动文件不能交给助手。
+要查全部 122 个批次，从 OntoBraid 根目录运行 `python3 -B bench/lab.py`，见[独立实验室](../../../bench/README.md)。上面的历史命令只打开最初的 109 批。存档中的工作区启动器、图形截图和旧接入文档用于复现实验。现行产品页面与启动器在 [ClusterPilot](https://github.com/jzg-lab/ClusterPilot/blob/main/docs/frontend/resource-graph.md)维护，两边没有启动依赖。一次性地址和启动文件不能交给助手。
 
 ## 迁移边界与复验
 

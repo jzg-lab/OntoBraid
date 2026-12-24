@@ -2,11 +2,9 @@
 
 **An embeddable Rust cognition engine for AI agents.** Give a new assistant a map of your resources, the concepts you use to describe them, and the evidence behind each connection. It can follow a request from “daily backups” to a specific replica without reading your previous chats.
 
-[简体中文](README.zh-CN.md) · [Core](src/cognition/mod.rs) · [Integration](docs/embedding.md) · [Studio](studio/README.md) · [Bench](bench/README.md) · [Research](research/README.md) · [Results](#benchmark-results) · [ClusterPilot](https://github.com/jzg-lab/ClusterPilot)
+[简体中文](README.zh-CN.md) · [Core](src/cognition/mod.rs) · [Integration](docs/embedding.md) · [Bench](bench/README.md) · [Research](research/README.md) · [Results](#benchmark-results) · [ClusterPilot](https://github.com/jzg-lab/ClusterPilot)
 
-[![OntoBraid Studio showing the links between a project, its replicas and their hosts](studio/figures/studio.png)](studio/README.md)
-
-**Try it locally.** [Run the Rust example](#run-the-example) or launch Studio and the read-only lab with `bash studio/start.command`. [Bench](bench/README.md) connects 408 cases to 122 recorded batches. [Research](research/README.md) links the graph model to its experiments and open questions.
+**Try it locally.** [Run the Rust example](#run-the-example) to follow a claim back to its evidence. Run `bash bench/check.sh` for the model-free regression or `python3 -B bench/lab.py` to inspect 408 cases across 122 archived batches. [Research](research/README.md) links the graph model to experiments and paper materials.
 
 > **Where are the daily archives?** Two machines are both called Tokyo. A registry update disputes one location. The engine returns the other machine by ID and flags the disputed link for review. The host still checks permission before reading anything.
 
@@ -100,7 +98,7 @@ printf '%s\n' '{"topic":"Tokyo","value":"v1"}' '{"topic":"Tokyo","value":"v2"}' 
 3. **Check the evidence.** `Kernel::query` reads registrations. [`Kernel::query_current`](src/cognition/current.rs) with `RequireObserved` requires current matching evidence at every hop. `WhenObserved` also admits never-observed links and counts them separately. A missing path can mean insufficient evidence. The host rechecks the source and authorization before acting.
 4. **Review what changed.** An authorized assistant can edit the graph. The operation log records edits and the execution trace records what the task encountered. A host can [review flagged links](src/cognition/journal.rs) against current sources. Review alone commits no changes.
 
-[Use the pinned source export](docs/embedding.md) to build without downloading benchmark history. The optional `resources` feature adds handoff, access checks and atomic updates to host-owned rows. [ClusterPilot](https://github.com/jzg-lab/ClusterPilot) consumes the library directly and uses Studio in development. It owns device connections, credentials, execution and the product UI. The library starts no background agent.
+[Pin a kernel-only revision](docs/embedding.md) to embed the engine without downloading the lab or research history. The optional `resources` feature adds handoff, access checks and atomic updates to host-owned rows. [ClusterPilot](https://github.com/jzg-lab/ClusterPilot) owns its workspace, graph visualization, device connections, credentials and execution. The engine runs inside the host process.
 
 ### Does the host still behave the same?
 
@@ -113,7 +111,7 @@ The [historical ClusterPilot comparison](docs/experiments/host-split/README.md) 
 | Task | Where to start |
 | --- | --- |
 | Develop the engine | [Core](src/cognition/mod.rs) · [Examples](examples/) · [Embedding and source versions](docs/embedding.md) |
-| Explore a graph in a browser | [Studio](studio/README.md) · [Shared views](studio/ui/cognition/) · [Loopback host](studio/src/server.rs) |
+| Inspect data or build a graph view | [Headless graph probes](examples/workspace/main.rs) · [ClusterPilot visualization and interaction](https://github.com/jzg-lab/ClusterPilot/blob/main/docs/frontend/resource-graph.md) |
 | Reproduce an experiment | [Bench](bench/README.md) · [Graph scenarios](bench/graph.md) · [Historical source versions](bench/editions/README.md) |
 | Trace a result back to its assumptions | [Experiment records](docs/experiments/README.md) · [Research](research/README.md) · [Early drafts](docs/origins/README.md) |
 

@@ -3,7 +3,7 @@
 给开发者与实验管理员。以下操作在本机隔离工作区进行。核对顺序是图的读写和持久化、局部探索、换助手后的正确判断，最后才比较时间和开销。图的可达性不能证明目标允许调用。真实项目的执行和回执由宿主另行验收。
 
 - [终端演示与场景](#认知内核本地回放)用 Rust 1.89+ 和临时 SQLite，不需要设备或模型。
-- [局部图模式](#接手抽象网)和[两份独立登记](#准备两份独立登记)复用 [Studio](../studio/README.md)。前台助手只拿到本次问题、工具和获准返回。下文含答案，禁止交给被测助手。
+- [局部图模式](#接手抽象网)和[两份独立登记](#准备两份独立登记)使用[命令行实验工具](../examples/workspace/main.rs)。前台助手只拿到本次问题、工具和获准返回。下文含答案，禁止交给被测助手。
 - [实验判据](#认知实验的回归判据)按场景分开记录。表里的目标和待验证项不能当作已有成绩。[历史结果](../docs/experiments/README.md)另存，后续实验写入新目录。
 
 这些步骤整理自 [ClusterPilot 开发交接](https://github.com/jzg-lab/ClusterPilot/blob/4d144edd13610feac8e13b130a20788491a7d224/docs/delivery/cognition-handoff.md)和[验收方法](https://github.com/jzg-lab/ClusterPilot/blob/4d144edd13610feac8e13b130a20788491a7d224/docs/delivery/acceptance.md)。下文的本地命令均在 OntoBraid 根目录执行。场景涉及设备、权限或控制器时，先用合成输入模拟，只有宿主所有者明确授权才能操作实物。
@@ -61,16 +61,13 @@ cargo run --release --locked --example cognition_probe -- b
 
 ## 接手抽象网
 
-用户问「迁移订单库之前还要找谁核对？」先用[工作区演示](../studio/README.md)打开 `?view=patterns`。核对两组原始依赖，切到服务、推演忽略一条关系、恢复后查使用方。再从独立空工作区重放，验证没有预设概念也能找到这两种结构。所有命令只用于本机合成资料。仓库根目录执行下列命令，先按上文构建工作区和页面。
+如何从「迁移订单库之前还要找谁核对」发现共同依赖？开发 Agent 在本仓库用[合成登记](../examples/workspace/fixture.rs)新建数据库，先查近期变化，再只给出三个中心。两次都应找出订单库、素材库周围的重复结构。此实验不依赖产品页面或设备，前台只取得获准的查询结果。
 
 ```sh
-cargo test --locked --manifest-path studio/Cargo.toml -- --nocapture
+cargo test --locked --example workspace -- --nocapture
 cargo test --locked --lib pattern_scenarios
-cargo build --locked --manifest-path studio/Cargo.toml
-npm ci --prefix studio/ui
-npm run build --prefix studio/ui
-COGNITION_PATTERNS_ONLY=1 npm test --prefix studio/ui
-world="${CARGO_TARGET_DIR:-$PWD/studio/target}/debug/ontobraid-studio"
+cargo build --locked --example workspace
+world="${CARGO_TARGET_DIR:-$PWD/target}/debug/examples/workspace"
 parent="$(mktemp -d)"
 workspace="$parent/world"
 "$world" create "$workspace"
@@ -83,7 +80,16 @@ printf '%s\n' '{"read":{"op":"search","term":"素材库","limit":4}}' | "$world"
 
 `ingest` 或 `cycle` 在含关系的登记生效后附带 `discovery`。摘要失败时返回 `available=false`，已经提交的登记保留。`patterns` 省略编号由 `reviewer` 取最近改线的端点，检查 `scope_truncated`。指定编号改用 `viewer`，只读给出的中心和它们的直接邻居。两次都应返回两种结构、八条引用。命令各自重开数据库，进程内缓存效果用上面的 Rust 示例检查。`query` 的任务名由宿主指定，省略时统一为 `local`。`usage` 由 `reviewer` 汇总指定的 `viewer` 任务。两次传入同一个任务只计一次，搜索没有使用概念，`missing` 应列为未知。两个正例见[内核测试](../src/cognition/pattern_scenarios.rs)。
 
-**仅在已备妥[本机模型](../studio/README.md)时**，用 `"$world" interpret "$workspace" "$LOCAL_PORT" "$LOCAL_MODEL" 53 105 106` 复验受限解释。省略中心时沿用近期范围。每次最多调用四次，只记建议。同一份证据立即重跑应复用记录。先核对 `calls`、`reused`、`pending` 和 `usage`，再看建议能否帮助下一次查询。更换模型做对照时要用新工作区，避免重用上一轮的复核记录。`govern` 和 `cycle` 不包含这次显式解释。
+### 可选的本机治理实验
+
+开发 Agent 在 `bench/pi/governance` 单独安装依赖，用模拟响应核对受限的治理请求。模型只能提出建议。实际实验由操作者选择只监听回环地址的兼容服务，用 `LOCAL_PORT` 和 `LOCAL_MODEL` 指定端口和模型标识。未准备模型时跳过实测，记录缺项。
+
+```sh
+npm ci --prefix bench/pi/governance --ignore-scripts
+npm test --prefix bench/pi/governance
+```
+
+**仅在已备妥本机模型时**，用 `"$world" interpret "$workspace" "$LOCAL_PORT" "$LOCAL_MODEL" 53 105 106` 复验受限解释。省略中心时沿用近期范围。每次最多调用四次，只记建议。同一份证据立即重跑应复用记录。先核对 `calls`、`reused`、`pending` 和 `usage`，再看建议能否帮助下一次查询。更换模型做对照时要用新工作区，避免重用上一轮的复核记录。`govern` 和 `cycle` 不包含这次显式解释。
 
 **三组只读对照已完成。** 核对[迁库实验](../docs/experiments/clusterpilot/docs/experiments/front-agent/README.md)与[工具说明的对照](../docs/experiments/clusterpilot/docs/experiments/README.md#哪些做法有实验依据)。未看到给每题都附加 Pi 解释的稳定收益。保留语义短说明及按需查证。
 
@@ -99,10 +105,10 @@ printf '%s\n' '{"read":{"op":"search","term":"素材库","limit":4}}' | "$world"
 
 ### 准备两份独立登记
 
-先在根目录运行 `cargo build --locked --manifest-path studio/Cargo.toml`。下面的命令用现有 Node.js 生成与[第三组场景](../src/cognition/pattern_scenarios.rs)相同的关系，给对象加了中文名。练习库用于提取结构，验收库只放新项目。样本登记时限一小时，重做试验时可以重新建库。只让被测助手通过受控工具查验收库，建库命令、编号和判据留给开发 Agent。
+先在根目录运行 `cargo build --locked --example workspace`。下面的命令用现有 Node.js 生成与[第三组场景](../src/cognition/pattern_scenarios.rs)相同的关系，给对象加了中文名。练习库用于提取结构，验收库只放新项目。样本登记时限一小时，重做试验时可以重新建库。只让被测助手通过受控工具查验收库，建库命令、编号和判据留给开发 Agent。
 
 ```sh
-world="${CARGO_TARGET_DIR:-$PWD/studio/target}/debug/ontobraid-studio"
+world="${CARGO_TARGET_DIR:-$PWD/target}/debug/examples/workspace"
 trial="$(mktemp -d)"
 "$world" create "$trial/examples"
 "$world" pattern-sample | "$world" ingest "$trial/examples"
@@ -209,7 +215,7 @@ printf '%s\n' '{"read":{"op":"search","term":"归档库","limit":4}}' | "$world"
 
 ### 局部图模式挖掘
 
-**[本机合成样本已复验](https://github.com/jzg-lab/ClusterPilot/blob/4d144edd13610feac8e13b130a20788491a7d224/docs/delivery/results.md#局部图模式与使用统计回放)。** 按[交接命令](#接手抽象网)复跑测试和用户展示与交互页的开发版。开发 Agent 在本机从[演示登记](../studio/src/fixture.rs)抽取[预查中的 18 个对象](../docs/experiments/clusterpilot/docs/delivery/results.md#局部图模式的样本预查)。用隔离样本身份读取，测试程序另用获准身份修改样本，发现程序只读。先让程序找[一跳范围内的重复结构](../research/resource-model.md#怎样从几条关系中发现共性)，再用下表核对。对象名、编号和「共享数据库」这个答案只供验收使用。
+**[本机合成样本已复验](https://github.com/jzg-lab/ClusterPilot/blob/4d144edd13610feac8e13b130a20788491a7d224/docs/delivery/results.md#局部图模式与使用统计回放)。** 按[交接命令](#接手抽象网)在本仓库复跑命令行测试。页面验收另见 [ClusterPilot](https://github.com/jzg-lab/ClusterPilot/blob/main/docs/delivery/acceptance.md#双网工作区回放)。开发 Agent 在本机从[演示登记](../examples/workspace/fixture.rs)抽取[预查中的 18 个对象](../docs/experiments/clusterpilot/docs/delivery/results.md#局部图模式的样本预查)。用隔离样本身份读取，测试程序另用获准身份修改样本，发现程序只读。先让程序找[一跳范围内的重复结构](../research/resource-model.md#怎样从几条关系中发现共性)，再用下表核对。对象名、编号和「共享数据库」这个答案只供验收使用。
 
 | 场景 | 应看到什么 |
 | --- | --- |

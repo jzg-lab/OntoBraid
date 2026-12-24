@@ -27,8 +27,14 @@ This directory collects the design, mathematical model, prior work and experimen
 
 从[日志呈现与依据回查](../docs/experiments/clusterpilot/docs/experiments/benchmark/grounding/README.md)追溯到[成功经验在宿主上的复验](../docs/experiments/clusterpilot/docs/experiments/benchmark/verified_use/README.md)。固定同一请求和预算，只更换历史材料或助手。优先核对是否选对目标、应停止时是否停止，再报告调用次数、Token 和耗时。
 
+## 论文与原始材料
+
+新研究从本仓库的 `docs/experiments/<study>/` 开始。保留预先约定的问题、数据来源和授权、代码版本、模型及裁判、运行命令、逐次记录、失败样本与分析。需要发布时，在 `research/` 保存论文草稿、图表源文件和生成方法，从每项结论链接到固定的批次及判据。原始数据不能再分发时只登记来源、获取步骤与校验摘要。私有材料、凭据及未脱敏的业务日志留在受控存储中。
+
+[真实宿主的验收](https://github.com/jzg-lab/ClusterPilot/blob/main/docs/delivery/results.md#接入独立引擎)只说明相应构建与任务的表现。论文中报告模型能力时另列数据集、读者模型、裁判和缺失结果。
+
 ## Verify or extend
 
-Run `rustdoc --edition 2021 --test research/cognition-formalism.md` to check the three executable examples. The policy quotations in [resource-model.md](resource-model.md#内置治理-pi-基础提示词草案) are inputs to the optional Studio worker. After editing them, run its [local tests](../studio/README.md#tests-and-scope).
+Run `rustdoc --edition 2021 --test research/cognition-formalism.md` to check the three executable examples. The policy quotations in [resource-model.md](resource-model.md#内置治理-pi-基础提示词草案) are inputs to the optional local lab worker. After editing them, run its [local tests](../bench/graph.md#可选的本机治理实验).
 
 These notes moved from [ClusterPilot 8954d839](https://github.com/jzg-lab/ClusterPilot/tree/8954d839/docs/architecture). References to that product are pinned for provenance. Host-specific policy, deployments and device receipts stay there. For new experiments, add a separate study under [docs/experiments](../docs/experiments/README.md) with a dated plan, model, protocol, per-case evidence, invalid runs and reproduction steps. Link the study from [Bench](../bench/README.md). Keep private data and credentials outside Git.

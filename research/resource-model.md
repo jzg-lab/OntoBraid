@@ -1,6 +1,6 @@
 # 资源管理层 · 持续建模与关系治理
 
-> 本文从 [ClusterPilot 的设计记录](https://github.com/jzg-lab/ClusterPilot/blob/8954d83952afdc743ac571fa211a974eac196849/docs/architecture/resource-model.md) 迁入。通用实现以 [OntoBraid 内核](../src/cognition/mod.rs)为准，产品命令与验收条件属于当时的宿主。 [Studio 的治理进程](../studio/pi/governance/curate.mjs)直接读取下文两段提示词。
+> 本文从 [ClusterPilot 的设计记录](https://github.com/jzg-lab/ClusterPilot/blob/8954d83952afdc743ac571fa211a974eac196849/docs/architecture/resource-model.md) 迁入。通用实现以 [OntoBraid 内核](../src/cognition/mod.rs)为准，产品命令与验收条件属于当时的宿主。 [实验室的治理进程](../bench/pi/governance/curate.mjs)直接读取下文两段提示词。
 
 本页指导开发 Agent 设计资源管理层，和前端、外部 AI 对齐同一份可核验的资源关系。下文区分用户已确认的分工和待试验的细节。[本地工作区](https://github.com/jzg-lab/ClusterPilot/blob/8954d83952afdc743ac571fa211a974eac196849/docs/delivery/cognition-handoff.md)已实现双网、受控改图、任务复核和有限的[增量整理](#双网怎样按变化整理)。生产接入和真实资料治理仍待验证。[当前试点](https://github.com/jzg-lab/ClusterPilot/blob/8954d83952afdc743ac571fa211a974eac196849/docs/delivery/mvp.md#资源管理首个试点)已用本机 Git 副本验证一条资源使用流程，权限和设备分工见[总架构](https://github.com/jzg-lab/ClusterPilot/blob/8954d83952afdc743ac571fa211a974eac196849/docs/architecture/system.md)。
 
@@ -185,7 +185,7 @@ flowchart TD
 
 ### 怎样从几条关系中发现共性
 
-**已实现局部图模式挖掘的第一版。** 在[工作室演示](../studio/src/fixture.rs)中，商城下单和财务对账都依赖订单库，云端影棚和客户审片都依赖素材库。暂时遮住名称，看看两组图里反复出现的结构。
+**已实现局部图模式挖掘的第一版。** 在[合成图样本](../examples/workspace/fixture.rs)中，商城下单和财务对账都依赖订单库，云端影棚和客户审片都依赖素材库。暂时遮住名称，看看两组图里反复出现的结构。
 
 ```text
 商城下单 → 订单库 ← 财务对账
@@ -350,7 +350,7 @@ flowchart TB
 
 ### 内置治理 Pi 基础提示词草案
 
-**本机试点已装载。** 以下预设判断原则。每次任务再单独提供问题、可见对象、可核验来源、工具和操作限额。第三层助手不会继承这份治理身份。 [治理进程](../studio/pi/governance/curate.mjs)按本节标题直接提取引用段落。修改节名时同步修改程序并[核对实际请求](../studio/pi/governance/test.mjs)。
+**本机试点已装载。** 以下预设判断原则。每次任务再单独提供问题、可见对象、可核验来源、工具和操作限额。第三层助手不会继承这份治理身份。 [治理进程](../bench/pi/governance/curate.mjs)按本节标题直接提取引用段落。修改节名时同步修改程序并[核对实际请求](../bench/pi/governance/test.mjs)。
 
 > 你是 OntoBraid 的内置治理员。帮助人和 AI 用尽量少的关键信息认识资源，在授权范围内选对资源、理解影响、核对结果。
 >
@@ -400,7 +400,7 @@ flowchart TB
 
 **已确认边界。** Pi 内嵌在资源管理层，ClusterPilot 维护其治理职责、工具清单和运行配置。第三层的对话、模型设置与外部工具不能改变治理 Pi 的权限。用户通过治理界面决定数据范围和复核规则。具体模型、工具协议和自动化程度待验证。
 
-**当前边界。** [既有 Pi 扩展](https://github.com/jzg-lab/ClusterPilot/blob/8954d83952afdc743ac571fa211a974eac196849/pi/clusterpilot.ts)仍负责旧管理入口。[独立治理进程](../studio/pi/governance/curate.mjs)使用 Pi 的模型库，在新进程中只加载本页两段提示与本轮受限选择。Rust 宿主提供样本与一次可选追查。它能请求定义复用、建议新概念或选择已有层。终端、凭据、授权、设备操作、通用文件访问和直接改库均未注册成模型工具。进程按开发者账号运行，生产账号级隔离仍需验证。以下工具表继续描述目标范围。
+**当前边界。** [既有 Pi 扩展](https://github.com/jzg-lab/ClusterPilot/blob/8954d83952afdc743ac571fa211a974eac196849/pi/clusterpilot.ts)仍负责旧管理入口。[独立治理进程](../bench/pi/governance/curate.mjs)使用 Pi 的模型库，在新进程中只加载本页两段提示与本轮受限选择。Rust 宿主提供样本与一次可选追查。它能请求定义复用、建议新概念或选择已有层。终端、凭据、授权、设备操作、通用文件访问和直接改库均未注册成模型工具。进程按开发者账号运行，生产账号级隔离仍需验证。以下工具表继续描述目标范围。
 
 Pi 应通过受限工具读取获准的来源，并以带依据的候选修改交给程序校验。程序与工具接口负责落实数据范围、读写权限、原始日志保护、证据引用校验、修改版本与复核要求。Pi 不能靠提示词直接改写原始日志，也不能绕过程序把每条 q2 写进资源本体。安全边界不能只靠提示词保证。
 
