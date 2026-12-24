@@ -1,6 +1,6 @@
 //! Embedding example. Ask where the daily archives live. All data, including
 //! the simulated registry, is ephemeral. A location never grants device access.
-use oh_my_brain::cognition::*;
+use ontobraid::cognition::*;
 use serde_json::json;
 
 fn main() -> Outcome<()> {

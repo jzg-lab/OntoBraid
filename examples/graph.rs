@@ -1,5 +1,5 @@
 //! One disposable Kernel per rollout and migration epoch. Reopen between questions.
-use oh_my_brain::cognition::*;
+use ontobraid::cognition::*;
 use serde_json::{Value, json};
 use std::{
     collections::BTreeMap,

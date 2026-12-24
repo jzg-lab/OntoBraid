@@ -1,6 +1,6 @@
 //! Offline retrieval probe. Only document lengths, term occurrences and query
 //! concepts cross this interface. No answers, evidence labels or model tools.
-use oh_my_brain::cognition::{Change, Direction, Store};
+use ontobraid::cognition::{Change, Direction, Store};
 use serde::Deserialize;
 use std::io::{self, BufRead, Write};
 

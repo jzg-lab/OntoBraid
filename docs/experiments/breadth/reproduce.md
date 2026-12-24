@@ -10,6 +10,8 @@ python3 docs/experiments/breadth/report.py
 
 ## 重新运行
 
+本轮的 Cargo 依赖名和宿主补丁固定为改名前的版本。完整重跑时，先用 `git worktree add --detach ../ontobraid-breadth dff86b06` 创建独立检出，在该目录按下面的步骤操作并沿用原始版本要求。离线复算可直接使用当前分支。
+
 在隔离目录建立以下检出，使用各上游的授权与安装说明。固定输入见 [inputs.json](results/inputs.json)。以下名称相对 BENCH_ROOT。
 
 | 目录 | 来源 | 输入 |

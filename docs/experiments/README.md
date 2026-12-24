@@ -15,7 +15,7 @@
 
 ## 本次固定了哪一版
 
-- 独立库的[源版本 `2b7e3ac`](https://github.com/jzg-lab/oh-my-brain/tree/2b7e3accfc6f0a919cdacf4e11229241d2ded8ec/src/cognition)对应[逐文件摘要](live-paths/results/final-inputs.json)和[宿主对照](live-paths/results/indexed-host.json)。`src/cognition` 的 Git 树为 `d52baa4c65435b8690bc992806bb03ae9bf818ad`。Rust 1.89.0 本轮重跑默认 85 项、全部特性 87 项通过。两组有重叠。
+- 独立库的[源版本 `2b7e3ac`](https://github.com/jzg-lab/OntoBraid/tree/2b7e3accfc6f0a919cdacf4e11229241d2ded8ec/src/cognition)对应[逐文件摘要](live-paths/results/final-inputs.json)和[宿主对照](live-paths/results/indexed-host.json)。`src/cognition` 的 Git 树为 `d52baa4c65435b8690bc992806bb03ae9bf818ad`。Rust 1.89.0 本轮重跑默认 85 项、全部特性 87 项通过。两组有重叠。
 - ClusterPilot 在 `171f60ab` 将 28 份内核文件固定到 `node-rs/src/cognition`。仅去掉 `mod.rs` 和 `scenarios.rs` 合计三处 `resources` 条件编译标记，资源支持在产品里始终启用。`src/access.rs` 同步核对。产品可单独构建。原查询与派发权限保持不变。关系核验与[按任务复核疑点](../../src/cognition/journal.rs)已作为可选接口入库。
 - 操作日志保留实际改动。执行轨迹记录核验结果，`review_link_gaps` 只对该任务轨迹中有限的关系样本去重复查。它能提出更正意见，不能自动提交修改。长期自主合并、遗忘、跨机执行及任意助手可靠接手仍需在真实任务中验证。
 - 旧宿主对照固定在 `314c4964`。本轮另在产品 `f37bbe76` 与 `2be4760f` 实际重跑 [408 题](host-split/README.md)，两组均 390 题通过、18 题失败，逐题没有新增退步。首次临时环境缺少治理依赖，7 项异常已另存。另验了服务发现、工作区及浏览器回归。未部署。

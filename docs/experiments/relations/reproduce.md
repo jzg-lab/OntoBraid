@@ -19,6 +19,8 @@ python3 compare.py results --arm linked
 
 ## 完全重跑的输入
 
+本轮来源校验包含原始 Cargo.toml 和旧版宿主补丁。复现原环境时请在改名前的独立检出（`git worktree add --detach ../ontobraid-relations 145aac0a`）中执行，并遵循各步骤固定的内核版本。
+
 以下脚本按独立进程执行。只在新的私有目录设置 BENCH_ROOT，拒绝复用他人的模型端口或工作目录。本轮使用 macOS arm64、Rust 1.89.0、Python 3.12.16，pyarrow 18.1.0、numpy 1.26.4、nltk 3.10.4、tiktoken 0.14.0、rouge-score 0.1.2、editdistance 0.8.1、regex 和 ujson 6.1.0。数据库桥另用[上轮 Python 3.13 环境](../breadth/reproduce.md)。数据哈希见 [inputs-public.json](results/inputs-public.json)。
 
 | 工作区中的路径 | 上游或内容 |

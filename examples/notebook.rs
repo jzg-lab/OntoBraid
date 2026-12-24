@@ -1,6 +1,6 @@
 //! A private, ephemeral host for trusted benchmark adapters. Never accept
 //! credentials, policy updates, tool calls, or an arbitrary database location.
-use oh_my_brain::cognition::*;
+use ontobraid::cognition::*;
 use serde::Deserialize;
 use serde_json::Value;
 use std::error::Error;

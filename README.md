@@ -1,4 +1,4 @@
-# Oh My Brain
+# OntoBraid
 
 **An embeddable Rust cognition engine for AI agents.** Give a new assistant a map of your resources, the concepts you use to describe them, and the evidence behind each connection. It can follow a request from “daily backups” to a specific replica without reading your previous chats.
 
@@ -60,6 +60,8 @@ These solvers use task-specific observations, statistics or opponent models with
 [Full comparisons and models](docs/experiments/standings/README.md) · [Machine-readable scores](docs/experiments/standings/results/summary.json) · [Model usage](docs/experiments/standings/results/inventory.json)
 
 ## Run the example
+
+The Rust package is now `ontobraid`. Existing Cargo users can keep `use oh_my_brain::...` by naming the dependency `oh-my-brain` and setting `package = "ontobraid"` in its dependency entry. Earlier commits retain the original package name.
 
 From a checkout with Rust 1.89+ and a C toolchain, run the in-memory [archive example](examples/current_paths.rs). It needs no model, credentials or devices.
 

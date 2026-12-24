@@ -16,7 +16,7 @@
 
 ## 怎样查看
 
-从 **oh-my-brain 根目录** 运行下面的命令，或在 macOS 双击[测试实验室.command](docs/experiments/benchmark/测试实验室.command)。需要 Python 3.9 或更新版本。只读后台在本机回环地址启动，关闭时按 Control+C。独立浏览旧档无需 Rust、模型或设备凭据。
+从 **OntoBraid 根目录** 运行下面的命令，或在 macOS 双击[测试实验室.command](docs/experiments/benchmark/测试实验室.command)。需要 Python 3.9 或更新版本。只读后台在本机回环地址启动，关闭时按 Control+C。独立浏览旧档无需 Rust、模型或设备凭据。
 
 ```sh
 python3 -B docs/experiments/clusterpilot/docs/experiments/benchmark/admin.py
@@ -24,7 +24,7 @@ python3 -B docs/experiments/clusterpilot/docs/experiments/benchmark/admin.py
 
 在「批次对比」选 `use-before` 和 `use-reviewed` 看同题进退。查 `reference-v3` 与 `growth-reference-01` 时核对题目版本。先查实际目标、回执、误动作和漏交付，再比较开销。各批次有重复任务和不同判据，不将所有尝试合算成成功率。
 
-在 ClusterPilot 里同时查看工作区和实验室时，由开发者确认本仓库可信后，从 **ClusterPilot 根目录** 运行 `CLUSTERPILOT_BRAIN_ROOT="/absolute/trusted/oh-my-brain" bash scripts/resource_pilot.sh`。该选项执行本仓库里的[开发启动程序](scripts/cognition_dev.py)。只对本次会话设置，管理入口与工作区分别验权。默认启动 ClusterPilot 不读取这里的代码或题库。一次性地址和启动文件不能交给助手。
+在 ClusterPilot 里同时查看工作区和实验室时，由开发者确认本仓库可信后，从 **ClusterPilot 根目录** 运行 `CLUSTERPILOT_BRAIN_ROOT="/absolute/trusted/OntoBraid" bash scripts/resource_pilot.sh`。该选项执行本仓库里的[开发启动程序](scripts/cognition_dev.py)。只对本次会话设置，管理入口与工作区分别验权。默认启动 ClusterPilot 不读取这里的代码或题库。一次性地址和启动文件不能交给助手。
 
 ## 迁移边界与复验
 
@@ -34,7 +34,7 @@ python3 -B docs/experiments/clusterpilot/docs/experiments/benchmark/admin.py
 
 历史文档内的路径和实验命令依照当时的 ClusterPilot 根目录编写。本目录维持原相对布局。实验树外附带的是历史引用所需的代码片段、图和文档摘录。这里不包含完整的宿主构建环境。旧 `ui/cognition` 启动器仅供查阅，完整的产品启动和产品验收从 [ClusterPilot](https://github.com/jzg-lab/ClusterPilot) 进行。
 
-从 **oh-my-brain 根目录** 复验归档与旧回执，第一条输出应为上面的目录对象。需要 Git、Python 和 `shasum`。
+从 **OntoBraid 根目录** 复验归档与旧回执，第一条输出应为上面的目录对象。需要 Git、Python 和 `shasum`。
 
 ```sh
 git rev-parse HEAD:docs/experiments/clusterpilot/docs/experiments

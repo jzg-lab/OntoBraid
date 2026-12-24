@@ -41,7 +41,7 @@
 
 ## 如何复核
 
-在 oh-my-brain 根目录用 Python 3.9 或更高版本运行。入口复用[原测试实验室](../clusterpilot/README.md)的判卷器、对照和本机只读查看器，只把批次目录切换为本页的 [runs](runs/)。查看时不需要模型，关闭本机服务用 Control+C。题目、调用、依据、回执和失败均在对应批次，可以按题号查找。
+在 OntoBraid 根目录用 Python 3.9 或更高版本运行。入口复用[原测试实验室](../clusterpilot/README.md)的判卷器、对照和本机只读查看器，只把批次目录切换为本页的 [runs](runs/)。查看时不需要模型，关闭本机服务用 Control+C。题目、调用、依据、回执和失败均在对应批次，可以按题号查找。
 
 ```sh
 cd docs/experiments/host-split
