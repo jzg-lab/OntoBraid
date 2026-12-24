@@ -1,0 +1,11 @@
+{
+  "name": "ontobraid-local-curator",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@earendil-works/pi-ai": "1.10.0"
+  },
+  "scripts": {
+    "test": "node --test test.mjs"
+  }
+}

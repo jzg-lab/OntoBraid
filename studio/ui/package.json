@@ -1,0 +1,17 @@
+{
+  "name": "ontobraid-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node cognition/build.mjs",
+    "test": "cd .. && node tests/check_cognition.cjs"
+  },
+  "dependencies": {
+    "lucide": "0.468.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.62.1"
+  }
+}

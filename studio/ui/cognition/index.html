@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7f2">
+  <link rel="icon" href="data:,">
+  <title>OntoBraid Studio · 双网工作区</title>
+  <!--style-->
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+      <rect width="36" height="36" rx="11" fill="#352e2a"/>
+      <path d="m7 12.6 11-5.7 11 5.7-11 5.7z" fill="#fffaf4"/>
+      <path d="m7 18.2 11 5.7 11-5.7" fill="none" stroke="#fffaf4" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m7 23.6 11 5.7 11-5.7" fill="none" stroke="#ffa257" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg><span>OntoBraid</span></div>
+    <nav id="modes" aria-label="查看方式">
+      <button data-mode="atlas" aria-pressed="false"><i data-icon="Waypoints"></i>全景</button>
+      <button data-mode="space" aria-pressed="true"><i data-icon="Boxes"></i>实体网</button>
+      <button data-mode="concept" aria-pressed="false"><i data-icon="Network"></i>抽象网</button>
+      <button data-mode="projection" aria-pressed="false"><i data-icon="GitBranch"></i>查询投影</button>
+      <button data-mode="list" aria-pressed="false"><i data-icon="List"></i>列表</button>
+    </nav>
+    <div class="source">
+      <span>连接中</span>
+      <button id="refresh" title="同步内核" aria-label="同步内核"><i data-icon="RefreshCw"></i></button>
+      <button id="lab-button" aria-label="测试实验室" title="查看题库、历次结果和批次对比" hidden><i data-icon="FlaskConical"></i>测试实验室</button>
+    </div>
+  </header>
+  <main>
+    <section id="map" aria-label="局部关系图">
+      <div id="bar">
+        <div class="tools">
+          <div id="device-view" class="switch" hidden>
+            <button id="by-machine" aria-pressed="true">设备分层</button>
+            <button id="by-relation" aria-pressed="false">全部关系</button>
+          </div>
+          <button id="back" title="返回上个对象" aria-label="返回上个对象" disabled><i data-icon="ArrowLeft"></i></button>
+          <button id="browse" aria-label="查找资源" title="查找资源（⌘ / Ctrl + K）" disabled><i data-icon="Search"></i>查找资源</button>
+          <select id="depth" aria-label="关系深度" title="从当前对象向外展开" disabled>
+            <option value="1">直连</option><option value="2">2 跳</option>
+            <option value="4" selected>4 跳</option><option value="8">8 跳</option><option value="16">16 跳</option>
+          </select>
+        </div>
+        <div id="question" hidden></div>
+        <div class="tools">
+          <button id="examples" aria-label="示例" title="示例" hidden><i data-icon="Compass"></i>示例</button>
+          <button id="discover" aria-label="发现共性" hidden><i data-icon="GitMerge"></i>发现共性</button>
+          <button id="organize" aria-label="分层管理" title="编辑共享层级与位置" disabled><i data-icon="Layers3"></i>分层管理</button>
+          <button id="widen" aria-label="展开画布" title="展开画布"><i data-icon="Maximize2"></i></button>
+        </div>
+      </div>
+      <div id="stage">
+        <div id="network" hidden></div>
+        <div id="space" aria-label="三维实体"><div id="tags"></div></div>
+        <div id="flat" hidden></div>
+        <div id="listing" hidden></div>
+        <div id="patterns" aria-label="直接关系对照" hidden></div>
+        <div id="layers" hidden></div>
+        <div id="scope" hidden></div>
+        <div id="layouts" hidden></div>
+      </div>
+      <div id="controls">
+        <div class="transform" hidden>
+          <button id="zoomout" aria-label="缩小"><i data-icon="Minus"></i></button>
+          <button id="reset" title="复位视角" aria-label="复位视角"><i data-icon="Scan"></i></button>
+          <button id="zoomin" aria-label="放大"><i data-icon="Plus"></i></button>
+          <button id="rotate" title="旋转 45°" aria-label="旋转 45°"><i data-icon="RefreshCw"></i></button>
+          <button id="camera" title="切换正视与立体视角" aria-label="正视图" aria-pressed="false"><i data-icon="Box"></i></button>
+        </div>
+        <div id="dimensions" class="switch" hidden>
+          <button id="planar" aria-pressed="true">平面</button>
+          <button id="spatial" aria-pressed="false">立体</button>
+        </div>
+        <button id="focus-lines" aria-pressed="false" hidden>只看直连</button>
+        <button id="bridge" aria-pressed="false" hidden><i data-icon="Network"></i>双网映射</button>
+        <div id="machine-pages" hidden></div>
+        <div id="legend"></div>
+        <span id="hint"></span>
+      </div>
+      <p id="notice" role="status" hidden></p>
+    </section>
+    <aside id="inspector" aria-label="所选资源">
+      <div id="identity"><h1>正在连接内核</h1></div>
+      <div id="tabs" aria-label="资源详情">
+        <button data-tab="results" aria-pressed="false" hidden>查询结果</button>
+        <button data-tab="links" aria-pressed="true">关系</button>
+        <button data-tab="fields" aria-pressed="false">属性</button>
+        <button data-tab="history" aria-pressed="false">记录</button>
+      </div>
+      <div id="content"></div>
+      <footer><span id="rev"></span><span id="range"></span></footer>
+    </aside>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="head"><h2 id="modal-title"></h2><button aria-label="关闭" id="close"><i data-icon="X"></i></button></div>
+    <div id="body"></div>
+    <p id="problem" role="alert" hidden></p>
+  </dialog>
+  <!--app-->
+</body>
+</html>
