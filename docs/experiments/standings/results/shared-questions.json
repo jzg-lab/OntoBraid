@@ -1,0 +1,14 @@
+{
+  "ruler_qa1_197K": {
+    "dev": 0,
+    "first_other": 0,
+    "learn": 0,
+    "second": 0
+  },
+  "ruler_qa2_421K": {
+    "dev": 100,
+    "first_other": 0,
+    "learn": 0,
+    "second": 0
+  }
+}

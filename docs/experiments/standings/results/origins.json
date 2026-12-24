@@ -1,0 +1,19 @@
+{
+  "commit": "5f8c50eb1e84b2eda2ef4faff757dfc812a0ea26",
+  "digest": "ee28ac5589da8fcef28390ae5e43ab191a4d257ce7148c8e13940a3b71a13174",
+  "files": 103,
+  "sources": {
+    "2410.10813.pdf": "05c5d055201466a241a56e082cdd02d39ad566fa04b3804891983e4e069a3fda",
+    "2610.36308.html": "b48f392dd601349489feac4fbc9aa2135a5cc2e76f24e21b4b7a98fe1b4f416c",
+    "byterover.html": "caea0db2d0935ca15da634b6831b2902860e37714395522c1ad64336d5f563e5",
+    "cboard.html": "fbb00df0cb8a292fa6e38f9a30f07c21726fac017bec3515a17bbc123133ae41",
+    "exabase.html": "c91b250218e312bd6e5499ba12bf800fe052590430dd707c83ed3628663deccf",
+    "honcho.html": "1909c181d8fb04a62a4e36334d87203345515dedaf729e299ff09d192a9d3fe5",
+    "lboard.html": "0a8a931d3a6006dc3fc9ca9f9a19b68f89175dd495711a1bfa5a4559d28e99cc",
+    "mab-new.pdf": "022d3771fd643d3bece04841e71331ef6963ff0eba43166849072caeb1b79508",
+    "mastra.html": "9e2d7b84b43f7b7c0a2bb2aa7ab0d9b2f81aab7d859a0171230dce141da63c6b",
+    "mboard.html": "997f96f699f7bc78bf858499ec8bcb1e8123ebef1db51f3d3cad2aec494e04ca",
+    "supermemory.html": "2bd7b3a11a3d738bc23954bf63195863ba7709d63ea275011b2c4ab50a9f86a1",
+    "zep.html": "3446710d9c3fa8a5584cfd1188b560e92a5f8d15476e4be14450f159024ec12c"
+  }
+}

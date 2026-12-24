@@ -1,0 +1,66 @@
+{
+  "changes": {
+    "answer": 0,
+    "answer_session_ids": 0,
+    "assistant_text": 500,
+    "haystack_dates": 500,
+    "haystack_session_ids": 500,
+    "haystack_sessions": 500,
+    "positive_indexes": 474,
+    "question": 0,
+    "question_date": 0,
+    "question_id": 0,
+    "question_type": 0,
+    "same_ids": 500,
+    "user_text": 500
+  },
+  "printed": {
+    "medium": {
+      "flat": {
+        "ndcg_any@10": 0.5693,
+        "ndcg_any@5": 0.5477,
+        "recall_all@10": 0.6957,
+        "recall_all@5": 0.6234
+      },
+      "mixed": {
+        "ndcg_any@10": 0.7343,
+        "ndcg_any@5": 0.7199,
+        "recall_all@10": 0.8638,
+        "recall_all@5": 0.8021
+      }
+    },
+    "original": {
+      "flat": {
+        "ndcg_any@10": 0.5583,
+        "ndcg_any@5": 0.5344,
+        "recall_all@10": 0.6936,
+        "recall_all@5": 0.6149
+      },
+      "mixed": {
+        "ndcg_any@10": 0.7211,
+        "ndcg_any@5": 0.7044,
+        "recall_all@10": 0.8617,
+        "recall_all@5": 0.7936
+      }
+    },
+    "small": {
+      "flat": {
+        "ndcg_any@10": 0.7078,
+        "ndcg_any@5": 0.6878,
+        "recall_all@10": 0.8426,
+        "recall_all@5": 0.7702
+      },
+      "mixed": {
+        "ndcg_any@10": 0.8294,
+        "ndcg_any@5": 0.8208,
+        "recall_all@10": 0.9574,
+        "recall_all@5": 0.9149
+      }
+    }
+  },
+  "sources": {
+    "current": "efd7fc5969a904717741fadca3c7dc73611ddbb2aaf3ef33117ebb6943b3e346",
+    "old": "3ba08df3fe68aa6350b9d6ff0c50131d2eba1e3d675779124ef23f83e3c98df0",
+    "printer": "58b70c0b562ea57372a7774a554c347cd908e901b77ac0149fc90b097b6f1b8f"
+  }
+}

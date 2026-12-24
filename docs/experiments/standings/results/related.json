@@ -1,0 +1,26 @@
+{
+  "small": {
+    "AgentRunbook-C v2 Online": {
+      "computed": 2.822923080309806,
+      "gain": 2.8231,
+      "peak": 75.60975609756098
+    },
+    "OPS-Agentic-Memory-v1": {
+      "computed": 0.32227885581633586,
+      "gain": 0.32227885581633586,
+      "peak": 81.37472283813747
+    },
+    "Perpetual Recall V3": {
+      "computed": 1.095538946289416,
+      "gain": 1.0955389462894232,
+      "peak": 53.2150776053215
+    }
+  },
+  "sources": {
+    "agentrun.html": "d44a7cf81f036672a34392fb50deaf5c45b7a565dc6b5aec1438a15ab4f49532",
+    "long-v2.md": "399cc61c9540e587017fccdde28b29b62ed66326425f16f08b5fe0457a593abd",
+    "v2-board.html": "5b4a970e80db70ecfa85241d748dabd185eab7b82c8191252f9752f08743398f",
+    "v2-board.js": "fc354c8dcba337d5b7dea783782b666a8a7ea25ecf98f34db3726fbcae0e16ca",
+    "v2-board.json": "28f8f5659746bdd39f317ae09ab0f2f14c5e366df70b95738009bb8672518581"
+  }
+}

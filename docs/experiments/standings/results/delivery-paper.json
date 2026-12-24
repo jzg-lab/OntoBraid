@@ -1,0 +1,152 @@
+{
+  "doc_single": {
+    "BM25-45k": {
+      "conditional": 93.8,
+      "not_offered": 16,
+      "other": 20.0,
+      "tokens": 40767,
+      "visible": 80.0,
+      "wrong": 21
+    },
+    "Long-context": {
+      "conditional": 92.0,
+      "not_offered": 0,
+      "other": null,
+      "tokens": 204548,
+      "visible": 100.0,
+      "wrong": 8
+    },
+    "SeaMem": {
+      "conditional": 91.8,
+      "not_offered": 2,
+      "other": 0.0,
+      "tokens": 2202,
+      "visible": 98.0,
+      "wrong": 10
+    },
+    "Top-10 records": {
+      "conditional": 89.5,
+      "not_offered": 5,
+      "other": 0.0,
+      "tokens": 1697,
+      "visible": 95.0,
+      "wrong": 15
+    },
+    "w/o Planner": {
+      "conditional": 91.0,
+      "not_offered": 0,
+      "other": null,
+      "tokens": 28728,
+      "visible": 100.0,
+      "wrong": 9
+    },
+    "w/o source-derived structure": {
+      "conditional": 92.8,
+      "not_offered": 3,
+      "other": 0.0,
+      "tokens": 1961,
+      "visible": 97.0,
+      "wrong": 10
+    }
+  },
+  "fc_multi": {
+    "BM25-45k": {
+      "conditional": 25.9,
+      "not_offered": 38,
+      "other": 9.5,
+      "tokens": 42812,
+      "visible": 58.0,
+      "wrong": 81
+    },
+    "Long-context": {
+      "conditional": 20.6,
+      "not_offered": 3,
+      "other": 0.0,
+      "tokens": 262000,
+      "visible": 97.0,
+      "wrong": 80
+    },
+    "SeaMem": {
+      "conditional": 64.0,
+      "not_offered": 50,
+      "other": 0.0,
+      "tokens": 189,
+      "visible": 50.0,
+      "wrong": 68
+    },
+    "Top-10 records": {
+      "conditional": 45.5,
+      "not_offered": 85,
+      "other": 4.5,
+      "tokens": 147,
+      "visible": 11.0,
+      "wrong": 91
+    },
+    "w/o Planner": {
+      "conditional": 45.5,
+      "not_offered": 85,
+      "other": 4.5,
+      "tokens": 147,
+      "visible": 11.0,
+      "wrong": 91
+    },
+    "w/o source-derived structure": {
+      "conditional": 67.8,
+      "not_offered": 41,
+      "other": 0.0,
+      "tokens": 202,
+      "visible": 59.0,
+      "wrong": 60
+    }
+  },
+  "fc_single": {
+    "BM25-45k": {
+      "conditional": 79.2,
+      "not_offered": 4,
+      "other": 0.0,
+      "tokens": 42788,
+      "visible": 96.0,
+      "wrong": 24
+    },
+    "Long-context": {
+      "conditional": 76.0,
+      "not_offered": 0,
+      "other": null,
+      "tokens": 262000,
+      "visible": 100.0,
+      "wrong": 24
+    },
+    "SeaMem": {
+      "conditional": 96.0,
+      "not_offered": 1,
+      "other": 0.0,
+      "tokens": 58,
+      "visible": 99.0,
+      "wrong": 5
+    },
+    "Top-10 records": {
+      "conditional": 96.0,
+      "not_offered": 1,
+      "other": 0.0,
+      "tokens": 143,
+      "visible": 99.0,
+      "wrong": 5
+    },
+    "w/o Planner": {
+      "conditional": 96.0,
+      "not_offered": 1,
+      "other": 0.0,
+      "tokens": 143,
+      "visible": 99.0,
+      "wrong": 5
+    },
+    "w/o source-derived structure": {
+      "conditional": 94.9,
+      "not_offered": 1,
+      "other": 0.0,
+      "tokens": 60,
+      "visible": 99.0,
+      "wrong": 6
+    }
+  }
+}

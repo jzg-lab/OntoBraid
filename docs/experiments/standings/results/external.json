@@ -1,0 +1,29 @@
+{
+  "basira": {
+    "judge": "gpt-4o-2024-08-06",
+    "labels": {
+      "00": 7,
+      "01": 1,
+      "11": 492
+    },
+    "unchanged_responses": 500
+  },
+  "opendb": {
+    "exactly_target": 440,
+    "maximum": 6,
+    "samples": 470
+  },
+  "sha256": {
+    "basira": "9e42d7e10d2f1bd79ef64cb9cef26788f242b80b76563a96caeeda0638804c7b",
+    "basira1": "9778d89a89f5bdaa6857ba52771f7eb46d3a565db89f928a5c00fb82c143910f",
+    "basira2": "81cc9b0412e0fc47f7e425a6bbe4a89dabfbc93671decaf53e12a711e0b091c9",
+    "cfjson": "059c778ca389e2a5939505800acffd6349f0be7ada579238023d342784214932",
+    "cfmd": "3a88942c2859d709c42ada8c87f0667a380ef7c084979ada171313227d408887",
+    "odbmetric": "4526df486b3c0ec74128beb523897699ded52bc29d43832a20a36edeed978972",
+    "oprecall": "aa49cd1d472d3ae7f58dcfcf0dbde5bc333f958a02b0695148f340447ce5db19",
+    "papr5": "f46be9dd33b22ba105a66834c49736dec1e9084238923eb0c8941519fbb554ad",
+    "paprdoc": "0280d8fba9b68ac8d002902c37dfc52ac0dc9c28a58d6fb5e6c4afdabf07c48b",
+    "qm": "fa09fda97c2737ccd66d99f9736523f9ce25b73692ecc2f8bd88fb0e679a954d",
+    "qmjs": "bd7da2dae1a0aa8d54e27e909e6e9062829e82489d34b3d0bd469228a04c0180"
+  }
+}

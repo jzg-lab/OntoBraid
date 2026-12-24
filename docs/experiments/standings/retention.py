@@ -175,6 +175,7 @@ def grade():
                     s: collections.defaultdict(list) for s in ("user", "assistant")
                 }
                 skip = r["question_id"].endswith("_abs")
+                missing = None
                 if not skip:
                     targets = set(r["answer_session_ids"])
                     for i, t in enumerate(r["haystack_session_ids"]):
@@ -183,9 +184,9 @@ def grade():
                         for j, z in enumerate(r["haystack_sessions"][i]):
                             if z.get("has_answer"):
                                 roles[z["role"]][i].append(j)
-                    assert len(set(roles["user"]) | set(roles["assistant"])) == len(
-                        targets
-                    )
+                    annotated = set(roles["user"]) | set(roles["assistant"])
+                    assert 0 < len(annotated) <= len(targets)
+                    missing = len(targets) - len(annotated)
                 views = {}
                 for a, v in row["views"].items():
                     groups = collections.Counter()
@@ -206,6 +207,7 @@ def grade():
                         question=row["question"],
                         ask=row["ask"],
                         skip=skip,
+                        missing=missing,
                         budget=row["budget"],
                         out=views,
                     )

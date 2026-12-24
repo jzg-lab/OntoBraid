@@ -5,8 +5,6 @@ import re
 import sys
 from datetime import date, datetime, timedelta
 
-from measure import HERE, W, OUT, UP, archive, byid, digest, sha
-
 
 MONTHS = "january february march april may june july august september october november december".split()
 WEEKDAYS = "monday tuesday wednesday thursday friday saturday sunday".split()
@@ -112,6 +110,8 @@ def parse(text):
 
 
 def selection(row, prior):
+    from measure import digest
+
     question = row["question"]
     stamp = parse(row["question_date"]).date()
     asked = spans(question, stamp)
@@ -141,6 +141,7 @@ def selection(row, prior):
 
 
 def plan():
+    from measure import W, UP, sha
     import ijson
 
     hashes = json.loads((UP / "breadth/results/inputs.json").read_text())
@@ -163,6 +164,8 @@ def plan():
 
 
 def grade():
+    from measure import HERE, W, OUT, archive, byid, sha
+
     frozen = json.loads((HERE / "calendar-lock.json").read_text())
     assert len(frozen) == 2 and all(sha(W / p) == h for p, h in frozen.items())
     for tag in TAGS:
