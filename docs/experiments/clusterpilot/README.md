@@ -2,6 +2,8 @@
 
 本目录供开发者和实验管理员追溯早期设计、模型调用和失败记录。资料来自 [ClusterPilot `f37bbe76`](https://github.com/jzg-lab/ClusterPilot/tree/f37bbe76d1d82330fb8119b7dd771deafeebf1ab/docs/experiments)。当前引擎见[仓库入口](../../../README.md)，新对照从[阶段记录](../README.md)开始。
 
+提取、条件判断和宿主拆分阶段的另外 13 批轨迹在[独立宿主批次](../host-split/README.md)，用那里的只读入口查阅。
+
 ## 先选入口
 
 | 要查什么 | 原始记录 |

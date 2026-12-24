@@ -2,7 +2,7 @@
 
 2026-12-24。给接入引擎和复验实验的开发者。所有者授权本机隔离验证。开发 Agent 负责准备登记、固定判据和复算。前台助手只能看见本次请求和获准的工具结果。后台管理员依据两份日志与独立来源复核。设备权限、实际调用与回执由宿主负责。
 
-[引擎入口](../../README.md) · [五套测评与模型](standings/README.md) · [完整对照页](standings/comparison.html) · [原实验室、轨迹与旧版本](clusterpilot/README.md) · [ClusterPilot 产品交接](https://github.com/jzg-lab/ClusterPilot/blob/main/docs/delivery/cognition-handoff.md)
+[引擎入口](../../README.md) · [五套测评与模型](standings/README.md) · [完整对照页](standings/comparison.html) · [拆分前后同题复验](host-split/README.md) · [原实验室、轨迹与旧版本](clusterpilot/README.md) · [ClusterPilot 产品交接](https://github.com/jzg-lab/ClusterPilot/blob/main/docs/delivery/cognition-handoff.md)
 
 ## 四项阶段成果
 
@@ -18,7 +18,7 @@
 - 独立库的[源版本 `2b7e3ac`](https://github.com/jzg-lab/oh-my-brain/tree/2b7e3accfc6f0a919cdacf4e11229241d2ded8ec/src/cognition)对应[逐文件摘要](live-paths/results/final-inputs.json)和[宿主对照](live-paths/results/indexed-host.json)。`src/cognition` 的 Git 树为 `d52baa4c65435b8690bc992806bb03ae9bf818ad`。Rust 1.89.0 本轮重跑默认 85 项、全部特性 87 项通过。两组有重叠。
 - ClusterPilot 在 `171f60ab` 将 28 份内核文件固定到 `node-rs/src/cognition`。仅去掉 `mod.rs` 和 `scenarios.rs` 合计三处 `resources` 条件编译标记，资源支持在产品里始终启用。`src/access.rs` 同步核对。产品可单独构建。原查询与派发权限保持不变。关系核验与[按任务复核疑点](../../src/cognition/journal.rs)已作为可选接口入库。
 - 操作日志保留实际改动。执行轨迹记录核验结果，`review_link_gaps` 只对该任务轨迹中有限的关系样本去重复查。它能提出更正意见，不能自动提交修改。长期自主合并、遗忘、跨机执行及任意助手可靠接手仍需在真实任务中验证。
-- 旧宿主的 408 题对照固定在 `314c4964`。本轮同步产品使用更新的宿主，验证了内核、服务发现、工作区与页面回归。未将旧分数当作新宿主重跑结果。未部署。
+- 旧宿主对照固定在 `314c4964`。本轮另在产品 `f37bbe76` 与 `2be4760f` 实际重跑 [408 题](host-split/README.md)，两组均 390 题通过、18 题失败，逐题没有新增退步。首次临时环境缺少治理依赖，7 项异常已另存。另验了服务发现、工作区及浏览器回归。未部署。
 
 ## 成绩应该怎样读
 
@@ -44,5 +44,5 @@
 
 1. 运行[内核与示例](../../README.md#本地试用)，再按[当前路径复验](live-paths/reproduce.md)查版本与来源。早期探索依次见[跨任务对照](breadth/README.md)、[关系与有效事实](relations/README.md)、[接入宿主](live-paths/README.md)。
 2. 按[五套测评复验](standings/reproduce.md)区分公开脱敏结果的离线复算、本机私有答卷重新判分与重新生成。使用[逐题数据](standings/results/)定位进退。交互 HTML 在本地浏览器打开，GitHub 在线先读对应的 Markdown。
-3. 旧题库、工具调用、失败原件及冻结版本按[历史实验室](clusterpilot/README.md)核对。新实验在本目录下另建同级目录，注明预案、来源、模型、宿主版本、判据、逐次结果和复核命令。不要修改冻结副本。
+3. [历史实验室](clusterpilot/README.md)保留 109 批、15,735 次尝试。[独立宿主批次](host-split/README.md)另存 13 批、4,248 次尝试，含早期提取、治理对照和本轮重跑。两处合计 122 批、19,983 次尝试，包含作废、重复和失败，不代表独立题数。新实验在本目录下另建同级目录，注明预案、来源、模型、宿主版本、判据、逐次结果和复核命令。不要修改冻结副本。
 4. 只提交允许公开的材料。私有原文、受限题集、模型权重、临时凭据及未脱敏的本机缓存留在仓库外或被忽略的 `.local/`。产品端只记录采用的版本、权限边界、验收样本和可复验的结论。
