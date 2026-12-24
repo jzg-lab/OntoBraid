@@ -12,6 +12,7 @@ from speakers import hint, MiniLM, Pair
 BATCH = "turns"
 INDEX = "turn-index"
 ARMS = ("own", "wide", "date", "brief", "linked", "joined", "merged", "computed")
+TEN = ("ten_plain", "ten_date", "ten_merged", "ten_computed")
 LEAD = (
     "Use only the dated dialogue. Resolve relative dates from the speakers’ dates. "
     "Answer in a short phrase or comma-separated list, no explanation. "
@@ -126,6 +127,9 @@ def answer_index():
     _, answers = predictset(INDEX, [INDEX])
     for i, _, cells in material():
         for entry in cells:
+            answer = answers[entry["request"]]
+            text = answer["prediction"]
+            source = entry["clean"].split(": ", 1)[1]
             result.append(
                 dict(
                     key=entry["key"],
@@ -133,7 +137,13 @@ def answer_index():
                     origin=digest(entry["full"]),
                     kind=entry["mode"],
                     shown=digest(entry["card"]),
-                    **base(answers[entry["request"]]),
+                    source_chars=len(source),
+                    reply_chars=len(text),
+                    added_digits=bool(
+                        set(re.findall(r"\d+", text))
+                        - set(re.findall(r"\d+", entry["full"]))
+                    ),
+                    **base(answer),
                 )
             )
     assert len(result) == 5882
@@ -152,11 +162,18 @@ def queries():
                 yield items
 
 
-def prepare():
+def prepare(batch=BATCH):
     from contextlib import ExitStack
     import numpy as np
 
-    locations = [W / (a + ".jobs") for a in ARMS]
+    arms = TEN if batch == "ten" else ARMS
+    locations = [W / (a + ".jobs") for a in arms]
+    if batch == "ten":
+        check(BATCH, [W / (a + ".jobs") for a in ARMS])
+        fixed = {
+            a: byid(W / (a + ".jobs"))
+            for a in ("wide", "own", "merged", "computed", "date")
+        }
     model = MiniLM(W)
     rust = Pair()
     prior = byid(W / "hybrid.jobs")
@@ -164,7 +181,7 @@ def prepare():
     with ExitStack() as stack:
         outs = {
             a: stack.enter_context(p.open("x"))
-            for a, p in zip(ARMS, locations, strict=True)
+            for a, p in zip(arms, locations, strict=True)
         }
         for (i, names, cells), qs in zip(material(), queries(), strict=True):
             vectors = np.asarray([model.embed(q) for q in qs])
@@ -222,15 +239,26 @@ def prepare():
                 assert digest(check_q) == prior[key]["request"] and sorted(
                     refs
                 ) == sorted(prior[key]["refs"])
-                for a in ARMS:
+                for a in arms:
+                    mode = a.removeprefix("ten_")
                     ids = (
                         brief
                         if a in ("brief", "linked", "joined")
                         else both
-                        if a in ("merged", "computed")
+                        if mode in ("merged", "computed")
                         else plain
                     )
-                    text, refs = request(a, ids[: 10 if a == "wide" else 5])
+                    text, refs = request(
+                        mode, ids[: 10 if batch == "ten" or a == "wide" else 5]
+                    )
+                    if batch == "ten":
+                        if mode == "plain":
+                            assert digest(text) == fixed["wide"][key]["request"]
+                        short, subset = request(mode, ids[:5])
+                        prior_key = mode if mode != "plain" else "own"
+                        assert digest(short) == fixed[prior_key][key][
+                            "request"
+                        ] and set(subset) <= set(refs)
                     read = refs
                     if a == "brief":
                         read = [
@@ -251,16 +279,24 @@ def prepare():
             print(i, n, flush=True)
     rust.close()
     assert n == 1986
-    check(BATCH, locations)
+    check(batch, locations)
 
 
-def grade():
+def grade(batch=BATCH):
     from measure import dialogue
 
-    check(BATCH, [W / (a + ".jobs") for a in ARMS])
-    answer_index()
-    dialogue(BATCH)
+    arms = TEN if batch == "ten" else ARMS
+    check(batch, [W / (a + ".jobs") for a in arms])
+    if batch == BATCH:
+        answer_index()
+    dialogue(batch)
 
 
 if __name__ == "__main__":
-    {"index": index, "prepare": prepare, "grade": grade}[sys.argv[1]]()
+    {
+        "index": index,
+        "prepare": prepare,
+        "grade": grade,
+        "prepare_ten": lambda: prepare("ten"),
+        "grade_ten": lambda: grade("ten"),
+    }[sys.argv[1]]()
