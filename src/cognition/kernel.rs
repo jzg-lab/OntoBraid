@@ -418,15 +418,37 @@ impl Kernel {
     }
 
     pub fn apply(&mut self, ctx: &Context<'_>, batch: &Batch) -> Outcome<Stamp> {
-        self.commit(ctx, batch, false)
+        self.commit(ctx, batch, false, |_| Ok(()))
     }
     /// Separate trusted host route, never dispatched from an assistant request.
     pub fn confirm(&mut self, ctx: &Context<'_>, batch: &Batch) -> Outcome<Stamp> {
-        self.commit(ctx, batch, true)
+        self.commit(ctx, batch, true, |_| Ok(()))
     }
-    fn commit(&mut self, ctx: &Context<'_>, batch: &Batch, confirmed: bool) -> Outcome<Stamp> {
+    /// Trusted resource hosts only. Write host-owned rows after the batch passes
+    /// the same policy checks as apply/confirm. Errors roll back both writes.
+    /// The callback must not end the transaction or modify engine tables.
+    /// Never expose this hook, SQL, or the confirmation flag to agent tools.
+    #[cfg(feature = "resources")]
+    pub fn commit_with(
+        &mut self,
+        ctx: &Context<'_>,
+        batch: &Batch,
+        confirmed: bool,
+        write: impl FnOnce(&Transaction<'_>) -> Outcome<()>,
+    ) -> Outcome<Stamp> {
+        self.commit(ctx, batch, confirmed, write)
+    }
+
+    fn commit(
+        &mut self,
+        ctx: &Context<'_>,
+        batch: &Batch,
+        confirmed: bool,
+        write: impl FnOnce(&Transaction<'_>) -> Outcome<()>,
+    ) -> Outcome<Stamp> {
         let tx = self.store.db.unchecked_transaction()?;
         let (at, update) = self.stage_batch(&tx, ctx, batch, confirmed)?;
+        write(&tx)?;
         tx.commit()?;
         self.publish(update, batch);
         Ok(at)

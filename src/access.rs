@@ -5,6 +5,7 @@ use crate::support::valid_id;
 pub enum Action<'a> {
     Hostname,
     Capacity,
+    Services,
     Revision(&'a str),
     Preview,
     Review,
@@ -14,6 +15,7 @@ impl<'a> Action<'a> {
     pub fn read(action: &str, project: Option<&'a str>) -> Option<Self> {
         match action {
             "hostname" => Some(Self::Hostname),
+            "services" => Some(Self::Services),
             "resources" => Some(Self::Capacity),
             "project_revision" => project.filter(|id| valid_id(id)).map(Self::Revision),
             _ => None,
@@ -22,6 +24,7 @@ impl<'a> Action<'a> {
     pub fn name(&self) -> &'static str {
         match self {
             Self::Hostname => "hostname",
+            Self::Services => "services",
             Self::Capacity => "resources",
             Self::Revision(_) => "project_revision",
             Self::Preview => "preview",
@@ -77,7 +80,11 @@ mod tests {
             version: 2,
             expires: Some(20),
         };
+        let services = Action::read("services", None).unwrap();
+        assert_eq!(services.name(), "services");
+        assert!(rule.admits(who, "C", services, 19, 2, |a| a == Action::Services));
         let grants = |a: Action<'_>| a == Action::Capacity;
+        assert!(!rule.admits(who, "C", services, 19, 2, grants));
         assert!(rule.admits(who, "C", Action::Capacity, 19, 2, grants));
         assert!(!rule.admits(who, "C", Action::Capacity, 20, 2, grants));
         assert!(!rule.admits(who, "C", Action::Capacity, 19, 3, grants));

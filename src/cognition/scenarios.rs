@@ -1806,6 +1806,66 @@ fn define_cost(_: &Brief) -> Outcome<Advice> {
     })
 }
 
+#[cfg(feature = "resources")]
+#[test]
+fn host_failure_rolls_back_the_graph_and_task_log() {
+    let mut k = setup(":memory:");
+    let c = context("host");
+    let batch = Batch {
+        at: k.stamp(&c).unwrap(),
+        evidence: "inventory".into(),
+        changes: vec![Edit::Put(from(100, "device"))],
+    };
+    assert!(matches!(
+        k.commit_with(&c, &batch, false, |tx| {
+            tx.execute("CREATE TABLE host_record(id INTEGER)", [])?;
+            Err(Fault::Conflict)
+        }),
+        Err(Fault::Conflict)
+    ));
+    assert_eq!(k.stamp(&c).unwrap(), batch.at);
+    assert!(k.journal(&c).unwrap().operations.is_empty());
+    // A retry can create the same row and reuse the original graph revision.
+    k.commit_with(&c, &batch, false, |tx| {
+        tx.execute("CREATE TABLE host_record(id INTEGER)", [])?;
+        Ok(())
+    })
+    .unwrap();
+    assert_eq!(details(&mut k, &c, 100).nodes[0].id, 100);
+    assert!(matches!(
+        k.commit_with(&c, &batch, true, |_| panic!("stale")),
+        Err(Fault::Stale)
+    ));
+}
+
+#[test]
+fn inventory_without_aliases_agrees_with_an_existing_name() {
+    let mut k = setup(":memory:");
+    let c = context("registry");
+    let object = Fact::Object {
+        id: 100,
+        class: Class::Entity("device".into()),
+        name: "Tokyo 100".into(),
+        aliases: vec!["edge-100".into()],
+    };
+    put(&mut k, &c, vec![object]).unwrap();
+    for seq in 1..=2 {
+        let report = k.discover(&c, &feed(100..=100, seq)).unwrap();
+        assert!(!report.retained.contains(&Key::Object(100)));
+    }
+    let result = k
+        .query(
+            &c,
+            Query::Search {
+                term: "edge-100".into(),
+                after: None,
+                limit: 1,
+            },
+        )
+        .unwrap();
+    assert_eq!(ids(&result), [100]);
+}
+
 #[test]
 fn discovery_and_governance_are_incremental_and_preserve_manual_exceptions() {
     let dir = tempfile::tempdir().unwrap();

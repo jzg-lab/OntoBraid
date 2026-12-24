@@ -226,7 +226,7 @@ impl<'a> Build<'a> {
 
     /// Keep a newer manual value (including a deliberate removal). A registry
     /// refresh must not silently repurpose an existing relation identifier.
-    fn offer(&mut self, f: Fact) -> Outcome<()> {
+    fn offer(&mut self, mut f: Fact) -> Outcome<()> {
         let key = f.key();
         if let Some(prior) = self.edits.get(&key) {
             return if prior == &f {
@@ -237,6 +237,19 @@ impl<'a> Build<'a> {
         }
         let current = fetch(self.db, &key)?;
         if let Some(ref d) = current {
+            // Inventory summaries carry no aliases. A matched owner alias is
+            // neither a request to clear it nor a conflicting registration.
+            if let (
+                Fact::Object { aliases, .. },
+                Fact::Object {
+                    class: Class::Entity(_),
+                    aliases: names,
+                    ..
+                },
+            ) = (&d.fact, &mut f)
+            {
+                names.clone_from(aliases);
+            }
             if d.fact == f {
                 return Ok(());
             }
