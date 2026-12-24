@@ -1,40 +1,122 @@
 # Oh My Brain
 
-供软件嵌入的本地认知引擎。把现实中的对象、事实和抽象概念连接起来，让一个刚接入、没有旧聊天的助手也能从用户说的概念找到具体资源，核实当下的情况，再由宿主执行获准任务。跨会话记忆是其中一个用途。这个仓库面向接入引擎和复验结果的开发者。
+**An embeddable Rust cognition engine for AI agents.** Give a new assistant a map of your resources, the concepts you use to describe them, and the evidence behind each connection. It can follow a request from “daily backups” to a specific replica without reading your previous chats.
 
-[四项阶段成果与固化版本](docs/experiments/README.md) · [五套测评与每项模型](docs/experiments/standings/README.md) · [拆分前后逐题复验](docs/experiments/host-split/README.md) · [原实验室与探索轨迹](docs/experiments/clusterpilot/README.md) · [产品实现](https://github.com/jzg-lab/ClusterPilot)
+[简体中文](README.zh-CN.md) · [Run the example](#run-the-example) · [Results](#benchmark-results) · [Verify the numbers](#verify-the-numbers) · [ClusterPilot](https://github.com/jzg-lab/ClusterPilot)
 
-举个例子。用户说“东京 21 以后由我维护”，助手先定位设备，读它周围的团队、集合和例外，再更新负责人。旧记录可用于追溯。其他海外机器仍按原来的规则处理。哪些关系只能有一个当前值、谁有权修改、什么算最新，由接入方明确。引擎不会把任何新说法自动当成真相。
+> **Where are the daily archives?** Two machines are both called Tokyo. A registry update disputes one location. The engine returns the other machine by ID and flags the disputed link for review. The host still checks permission before reading anything.
 
-## 本地试用
+## What do connections buy us?
 
-需要 Rust 1.89 或更新版本及本地 C 编译工具。两个示例只开内存库，退出即清空。第一个把两个观察写到同一概念下。第二个从“归档”沿概念、项目和副本找到两台同名设备。
+On **7,405 HotpotQA questions**, adding explicit links between articles yielded **251 more exact answers** with the same local Qwen 1.5B reader. We held the training questions, text budget and scoring method fixed and changed the features available to the CatBoost article-pair ranker.
+
+| HotpotQA Distractor · development set | Baseline | With links | Net |
+| --- | ---: | ---: | ---: |
+| Both supporting articles retrieved | 6,107 | 6,828 | **+721** |
+| Exact answers on bridge questions | 2,660 | 2,912 | **+252** |
+| Exact answers on comparison questions | 783 | 782 | −1 |
+| All exact answers | 3,443 | 3,694 | **+251** |
+
+The gain came from questions where one article identifies the next. **327 answers improved and 76 regressed.** A single feature indicating that one article mentions the other’s title accounted for a net gain of 187 in a separate run. This experiment tests the value of relationship information. The graph storage format was never varied.
+
+[Paired results](docs/experiments/standings/README.md#连接本身有多大作用) · [Experimental design](docs/experiments/standings/paths-plan.md) · [Ranking code](docs/experiments/standings/paths.py)
+
+## Benchmark results
+
+These are **local research results** from five suites. Each row measures a specific pipeline. The last column shows the best result in a selected public comparison, with that comparison’s scope documented [here](docs/experiments/standings/sources.md). We have made no official leaderboard submissions. Public questions were reused during development, and model budgets and protocols differ.
+
+| Task and metric | Our result | How we got it | Best in reference |
+| --- | ---: | --- | ---: |
+| [CL-Bench](https://continual-learning-bench.com/leaderboard.html) · database reward | **33.57333** | DeepSeek, 184/200 successful attempts | 22.05333 |
+| [MemoryAgentBench](https://arxiv.org/html/2612.13756v1#A4.T2) · 262K multi-hop conflict resolution | **56/100** | Path lookup on 12, Qwen on 88 | 39% |
+| MemoryAgentBench · 262K single-hop conflict resolution | **96/100** | Path lookup on 63, Qwen on 37 | 95.3% |
+| [LongMemEval-S](docs/experiments/standings/sources.md#longmemeval) · all required sessions in the top five, both speakers | **94.04%** | MiniLM retrieval and reranking, 442/470 | 97.87% |
+| [HotpotQA](https://arxiv.org/html/2308.08973v2#S5.T3) · both articles retrieved | **92.21%** | CatBoost, 6,828/7,405 | 97.52% |
+| [LoCoMo](docs/experiments/standings/sources.md#locomo) · mixed score | **45.03** | MiniLM and Qwen, indexed from dialogue | 51.6 |
+
+<details>
+<summary><strong>Models, reference systems and scoring limits</strong></summary>
+
+- **DeepSeek** means `deepseek-v4.1-flash-1214` in a historical database run. It saw 40 tasks in five orders. The best database reward among 12 systems in the 2026-07-18 CL-Bench snapshot came from Claude Code with Sonnet 4.6. The independent engine review checked example selection offline. [Historical runs](docs/experiments/standings/README.md#历史数据库任务换模型差多少)
+- **Qwen** means local `Qwen2.5-1.5B-Instruct` at Q4_K_M. The MemoryAgentBench rows use the upstream substring scoring rule. The 18 configurations in SeaMem Table D.2 include SeaMem with GPT-5-mini at 39 and GPT-5.4-mini at 95.3. Other published configurations also reach 96. On multi-document questions we scored 60 against a reference high of 82. [Other tasks and rescored answers](docs/experiments/standings/sources.md#公开回复复算)
+- **Retrieval and answering** are scored separately. Papr retrieved all required sessions on 460/470 LongMemEval-S questions. Beam Retrieval found both articles on 97.52% of HotpotQA development questions. Our Qwen reader answered 49.89% exactly. Across evaluations, 1,400 outputs await the specified judges and carry no score.
+- **LoCoMo** includes 446 adversarial questions in the mixed metric. Our ordinary-question F1 was 36.38. GPT-4 Turbo with 128K context scored 51.6 on the mixed metric.
+
+</details>
+
+<details>
+<summary><strong>Three more CL-Bench tasks solved with specialized programs</strong></summary>
+
+| Task · mean reward | Local program | Best in the July snapshot |
+| --- | ---: | ---: |
+| Blind spectrum monitoring | 51.24586 | 46.19798 · ICL with GPT-5.4 |
+| Cohort studies | 1.43218 | −0.05181 · ACE with GPT-5.4 |
+| Exploitable poker | 917.80 | 343.02 · Claude Code with Sonnet 4.6 |
+
+These solvers use task-specific observations, statistics or opponent models without text generation. They live in the research archive. We have no single configuration covering all six tasks and report no overall CL-Bench score. [Reference data](docs/experiments/standings/results/references.json)
+
+</details>
+
+[Full comparisons and models](docs/experiments/standings/README.md) · [Machine-readable scores](docs/experiments/standings/results/summary.json) · [Model usage](docs/experiments/standings/results/inventory.json)
+
+## Run the example
+
+From a checkout with Rust 1.89+ and a C toolchain, run the in-memory [archive example](examples/current_paths.rs). It needs no model, credentials or devices.
+
+```sh
+cargo run --locked --example current_paths
+```
+
+```text
+Archives → Daily backups ← Briefing project ┬→ Replica A → Tokyo #21
+                                           └→ Replica B → Tokyo #22
+```
+
+The demo asks the same question four times. The registered graph stays at **revision 1**. Only the evidence for replica A’s location changes.
+
+| Evidence | Confirmed device IDs | Link sent for review |
+| --- | --- | --- |
+| Both locations confirmed | `[21,22]` | None |
+| Conflicting report | `[22]` | 14 · disputed |
+| Newer observation confirms A | `[21,22]` | None |
+| Confirmation expires | `[22]` | 14 · expired |
+
+Compare your JSON lines with the [recorded output](docs/experiments/live-paths/results/example.jsonl). For a smaller example, [notebook.rs](examples/notebook.rs) adds two observations to one concept and reads back its neighbors.
 
 ```sh
 printf '%s\n' '{"topic":"Tokyo","value":"v1"}' '{"topic":"Tokyo","value":"v2"}' | cargo run --locked --example notebook
-cargo run --locked --example current_paths
-cargo test --locked --all-targets
-cargo test --locked --all-features --all-targets
 ```
 
-第一个示例依次得到 `["v1"]` 和 `["v1","v2"]`。从 [notebook.rs](examples/notebook.rs) 看写入、邻域查询和详情读取，从 [kernel.rs](src/cognition/kernel.rs) 看权限、版本与日志，从 [工具定义](src/cognition/read-tools.zh.json) 看助手可用的只读入口。
+## Embedding the engine
 
-从 [current_paths.rs](examples/current_paths.rs) 看如何接入带核验的局部探索。第二个示例的设备编号依次为 `[21,22]`、`[22]`、`[21,22]`、`[22]`。托管登记一直没变，证据先发生冲突，随后澄清，最后到期。管理员每次只复核有疑点的关系。
+1. **Scope the task.** The trusted host sets identity, task, time and access policy. Expose the [kernel](src/cognition/kernel.rs) through scoped tools. Keep raw storage, graph access and policy installation inside the host.
+2. **Follow the relevant links.** Concepts connect to entities across layers. SQLite persists facts and logs. A bidirectional compressed sparse row index supports local traversal with a budget and continuation. Memory-mapped snapshots are optional.
+3. **Check the evidence.** `Kernel::query` reads registrations. [`Kernel::query_current`](src/cognition/current.rs) with `RequireObserved` requires current matching evidence at every hop. `WhenObserved` also admits never-observed links and counts them separately. A missing path can mean insufficient evidence. The host rechecks the source and authorization before acting.
+4. **Review what changed.** An authorized assistant can edit the graph. The operation log records edits and the execution trace records what the task encountered. A host can [review flagged links](src/cognition/journal.rs) against current sources. Review alone commits no changes.
 
-## 接入边界
+The crate is available from source. The optional `resources` feature adds handoff and access checks. [ClusterPilot](https://github.com/jzg-lab/ClusterPilot) handles device connections, credentials, execution and the UI. The library starts no background agent.
 
-- 默认库从 [ClusterPilot 314c4964](https://github.com/jzg-lab/ClusterPilot/tree/314c49648334b24bbf0da8e8444c761fe8e99122/node-rs/src/cognition) 提取。SQLite 保存事实和日志，双向 CSR 支持局部探索，可选映射快照。实体有层次，概念可跨层连接。仍保留部分原项目的类型和经验查询语义。
-- 可信宿主根据用户授权安装策略，绑定身份、任务和时间，通过 Kernel 限制查询与变更。前台获准后可直改，后台按操作日志和执行轨迹局部复核。原始 Store、Graph、安装策略的入口和实验程序只给可信宿主。库本身不运行后台 Agent。
-- 查登记用 `Kernel::query`。需要核验关系时，可信宿主可选 [Kernel::query_current](src/cognition/current.rs)。`RequireObserved` 要求沿途每一条关系有相符且未过期的观测。`WhenObserved` 另允许尚无观测的登记，并单列数量。证据只核对关系。查询所得不代表资料已登记齐全，未走通时保留未知，行动前向来源及执行服务重查。详见[接入和复核](docs/experiments/live-paths/README.md#宿主接入)。
-- `resources` 功能提供资源交接和访问判定。真实设备连接、凭据、执行与用户展示与交互页由 ClusterPilot 管理。这里没有部署服务，未发布软件包。
-- [早期设想](docs/origins/README.md) 保留原有历史。继续采用“不同岗位长成不同专家”、重复不提高事实可信度、整理索引不能制造新事实、知识可随模型迁移的原则。早期的分仓和逐条人工审核设想不作为接入要求。
+### Does the host still behave the same?
 
-## 如何判断升级是否值得
+In [paired ClusterPilot runs](docs/experiments/host-split/README.md), the same **390 of 408** checks passed before and after extraction. The suite combines program checks with local Qwen tasks. The assistant passed **178/196** tasks using the default registration query. The optional evidence policy was outside this comparison.
 
-先看[当前关系与多跳探索](docs/experiments/live-paths/README.md)，从[交互报告](docs/experiments/live-paths/comparison.html)查看证据如何改变路径。重跑和检查输出完整性按[复验步骤](docs/experiments/live-paths/reproduce.md)操作。该目录保留实验协议、实现、脱敏数据和限制。接入新项目时先确认来源、对象标识与关系的替换规则，查实后再判断是否应迁移选路策略。
+**The main failure was conditional execution across sessions.** In 12 cases the assistant attempted a read when it should have stopped. These tests used isolated Git copies. The host acceptance threshold remains unmet. [Per-case comparison](docs/experiments/host-split/comparison.json)
 
-要判断收益是否来自连接，先看[相同训练条件下的对照](docs/experiments/live-paths/README.md#公开开发集的三次测量)和[未见标题](docs/experiments/live-paths/README.md#陌生资料和错误连接)。交给新助手的材料按[原文交接](docs/experiments/live-paths/README.md#给新助手看多少原文)复验。接入实际宿主前，先核对[尚未解决的跨会话条件误读](docs/experiments/live-paths/README.md#旧能力保住了吗)。
+## Verify the numbers
 
-追溯方向选择时看[关系与有效事实实验](docs/experiments/relations/README.md)，用[交互报告](docs/experiments/relations/comparison.html)逐题核对进退，重跑时按[复验说明](docs/experiments/relations/reproduce.md)操作。第一轮四套基准和拆分检验见[跨任务实验](docs/experiments/breadth/README.md)。数据库助手的 184/200 来自[历史 `deepseek-v4.1-flash-1214` 专项实答](docs/experiments/standings/README.md#历史数据库任务换模型差多少)，40 道题按五种顺序运行。每次扩展通用库，保留原专项策略，逐题检查有没有丢掉已经做对的任务，单独列出关键错误。下一步在新项目验证有歧义的交接材料、同名实体和多值关系。实验规则尚不能直接授权实际操作。
+Run the Rust tests from the root. To independently recompute the tables from tracked evidence and check the interactive report, use Python 3.12 with the standard library.
 
-评估新方法前先看[五套测评和参考位置](docs/experiments/standings/README.md)。本轮生成用本机 `Qwen2.5-1.5B-Instruct`，检索、程序直答与历史成绩分列。用[交互对照](docs/experiments/standings/comparison.html)切换方法、题组和对照表。想判断哪些分数可比、哪些领先做法值得借鉴时，核对[论文、公开清单与协议差异](docs/experiments/standings/sources.md)。要复算或换模型再跑，按[离线复核与重跑步骤](docs/experiments/standings/reproduce.md)操作。
+```sh
+cargo test --locked --all-targets
+cargo test --locked --all-features --all-targets
+
+cd docs/experiments/standings
+unset STANDINGS_OUT
+python3 -B -S report.py
+python3 -B -S -m unittest -q test_report.py
+python3 -B -S exhibit.py
+```
+
+Open `docs/experiments/standings/comparison.html` locally to explore the results. These checks verify recorded scores without replaying model calls. Some reruns require private inputs. The detailed experiment notes are in Chinese.
+
+[Reproduction guide](docs/experiments/standings/reproduce.md) · [Milestones and pinned versions](docs/experiments/README.md) · [Host traces](docs/experiments/clusterpilot/README.md) · [Design history](docs/origins/README.md)
