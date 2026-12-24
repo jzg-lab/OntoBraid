@@ -28,6 +28,8 @@ python3 -B docs/experiments/clusterpilot/docs/experiments/benchmark/admin.py
 
 2026-12-24 核对 `docs/experiments/` 的 21,725 个版本化文件，共 310,251,109 字节，含 17,247 个位于 `raw/` 内的文件。搬迁前后 Git 目录对象均为 `96e1e3cbdd87ba0b04d6d7190cf109092874a307`，文件名、内容和可执行标记一致。管理员索引读到 408 题、109 批、15,735 次尝试及两份计划，未发现损坏或未完成归档。档案完整性和任务是否通过分别核对。
 
+**已作废的原件仍然保留。** 全部 109 批原始清单均能按摘要读回。12 批 `mem-y1-*` 共 192 次尝试，原始结束记录中 `source_unchanged` 为假，已被原实验排除并重跑。另按原版指标，32 批出现过实验异常，共 279 次，两类不能相加。执行 `bench.py audit --all --hash-only` 仍会报告异常并以 2 退出。对照[跨模型复验说明](docs/experiments/benchmark/transfer/README.md)与[重跑结果](docs/experiments/benchmark/transfer/y-recheck.json)核实，勿改写原判分。
+
 历史文档内的路径和实验命令依照当时的 ClusterPilot 根目录编写。本目录维持原相对布局。实验树外附带的是历史引用所需的代码片段、图和文档摘录。这里不包含完整的宿主构建环境。旧 `ui/cognition` 启动器仅供查阅，完整的产品启动和产品验收从 [ClusterPilot](https://github.com/jzg-lab/ClusterPilot) 进行。
 
 从 **oh-my-brain 根目录** 复验归档与旧回执，第一条输出应为上面的目录对象。需要 Git、Python 和 `shasum`。
