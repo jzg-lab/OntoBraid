@@ -80,147 +80,6 @@ pub fn sample() -> Inventory {
     }
 }
 
-pub fn create(k: &mut Kernel) -> Outcome<Value> {
-    for actor in ["registry", "editor", "reviewer", "viewer"] {
-        k.install(&policy(actor))?;
-    }
-    let catalog = ctx("registry", "discovery", 100);
-    let mut inventory = sample();
-    for a in &mut inventory.assets {
-        if (21..=25).contains(&a.id) {
-            a.categories = Some(vec!["月租资源".into(), "服务器".into()]);
-        }
-    }
-    let discovered = k.discover(&catalog, &inventory)?;
-    // A local approved glossary, deliberately distinct from model inference.
-    let choices = k.govern(
-        &ctx("reviewer", "curation", 101),
-        Limits::default(),
-        || 101,
-        &mut |b: &Brief| {
-            Ok(Advice::Define {
-                name: match b.topic.field.as_str() {
-                    "月费" => "月租资源",
-                    "物理内存" => "服务器",
-                    _ => return Err(Fault::Conflict),
-                }
-                .into(),
-                reason: "沿用工作室给定的分类口径".into(),
-                check: "未拿到账单的设备不填零".into(),
-            })
-        },
-    )?;
-    let overseas = k
-        .query(
-            &catalog,
-            Query::Search {
-                term: "海外服务器".into(),
-                limit: 1,
-                after: None,
-            },
-        )?
-        .nodes[0]
-        .id;
-    let mut facts = vec![
-        Fact::object(5, Class::Group, "运维团队"),
-        Fact::Layer {
-            object: 5,
-            layer: "organization".into(),
-        },
-        Fact::link(9, 5, Kind::DefaultOwner, overseas),
-        Fact::Wiki {
-            object: 21,
-            text: "同机保存官网预览和发布副本。两份代码必须分别核对。".into(),
-        },
-    ];
-    let mut cases = case_facts();
-    let discovery: Vec<_> = cases
-        .iter()
-        .filter_map(|f| match f {
-            Fact::Object { id, .. } => Some(*id),
-            _ => None,
-        })
-        .collect();
-    facts.append(&mut cases);
-    studio_network(&mut facts);
-    if let [first, second] = choices.outcomes.as_slice()
-        && let (Some(a), Some(b)) = (first.concept, second.concept)
-    {
-        // Meaning comes from a workshop convention, not inferred co-occurrence.
-        facts.push(Fact::link(
-            10,
-            a,
-            Kind::Related("可共同用于成本核算".into()),
-            b,
-        ));
-    }
-    k.apply(
-        &catalog,
-        &Batch {
-            at: k.stamp(&catalog)?,
-            evidence: "工作室分工、计费口径与财务项目登记".into(),
-            changes: facts.into_iter().map(Edit::Put).collect(),
-        },
-    )?;
-    let front = ctx("editor", "q2", 104);
-    let wrong = Fact::link(20, 1, Kind::Builds, 30);
-    k.apply(
-        &front,
-        &Batch {
-            at: k.stamp(&front)?,
-            evidence: "误记为构建方".into(),
-            changes: vec![Edit::Put(wrong.clone())],
-        },
-    )?;
-    k.receipt(
-        &front,
-        Receipt {
-            request: "q2".into(),
-            initiator: 40,
-            relay: Some(30),
-            executor: 21,
-            observed: 103,
-            inspected: vec![wrong.key()],
-        },
-    )?;
-    k.observe(
-        &Observation {
-            record: Edit::Remove(wrong.key()),
-            source: "独立构建服务登记".into(),
-            observed: 105,
-            until: 200,
-        },
-        106,
-    )?;
-    let review = k.finish_task(&ctx("reviewer", "q2", 106))?;
-    let p = Projection {
-        focus: Reference {
-            at: k.stamp(&catalog)?,
-            id: 21,
-        },
-        depth: 4,
-        folded: [overseas].into(),
-        budget: Budget {
-            scans: 128,
-            output: 128,
-        },
-    };
-    let scene = k.project(&catalog, &p)?;
-    assert!(scene.view.nodes.iter().any(|c| c.class == Class::Concept));
-    assert_eq!(review.corrected, [Key::Link(20)]);
-    Ok(
-        json!({"registered":discovered.applied,"definitions":choices.outcomes,
-        "levels":scene.levels.len(),"visible":scene.view.nodes.len(),"corrected":review.corrected,
-        "discovery":discovery,"group":overseas,"revision":scene.view.at.revision,"studio":105,
-        "examples":[
-            {"kind":"impact","root":21,"text":"东京机 21 停机会影响谁？"},
-            {"kind":"dependencies","root":51,"text":"财务对账用哪些机器？"},
-            {"kind":"shared","root":53,"text":"哪些业务共用订单库？"},
-            {"kind":"route","root":1,"target":21,"direction":"outgoing","text":"官网和东京机 21 如何相连？"}
-        ]}),
-    )
-}
-
 fn add(out: &mut Vec<Fact>, id: Id, kind: &str, name: impl Into<String>) {
     let level = match kind {
         "project" => "projects",
@@ -235,7 +94,6 @@ fn add(out: &mut Vec<Fact>, id: Id, kind: &str, name: impl Into<String>) {
     });
 }
 
-// Keep the named examples identical in the import, test and large workspace.
 fn case_facts() -> Vec<Fact> {
     use Kind::*;
     let mut facts = vec![];
@@ -327,114 +185,13 @@ pub fn pattern_sample() -> Inventory {
     inv
 }
 
-// Extra synthetic projects exercise spatial navigation only in "serve" and
-// "demo". They share no identity or dependency with the handoff fixtures.
-fn studio_network(facts: &mut Vec<Fact>) {
-    use Kind::*;
-    let mut rel = 1018;
-    let mut link = |out: &mut Vec<Fact>, source, kind, target| {
-        out.push(Fact::link(rel, source, kind, target));
-        rel += 1;
-    };
-    let names = [
-        "发布平台",
-        "数据分析",
-        "音频工坊",
-        "素材分发",
-        "在线课堂",
-        "内容审核",
-        "客户协作",
-        "资源归档",
-    ];
-    let jobs = [
-        "编排", "采集", "同步", "存储", "缓存", "预览", "索引", "转码", "归档", "校验", "检索",
-        "分发",
-    ];
-    for (i, name) in names.iter().enumerate() {
-        let project = 1000 + 200 * i as u32;
-        add(facts, project, "project", *name);
-        // The projects share some services, but differ in size and shape.
-        let count = [7, 10, 11, 12, 9, 11, 12, 12][i];
-        for (j, job) in jobs.iter().enumerate().take(count) {
-            let service = project + 1 + 15 * j as u32;
-            let prefix = format!("{name} · {job}");
-            add(facts, service, "service", &prefix);
-            add(facts, service + 1, "device", format!("{prefix}主机"));
-            add(facts, service + 2, "database", format!("{prefix}库"));
-            let gateway = match (i, j) {
-                (1 | 5, 3..) => project + 1 + (j % 3) as u32 * 15,
-                (3, 1..) if j % 4 != 0 => service - 15,
-                (6, 4..) => project + 1,
-                _ => project,
-            };
-            link(facts, gateway, Requires, service);
-            link(facts, service, HostedOn, service + 1);
-            link(facts, service, Requires, service + 2);
-            link(facts, service + 2, HostedOn, service + 1);
-            if gateway != service - 15 && j > 0 && j % 3 == 0 {
-                link(facts, service, Requires, service - 15)
-            }
-            if j > 0 && (i + j) % 3 != 0 {
-                link(facts, service, Requires, project + 3);
-            }
-            for w in 0..(5 + (i * 3 + j * 5) % 7) as u32 {
-                let instance = service + 3 + w;
-                add(
-                    facts,
-                    instance,
-                    "service",
-                    format!("{prefix}任务 {:02}", w + 1),
-                );
-                let upstream = if w > 0 && (i + j + w as usize) % 3 == 0 {
-                    instance - 1
-                } else {
-                    service
-                };
-                link(facts, upstream, Requires, instance);
-                link(
-                    facts,
-                    instance,
-                    if w % 3 == 1 { Requires } else { HostedOn },
-                    service + if w % 3 == 1 { 2 } else { 1 },
-                );
-            }
-        }
-    }
-    for (a, b) in [
-        (104, 1001),
-        (1001, 1201),
-        (1216, 1401),
-        (1416, 1601),
-        (1616, 1801),
-        (1801, 2001),
-        (2016, 2201),
-        (2201, 2401),
-        (2416, 1001),
-        (1801, 1201),
-        (1616, 2201),
-        (1016, 1618),
-        (1031, 2218),
-        (1246, 2018),
-        (1421, 1621),
-        (1431, 2018),
-        (1631, 2418),
-        (1651, 2218),
-        (1846, 2046),
-        (2016, 1433),
-        (2201, 1218),
-        (2446, 1461),
-    ] {
-        link(facts, a, Related("协作".into()), b);
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::time::Instant;
 
     #[test]
-    fn studio_patterns_follow_only_changed_dependencies() {
+    fn patterns_follow_only_changed_dependencies() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("cases.sqlite");
         let mut k = Kernel::open(&path).unwrap();

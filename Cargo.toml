@@ -4,6 +4,8 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.89"
 publish = false
+readme = false
+include = ["/src/**", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/NOTICE"]
 description = "Local, versioned cognition graphs for AI agents"
 
 [features]

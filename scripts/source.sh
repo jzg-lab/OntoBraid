@@ -6,8 +6,10 @@ source_commit=$(git rev-parse --verify "${1:-HEAD}^{commit}")
 work=$(mktemp -d "${TMPDIR:-/tmp}/ontobraid-source.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 export GIT_INDEX_FILE="$work/index"
-git ls-tree -rz "$source_commit" -- Cargo.toml Cargo.lock src examples LICENSE NOTICE \
-    studio/Cargo.toml studio/Cargo.lock studio/src studio/ui studio/pi research/resource-model.md |
+for input in Cargo.toml Cargo.lock src/lib.rs; do
+  git cat-file -e "$source_commit:$input"
+done
+git ls-tree -rz "$source_commit" -- Cargo.toml Cargo.lock src LICENSE NOTICE |
   git update-index -z --index-info
 tree=$(git write-tree)
 export GIT_AUTHOR_NAME="OntoBraid source export" GIT_AUTHOR_EMAIL="source@localhost"
