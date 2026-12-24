@@ -1,0 +1,2 @@
+# Preserve the bytes covered by each evidence.sha256 on every platform.
+runs/** -text linguist-vendored
