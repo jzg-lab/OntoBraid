@@ -11,14 +11,13 @@ use axum::{
 use std::sync::{Arc, Mutex};
 
 struct App {
-    graph: Mutex<Kernel>,
+    handle: Box<Handler>,
     host: String,
-    info: Value,
     key: Option<String>,
-    directory: Option<String>,
     html: String,
 }
 type Shared = Arc<App>;
+type Handler = dyn Fn(Value) -> Result<Value, StatusCode> + Send + Sync;
 
 fn same_origin(app: &App, h: &HeaderMap, post: bool) -> Result<(), StatusCode> {
     if h.get(header::HOST).and_then(|v| v.to_str().ok()) != Some(&app.host)
@@ -71,7 +70,8 @@ fn acceptable(batch: &Batch, demo: bool) -> bool {
             _ => false,
         })
 }
-fn dispatch(k: &mut Kernel, info: &Value, data: Value) -> Outcome<Value> {
+/// Apply the Studio graph menu. Real workspaces must pass a null sample.
+pub fn dispatch(k: &mut Kernel, info: &Value, data: Value) -> Outcome<Value> {
     let demo = !info.is_null();
     let time = if demo { 110 } else { now() };
     let c = ctx("editor", "focus", time);
@@ -154,37 +154,67 @@ async fn rpc(
     Json(input): Json<Value>,
 ) -> Result<impl IntoResponse, StatusCode> {
     same_origin(&app, &h, true)?;
-    let mut k = app
-        .graph
-        .lock()
-        .map_err(|_| StatusCode::SERVICE_UNAVAILABLE)?;
-    if input == "workspace"
-        && let Some(directory) = &app.directory
-        && matches!(k.stamp(&ctx("editor", "focus", now())), Err(Fault::Stale))
-    {
-        *k = open_workspace(directory).map_err(|_| StatusCode::SERVICE_UNAVAILABLE)?;
-    }
-    let answer=dispatch(&mut k,&app.info,input).unwrap_or_else(|e|json!({"error":match e{
-        Fault::Denied=>"denied",Fault::Stale=>"stale",Fault::Confirmation=>"confirmation_required",
-        Fault::Invalid(msg)=>msg,Fault::Conflict=>"conflict",Fault::Encoding(_)=>"invalid_request",
-        Fault::Storage(_)=>"storage_unavailable"
-    }}));
+    let answer = tokio::task::spawn_blocking(move || (app.handle)(input))
+        .await
+        .map_err(|_| StatusCode::SERVICE_UNAVAILABLE)??;
     Ok(([(header::CACHE_CONTROL, "no-store")], Json(answer)))
 }
 
-pub async fn serve(
+pub fn reply(result: Outcome<Value>) -> Value {
+    result.unwrap_or_else(|e|json!({"error":match e{
+        Fault::Denied=>"denied",Fault::Stale=>"stale",Fault::Confirmation=>"confirmation_required",
+        Fault::Invalid(msg)=>msg,Fault::Conflict=>"conflict",Fault::Encoding(_)=>"invalid_request",
+        Fault::Storage(_)=>"storage_unavailable"
+    }}))
+}
+
+pub(super) async fn serve(
+    root: &Path,
     k: Kernel,
     info: Value,
     directory: Option<String>,
     port: u16,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    let html = std::fs::read_to_string(
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("ui/concept-dist/cognition.html"),
+    let graph = Mutex::new(k);
+    start(
+        root,
+        port,
+        directory.is_some(),
+        Box::new(move |input| {
+            let mut k = graph.lock().map_err(|_| StatusCode::SERVICE_UNAVAILABLE)?;
+            if input == "workspace"
+                && let Some(directory) = &directory
+                && matches!(k.stamp(&ctx("editor", "focus", now())), Err(Fault::Stale))
+            {
+                *k = open_workspace(directory).map_err(|_| StatusCode::SERVICE_UNAVAILABLE)?;
+            }
+            Ok(reply(dispatch(&mut k, &info, input)))
+        }),
     )
-    .map_err(|_| "Build the local page with node ui/cognition/build.mjs first")?;
+    .await
+}
+
+/// Host requests always require the per-session key and same origin.
+/// The host checks its own grants and expiration inside the handler.
+pub async fn listen(
+    root: &Path,
+    port: u16,
+    handle: impl Fn(Value) -> Result<Value, StatusCode> + Send + Sync + 'static,
+) -> Result<(), Box<dyn std::error::Error>> {
+    start(root, port, true, Box::new(handle)).await
+}
+
+async fn start(
+    root: &Path,
+    port: u16,
+    private: bool,
+    handle: Box<Handler>,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let html = std::fs::read_to_string(root.join("ui/concept-dist/cognition.html"))
+        .map_err(|_| "Build the local page with node ui/cognition/build.mjs first")?;
     let socket = tokio::net::TcpListener::bind(("127.0.0.1", port)).await?;
     let host = socket.local_addr()?.to_string();
-    let key = if directory.is_some() {
+    let key = if private {
         use ring::rand::{SecureRandom, SystemRandom};
         let mut bytes = [0u8; 16];
         SystemRandom::new()
@@ -201,11 +231,9 @@ pub async fn serve(
             .unwrap_or_default()
     );
     let app = Arc::new(App {
-        graph: Mutex::new(k),
+        handle,
         host,
-        info,
         key,
-        directory,
         html,
     });
     axum::serve(

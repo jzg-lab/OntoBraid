@@ -1,4 +1,4 @@
-import * as THREE from "../node_modules/three/build/three.module.js";
+import * as THREE from "three";
 
 function texturePlane(parent, canvas, w, h, position, transparent = false) {
   const map = new THREE.CanvasTexture(canvas);

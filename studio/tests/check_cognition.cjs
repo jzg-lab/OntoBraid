@@ -9,7 +9,7 @@ const {resolve,join}=require("node:path");
 const {createRequire}=require("node:module");
 const {chromium}=createRequire(require.resolve("../ui/package.json"))("playwright");
 
-const executable=resolve("target/debug/ontobraid-studio");
+const executable=resolve(process.env.CARGO_TARGET_DIR||"target","debug/ontobraid-studio");
 const command=(args,input)=>execFileSync(executable,args,{input,encoding:"utf8",timeout:12000});
 const temporary=mkdtempSync(join(tmpdir(),"ontobraid-studio-test-"));
 const dir=join(temporary,"review");
